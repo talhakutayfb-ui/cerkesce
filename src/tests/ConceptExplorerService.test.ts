@@ -52,7 +52,7 @@ describe("ConceptExplorerService", () => {
     expect(graph!.truncated).toBe(dto.lexemes.length > 100);
 
     // Iliski turleri sinirli kumede
-    const allowed = new Set(["HAS_LEXEME", "HAS_ROOT", "HAS_FAMILY", "FAMILY_HAS_ROOT"]);
+    const allowed = new Set(["HAS_LEXEME", "HAS_ROOT", "HAS_FAMILY", "FAMILY_HAS_ROOT", "RELATED_CONCEPT"]);
     for (const edge of graph!.edges) {
       expect(allowed.has(edge.relation)).toBe(true);
     }

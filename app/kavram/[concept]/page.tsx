@@ -31,6 +31,9 @@ import type { CytoscapeElementData } from '@/ui/components/discovery/ConceptGrap
 /** Level 1C - relatedConcepts tip etiketleri (ConceptExplorerDTO). */
 const RELATED_TYPE_LABELS: Record<string, string> = {
   same_concept_group: 'Ayni kavram grubu',
+  antonym: 'Zit anlam',
+  related: 'Iliskili kavram',
+  semantic_field: 'Anlam alani',
   dialect_variant: 'Lehce varyanti',
 };
 
