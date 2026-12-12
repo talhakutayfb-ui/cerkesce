@@ -1,0 +1,4029 @@
+{
+  "gorev": "TASK-GRAPH-001E Faz B — P3_AUTO ve UNCLASSIFIED salt-okunur siniflandirma",
+  "tarih": "2026-12-12",
+  "yontem": "lexeme tr anlami ile hedef/kaynak kavram concept-tr etiketleri arasinda anlamli kokek ortusmesi (P2 granularite yonteminin grafa uygulanmasi)",
+  "kurallar": {
+    "SEMANTIC_CONFIRMED": "lexeme tr <-> hedef etiketi kok ortusmesi (stopword ve lehce notlari haric, olumsuzluk eki korumali)",
+    "INVALID_SEMANTIC": "lexeme kendi kaynak etiketiyle dogrulaniyor ama hedefle ortusme yok — P3_AUTO/UNCLASSIFIED via tema kaniti tasmaz",
+    "REVIEW_REQUIRED": "ne hedefle ne kaynagla ortusme — kanit yetersiz",
+    "THEMATIC_ONLY": "bu kumelerde kullanilmadi (via tema tanimi yok)"
+  },
+  "vias": {
+    "P3_AUTO": {
+      "kenarSayisi": 110,
+      "benzersizLexeme": 22,
+      "sinifDagilimi": {
+        "SEMANTIC_CONFIRMED": 0,
+        "THEMATIC_ONLY": 0,
+        "REVIEW_REQUIRED": 35,
+        "INVALID_SEMANTIC": 75
+      },
+      "hedefHistogram": {
+        "AUTUMN": 21,
+        "GRASS": 21,
+        "CALL": 21,
+        "TOOTH": 21,
+        "UNCLE_MATERNAL": 21,
+        "SIT_ON": 5
+      },
+      "lexemeHedefKumeleri": [
+        {
+          "lexemeId": "L-YATESH",
+          "hedefSayisi": 5,
+          "hedefler": [
+            "AUTUMN",
+            "GRASS",
+            "CALL",
+            "TOOTH",
+            "SIT_ON"
+          ]
+        },
+        {
+          "lexemeId": "L-BZHYHE",
+          "hedefSayisi": 5,
+          "hedefler": [
+            "UNCLE_MATERNAL",
+            "GRASS",
+            "CALL",
+            "TOOTH",
+            "SIT_ON"
+          ]
+        },
+        {
+          "lexemeId": "L-UTS",
+          "hedefSayisi": 5,
+          "hedefler": [
+            "UNCLE_MATERNAL",
+            "AUTUMN",
+            "CALL",
+            "TOOTH",
+            "SIT_ON"
+          ]
+        },
+        {
+          "lexemeId": "L-DZHA",
+          "hedefSayisi": 5,
+          "hedefler": [
+            "UNCLE_MATERNAL",
+            "AUTUMN",
+            "GRASS",
+            "TOOTH",
+            "SIT_ON"
+          ]
+        },
+        {
+          "lexemeId": "L-TSE",
+          "hedefSayisi": 5,
+          "hedefler": [
+            "UNCLE_MATERNAL",
+            "AUTUMN",
+            "GRASS",
+            "CALL",
+            "SIT_ON"
+          ]
+        },
+        {
+          "lexemeId": "L-TES",
+          "hedefSayisi": 5,
+          "hedefler": [
+            "UNCLE_MATERNAL",
+            "AUTUMN",
+            "GRASS",
+            "CALL",
+            "TOOTH"
+          ]
+        },
+        {
+          "lexemeId": "L-NY-ADY",
+          "hedefSayisi": 5,
+          "hedefler": [
+            "UNCLE_MATERNAL",
+            "AUTUMN",
+            "GRASS",
+            "CALL",
+            "TOOTH"
+          ]
+        },
+        {
+          "lexemeId": "L-TEZ",
+          "hedefSayisi": 5,
+          "hedefler": [
+            "UNCLE_MATERNAL",
+            "AUTUMN",
+            "GRASS",
+            "CALL",
+            "TOOTH"
+          ]
+        },
+        {
+          "lexemeId": "L-SHCHIZ",
+          "hedefSayisi": 5,
+          "hedefler": [
+            "UNCLE_MATERNAL",
+            "AUTUMN",
+            "GRASS",
+            "CALL",
+            "TOOTH"
+          ]
+        },
+        {
+          "lexemeId": "L-VERIFIED-01445",
+          "hedefSayisi": 5,
+          "hedefler": [
+            "UNCLE_MATERNAL",
+            "AUTUMN",
+            "GRASS",
+            "CALL",
+            "TOOTH"
+          ]
+        },
+        {
+          "lexemeId": "L-KBD-00846",
+          "hedefSayisi": 5,
+          "hedefler": [
+            "UNCLE_MATERNAL",
+            "AUTUMN",
+            "GRASS",
+            "CALL",
+            "TOOTH"
+          ]
+        },
+        {
+          "lexemeId": "L-KBD-04451",
+          "hedefSayisi": 5,
+          "hedefler": [
+            "UNCLE_MATERNAL",
+            "AUTUMN",
+            "GRASS",
+            "CALL",
+            "TOOTH"
+          ]
+        },
+        {
+          "lexemeId": "L-PSHCHYGHUE",
+          "hedefSayisi": 5,
+          "hedefler": [
+            "UNCLE_MATERNAL",
+            "AUTUMN",
+            "GRASS",
+            "CALL",
+            "TOOTH"
+          ]
+        },
+        {
+          "lexemeId": "L-NEKHYSHCH-E",
+          "hedefSayisi": 5,
+          "hedefler": [
+            "UNCLE_MATERNAL",
+            "AUTUMN",
+            "GRASS",
+            "CALL",
+            "TOOTH"
+          ]
+        },
+        {
+          "lexemeId": "L-FOSH",
+          "hedefSayisi": 5,
+          "hedefler": [
+            "UNCLE_MATERNAL",
+            "AUTUMN",
+            "GRASS",
+            "CALL",
+            "TOOTH"
+          ]
+        },
+        {
+          "lexemeId": "L-DEL",
+          "hedefSayisi": 5,
+          "hedefler": [
+            "UNCLE_MATERNAL",
+            "AUTUMN",
+            "GRASS",
+            "CALL",
+            "TOOTH"
+          ]
+        },
+        {
+          "lexemeId": "L-KHUERE",
+          "hedefSayisi": 5,
+          "hedefler": [
+            "UNCLE_MATERNAL",
+            "AUTUMN",
+            "GRASS",
+            "CALL",
+            "TOOTH"
+          ]
+        },
+        {
+          "lexemeId": "L-IUZH",
+          "hedefSayisi": 5,
+          "hedefler": [
+            "UNCLE_MATERNAL",
+            "AUTUMN",
+            "GRASS",
+            "CALL",
+            "TOOTH"
+          ]
+        },
+        {
+          "lexemeId": "L-BEZ",
+          "hedefSayisi": 5,
+          "hedefler": [
+            "UNCLE_MATERNAL",
+            "AUTUMN",
+            "GRASS",
+            "CALL",
+            "TOOTH"
+          ]
+        },
+        {
+          "lexemeId": "L-PYI",
+          "hedefSayisi": 5,
+          "hedefler": [
+            "UNCLE_MATERNAL",
+            "AUTUMN",
+            "GRASS",
+            "CALL",
+            "TOOTH"
+          ]
+        },
+        {
+          "lexemeId": "L-NOS",
+          "hedefSayisi": 5,
+          "hedefler": [
+            "UNCLE_MATERNAL",
+            "AUTUMN",
+            "GRASS",
+            "CALL",
+            "TOOTH"
+          ]
+        },
+        {
+          "lexemeId": "L-TSU",
+          "hedefSayisi": 5,
+          "hedefler": [
+            "UNCLE_MATERNAL",
+            "AUTUMN",
+            "GRASS",
+            "CALL",
+            "TOOTH"
+          ]
+        }
+      ],
+      "kenarlar": [
+        {
+          "lexemeId": "L-YATESH",
+          "form": "ятэш",
+          "kaynak": "UNCLE_MATERNAL",
+          "hedef": "AUTUMN",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "Dayı (Batı Adıgece)",
+            "hedefEtiket": "sonbahar",
+            "kaynakEtiket": "dayi",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "dayı≈dayi"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-YATESH",
+          "form": "ятэш",
+          "kaynak": "UNCLE_MATERNAL",
+          "hedef": "GRASS",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "Dayı (Batı Adıgece)",
+            "hedefEtiket": "Ot",
+            "kaynakEtiket": "dayi",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "dayı≈dayi"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-YATESH",
+          "form": "ятэш",
+          "kaynak": "UNCLE_MATERNAL",
+          "hedef": "CALL",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "Dayı (Batı Adıgece)",
+            "hedefEtiket": "çağırmak, seslenmek",
+            "kaynakEtiket": "dayi",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "dayı≈dayi"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-YATESH",
+          "form": "ятэш",
+          "kaynak": "UNCLE_MATERNAL",
+          "hedef": "TOOTH",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "Dayı (Batı Adıgece)",
+            "hedefEtiket": "diş",
+            "kaynakEtiket": "dayi",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "dayı≈dayi"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-YATESH",
+          "form": "ятэш",
+          "kaynak": "UNCLE_MATERNAL",
+          "hedef": "SIT_ON",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "Dayı (Batı Adıgece)",
+            "hedefEtiket": "üzerinde oturmak",
+            "kaynakEtiket": "dayi",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "dayı≈dayi"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-BZHYHE",
+          "form": "бжьыхьэ",
+          "kaynak": "AUTUMN",
+          "hedef": "UNCLE_MATERNAL",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "sonbahar, güz",
+            "hedefEtiket": "dayi",
+            "kaynakEtiket": "sonbahar",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "sonbahar"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-BZHYHE",
+          "form": "бжьыхьэ",
+          "kaynak": "AUTUMN",
+          "hedef": "GRASS",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "sonbahar, güz",
+            "hedefEtiket": "Ot",
+            "kaynakEtiket": "sonbahar",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "sonbahar"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-BZHYHE",
+          "form": "бжьыхьэ",
+          "kaynak": "AUTUMN",
+          "hedef": "CALL",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "sonbahar, güz",
+            "hedefEtiket": "çağırmak, seslenmek",
+            "kaynakEtiket": "sonbahar",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "sonbahar"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-BZHYHE",
+          "form": "бжьыхьэ",
+          "kaynak": "AUTUMN",
+          "hedef": "TOOTH",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "sonbahar, güz",
+            "hedefEtiket": "diş",
+            "kaynakEtiket": "sonbahar",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "sonbahar"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-BZHYHE",
+          "form": "бжьыхьэ",
+          "kaynak": "AUTUMN",
+          "hedef": "SIT_ON",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "sonbahar, güz",
+            "hedefEtiket": "üzerinde oturmak",
+            "kaynakEtiket": "sonbahar",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "sonbahar"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-UTS",
+          "form": "уц",
+          "kaynak": "GRASS",
+          "hedef": "UNCLE_MATERNAL",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "ot, bitki",
+            "hedefEtiket": "dayi",
+            "kaynakEtiket": "Ot",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "ot"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-UTS",
+          "form": "уц",
+          "kaynak": "GRASS",
+          "hedef": "AUTUMN",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "ot, bitki",
+            "hedefEtiket": "sonbahar",
+            "kaynakEtiket": "Ot",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "ot"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-UTS",
+          "form": "уц",
+          "kaynak": "GRASS",
+          "hedef": "CALL",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "ot, bitki",
+            "hedefEtiket": "çağırmak, seslenmek",
+            "kaynakEtiket": "Ot",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "ot"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-UTS",
+          "form": "уц",
+          "kaynak": "GRASS",
+          "hedef": "TOOTH",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "ot, bitki",
+            "hedefEtiket": "diş",
+            "kaynakEtiket": "Ot",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "ot"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-UTS",
+          "form": "уц",
+          "kaynak": "GRASS",
+          "hedef": "SIT_ON",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "ot, bitki",
+            "hedefEtiket": "üzerinde oturmak",
+            "kaynakEtiket": "Ot",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "ot"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-DZHA",
+          "form": "джа",
+          "kaynak": "CALL",
+          "hedef": "UNCLE_MATERNAL",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "çağırmak, seslenmek",
+            "hedefEtiket": "dayi",
+            "kaynakEtiket": "çağırmak, seslenmek",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "çağırmak",
+              "seslenmek"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-DZHA",
+          "form": "джа",
+          "kaynak": "CALL",
+          "hedef": "AUTUMN",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "çağırmak, seslenmek",
+            "hedefEtiket": "sonbahar",
+            "kaynakEtiket": "çağırmak, seslenmek",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "çağırmak",
+              "seslenmek"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-DZHA",
+          "form": "джа",
+          "kaynak": "CALL",
+          "hedef": "GRASS",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "çağırmak, seslenmek",
+            "hedefEtiket": "Ot",
+            "kaynakEtiket": "çağırmak, seslenmek",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "çağırmak",
+              "seslenmek"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-DZHA",
+          "form": "джа",
+          "kaynak": "CALL",
+          "hedef": "TOOTH",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "çağırmak, seslenmek",
+            "hedefEtiket": "diş",
+            "kaynakEtiket": "çağırmak, seslenmek",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "çağırmak",
+              "seslenmek"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-DZHA",
+          "form": "джа",
+          "kaynak": "CALL",
+          "hedef": "SIT_ON",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "çağırmak, seslenmek",
+            "hedefEtiket": "üzerinde oturmak",
+            "kaynakEtiket": "çağırmak, seslenmek",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "çağırmak",
+              "seslenmek"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-TSE",
+          "form": "цэ",
+          "kaynak": "TOOTH",
+          "hedef": "UNCLE_MATERNAL",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "diş; tarak dişi; tane (Batı Çerkesçesi)",
+            "hedefEtiket": "dayi",
+            "kaynakEtiket": "diş",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "diş"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-TSE",
+          "form": "цэ",
+          "kaynak": "TOOTH",
+          "hedef": "AUTUMN",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "diş; tarak dişi; tane (Batı Çerkesçesi)",
+            "hedefEtiket": "sonbahar",
+            "kaynakEtiket": "diş",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "diş"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-TSE",
+          "form": "цэ",
+          "kaynak": "TOOTH",
+          "hedef": "GRASS",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "diş; tarak dişi; tane (Batı Çerkesçesi)",
+            "hedefEtiket": "Ot",
+            "kaynakEtiket": "diş",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "diş"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-TSE",
+          "form": "цэ",
+          "kaynak": "TOOTH",
+          "hedef": "CALL",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "diş; tarak dişi; tane (Batı Çerkesçesi)",
+            "hedefEtiket": "çağırmak, seslenmek",
+            "kaynakEtiket": "diş",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "diş"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-TSE",
+          "form": "цэ",
+          "kaynak": "TOOTH",
+          "hedef": "SIT_ON",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "diş; tarak dişi; tane (Batı Çerkesçesi)",
+            "hedefEtiket": "üzerinde oturmak",
+            "kaynakEtiket": "diş",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "diş"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-TES",
+          "form": "тес",
+          "kaynak": "SIT_ON",
+          "hedef": "UNCLE_MATERNAL",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "üzerinde oturan, bulunan",
+            "hedefEtiket": "dayi",
+            "kaynakEtiket": "üzerinde oturmak",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "üzerinde"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-TES",
+          "form": "тес",
+          "kaynak": "SIT_ON",
+          "hedef": "AUTUMN",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "üzerinde oturan, bulunan",
+            "hedefEtiket": "sonbahar",
+            "kaynakEtiket": "üzerinde oturmak",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "üzerinde"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-TES",
+          "form": "тес",
+          "kaynak": "SIT_ON",
+          "hedef": "GRASS",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "üzerinde oturan, bulunan",
+            "hedefEtiket": "Ot",
+            "kaynakEtiket": "üzerinde oturmak",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "üzerinde"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-TES",
+          "form": "тес",
+          "kaynak": "SIT_ON",
+          "hedef": "CALL",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "üzerinde oturan, bulunan",
+            "hedefEtiket": "çağırmak, seslenmek",
+            "kaynakEtiket": "üzerinde oturmak",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "üzerinde"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-TES",
+          "form": "тес",
+          "kaynak": "SIT_ON",
+          "hedef": "TOOTH",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "üzerinde oturan, bulunan",
+            "hedefEtiket": "diş",
+            "kaynakEtiket": "üzerinde oturmak",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "üzerinde"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-NY-ADY",
+          "form": "ны",
+          "kaynak": "MOTHER",
+          "hedef": "UNCLE_MATERNAL",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "anne, ana (Batı Çerkesçesi)",
+            "hedefEtiket": "dayi",
+            "kaynakEtiket": "anne, ana",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "anne",
+              "ana"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-NY-ADY",
+          "form": "ны",
+          "kaynak": "MOTHER",
+          "hedef": "AUTUMN",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "anne, ana (Batı Çerkesçesi)",
+            "hedefEtiket": "sonbahar",
+            "kaynakEtiket": "anne, ana",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "anne",
+              "ana"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-NY-ADY",
+          "form": "ны",
+          "kaynak": "MOTHER",
+          "hedef": "GRASS",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "anne, ana (Batı Çerkesçesi)",
+            "hedefEtiket": "Ot",
+            "kaynakEtiket": "anne, ana",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "anne",
+              "ana"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-NY-ADY",
+          "form": "ны",
+          "kaynak": "MOTHER",
+          "hedef": "CALL",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "anne, ana (Batı Çerkesçesi)",
+            "hedefEtiket": "çağırmak, seslenmek",
+            "kaynakEtiket": "anne, ana",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "anne",
+              "ana"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-NY-ADY",
+          "form": "ны",
+          "kaynak": "MOTHER",
+          "hedef": "TOOTH",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "anne, ana (Batı Çerkesçesi)",
+            "hedefEtiket": "diş",
+            "kaynakEtiket": "anne, ana",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "anne",
+              "ana"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-TEZ",
+          "form": "тез",
+          "kaynak": "QUICK",
+          "hedef": "UNCLE_MATERNAL",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "tez, çabuk, hızlı",
+            "hedefEtiket": "dayi",
+            "kaynakEtiket": "hızlı, çabuk",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "çabuk",
+              "hızlı"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-TEZ",
+          "form": "тез",
+          "kaynak": "QUICK",
+          "hedef": "AUTUMN",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "tez, çabuk, hızlı",
+            "hedefEtiket": "sonbahar",
+            "kaynakEtiket": "hızlı, çabuk",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "çabuk",
+              "hızlı"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-TEZ",
+          "form": "тез",
+          "kaynak": "QUICK",
+          "hedef": "GRASS",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "tez, çabuk, hızlı",
+            "hedefEtiket": "Ot",
+            "kaynakEtiket": "hızlı, çabuk",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "çabuk",
+              "hızlı"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-TEZ",
+          "form": "тез",
+          "kaynak": "QUICK",
+          "hedef": "CALL",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "tez, çabuk, hızlı",
+            "hedefEtiket": "çağırmak, seslenmek",
+            "kaynakEtiket": "hızlı, çabuk",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "çabuk",
+              "hızlı"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-TEZ",
+          "form": "тез",
+          "kaynak": "QUICK",
+          "hedef": "TOOTH",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "tez, çabuk, hızlı",
+            "hedefEtiket": "diş",
+            "kaynakEtiket": "hızlı, çabuk",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "çabuk",
+              "hızlı"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-SHCHIZ",
+          "form": "щиз",
+          "kaynak": "FILL",
+          "hedef": "UNCLE_MATERNAL",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "dolmak, taşmak",
+            "hedefEtiket": "dayi",
+            "kaynakEtiket": "doldurmak",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-SHCHIZ",
+          "form": "щиз",
+          "kaynak": "FILL",
+          "hedef": "AUTUMN",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "dolmak, taşmak",
+            "hedefEtiket": "sonbahar",
+            "kaynakEtiket": "doldurmak",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-SHCHIZ",
+          "form": "щиз",
+          "kaynak": "FILL",
+          "hedef": "GRASS",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "dolmak, taşmak",
+            "hedefEtiket": "Ot",
+            "kaynakEtiket": "doldurmak",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-SHCHIZ",
+          "form": "щиз",
+          "kaynak": "FILL",
+          "hedef": "CALL",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "dolmak, taşmak",
+            "hedefEtiket": "çağırmak, seslenmek",
+            "kaynakEtiket": "doldurmak",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-SHCHIZ",
+          "form": "щиз",
+          "kaynak": "FILL",
+          "hedef": "TOOTH",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "dolmak, taşmak",
+            "hedefEtiket": "diş",
+            "kaynakEtiket": "doldurmak",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-VERIFIED-01445",
+          "form": "сай",
+          "kaynak": "COSTUME",
+          "hedef": "UNCLE_MATERNAL",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "batak",
+            "hedefEtiket": "dayi",
+            "kaynakEtiket": "Milli kıyafet",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-VERIFIED-01445",
+          "form": "сай",
+          "kaynak": "COSTUME",
+          "hedef": "AUTUMN",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "batak",
+            "hedefEtiket": "sonbahar",
+            "kaynakEtiket": "Milli kıyafet",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-VERIFIED-01445",
+          "form": "сай",
+          "kaynak": "COSTUME",
+          "hedef": "GRASS",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "batak",
+            "hedefEtiket": "Ot",
+            "kaynakEtiket": "Milli kıyafet",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-VERIFIED-01445",
+          "form": "сай",
+          "kaynak": "COSTUME",
+          "hedef": "CALL",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "batak",
+            "hedefEtiket": "çağırmak, seslenmek",
+            "kaynakEtiket": "Milli kıyafet",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-VERIFIED-01445",
+          "form": "сай",
+          "kaynak": "COSTUME",
+          "hedef": "TOOTH",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "batak",
+            "hedefEtiket": "diş",
+            "kaynakEtiket": "Milli kıyafet",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-KBD-00846",
+          "form": "гыз",
+          "kaynak": "GROAN",
+          "hedef": "UNCLE_MATERNAL",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "sarsıntı, titreme; inilti, feryat",
+            "hedefEtiket": "dayi",
+            "kaynakEtiket": "inlemek",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-KBD-00846",
+          "form": "гыз",
+          "kaynak": "GROAN",
+          "hedef": "AUTUMN",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "sarsıntı, titreme; inilti, feryat",
+            "hedefEtiket": "sonbahar",
+            "kaynakEtiket": "inlemek",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-KBD-00846",
+          "form": "гыз",
+          "kaynak": "GROAN",
+          "hedef": "GRASS",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "sarsıntı, titreme; inilti, feryat",
+            "hedefEtiket": "Ot",
+            "kaynakEtiket": "inlemek",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-KBD-00846",
+          "form": "гыз",
+          "kaynak": "GROAN",
+          "hedef": "CALL",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "sarsıntı, titreme; inilti, feryat",
+            "hedefEtiket": "çağırmak, seslenmek",
+            "kaynakEtiket": "inlemek",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-KBD-00846",
+          "form": "гыз",
+          "kaynak": "GROAN",
+          "hedef": "TOOTH",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "sarsıntı, titreme; inilti, feryat",
+            "hedefEtiket": "diş",
+            "kaynakEtiket": "inlemek",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-KBD-04451",
+          "form": "уджын",
+          "kaynak": "DANCE",
+          "hedef": "UNCLE_MATERNAL",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "dans, etmek",
+            "hedefEtiket": "dayi",
+            "kaynakEtiket": "dans, dans etmek",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "dans",
+              "etmek"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-KBD-04451",
+          "form": "уджын",
+          "kaynak": "DANCE",
+          "hedef": "AUTUMN",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "dans, etmek",
+            "hedefEtiket": "sonbahar",
+            "kaynakEtiket": "dans, dans etmek",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "dans",
+              "etmek"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-KBD-04451",
+          "form": "уджын",
+          "kaynak": "DANCE",
+          "hedef": "GRASS",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "dans, etmek",
+            "hedefEtiket": "Ot",
+            "kaynakEtiket": "dans, dans etmek",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "dans",
+              "etmek"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-KBD-04451",
+          "form": "уджын",
+          "kaynak": "DANCE",
+          "hedef": "CALL",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "dans, etmek",
+            "hedefEtiket": "çağırmak, seslenmek",
+            "kaynakEtiket": "dans, dans etmek",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "dans",
+              "etmek"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-KBD-04451",
+          "form": "уджын",
+          "kaynak": "DANCE",
+          "hedef": "TOOTH",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "dans, etmek",
+            "hedefEtiket": "diş",
+            "kaynakEtiket": "dans, dans etmek",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "dans",
+              "etmek"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-PSHCHYGHUE",
+          "form": "пщыгъуэ",
+          "kaynak": "PRINCIPALITY",
+          "hedef": "UNCLE_MATERNAL",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "ikindi vakti; aksamustu",
+            "hedefEtiket": "dayi",
+            "kaynakEtiket": "beylik",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-PSHCHYGHUE",
+          "form": "пщыгъуэ",
+          "kaynak": "PRINCIPALITY",
+          "hedef": "AUTUMN",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "ikindi vakti; aksamustu",
+            "hedefEtiket": "sonbahar",
+            "kaynakEtiket": "beylik",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-PSHCHYGHUE",
+          "form": "пщыгъуэ",
+          "kaynak": "PRINCIPALITY",
+          "hedef": "GRASS",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "ikindi vakti; aksamustu",
+            "hedefEtiket": "Ot",
+            "kaynakEtiket": "beylik",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-PSHCHYGHUE",
+          "form": "пщыгъуэ",
+          "kaynak": "PRINCIPALITY",
+          "hedef": "CALL",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "ikindi vakti; aksamustu",
+            "hedefEtiket": "çağırmak, seslenmek",
+            "kaynakEtiket": "beylik",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-PSHCHYGHUE",
+          "form": "пщыгъуэ",
+          "kaynak": "PRINCIPALITY",
+          "hedef": "TOOTH",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "ikindi vakti; aksamustu",
+            "hedefEtiket": "diş",
+            "kaynakEtiket": "beylik",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-NEKHYSHCH-E",
+          "form": "нэхъыщӀэ",
+          "kaynak": "YOUNG",
+          "hedef": "UNCLE_MATERNAL",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "gençlik, yenilik; en küçük (Ortak)",
+            "hedefEtiket": "dayi",
+            "kaynakEtiket": "en küçük",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "küçük"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-NEKHYSHCH-E",
+          "form": "нэхъыщӀэ",
+          "kaynak": "YOUNG",
+          "hedef": "AUTUMN",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "gençlik, yenilik; en küçük (Ortak)",
+            "hedefEtiket": "sonbahar",
+            "kaynakEtiket": "en küçük",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "küçük"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-NEKHYSHCH-E",
+          "form": "нэхъыщӀэ",
+          "kaynak": "YOUNG",
+          "hedef": "GRASS",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "gençlik, yenilik; en küçük (Ortak)",
+            "hedefEtiket": "Ot",
+            "kaynakEtiket": "en küçük",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "küçük"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-NEKHYSHCH-E",
+          "form": "нэхъыщӀэ",
+          "kaynak": "YOUNG",
+          "hedef": "CALL",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "gençlik, yenilik; en küçük (Ortak)",
+            "hedefEtiket": "çağırmak, seslenmek",
+            "kaynakEtiket": "en küçük",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "küçük"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-NEKHYSHCH-E",
+          "form": "нэхъыщӀэ",
+          "kaynak": "YOUNG",
+          "hedef": "TOOTH",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "gençlik, yenilik; en küçük (Ortak)",
+            "hedefEtiket": "diş",
+            "kaynakEtiket": "en küçük",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "küçük"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-FOSH",
+          "form": "фошыгъ",
+          "kaynak": "SWEET",
+          "hedef": "UNCLE_MATERNAL",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "tatlı, şekerli",
+            "hedefEtiket": "dayi",
+            "kaynakEtiket": "tatli",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "tatlı≈tatli"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-FOSH",
+          "form": "фошыгъ",
+          "kaynak": "SWEET",
+          "hedef": "AUTUMN",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "tatlı, şekerli",
+            "hedefEtiket": "sonbahar",
+            "kaynakEtiket": "tatli",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "tatlı≈tatli"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-FOSH",
+          "form": "фошыгъ",
+          "kaynak": "SWEET",
+          "hedef": "GRASS",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "tatlı, şekerli",
+            "hedefEtiket": "Ot",
+            "kaynakEtiket": "tatli",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "tatlı≈tatli"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-FOSH",
+          "form": "фошыгъ",
+          "kaynak": "SWEET",
+          "hedef": "CALL",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "tatlı, şekerli",
+            "hedefEtiket": "çağırmak, seslenmek",
+            "kaynakEtiket": "tatli",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "tatlı≈tatli"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-FOSH",
+          "form": "фошыгъ",
+          "kaynak": "SWEET",
+          "hedef": "TOOTH",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "tatlı, şekerli",
+            "hedefEtiket": "diş",
+            "kaynakEtiket": "tatli",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "tatlı≈tatli"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-DEL",
+          "form": "деле",
+          "kaynak": "CRAZY",
+          "hedef": "UNCLE_MATERNAL",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "deli, akılsız, çılgın",
+            "hedefEtiket": "dayi",
+            "kaynakEtiket": "deli, çılgın",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "deli",
+              "çılgın"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-DEL",
+          "form": "деле",
+          "kaynak": "CRAZY",
+          "hedef": "AUTUMN",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "deli, akılsız, çılgın",
+            "hedefEtiket": "sonbahar",
+            "kaynakEtiket": "deli, çılgın",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "deli",
+              "çılgın"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-DEL",
+          "form": "деле",
+          "kaynak": "CRAZY",
+          "hedef": "GRASS",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "deli, akılsız, çılgın",
+            "hedefEtiket": "Ot",
+            "kaynakEtiket": "deli, çılgın",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "deli",
+              "çılgın"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-DEL",
+          "form": "деле",
+          "kaynak": "CRAZY",
+          "hedef": "CALL",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "deli, akılsız, çılgın",
+            "hedefEtiket": "çağırmak, seslenmek",
+            "kaynakEtiket": "deli, çılgın",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "deli",
+              "çılgın"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-DEL",
+          "form": "деле",
+          "kaynak": "CRAZY",
+          "hedef": "TOOTH",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "deli, akılsız, çılgın",
+            "hedefEtiket": "diş",
+            "kaynakEtiket": "deli, çılgın",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "deli",
+              "çılgın"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-KHUERE",
+          "form": "хъуэрэ",
+          "kaynak": "EXISTENCE",
+          "hedef": "UNCLE_MATERNAL",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "oluş, olma",
+            "hedefEtiket": "dayi",
+            "kaynakEtiket": "var olmak",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-KHUERE",
+          "form": "хъуэрэ",
+          "kaynak": "EXISTENCE",
+          "hedef": "AUTUMN",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "oluş, olma",
+            "hedefEtiket": "sonbahar",
+            "kaynakEtiket": "var olmak",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-KHUERE",
+          "form": "хъуэрэ",
+          "kaynak": "EXISTENCE",
+          "hedef": "GRASS",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "oluş, olma",
+            "hedefEtiket": "Ot",
+            "kaynakEtiket": "var olmak",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-KHUERE",
+          "form": "хъуэрэ",
+          "kaynak": "EXISTENCE",
+          "hedef": "CALL",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "oluş, olma",
+            "hedefEtiket": "çağırmak, seslenmek",
+            "kaynakEtiket": "var olmak",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-KHUERE",
+          "form": "хъуэрэ",
+          "kaynak": "EXISTENCE",
+          "hedef": "TOOTH",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "oluş, olma",
+            "hedefEtiket": "diş",
+            "kaynakEtiket": "var olmak",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-IUZH",
+          "form": "иужьы",
+          "kaynak": "LATER",
+          "hedef": "UNCLE_MATERNAL",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "sonra, ardından, daha sonra",
+            "hedefEtiket": "dayi",
+            "kaynakEtiket": "sonra, daha sonra",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-IUZH",
+          "form": "иужьы",
+          "kaynak": "LATER",
+          "hedef": "AUTUMN",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "sonra, ardından, daha sonra",
+            "hedefEtiket": "sonbahar",
+            "kaynakEtiket": "sonra, daha sonra",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-IUZH",
+          "form": "иужьы",
+          "kaynak": "LATER",
+          "hedef": "GRASS",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "sonra, ardından, daha sonra",
+            "hedefEtiket": "Ot",
+            "kaynakEtiket": "sonra, daha sonra",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-IUZH",
+          "form": "иужьы",
+          "kaynak": "LATER",
+          "hedef": "CALL",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "sonra, ardından, daha sonra",
+            "hedefEtiket": "çağırmak, seslenmek",
+            "kaynakEtiket": "sonra, daha sonra",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-IUZH",
+          "form": "иужьы",
+          "kaynak": "LATER",
+          "hedef": "TOOTH",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "sonra, ardından, daha sonra",
+            "hedefEtiket": "diş",
+            "kaynakEtiket": "sonra, daha sonra",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-BEZ",
+          "form": "без",
+          "kaynak": "HONEYCOMB",
+          "hedef": "UNCLE_MATERNAL",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "petek (bal peteği)",
+            "hedefEtiket": "dayi",
+            "kaynakEtiket": "bal peteği, petek",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "petek",
+              "bal",
+              "peteği"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-BEZ",
+          "form": "без",
+          "kaynak": "HONEYCOMB",
+          "hedef": "AUTUMN",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "petek (bal peteği)",
+            "hedefEtiket": "sonbahar",
+            "kaynakEtiket": "bal peteği, petek",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "petek",
+              "bal",
+              "peteği"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-BEZ",
+          "form": "без",
+          "kaynak": "HONEYCOMB",
+          "hedef": "GRASS",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "petek (bal peteği)",
+            "hedefEtiket": "Ot",
+            "kaynakEtiket": "bal peteği, petek",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "petek",
+              "bal",
+              "peteği"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-BEZ",
+          "form": "без",
+          "kaynak": "HONEYCOMB",
+          "hedef": "CALL",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "petek (bal peteği)",
+            "hedefEtiket": "çağırmak, seslenmek",
+            "kaynakEtiket": "bal peteği, petek",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "petek",
+              "bal",
+              "peteği"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-BEZ",
+          "form": "без",
+          "kaynak": "HONEYCOMB",
+          "hedef": "TOOTH",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "petek (bal peteği)",
+            "hedefEtiket": "diş",
+            "kaynakEtiket": "bal peteği, petek",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "petek",
+              "bal",
+              "peteği"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-PYI",
+          "form": "пыи",
+          "kaynak": "ENEMY",
+          "hedef": "UNCLE_MATERNAL",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "düşman, hasım",
+            "hedefEtiket": "dayi",
+            "kaynakEtiket": "düşmanca",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "düşman~düşmanca"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-PYI",
+          "form": "пыи",
+          "kaynak": "ENEMY",
+          "hedef": "AUTUMN",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "düşman, hasım",
+            "hedefEtiket": "sonbahar",
+            "kaynakEtiket": "düşmanca",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "düşman~düşmanca"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-PYI",
+          "form": "пыи",
+          "kaynak": "ENEMY",
+          "hedef": "GRASS",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "düşman, hasım",
+            "hedefEtiket": "Ot",
+            "kaynakEtiket": "düşmanca",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "düşman~düşmanca"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-PYI",
+          "form": "пыи",
+          "kaynak": "ENEMY",
+          "hedef": "CALL",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "düşman, hasım",
+            "hedefEtiket": "çağırmak, seslenmek",
+            "kaynakEtiket": "düşmanca",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "düşman~düşmanca"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-PYI",
+          "form": "пыи",
+          "kaynak": "ENEMY",
+          "hedef": "TOOTH",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "düşman, hasım",
+            "hedefEtiket": "diş",
+            "kaynakEtiket": "düşmanca",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "düşman~düşmanca"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-NOS",
+          "form": "нос",
+          "kaynak": "REACH",
+          "hedef": "UNCLE_MATERNAL",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "ulaşmak, yetişmek",
+            "hedefEtiket": "dayi",
+            "kaynakEtiket": "uzanmak, el uzatmak",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-NOS",
+          "form": "нос",
+          "kaynak": "REACH",
+          "hedef": "AUTUMN",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "ulaşmak, yetişmek",
+            "hedefEtiket": "sonbahar",
+            "kaynakEtiket": "uzanmak, el uzatmak",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-NOS",
+          "form": "нос",
+          "kaynak": "REACH",
+          "hedef": "GRASS",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "ulaşmak, yetişmek",
+            "hedefEtiket": "Ot",
+            "kaynakEtiket": "uzanmak, el uzatmak",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-NOS",
+          "form": "нос",
+          "kaynak": "REACH",
+          "hedef": "CALL",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "ulaşmak, yetişmek",
+            "hedefEtiket": "çağırmak, seslenmek",
+            "kaynakEtiket": "uzanmak, el uzatmak",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-NOS",
+          "form": "нос",
+          "kaynak": "REACH",
+          "hedef": "TOOTH",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "ulaşmak, yetişmek",
+            "hedefEtiket": "diş",
+            "kaynakEtiket": "uzanmak, el uzatmak",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-TSU",
+          "form": "цу",
+          "kaynak": "OX",
+          "hedef": "UNCLE_MATERNAL",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "öküz, sığır",
+            "hedefEtiket": "dayi",
+            "kaynakEtiket": "Öküz",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "öküz"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-TSU",
+          "form": "цу",
+          "kaynak": "OX",
+          "hedef": "AUTUMN",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "öküz, sığır",
+            "hedefEtiket": "sonbahar",
+            "kaynakEtiket": "Öküz",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "öküz"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-TSU",
+          "form": "цу",
+          "kaynak": "OX",
+          "hedef": "GRASS",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "öküz, sığır",
+            "hedefEtiket": "Ot",
+            "kaynakEtiket": "Öküz",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "öküz"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-TSU",
+          "form": "цу",
+          "kaynak": "OX",
+          "hedef": "CALL",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "öküz, sığır",
+            "hedefEtiket": "çağırmak, seslenmek",
+            "kaynakEtiket": "Öküz",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "öküz"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-TSU",
+          "form": "цу",
+          "kaynak": "OX",
+          "hedef": "TOOTH",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "öküz, sığır",
+            "hedefEtiket": "diş",
+            "kaynakEtiket": "Öküz",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "öküz"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        }
+      ]
+    },
+    "UNCLASSIFIED": {
+      "kenarSayisi": 98,
+      "benzersizLexeme": 24,
+      "sinifDagilimi": {
+        "SEMANTIC_CONFIRMED": 3,
+        "THEMATIC_ONLY": 0,
+        "REVIEW_REQUIRED": 32,
+        "INVALID_SEMANTIC": 63
+      },
+      "hedefHistogram": {
+        "ANXIETY": 23,
+        "WORRY": 23,
+        "RUDE": 23,
+        "GRAMMAR_SENTENCE": 22,
+        "INTERLOCUTOR": 5,
+        "UNDERSTAND": 2
+      },
+      "lexemeHedefKumeleri": [
+        {
+          "lexemeId": "L-GUSHCHY-EUXYGHE",
+          "hedefSayisi": 5,
+          "hedefler": [
+            "ANXIETY",
+            "WORRY",
+            "RUDE",
+            "INTERLOCUTOR",
+            "UNDERSTAND"
+          ]
+        },
+        {
+          "lexemeId": "L-GUMEK",
+          "hedefSayisi": 4,
+          "hedefler": [
+            "GRAMMAR_SENTENCE",
+            "WORRY",
+            "RUDE",
+            "INTERLOCUTOR"
+          ]
+        },
+        {
+          "lexemeId": "L-GUSHCHY-EUXYGH",
+          "hedefSayisi": 5,
+          "hedefler": [
+            "ANXIETY",
+            "WORRY",
+            "RUDE",
+            "INTERLOCUTOR",
+            "UNDERSTAND"
+          ]
+        },
+        {
+          "lexemeId": "L-GUMEK-YN",
+          "hedefSayisi": 4,
+          "hedefler": [
+            "GRAMMAR_SENTENCE",
+            "ANXIETY",
+            "RUDE",
+            "INTERLOCUTOR"
+          ]
+        },
+        {
+          "lexemeId": "L-GUEMY-U",
+          "hedefSayisi": 4,
+          "hedefler": [
+            "GRAMMAR_SENTENCE",
+            "ANXIETY",
+            "WORRY",
+            "INTERLOCUTOR"
+          ]
+        },
+        {
+          "lexemeId": "L-GUSHCHY-EGHU",
+          "hedefSayisi": 4,
+          "hedefler": [
+            "GRAMMAR_SENTENCE",
+            "ANXIETY",
+            "WORRY",
+            "RUDE"
+          ]
+        },
+        {
+          "lexemeId": "L-GURY-ON",
+          "hedefSayisi": 4,
+          "hedefler": [
+            "GRAMMAR_SENTENCE",
+            "ANXIETY",
+            "WORRY",
+            "RUDE"
+          ]
+        },
+        {
+          "lexemeId": "L-GUSHCHY-AK",
+          "hedefSayisi": 4,
+          "hedefler": [
+            "GRAMMAR_SENTENCE",
+            "ANXIETY",
+            "WORRY",
+            "RUDE"
+          ]
+        },
+        {
+          "lexemeId": "L-GUSHCHYK",
+          "hedefSayisi": 4,
+          "hedefler": [
+            "GRAMMAR_SENTENCE",
+            "ANXIETY",
+            "WORRY",
+            "RUDE"
+          ]
+        },
+        {
+          "lexemeId": "L-GURY-OGHUAEU",
+          "hedefSayisi": 4,
+          "hedefler": [
+            "GRAMMAR_SENTENCE",
+            "ANXIETY",
+            "WORRY",
+            "RUDE"
+          ]
+        },
+        {
+          "lexemeId": "L-VERIFIED-00145",
+          "hedefSayisi": 4,
+          "hedefler": [
+            "GRAMMAR_SENTENCE",
+            "ANXIETY",
+            "WORRY",
+            "RUDE"
+          ]
+        },
+        {
+          "lexemeId": "L-VERIFIED-00187",
+          "hedefSayisi": 4,
+          "hedefler": [
+            "GRAMMAR_SENTENCE",
+            "ANXIETY",
+            "WORRY",
+            "RUDE"
+          ]
+        },
+        {
+          "lexemeId": "L-VERIFIED-01404",
+          "hedefSayisi": 4,
+          "hedefler": [
+            "GRAMMAR_SENTENCE",
+            "ANXIETY",
+            "WORRY",
+            "RUDE"
+          ]
+        },
+        {
+          "lexemeId": "L-VERIFIED-01429",
+          "hedefSayisi": 4,
+          "hedefler": [
+            "GRAMMAR_SENTENCE",
+            "ANXIETY",
+            "WORRY",
+            "RUDE"
+          ]
+        },
+        {
+          "lexemeId": "L-VERIFIED-01594",
+          "hedefSayisi": 4,
+          "hedefler": [
+            "GRAMMAR_SENTENCE",
+            "ANXIETY",
+            "WORRY",
+            "RUDE"
+          ]
+        },
+        {
+          "lexemeId": "L-VERIFIED-02470",
+          "hedefSayisi": 4,
+          "hedefler": [
+            "GRAMMAR_SENTENCE",
+            "ANXIETY",
+            "WORRY",
+            "RUDE"
+          ]
+        },
+        {
+          "lexemeId": "L-VERIFIED-02521",
+          "hedefSayisi": 4,
+          "hedefler": [
+            "GRAMMAR_SENTENCE",
+            "ANXIETY",
+            "WORRY",
+            "RUDE"
+          ]
+        },
+        {
+          "lexemeId": "L-KBD-00525",
+          "hedefSayisi": 4,
+          "hedefler": [
+            "GRAMMAR_SENTENCE",
+            "ANXIETY",
+            "WORRY",
+            "RUDE"
+          ]
+        },
+        {
+          "lexemeId": "L-KBD-00556",
+          "hedefSayisi": 4,
+          "hedefler": [
+            "GRAMMAR_SENTENCE",
+            "ANXIETY",
+            "WORRY",
+            "RUDE"
+          ]
+        },
+        {
+          "lexemeId": "L-KBD-00563",
+          "hedefSayisi": 4,
+          "hedefler": [
+            "GRAMMAR_SENTENCE",
+            "ANXIETY",
+            "WORRY",
+            "RUDE"
+          ]
+        },
+        {
+          "lexemeId": "L-KBD-00564",
+          "hedefSayisi": 4,
+          "hedefler": [
+            "GRAMMAR_SENTENCE",
+            "ANXIETY",
+            "WORRY",
+            "RUDE"
+          ]
+        },
+        {
+          "lexemeId": "L-KBD-00587",
+          "hedefSayisi": 4,
+          "hedefler": [
+            "GRAMMAR_SENTENCE",
+            "ANXIETY",
+            "WORRY",
+            "RUDE"
+          ]
+        },
+        {
+          "lexemeId": "L-KBD-00604",
+          "hedefSayisi": 4,
+          "hedefler": [
+            "GRAMMAR_SENTENCE",
+            "ANXIETY",
+            "WORRY",
+            "RUDE"
+          ]
+        },
+        {
+          "lexemeId": "L-KBD-00614",
+          "hedefSayisi": 4,
+          "hedefler": [
+            "GRAMMAR_SENTENCE",
+            "ANXIETY",
+            "WORRY",
+            "RUDE"
+          ]
+        }
+      ],
+      "kenarlar": [
+        {
+          "lexemeId": "L-GUSHCHY-EUXYGHE",
+          "form": "гущыӀэухыгъэ",
+          "kaynak": "GRAMMAR_SENTENCE",
+          "hedef": "ANXIETY",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "bağınsız",
+            "hedefEtiket": "endişe, kaygı, telaş",
+            "kaynakEtiket": "cümle, tümce",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-GUSHCHY-EUXYGHE",
+          "form": "гущыӀэухыгъэ",
+          "kaynak": "GRAMMAR_SENTENCE",
+          "hedef": "WORRY",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "bağınsız",
+            "hedefEtiket": "endişelenmek, telaşlandırmak",
+            "kaynakEtiket": "cümle, tümce",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-GUSHCHY-EUXYGHE",
+          "form": "гущыӀэухыгъэ",
+          "kaynak": "GRAMMAR_SENTENCE",
+          "hedef": "RUDE",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "bağınsız",
+            "hedefEtiket": "kaba, hırçın",
+            "kaynakEtiket": "cümle, tümce",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-GUSHCHY-EUXYGHE",
+          "form": "гущыӀэухыгъэ",
+          "kaynak": "GRAMMAR_SENTENCE",
+          "hedef": "INTERLOCUTOR",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "bağınsız",
+            "hedefEtiket": "muhatap, sohbet arkadaşı",
+            "kaynakEtiket": "cümle, tümce",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-GUSHCHY-EUXYGHE",
+          "form": "гущыӀэухыгъэ",
+          "kaynak": "GRAMMAR_SENTENCE",
+          "hedef": "UNDERSTAND",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "bağınsız",
+            "hedefEtiket": "anlamak, kavramak",
+            "kaynakEtiket": "cümle, tümce",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-GUMEK",
+          "form": "гумэкӀ",
+          "kaynak": "ANXIETY",
+          "hedef": "GRAMMAR_SENTENCE",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "kaygı, endişe, huzursuzluk",
+            "hedefEtiket": "cümle, tümce",
+            "kaynakEtiket": "endişe, kaygı, telaş",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "kaygı",
+              "endişe"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-GUMEK",
+          "form": "гумэкӀ",
+          "kaynak": "ANXIETY",
+          "hedef": "WORRY",
+          "sinif": "SEMANTIC_CONFIRMED",
+          "kanit": {
+            "tr": "kaygı, endişe, huzursuzluk",
+            "hedefEtiket": "endişelenmek, telaşlandırmak",
+            "kaynakEtiket": "endişe, kaygı, telaş",
+            "hedefEslesen": [
+              "endişe~endişelenmek"
+            ],
+            "kaynakEslesen": [
+              "kaygı",
+              "endişe"
+            ],
+            "not": "lexeme anlami hedef etiketiyle ortusuyor"
+          }
+        },
+        {
+          "lexemeId": "L-GUMEK",
+          "form": "гумэкӀ",
+          "kaynak": "ANXIETY",
+          "hedef": "RUDE",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "kaygı, endişe, huzursuzluk",
+            "hedefEtiket": "kaba, hırçın",
+            "kaynakEtiket": "endişe, kaygı, telaş",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "kaygı",
+              "endişe"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-GUMEK",
+          "form": "гумэкӀ",
+          "kaynak": "ANXIETY",
+          "hedef": "INTERLOCUTOR",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "kaygı, endişe, huzursuzluk",
+            "hedefEtiket": "muhatap, sohbet arkadaşı",
+            "kaynakEtiket": "endişe, kaygı, telaş",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "kaygı",
+              "endişe"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-GUSHCHY-EUXYGH",
+          "form": "гущыӀэухыгъ",
+          "kaynak": "GRAMMAR_SENTENCE",
+          "hedef": "ANXIETY",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "cümle, tümce",
+            "hedefEtiket": "endişe, kaygı, telaş",
+            "kaynakEtiket": "cümle, tümce",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "cümle",
+              "tümce"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-GUSHCHY-EUXYGH",
+          "form": "гущыӀэухыгъ",
+          "kaynak": "GRAMMAR_SENTENCE",
+          "hedef": "WORRY",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "cümle, tümce",
+            "hedefEtiket": "endişelenmek, telaşlandırmak",
+            "kaynakEtiket": "cümle, tümce",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "cümle",
+              "tümce"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-GUSHCHY-EUXYGH",
+          "form": "гущыӀэухыгъ",
+          "kaynak": "GRAMMAR_SENTENCE",
+          "hedef": "RUDE",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "cümle, tümce",
+            "hedefEtiket": "kaba, hırçın",
+            "kaynakEtiket": "cümle, tümce",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "cümle",
+              "tümce"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-GUSHCHY-EUXYGH",
+          "form": "гущыӀэухыгъ",
+          "kaynak": "GRAMMAR_SENTENCE",
+          "hedef": "INTERLOCUTOR",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "cümle, tümce",
+            "hedefEtiket": "muhatap, sohbet arkadaşı",
+            "kaynakEtiket": "cümle, tümce",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "cümle",
+              "tümce"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-GUSHCHY-EUXYGH",
+          "form": "гущыӀэухыгъ",
+          "kaynak": "GRAMMAR_SENTENCE",
+          "hedef": "UNDERSTAND",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "cümle, tümce",
+            "hedefEtiket": "anlamak, kavramak",
+            "kaynakEtiket": "cümle, tümce",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "cümle",
+              "tümce"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-GUMEK-YN",
+          "form": "гумэкӀын",
+          "kaynak": "WORRY",
+          "hedef": "GRAMMAR_SENTENCE",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "endişelenmek, kaygılanmak, telaşlanmak, huzursuz olmak",
+            "hedefEtiket": "cümle, tümce",
+            "kaynakEtiket": "endişelenmek, telaşlandırmak",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "endişelenmek"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-GUMEK-YN",
+          "form": "гумэкӀын",
+          "kaynak": "WORRY",
+          "hedef": "ANXIETY",
+          "sinif": "SEMANTIC_CONFIRMED",
+          "kanit": {
+            "tr": "endişelenmek, kaygılanmak, telaşlanmak, huzursuz olmak",
+            "hedefEtiket": "endişe, kaygı, telaş",
+            "kaynakEtiket": "endişelenmek, telaşlandırmak",
+            "hedefEslesen": [
+              "endişe~endişelenmek",
+              "kaygı~kaygılanmak",
+              "telaş~telaşlanmak"
+            ],
+            "kaynakEslesen": [
+              "endişelenmek"
+            ],
+            "not": "lexeme anlami hedef etiketiyle ortusuyor"
+          }
+        },
+        {
+          "lexemeId": "L-GUMEK-YN",
+          "form": "гумэкӀын",
+          "kaynak": "WORRY",
+          "hedef": "RUDE",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "endişelenmek, kaygılanmak, telaşlanmak, huzursuz olmak",
+            "hedefEtiket": "kaba, hırçın",
+            "kaynakEtiket": "endişelenmek, telaşlandırmak",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "endişelenmek"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-GUMEK-YN",
+          "form": "гумэкӀын",
+          "kaynak": "WORRY",
+          "hedef": "INTERLOCUTOR",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "endişelenmek, kaygılanmak, telaşlanmak, huzursuz olmak",
+            "hedefEtiket": "muhatap, sohbet arkadaşı",
+            "kaynakEtiket": "endişelenmek, telaşlandırmak",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "endişelenmek"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-GUEMY-U",
+          "form": "гуемыӀу",
+          "kaynak": "RUDE",
+          "hedef": "GRAMMAR_SENTENCE",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "kaba, küfürlü söz",
+            "hedefEtiket": "cümle, tümce",
+            "kaynakEtiket": "kaba, hırçın",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "kaba"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-GUEMY-U",
+          "form": "гуемыӀу",
+          "kaynak": "RUDE",
+          "hedef": "ANXIETY",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "kaba, küfürlü söz",
+            "hedefEtiket": "endişe, kaygı, telaş",
+            "kaynakEtiket": "kaba, hırçın",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "kaba"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-GUEMY-U",
+          "form": "гуемыӀу",
+          "kaynak": "RUDE",
+          "hedef": "WORRY",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "kaba, küfürlü söz",
+            "hedefEtiket": "endişelenmek, telaşlandırmak",
+            "kaynakEtiket": "kaba, hırçın",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "kaba"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-GUEMY-U",
+          "form": "гуемыӀу",
+          "kaynak": "RUDE",
+          "hedef": "INTERLOCUTOR",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "kaba, küfürlü söz",
+            "hedefEtiket": "muhatap, sohbet arkadaşı",
+            "kaynakEtiket": "kaba, hırçın",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "kaba"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-GUSHCHY-EGHU",
+          "form": "гущыӀэгъу",
+          "kaynak": "INTERLOCUTOR",
+          "hedef": "GRAMMAR_SENTENCE",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "konuşma sırası; sohbet arkadaşı, muhatap; konuşma, sohbet, görüşme",
+            "hedefEtiket": "cümle, tümce",
+            "kaynakEtiket": "muhatap, sohbet arkadaşı",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "sohbet",
+              "arkadaşı",
+              "muhatap"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-GUSHCHY-EGHU",
+          "form": "гущыӀэгъу",
+          "kaynak": "INTERLOCUTOR",
+          "hedef": "ANXIETY",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "konuşma sırası; sohbet arkadaşı, muhatap; konuşma, sohbet, görüşme",
+            "hedefEtiket": "endişe, kaygı, telaş",
+            "kaynakEtiket": "muhatap, sohbet arkadaşı",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "sohbet",
+              "arkadaşı",
+              "muhatap"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-GUSHCHY-EGHU",
+          "form": "гущыӀэгъу",
+          "kaynak": "INTERLOCUTOR",
+          "hedef": "WORRY",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "konuşma sırası; sohbet arkadaşı, muhatap; konuşma, sohbet, görüşme",
+            "hedefEtiket": "endişelenmek, telaşlandırmak",
+            "kaynakEtiket": "muhatap, sohbet arkadaşı",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "sohbet",
+              "arkadaşı",
+              "muhatap"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-GUSHCHY-EGHU",
+          "form": "гущыӀэгъу",
+          "kaynak": "INTERLOCUTOR",
+          "hedef": "RUDE",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "konuşma sırası; sohbet arkadaşı, muhatap; konuşma, sohbet, görüşme",
+            "hedefEtiket": "kaba, hırçın",
+            "kaynakEtiket": "muhatap, sohbet arkadaşı",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "sohbet",
+              "arkadaşı",
+              "muhatap"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-GURY-ON",
+          "form": "гурыӀон",
+          "kaynak": "UNDERSTAND",
+          "hedef": "GRAMMAR_SENTENCE",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "anlamak, kavramak, farkına varmak (Batı)",
+            "hedefEtiket": "cümle, tümce",
+            "kaynakEtiket": "anlamak, kavramak",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "anlamak",
+              "kavramak"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-GURY-ON",
+          "form": "гурыӀон",
+          "kaynak": "UNDERSTAND",
+          "hedef": "ANXIETY",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "anlamak, kavramak, farkına varmak (Batı)",
+            "hedefEtiket": "endişe, kaygı, telaş",
+            "kaynakEtiket": "anlamak, kavramak",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "anlamak",
+              "kavramak"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-GURY-ON",
+          "form": "гурыӀон",
+          "kaynak": "UNDERSTAND",
+          "hedef": "WORRY",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "anlamak, kavramak, farkına varmak (Batı)",
+            "hedefEtiket": "endişelenmek, telaşlandırmak",
+            "kaynakEtiket": "anlamak, kavramak",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "anlamak",
+              "kavramak"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-GURY-ON",
+          "form": "гурыӀон",
+          "kaynak": "UNDERSTAND",
+          "hedef": "RUDE",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "anlamak, kavramak, farkına varmak (Batı)",
+            "hedefEtiket": "kaba, hırçın",
+            "kaynakEtiket": "anlamak, kavramak",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "anlamak",
+              "kavramak"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-GUSHCHY-AK",
+          "form": "гущыӀакӀ",
+          "kaynak": "NEOLOGISM",
+          "hedef": "GRAMMAR_SENTENCE",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "yeni sözcük, neolojizm",
+            "hedefEtiket": "cümle, tümce",
+            "kaynakEtiket": "yeni sözcük, neolojizm",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "sözcük",
+              "neolojizm"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-GUSHCHY-AK",
+          "form": "гущыӀакӀ",
+          "kaynak": "NEOLOGISM",
+          "hedef": "ANXIETY",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "yeni sözcük, neolojizm",
+            "hedefEtiket": "endişe, kaygı, telaş",
+            "kaynakEtiket": "yeni sözcük, neolojizm",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "sözcük",
+              "neolojizm"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-GUSHCHY-AK",
+          "form": "гущыӀакӀ",
+          "kaynak": "NEOLOGISM",
+          "hedef": "WORRY",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "yeni sözcük, neolojizm",
+            "hedefEtiket": "endişelenmek, telaşlandırmak",
+            "kaynakEtiket": "yeni sözcük, neolojizm",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "sözcük",
+              "neolojizm"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-GUSHCHY-AK",
+          "form": "гущыӀакӀ",
+          "kaynak": "NEOLOGISM",
+          "hedef": "RUDE",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "yeni sözcük, neolojizm",
+            "hedefEtiket": "kaba, hırçın",
+            "kaynakEtiket": "yeni sözcük, neolojizm",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "sözcük",
+              "neolojizm"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-GUSHCHYK",
+          "form": "гущыкӀ",
+          "kaynak": "DISGUST",
+          "hedef": "GRAMMAR_SENTENCE",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "tiksinti, iğrenme",
+            "hedefEtiket": "cümle, tümce",
+            "kaynakEtiket": "tiksinti",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "tiksinti"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-GUSHCHYK",
+          "form": "гущыкӀ",
+          "kaynak": "DISGUST",
+          "hedef": "ANXIETY",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "tiksinti, iğrenme",
+            "hedefEtiket": "endişe, kaygı, telaş",
+            "kaynakEtiket": "tiksinti",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "tiksinti"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-GUSHCHYK",
+          "form": "гущыкӀ",
+          "kaynak": "DISGUST",
+          "hedef": "WORRY",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "tiksinti, iğrenme",
+            "hedefEtiket": "endişelenmek, telaşlandırmak",
+            "kaynakEtiket": "tiksinti",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "tiksinti"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-GUSHCHYK",
+          "form": "гущыкӀ",
+          "kaynak": "DISGUST",
+          "hedef": "RUDE",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "tiksinti, iğrenme",
+            "hedefEtiket": "kaba, hırçın",
+            "kaynakEtiket": "tiksinti",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "tiksinti"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-GURY-OGHUAEU",
+          "form": "гурыӀогъуаеу",
+          "kaynak": "INCOMPREHENSIBLE",
+          "hedef": "GRAMMAR_SENTENCE",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "kemküm",
+            "hedefEtiket": "cümle, tümce",
+            "kaynakEtiket": "anlaşılmaz",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-GURY-OGHUAEU",
+          "form": "гурыӀогъуаеу",
+          "kaynak": "INCOMPREHENSIBLE",
+          "hedef": "ANXIETY",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "kemküm",
+            "hedefEtiket": "endişe, kaygı, telaş",
+            "kaynakEtiket": "anlaşılmaz",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-GURY-OGHUAEU",
+          "form": "гурыӀогъуаеу",
+          "kaynak": "INCOMPREHENSIBLE",
+          "hedef": "WORRY",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "kemküm",
+            "hedefEtiket": "endişelenmek, telaşlandırmak",
+            "kaynakEtiket": "anlaşılmaz",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-GURY-OGHUAEU",
+          "form": "гурыӀогъуаеу",
+          "kaynak": "INCOMPREHENSIBLE",
+          "hedef": "RUDE",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "kemküm",
+            "hedefEtiket": "kaba, hırçın",
+            "kaynakEtiket": "anlaşılmaz",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-VERIFIED-00145",
+          "form": "гува",
+          "kaynak": "GEC",
+          "hedef": "GRAMMAR_SENTENCE",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "delayed",
+            "hedefEtiket": "cümle, tümce",
+            "kaynakEtiket": "delayed",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "delayed"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-VERIFIED-00145",
+          "form": "гува",
+          "kaynak": "GEC",
+          "hedef": "ANXIETY",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "delayed",
+            "hedefEtiket": "endişe, kaygı, telaş",
+            "kaynakEtiket": "delayed",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "delayed"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-VERIFIED-00145",
+          "form": "гува",
+          "kaynak": "GEC",
+          "hedef": "WORRY",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "delayed",
+            "hedefEtiket": "endişelenmek, telaşlandırmak",
+            "kaynakEtiket": "delayed",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "delayed"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-VERIFIED-00145",
+          "form": "гува",
+          "kaynak": "GEC",
+          "hedef": "RUDE",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "delayed",
+            "hedefEtiket": "kaba, hırçın",
+            "kaynakEtiket": "delayed",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "delayed"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-VERIFIED-00187",
+          "form": "гугъар",
+          "kaynak": "TRUSTING",
+          "hedef": "GRAMMAR_SENTENCE",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "güvenmiş olan, bel bağlayan",
+            "hedefEtiket": "cümle, tümce",
+            "kaynakEtiket": "güvenen",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-VERIFIED-00187",
+          "form": "гугъар",
+          "kaynak": "TRUSTING",
+          "hedef": "ANXIETY",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "güvenmiş olan, bel bağlayan",
+            "hedefEtiket": "endişe, kaygı, telaş",
+            "kaynakEtiket": "güvenen",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-VERIFIED-00187",
+          "form": "гугъар",
+          "kaynak": "TRUSTING",
+          "hedef": "WORRY",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "güvenmiş olan, bel bağlayan",
+            "hedefEtiket": "endişelenmek, telaşlandırmak",
+            "kaynakEtiket": "güvenen",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-VERIFIED-00187",
+          "form": "гугъар",
+          "kaynak": "TRUSTING",
+          "hedef": "RUDE",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "güvenmiş olan, bel bağlayan",
+            "hedefEtiket": "kaba, hırçın",
+            "kaynakEtiket": "güvenen",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-VERIFIED-01404",
+          "form": "гуетыныгъэ",
+          "kaynak": "DILIGENCE",
+          "hedef": "GRAMMAR_SENTENCE",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "gayret, özen, heves, adanmışlık",
+            "hedefEtiket": "cümle, tümce",
+            "kaynakEtiket": "gayret, çaba",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "gayret"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-VERIFIED-01404",
+          "form": "гуетыныгъэ",
+          "kaynak": "DILIGENCE",
+          "hedef": "ANXIETY",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "gayret, özen, heves, adanmışlık",
+            "hedefEtiket": "endişe, kaygı, telaş",
+            "kaynakEtiket": "gayret, çaba",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "gayret"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-VERIFIED-01404",
+          "form": "гуетыныгъэ",
+          "kaynak": "DILIGENCE",
+          "hedef": "WORRY",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "gayret, özen, heves, adanmışlık",
+            "hedefEtiket": "endişelenmek, telaşlandırmak",
+            "kaynakEtiket": "gayret, çaba",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "gayret"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-VERIFIED-01404",
+          "form": "гуетыныгъэ",
+          "kaynak": "DILIGENCE",
+          "hedef": "RUDE",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "gayret, özen, heves, adanmışlık",
+            "hedefEtiket": "kaba, hırçın",
+            "kaynakEtiket": "gayret, çaba",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "gayret"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-VERIFIED-01429",
+          "form": "губжыпх",
+          "kaynak": "ANGRY",
+          "hedef": "GRAMMAR_SENTENCE",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "öfkeli, hırçın",
+            "hedefEtiket": "cümle, tümce",
+            "kaynakEtiket": "kızmak, öfkelenmek",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-VERIFIED-01429",
+          "form": "губжыпх",
+          "kaynak": "ANGRY",
+          "hedef": "ANXIETY",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "öfkeli, hırçın",
+            "hedefEtiket": "endişe, kaygı, telaş",
+            "kaynakEtiket": "kızmak, öfkelenmek",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-VERIFIED-01429",
+          "form": "губжыпх",
+          "kaynak": "ANGRY",
+          "hedef": "WORRY",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "öfkeli, hırçın",
+            "hedefEtiket": "endişelenmek, telaşlandırmak",
+            "kaynakEtiket": "kızmak, öfkelenmek",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-VERIFIED-01429",
+          "form": "губжыпх",
+          "kaynak": "ANGRY",
+          "hedef": "RUDE",
+          "sinif": "SEMANTIC_CONFIRMED",
+          "kanit": {
+            "tr": "öfkeli, hırçın",
+            "hedefEtiket": "kaba, hırçın",
+            "kaynakEtiket": "kızmak, öfkelenmek",
+            "hedefEslesen": [
+              "hırçın"
+            ],
+            "kaynakEslesen": [],
+            "not": "lexeme anlami hedef etiketiyle ortusuyor"
+          }
+        },
+        {
+          "lexemeId": "L-VERIFIED-01594",
+          "form": "гууэ",
+          "kaynak": "PULSE",
+          "hedef": "GRAMMAR_SENTENCE",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "nabız, kalp atışı (Adıgece)",
+            "hedefEtiket": "cümle, tümce",
+            "kaynakEtiket": "nabız",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "nabız"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-VERIFIED-01594",
+          "form": "гууэ",
+          "kaynak": "PULSE",
+          "hedef": "ANXIETY",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "nabız, kalp atışı (Adıgece)",
+            "hedefEtiket": "endişe, kaygı, telaş",
+            "kaynakEtiket": "nabız",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "nabız"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-VERIFIED-01594",
+          "form": "гууэ",
+          "kaynak": "PULSE",
+          "hedef": "WORRY",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "nabız, kalp atışı (Adıgece)",
+            "hedefEtiket": "endişelenmek, telaşlandırmak",
+            "kaynakEtiket": "nabız",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "nabız"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-VERIFIED-01594",
+          "form": "гууэ",
+          "kaynak": "PULSE",
+          "hedef": "RUDE",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "nabız, kalp atışı (Adıgece)",
+            "hedefEtiket": "kaba, hırçın",
+            "kaynakEtiket": "nabız",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "nabız"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-VERIFIED-02470",
+          "form": "гулъыт",
+          "kaynak": "PERCEPTION",
+          "hedef": "GRAMMAR_SENTENCE",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "basar",
+            "hedefEtiket": "cümle, tümce",
+            "kaynakEtiket": "algı",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-VERIFIED-02470",
+          "form": "гулъыт",
+          "kaynak": "PERCEPTION",
+          "hedef": "ANXIETY",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "basar",
+            "hedefEtiket": "endişe, kaygı, telaş",
+            "kaynakEtiket": "algı",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-VERIFIED-02470",
+          "form": "гулъыт",
+          "kaynak": "PERCEPTION",
+          "hedef": "WORRY",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "basar",
+            "hedefEtiket": "endişelenmek, telaşlandırmak",
+            "kaynakEtiket": "algı",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-VERIFIED-02470",
+          "form": "гулъыт",
+          "kaynak": "PERCEPTION",
+          "hedef": "RUDE",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "basar",
+            "hedefEtiket": "kaba, hırçın",
+            "kaynakEtiket": "algı",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-VERIFIED-02521",
+          "form": "губжыгъ",
+          "kaynak": "ANGRY",
+          "hedef": "GRAMMAR_SENTENCE",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "kızgın, öfkeli, dargın",
+            "hedefEtiket": "cümle, tümce",
+            "kaynakEtiket": "kızmak, öfkelenmek",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-VERIFIED-02521",
+          "form": "губжыгъ",
+          "kaynak": "ANGRY",
+          "hedef": "ANXIETY",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "kızgın, öfkeli, dargın",
+            "hedefEtiket": "endişe, kaygı, telaş",
+            "kaynakEtiket": "kızmak, öfkelenmek",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-VERIFIED-02521",
+          "form": "губжыгъ",
+          "kaynak": "ANGRY",
+          "hedef": "WORRY",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "kızgın, öfkeli, dargın",
+            "hedefEtiket": "endişelenmek, telaşlandırmak",
+            "kaynakEtiket": "kızmak, öfkelenmek",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-VERIFIED-02521",
+          "form": "губжыгъ",
+          "kaynak": "ANGRY",
+          "hedef": "RUDE",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "kızgın, öfkeli, dargın",
+            "hedefEtiket": "kaba, hırçın",
+            "kaynakEtiket": "kızmak, öfkelenmek",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-KBD-00525",
+          "form": "губру",
+          "kaynak": "MILITARY",
+          "hedef": "GRAMMAR_SENTENCE",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "araba kalesi, arabalardan oluşan yarım daire savunma istihkâmı",
+            "hedefEtiket": "cümle, tümce",
+            "kaynakEtiket": "askeri, savunma istihkâmı",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "savunma",
+              "istihkamı"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-KBD-00525",
+          "form": "губру",
+          "kaynak": "MILITARY",
+          "hedef": "ANXIETY",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "araba kalesi, arabalardan oluşan yarım daire savunma istihkâmı",
+            "hedefEtiket": "endişe, kaygı, telaş",
+            "kaynakEtiket": "askeri, savunma istihkâmı",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "savunma",
+              "istihkamı"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-KBD-00525",
+          "form": "губру",
+          "kaynak": "MILITARY",
+          "hedef": "WORRY",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "araba kalesi, arabalardan oluşan yarım daire savunma istihkâmı",
+            "hedefEtiket": "endişelenmek, telaşlandırmak",
+            "kaynakEtiket": "askeri, savunma istihkâmı",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "savunma",
+              "istihkamı"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-KBD-00525",
+          "form": "губру",
+          "kaynak": "MILITARY",
+          "hedef": "RUDE",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "araba kalesi, arabalardan oluşan yarım daire savunma istihkâmı",
+            "hedefEtiket": "kaba, hırçın",
+            "kaynakEtiket": "askeri, savunma istihkâmı",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "savunma",
+              "istihkamı"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-KBD-00556",
+          "form": "гупкӀэ",
+          "kaynak": "VEHICLE_PART",
+          "hedef": "GRAMMAR_SENTENCE",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "1. araba/kağnı alt yan tahtalarının arka uçları; 2. araba arka kısmı; 3. mec. kötü durum, neşesiz hayat",
+            "hedefEtiket": "cümle, tümce",
+            "kaynakEtiket": "taşıt parçası",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-KBD-00556",
+          "form": "гупкӀэ",
+          "kaynak": "VEHICLE_PART",
+          "hedef": "ANXIETY",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "1. araba/kağnı alt yan tahtalarının arka uçları; 2. araba arka kısmı; 3. mec. kötü durum, neşesiz hayat",
+            "hedefEtiket": "endişe, kaygı, telaş",
+            "kaynakEtiket": "taşıt parçası",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-KBD-00556",
+          "form": "гупкӀэ",
+          "kaynak": "VEHICLE_PART",
+          "hedef": "WORRY",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "1. araba/kağnı alt yan tahtalarının arka uçları; 2. araba arka kısmı; 3. mec. kötü durum, neşesiz hayat",
+            "hedefEtiket": "endişelenmek, telaşlandırmak",
+            "kaynakEtiket": "taşıt parçası",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-KBD-00556",
+          "form": "гупкӀэ",
+          "kaynak": "VEHICLE_PART",
+          "hedef": "RUDE",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "1. araba/kağnı alt yan tahtalarının arka uçları; 2. araba arka kısmı; 3. mec. kötü durum, neşesiz hayat",
+            "hedefEtiket": "kaba, hırçın",
+            "kaynakEtiket": "taşıt parçası",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-KBD-00563",
+          "form": "гупхэ",
+          "kaynak": "CART_REAR_BAR",
+          "hedef": "GRAMMAR_SENTENCE",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "kağnının iki alt yan sırığının arka çıkıntı uçları",
+            "hedefEtiket": "cümle, tümce",
+            "kaynakEtiket": "araba arka yan destek çıtası",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "yan",
+              "arka"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-KBD-00563",
+          "form": "гупхэ",
+          "kaynak": "CART_REAR_BAR",
+          "hedef": "ANXIETY",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "kağnının iki alt yan sırığının arka çıkıntı uçları",
+            "hedefEtiket": "endişe, kaygı, telaş",
+            "kaynakEtiket": "araba arka yan destek çıtası",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "yan",
+              "arka"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-KBD-00563",
+          "form": "гупхэ",
+          "kaynak": "CART_REAR_BAR",
+          "hedef": "WORRY",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "kağnının iki alt yan sırığının arka çıkıntı uçları",
+            "hedefEtiket": "endişelenmek, telaşlandırmak",
+            "kaynakEtiket": "araba arka yan destek çıtası",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "yan",
+              "arka"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-KBD-00563",
+          "form": "гупхэ",
+          "kaynak": "CART_REAR_BAR",
+          "hedef": "RUDE",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "kağnının iki alt yan sırığının arka çıkıntı uçları",
+            "hedefEtiket": "kaba, hırçın",
+            "kaynakEtiket": "araba arka yan destek çıtası",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "yan",
+              "arka"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-KBD-00564",
+          "form": "гупэрыдзэ",
+          "kaynak": "HANGING_DOWN_FRONT",
+          "hedef": "GRAMMAR_SENTENCE",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "ön taraftan sarkıtma",
+            "hedefEtiket": "cümle, tümce",
+            "kaynakEtiket": "ön taraftan sarkıtma",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "ön",
+              "taraftan",
+              "sarkıtma"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-KBD-00564",
+          "form": "гупэрыдзэ",
+          "kaynak": "HANGING_DOWN_FRONT",
+          "hedef": "ANXIETY",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "ön taraftan sarkıtma",
+            "hedefEtiket": "endişe, kaygı, telaş",
+            "kaynakEtiket": "ön taraftan sarkıtma",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "ön",
+              "taraftan",
+              "sarkıtma"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-KBD-00564",
+          "form": "гупэрыдзэ",
+          "kaynak": "HANGING_DOWN_FRONT",
+          "hedef": "WORRY",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "ön taraftan sarkıtma",
+            "hedefEtiket": "endişelenmek, telaşlandırmak",
+            "kaynakEtiket": "ön taraftan sarkıtma",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "ön",
+              "taraftan",
+              "sarkıtma"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-KBD-00564",
+          "form": "гупэрыдзэ",
+          "kaynak": "HANGING_DOWN_FRONT",
+          "hedef": "RUDE",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "ön taraftan sarkıtma",
+            "hedefEtiket": "kaba, hırçın",
+            "kaynakEtiket": "ön taraftan sarkıtma",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "ön",
+              "taraftan",
+              "sarkıtma"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-KBD-00587",
+          "form": "гуфӀапщӀэ",
+          "kaynak": "GIFT",
+          "hedef": "GRAMMAR_SENTENCE",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "muştuluk",
+            "hedefEtiket": "cümle, tümce",
+            "kaynakEtiket": "hediye, armağan",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-KBD-00587",
+          "form": "гуфӀапщӀэ",
+          "kaynak": "GIFT",
+          "hedef": "ANXIETY",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "muştuluk",
+            "hedefEtiket": "endişe, kaygı, telaş",
+            "kaynakEtiket": "hediye, armağan",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-KBD-00587",
+          "form": "гуфӀапщӀэ",
+          "kaynak": "GIFT",
+          "hedef": "WORRY",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "muştuluk",
+            "hedefEtiket": "endişelenmek, telaşlandırmak",
+            "kaynakEtiket": "hediye, armağan",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-KBD-00587",
+          "form": "гуфӀапщӀэ",
+          "kaynak": "GIFT",
+          "hedef": "RUDE",
+          "sinif": "REVIEW_REQUIRED",
+          "kanit": {
+            "tr": "muştuluk",
+            "hedefEtiket": "kaba, hırçın",
+            "kaynakEtiket": "hediye, armağan",
+            "hedefEslesen": [],
+            "kaynakEslesen": [],
+            "not": "ne hedefle ne kaynagla ortusme — kanit yetersiz"
+          }
+        },
+        {
+          "lexemeId": "L-KBD-00604",
+          "form": "гущӀыӀу",
+          "kaynak": "BOSOM_CHEST",
+          "hedef": "GRAMMAR_SENTENCE",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "göğüs yüzü; bir şeyin üst yüzeyi",
+            "hedefEtiket": "cümle, tümce",
+            "kaynakEtiket": "bağır, göğüs",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "göğüs"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-KBD-00604",
+          "form": "гущӀыӀу",
+          "kaynak": "BOSOM_CHEST",
+          "hedef": "ANXIETY",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "göğüs yüzü; bir şeyin üst yüzeyi",
+            "hedefEtiket": "endişe, kaygı, telaş",
+            "kaynakEtiket": "bağır, göğüs",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "göğüs"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-KBD-00604",
+          "form": "гущӀыӀу",
+          "kaynak": "BOSOM_CHEST",
+          "hedef": "WORRY",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "göğüs yüzü; bir şeyin üst yüzeyi",
+            "hedefEtiket": "endişelenmek, telaşlandırmak",
+            "kaynakEtiket": "bağır, göğüs",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "göğüs"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-KBD-00604",
+          "form": "гущӀыӀу",
+          "kaynak": "BOSOM_CHEST",
+          "hedef": "RUDE",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "göğüs yüzü; bir şeyin üst yüzeyi",
+            "hedefEtiket": "kaba, hırçın",
+            "kaynakEtiket": "bağır, göğüs",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "göğüs"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-KBD-00614",
+          "form": "гущэхэпхэ",
+          "kaynak": "CRADLE_RITUAL",
+          "hedef": "GRAMMAR_SENTENCE",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "beşik bağı; Beşiğe yatırma",
+            "hedefEtiket": "cümle, tümce",
+            "kaynakEtiket": "beşiğe yatırma töreni",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "beşiğe",
+              "yatırma"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-KBD-00614",
+          "form": "гущэхэпхэ",
+          "kaynak": "CRADLE_RITUAL",
+          "hedef": "ANXIETY",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "beşik bağı; Beşiğe yatırma",
+            "hedefEtiket": "endişe, kaygı, telaş",
+            "kaynakEtiket": "beşiğe yatırma töreni",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "beşiğe",
+              "yatırma"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-KBD-00614",
+          "form": "гущэхэпхэ",
+          "kaynak": "CRADLE_RITUAL",
+          "hedef": "WORRY",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "beşik bağı; Beşiğe yatırma",
+            "hedefEtiket": "endişelenmek, telaşlandırmak",
+            "kaynakEtiket": "beşiğe yatırma töreni",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "beşiğe",
+              "yatırma"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        },
+        {
+          "lexemeId": "L-KBD-00614",
+          "form": "гущэхэпхэ",
+          "kaynak": "CRADLE_RITUAL",
+          "hedef": "RUDE",
+          "sinif": "INVALID_SEMANTIC",
+          "kanit": {
+            "tr": "beşik bağı; Beşiğe yatırma",
+            "hedefEtiket": "kaba, hırçın",
+            "kaynakEtiket": "beşiğe yatırma töreni",
+            "hedefEslesen": [],
+            "kaynakEslesen": [
+              "beşiğe",
+              "yatırma"
+            ],
+            "not": "lexeme kendi kaynagiyla dogrulaniyor ama hedefle ortusme yok — kenar anlam tasimiyor"
+          }
+        }
+      ]
+    }
+  }
+}
