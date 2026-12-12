@@ -21,6 +21,8 @@ export interface ConceptLexemeSummary {
   lemma: string;
   pos?: string;
   rootId?: string;
+  /** Tüm kök ID'leri (skalar rootId korunur; P0 — TASK-GOV-GRAPH-001). */
+  rootIds?: string[];
   familyId?: string;
   dialects: string[];
   hasExplanation: boolean;

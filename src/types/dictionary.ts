@@ -270,3 +270,6 @@ export interface LemmaEntry {
 
 
 
+
+/** Level 2 concept-concept semantik iliski turleri (TASK-GOV-GRAPH-001). */
+export type ConceptRelationType = 'antonym' | 'related' | 'semantic_field';

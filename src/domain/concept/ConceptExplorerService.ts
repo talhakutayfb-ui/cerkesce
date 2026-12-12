@@ -34,6 +34,7 @@ interface RawLexeme {
   partOfSpeech?: unknown;
   conceptId?: unknown;
   rootId?: unknown;
+  rootIds?: unknown;
   wordFamilyId?: unknown;
   dialect?: unknown;
   synonyms?: unknown;
@@ -143,6 +144,9 @@ function toLexemeSummary(lx: RawLexeme): ConceptLexemeSummary {
     lemma: asString(lx.form) ?? '',
     pos: asString(lx.pos) ?? asString(lx.partOfSpeech),
     rootId: asString(lx.rootId),
+    rootIds: Array.isArray(lx.rootIds) && lx.rootIds.some((r) => typeof r === 'string' && r.trim())
+      ? lx.rootIds.filter((r): r is string => typeof r === 'string' && r.trim().length > 0)
+      : undefined,
     familyId: asString(lx.wordFamilyId),
     dialects,
     hasExplanation: explanations.length > 0,
