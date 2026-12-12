@@ -1,138 +1,97 @@
 /**
- * File: src/domain/concept/SemanticRelationResolver.ts
- * Layer: Domain (pure) — no IO, no React, no framework imports.
+ * SemanticRelationResolver — saf (IO'suz) Level 2 semantik ilişki çözümleyici.
  *
- * Resolves semantic relations for a concept from APPROVED
- * semantic_relations.json only. Morphological proximity
- * (same_root / same_word_family) is deliberately NOT treated
- * as semantic relatedness (TASK-GOV-GRAPH-001 governance).
- *
- * Expected input schema (verified on branch
- * feature/level-2-semantic-graph-wiring):
- *   semantic_relations.json: { id, source, target, type, confidence }
- *   types: antonym | related | semantic_field | derivational |
- *          metaphorical | compound
- *   concept_mapping.json : Record<alias, canonical>
+ * Governance kuralları:
+ * - concept_mapping.json yalnizca KANONIK KIMLIK cozumleme icin kullanilir (alias != semantic relation).
+ * - semantic_relations.json kayitlari: { id, source, target, type, confidence }
+ * - Yalnizca antonym | related | semantic_field turleri concept-concept iliskisi olarak kullanilir.
+ *   (derivational | metaphorical | compound DISARIDA birakilir.)
+ * - Gecersiz hedef, kendine baglanti (self-link, alias sonrasi dahi) ve mukerrer kenar reddedilir.
  */
 
-export const SEMANTIC_RELATION_TYPES = [
-  'antonym',
-  'related',
-  'semantic_field',
-  'derivational',
-  'metaphorical',
-  'compound',
-] as const;
-
-export type SemanticRelationType = (typeof SEMANTIC_RELATION_TYPES)[number];
+export type { ConceptRelationType } from '../../types/dictionary';
+import type { ConceptRelationType } from '../../types/dictionary';
 
 export interface SemanticRelationRecord {
   id: string;
   source: string;
   target: string;
-  type: SemanticRelationType;
+  type: string;
   confidence?: number;
 }
 
-export interface RelatedConceptDto {
+/** concept_mapping.json duz Record<alias, canonical> semasi. */
+export type ConceptAliasMap = Record<string, string>;
+
+export interface ResolvedConceptRelation {
+  type: ConceptRelationType;
   conceptId: string;
-  type: SemanticRelationType;
-  confidence: number;
-  direction: 'outgoing' | 'incoming';
-  relationId: string;
+  /** semantic_relations.json kaynak kayit kimligi (provenance). */
+  relationId?: string;
+  confidence?: number;
 }
 
-export interface ResolveInput {
-  conceptId: string;
-  relations: readonly SemanticRelationRecord[];
-  /** alias -> canonical; optional normalization layer */
-  aliasMap?: Readonly<Record<string, string>>;
-}
+const ALLOWED_TYPES: ReadonlySet<string> = new Set([
+  "antonym",
+  "related",
+  "semantic_field",
+]);
 
-export class SemanticRelationResolverError extends Error {
-  constructor(message: string) {
-    super(message);
-    this.name = 'SemanticRelationResolverError';
-  }
-}
-
-/** Normalize a raw concept id via the alias map (idempotent). */
-export function canonicalizeConceptId(
-  rawId: string,
-  aliasMap: Readonly<Record<string, string>> = {},
+/** Alias zincirini (dongu korumali) kanonik kimlige cozer. */
+export function resolveCanonicalConceptId(
+  conceptId: string,
+  aliases: ConceptAliasMap,
 ): string {
-  const once = aliasMap[rawId] ?? rawId;
-  // Guard against alias cycles (a -> b -> a).
-  return aliasMap[once] === rawId ? once : aliasMap[once] ?? once;
+  let current = conceptId;
+  const seen = new Set<string>([current]);
+  while (Object.prototype.hasOwnProperty.call(aliases, current)) {
+    const next: string = aliases[current];
+    if (seen.has(next)) break; // dongu -> mevcut degeri dondur
+    seen.add(next);
+    current = next;
+  }
+  return current;
 }
 
-function isValidType(t: string): t is SemanticRelationType {
-  return (SEMANTIC_RELATION_TYPES as readonly string[]).includes(t);
+function isValidType(type: string): type is ConceptRelationType {
+  return ALLOWED_TYPES.has(type);
 }
 
 /**
- * Pure resolver: returns deduplicated, validated, outgoing+incoming
- * semantic relations for a concept. Throws on malformed records so
- * bad data surfaces at build/test time instead of silently rendering.
+ * Ham semantic_relations.json kayitlarini filtreler/tekillestirir.
+ * currentConceptId zaten kanonik kabul edilir; hedefler alias uzerinden kanoniklestirilir.
+ * isValidConceptId: cagiran tarafin kavram katalog kontrolu (servis katmani saglar).
  */
-export function resolveSemanticRelations(input: ResolveInput): RelatedConceptDto[] {
-  const { conceptId, relations, aliasMap = {} } = input;
-  if (!conceptId) {
-    throw new SemanticRelationResolverError('conceptId is required');
-  }
+export function resolveSemanticRelations(
+  currentConceptId: string,
+  records: SemanticRelationRecord[],
+  aliases: ConceptAliasMap,
+  isValidConceptId: (id: string) => boolean,
+): ResolvedConceptRelation[] {
+  const canonicalCurrentId = resolveCanonicalConceptId(currentConceptId, aliases);
+const seen = new Set<string>();
+  const out: ResolvedConceptRelation[] = [];
 
-  const canonicalSelf = canonicalizeConceptId(conceptId, aliasMap);
-  const seen = new Set<string>();
-  const out: RelatedConceptDto[] = [];
+  for (const rec of records) {
+    if (!rec || typeof rec !== "object") continue;
+    if (!isValidType(rec.type)) continue;
 
-  for (const rel of relations) {
-    if (!rel || typeof rel.id !== 'string' || rel.id.length === 0) {
-      throw new SemanticRelationResolverError('relation record missing id');
-    }
-    if (!isValidType(rel.type)) {
-      throw new SemanticRelationResolverError(
-        `relation ${rel.id}: unknown type "${String(rel.type)}"`,
-      );
-    }
+    const source = resolveCanonicalConceptId(rec.source, aliases);
+    const target = resolveCanonicalConceptId(rec.target, aliases);
 
-    const source = canonicalizeConceptId(rel.source, aliasMap);
-    const target = canonicalizeConceptId(rel.target, aliasMap);
+    if (source !== canonicalCurrentId) continue;      // yalniz bu kavramin kenarlari
+    if (target === canonicalCurrentId) continue;      // self-link (alias sonrasi dahi)
+    if (!isValidConceptId(target)) continue;        // gecersiz hedef
 
-    // Governance: no self-links, no invalid endpoints.
-    if (!source || !target) {
-      throw new SemanticRelationResolverError(`relation ${rel.id}: empty endpoint`);
-    }
-    if (source === target) {
-      throw new SemanticRelationResolverError(`relation ${rel.id}: self-link forbidden`);
-    }
-
-    const confidence =
-      typeof rel.confidence === 'number' && rel.confidence >= 0 && rel.confidence <= 1
-        ? rel.confidence
-        : 1;
-
-    let direction: RelatedConceptDto['direction'] | null = null;
-    let otherId = '';
-    if (source === canonicalSelf) {
-      direction = 'outgoing';
-      otherId = target;
-    } else if (target === canonicalSelf) {
-      direction = 'incoming';
-      otherId = source;
-    } else {
-      continue; // not related to this concept
-    }
-
-    const dedupeKey = `${rel.type}::${otherId}`;
-    if (seen.has(dedupeKey)) continue; // duplicate forbidden
-    seen.add(dedupeKey);
+    const key = `${rec.type}::${target}`;
+    if (seen.has(key)) continue;                    // mukerrer kenar
+    seen.add(key);
 
     out.push({
-      conceptId: otherId,
-      type: rel.type,
-      confidence,
-      direction,
-      relationId: rel.id,
+      type: rec.type,
+      conceptId: target,
+      relationId: typeof rec.id === 'string' && rec.id ? rec.id : undefined,
+      confidence: typeof rec.confidence === 'number' ? rec.confidence : undefined,
     });
   }
 
