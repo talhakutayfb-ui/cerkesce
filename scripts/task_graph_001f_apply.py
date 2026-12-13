@@ -26,6 +26,7 @@ VARSAYILAN_BACKUP_DIZIN = ROOT / "storage" / "_backups"
 VARSAYILAN_ARSIV_DIZIN = ROOT / "storage" / "_archive"
 VARSAYILAN_TXN_DIZIN = ROOT / "storage" / "_txn"
 VARSAYILAN_FAZ2B_YOL = ROOT / "storage" / "graph_001f_faz2b_dryrun.json"
+VARSAYILAN_FAZ2C1_YOL = ROOT / "storage" / "_archive" / "graph_001f_faz2c1_uygulanan_20261213T122939Z.json"
 VARSAYILAN_AUDIT2C_YOL = ROOT / "storage" / "graph_001f_808_independent_audit.json"
 
 AYRAC = "|"
@@ -35,7 +36,134 @@ GECERLI_SINIFLAR = {
     "SEMANTIC_CONFIRMED",
     "REVIEW_REQUIRED",
 }
-GECERLI_FAZ_ETIKETLERI = {"1", "2c", "3", "4", "5"}
+GECERLI_FAZ_ETIKETLERI = {"1", "2c", "2c1", "3", "4", "5"}
+ALT_FAZ_ESLEME = {
+    "1": "1",
+    "2c": "2c",
+    "2c1": "2c1",
+    "2c-1": "2c1",
+    "3": "3",
+    "4": "4",
+    "5": "5",
+}
+
+
+def _gecerli_sha256_mi(deger) -> bool:
+    if not isinstance(deger, str):
+        return False
+    temiz = deger.strip().lower()
+    return len(temiz) == 64 and all(c in "0123456789abcdef" for c in temiz)
+
+
+def manifest_kayit_fazi_coz(kayit: dict, idx: int | None = None) -> str:
+    """N8: Manifest uygulamaGecmisi kaydındaki 'faz' veya 'altFaz' (örn. '2C-1') etiketini normalize eder."""
+    konum = f" (kayıt #{idx})" if idx is not None else ""
+    if not isinstance(kayit, dict):
+        raise SystemExit(f"HATA: Manifest uygulamaGecmisi kaydı{konum} sözlük değil — doğrulama durdu.")
+
+    ham_faz = kayit.get("faz")
+    ham_alt_faz = kayit.get("altFaz")
+
+    secilen = None
+    if ham_faz is not None and str(ham_faz).strip():
+        secilen = str(ham_faz).strip()
+    elif ham_alt_faz is not None and str(ham_alt_faz).strip():
+        secilen = str(ham_alt_faz).strip()
+
+    if not secilen:
+        raise SystemExit(
+            f"HATA: Manifest geçmişinde faz/altFaz etiketi eksik{konum} — doğrulama durdu."
+        )
+
+    norm = ALT_FAZ_ESLEME.get(secilen.lower())
+    if norm is None or norm not in GECERLI_FAZ_ETIKETLERI:
+        raise SystemExit(
+            f"HATA: Manifest geçmişinde geçersiz faz/altFaz etiketi{konum}: {secilen}"
+        )
+    return norm
+
+
+def manifest_kayit_sonraki_sha_coz(kayit: dict, idx: int | None = None) -> str:
+    """N9: Manifest uygulamaGecmisi kaydındaki 'yeniSha256' veya 'sonrakiSha256' özetini çözümler."""
+    konum = f" (kayıt #{idx})" if idx is not None else ""
+    yeni_sha = kayit.get("yeniSha256")
+    sonraki_sha = kayit.get("sonrakiSha256")
+
+    yeni_temiz = yeni_sha.strip().lower() if isinstance(yeni_sha, str) and yeni_sha.strip() else None
+    sonraki_temiz = (
+        sonraki_sha.strip().lower() if isinstance(sonraki_sha, str) and sonraki_sha.strip() else None
+    )
+
+    if yeni_temiz and sonraki_temiz and yeni_temiz != sonraki_temiz:
+        raise SystemExit(
+            f"HATA: Manifest geçmiş kaydında{konum} yeniSha256 ve sonrakiSha256 çelişiyor — doğrulama durdu."
+        )
+
+    hedef = yeni_temiz or sonraki_temiz
+    if not _gecerli_sha256_mi(hedef):
+        raise SystemExit(
+            f"HATA: Manifest geçmiş kaydında{konum} geçerli yeniSha256/sonrakiSha256 kilidi eksik — doğrulama durdu."
+        )
+    return hedef
+
+
+def manifest_gecmis_zinciri_dogrula(manifest: dict, canli_lex_sha: str | None = None) -> list[str]:
+    """N8 + N9: Manifest uygulamaGecmisi faz/altFaz etiketlerini ve SHA-256 kilit zincirini doğrular."""
+    if not isinstance(manifest, dict):
+        raise SystemExit("HATA: Manifest kök yapısı sözlük değil — doğrulama durdu.")
+
+    dosya_sha_ham = manifest.get("dosyalar", {}).get("lexemes.json", {}).get("sha256")
+    if not _gecerli_sha256_mi(dosya_sha_ham):
+        raise SystemExit("HATA: Manifest içinde geçerli lexemes.json SHA-256 kaydı eksik — doğrulama durdu.")
+    dosya_sha = dosya_sha_ham.strip().lower()
+
+    if canli_lex_sha is not None and dosya_sha != canli_lex_sha.strip().lower():
+        raise SystemExit(
+            f"HATA: Manifest SHA-256 uyuşmazlığı! Beklenen={dosya_sha}, Mevcut={canli_lex_sha} — işlem reddedildi."
+        )
+
+    gecmis = manifest.get("uygulamaGecmisi")
+    if gecmis is None:
+        gecmis = []
+    if not isinstance(gecmis, list):
+        raise SystemExit("HATA: Manifest uygulamaGecmisi liste değil — doğrulama durdu.")
+
+    cozulen_fazlar: list[str] = []
+    onceki_zincir_sonu: str | None = None
+
+    for idx, kayit in enumerate(gecmis):
+        norm_faz = manifest_kayit_fazi_coz(kayit, idx)
+        onceki_ham = kayit.get("oncekiSha256")
+        if not _gecerli_sha256_mi(onceki_ham):
+            raise SystemExit(
+                f"HATA: Manifest geçmiş kaydında (kayıt #{idx}) geçerli oncekiSha256 eksik — doğrulama durdu."
+            )
+        onceki_sha = onceki_ham.strip().lower()
+        sonraki_sha = manifest_kayit_sonraki_sha_coz(kayit, idx)
+
+        if onceki_zincir_sonu is not None and onceki_sha != onceki_zincir_sonu:
+            raise SystemExit(
+                f"HATA: Manifest SHA-256 zincir kopukluğu (kayıt #{idx}): "
+                f"oncekiSha256={onceki_sha[:16]}… != önceki kayıt sonrakiSha256={onceki_zincir_sonu[:16]}… — doğrulama durdu."
+            )
+
+        onceki_zincir_sonu = sonraki_sha
+        if norm_faz not in cozulen_fazlar:
+            cozulen_fazlar.append(norm_faz)
+
+    if onceki_zincir_sonu is not None:
+        if onceki_zincir_sonu != dosya_sha:
+            raise SystemExit(
+                f"HATA: Manifest son geçmiş kaydı ({onceki_zincir_sonu[:16]}…) "
+                f"dosyalar.lexemes.json.sha256 ({dosya_sha[:16]}…) ile uyuşmuyor — doğrulama durdu."
+            )
+        if canli_lex_sha is not None and onceki_zincir_sonu != canli_lex_sha.strip().lower():
+            raise SystemExit(
+                f"HATA: Manifest son geçmiş kaydı ({onceki_zincir_sonu[:16]}…) "
+                f"canlı lexemes.json SHA-256 ({canli_lex_sha[:16]}…) ile uyuşmuyor — doğrulama durdu."
+            )
+
+    return sorted(cozulen_fazlar)
 
 
 def sha256(yol: Path) -> str:
@@ -225,7 +353,7 @@ def onayli_liste_yukle(yol: Path, final: dict, faz_no: str) -> dict:
         sarmal = {"kenarlar": kume}
     elif isinstance(veri, dict):
         kume = None
-        for aday_anahtar in ("kesinCikarilabilirAnahtarlar", "kenarlar", "adaylar", "candidates", "secilenKenarlar"):
+        for aday_anahtar in ("kesinCikarilabilirAnahtarlar", "kenarlar", "adaylar", "candidates", "secilenKenarlar", "kayitlar"):
             if isinstance(veri.get(aday_anahtar), list):
                 kume = veri[aday_anahtar]
                 break
@@ -247,6 +375,11 @@ def onayli_liste_yukle(yol: Path, final: dict, faz_no: str) -> dict:
             raise SystemExit(
                 f"HATA: Onaylı kenar listesi özetle tutarsız (liste={len(kume)}, {ozet_alan}={beklenen}) — işlem durduruldu."
             )
+    ust_cikarilan = sarmal.get("cikarilanSayi")
+    if isinstance(ust_cikarilan, int) and len(kume) != ust_cikarilan:
+        raise SystemExit(
+            f"HATA: Onaylı/arşiv kenar listesi cikarilanSayi ile tutarsız (liste={len(kume)}, cikarilanSayi={ust_cikarilan}) — işlem durduruldu."
+        )
 
     final_harita = {
         anahtar(k["lexemeId"], k["kaynak"], k["hedef"], k["via"]): k for k in final["kenarlar"]
@@ -268,9 +401,9 @@ def onayli_liste_yukle(yol: Path, final: dict, faz_no: str) -> dict:
             raise SystemExit(
                 f"HATA: Onaylı liste kaydı #{idx} ({ana}) ana sınıflandırma artefaktında yok — işlem durduruldu."
             )
-        if faz_no == "2c" and final_harita[ana]["sinif"] != "THEMATIC_ONLY":
+        if faz_no in {"2c", "2c1"} and final_harita[ana]["sinif"] != "THEMATIC_ONLY":
             raise SystemExit(
-                f"HATA: Faz 2C onaylı liste kaydı #{idx} ({ana}) THEMATIC_ONLY sınıfında değil "
+                f"HATA: Faz {faz_no.upper()} onaylı liste kaydı #{idx} ({ana}) THEMATIC_ONLY sınıfında değil "
                 f"({final_harita[ana]['sinif']}) — işlem durduruldu."
             )
 
@@ -342,12 +475,13 @@ def faz_kumesi(
     final: dict,
     faz_no: str,
     faz2b_yol: Path = VARSAYILAN_FAZ2B_YOL,
+    faz2c1_yol: Path = VARSAYILAN_FAZ2C1_YOL,
     onayli_liste_yol: Path | None = None,
 ):
     if faz_no == "2" or faz_no not in GECERLI_FAZ_ETIKETLERI:
         raise SystemExit(
             f"HATA: Geçersiz veya güvenlik kararıyla kaldırılmış faz seçicisi (--faz {faz_no}). "
-            "İzin verilen fazlar: 1, 2c, 3, 4, 5."
+            "İzin verilen fazlar: 1, 2c, 2c1, 3, 4, 5."
         )
 
     if onayli_liste_yol is not None:
@@ -375,6 +509,12 @@ def faz_kumesi(
         if not isinstance(yuklenen["veri"].get("canliLexemesSha256"), str) or not yuklenen["veri"]["canliLexemesSha256"].strip():
             raise SystemExit("HATA: Faz 2B/2C artefaktında canliLexemesSha256 kaydı yok — işlem durduruldu.")
         return yuklenen["kume"], "kaldir", None, yuklenen["veri"], faz2b_yol
+    if faz_no == "2c1":
+        yuklenen = onayli_liste_yukle(faz2c1_yol, final, "2c1")
+        kilit_sha = yuklenen["veri"].get("canliLexemesSha256") or yuklenen["veri"].get("oncekiLexemesSha256")
+        if not isinstance(kilit_sha, str) or not kilit_sha.strip():
+            raise SystemExit("HATA: Faz 2C-1 artefaktında canliLexemesSha256/oncekiLexemesSha256 kaydı yok — işlem durduruldu.")
+        return yuklenen["kume"], "kaldir", None, yuklenen["veri"], faz2c1_yol
     if faz_no == "3":
         return [k for k in kenarlar if kenar_fazi(k) == "3"], "yeni_tip", "thematic_group", final, None
     if faz_no == "4":
@@ -387,6 +527,7 @@ def faz_kumesi(
 FAZ_AKSIYON = {
     "1": ("kaldir", None),
     "2c": ("kaldir", None),
+    "2c1": ("kaldir", None),
     "3": ("yeni_tip", "thematic_group"),
     "4": ("yeni_tip", "related"),
     "5": ("kaldir", None),
@@ -395,6 +536,7 @@ FAZ_AKSIYON = {
 FAZ_AD = {
     "1": "Faz 1 — INVALID_SEMANTIC kaldırma",
     "2c": "Faz 2C — Onaylı SAFE_EXTRACT ayrımı (morfoloji katmanına)",
+    "2c1": "Faz 2C-1 — Onaylı 637 SAFE_EXTRACT ayrımı (morfoloji katmanına)",
     "3": "Faz 3 — tema THEMATIC -> thematic_group retype",
     "4": "Faz 4 — SEMANTIC_CONFIRMED -> related (insan örneklemi onayı gerekir!)",
     "5": "Faz 5 — REVIEW_REQUIRED karantina (ayrı kabul gerekir!)",
@@ -418,17 +560,35 @@ def uygulanan_fazlari_coz(manifest_yol: Path, acik_fazlar: str | None) -> list[s
     if manifest_yol.exists():
         try:
             manifest = json.loads(manifest_yol.read_text(encoding="utf-8"))
-            gecmis = manifest.get("uygulamaGecmisi") or []
-            etiketler = {str(item["faz"]) for item in gecmis if "faz" in item}
-            gecersiz = etiketler - GECERLI_FAZ_ETIKETLERI
-            if gecersiz:
-                raise SystemExit(f"HATA: Manifest geçmişinde geçersiz faz etiketi: {sorted(gecersiz)}")
-            return sorted(etiketler)
+            return manifest_gecmis_zinciri_dogrula(manifest)
         except SystemExit:
             raise
         except Exception as e:
             raise SystemExit(f"HATA: Manifest okunamadı ({e}) — doğrulama durdu.")
     return []
+
+
+def manifest_2c1_arsiv_yolu_coz(manifest_yol: Path, varsayilan_yol: Path) -> Path:
+    """Manifest uygulamaGecmisi içindeki 2c1 kaydından gerçek uygulama arşivi yolunu çözer."""
+    if manifest_yol.exists():
+        try:
+            manifest = json.loads(manifest_yol.read_text(encoding="utf-8"))
+            for idx, kayit in enumerate(manifest.get("uygulamaGecmisi") or []):
+                if manifest_kayit_fazi_coz(kayit, idx) == "2c1":
+                    arsiv_deger = kayit.get("arsiv")
+                    if isinstance(arsiv_deger, str) and arsiv_deger.strip():
+                        ham_yol = Path(arsiv_deger.strip().replace(chr(92), "/"))
+                        adaylar = [
+                            ham_yol if ham_yol.is_absolute() else (ROOT / ham_yol),
+                            manifest_yol.parent / "_archive" / ham_yol.name,
+                            VARSAYILAN_ARSIV_DIZIN / ham_yol.name,
+                        ]
+                        for aday in adaylar:
+                            if aday.exists():
+                                return aday
+        except Exception:
+            pass
+    return varsayilan_yol
 
 
 def dogrula(
@@ -439,16 +599,26 @@ def dogrula(
     uygulanan_fazlar: list[str],
     manifest_kontrol: bool = True,
     faz2b_yol: Path = VARSAYILAN_FAZ2B_YOL,
+    faz2c1_yol: Path = VARSAYILAN_FAZ2C1_YOL,
     onayli_liste_yol: Path | None = None,
 ) -> dict:
     indeks, cakisma, toplam = canli_indeks(lexemeler)
     uygulanan_set = set(uygulanan_fazlar)
 
-    safe_set = None
+    safe_set_2c = None
     if "2c" in uygulanan_set:
         kaynak_2c = onayli_liste_yol if onayli_liste_yol is not None else faz2b_yol
-        yuklenen = onayli_liste_yukle(kaynak_2c, final, "2c")
-        safe_set = yuklenen["anahtarlar"]
+        yuklenen_2c = onayli_liste_yukle(kaynak_2c, final, "2c")
+        safe_set_2c = yuklenen_2c["anahtarlar"]
+
+    safe_set_2c1 = None
+    if "2c1" in uygulanan_set:
+        if onayli_liste_yol is not None:
+            kaynak_2c1 = onayli_liste_yol
+        else:
+            kaynak_2c1 = manifest_2c1_arsiv_yolu_coz(manifest_yol, faz2c1_yol)
+        yuklenen_2c1 = onayli_liste_yukle(kaynak_2c1, final, "2c1")
+        safe_set_2c1 = yuklenen_2c1["anahtarlar"]
 
     eksik_veya_bozuk = []
     kaldirilmamis = []
@@ -457,7 +627,9 @@ def dogrula(
 
     for k in final["kenarlar"]:
         ana = anahtar(k["lexemeId"], k["kaynak"], k["hedef"], k["via"])
-        if safe_set is not None and ana in safe_set:
+        if safe_set_2c1 is not None and ana in safe_set_2c1:
+            faz_no = "2c1"
+        elif safe_set_2c is not None and ana in safe_set_2c:
             faz_no = "2c"
         else:
             faz_no = kenar_fazi(k)
@@ -489,19 +661,24 @@ def dogrula(
     manifest_uyusmazligi = False
     manifest_detay = None
     if manifest_kontrol and manifest_yol.exists():
+        canli_sha = sha256(lex_yol)
         try:
             manifest = json.loads(manifest_yol.read_text(encoding="utf-8"))
-            beklenen_sha = manifest.get("dosyalar", {}).get("lexemes.json", {}).get("sha256")
-            canli_sha = sha256(lex_yol)
-            if beklenen_sha and beklenen_sha != canli_sha:
+            manifest_fazlar = manifest_gecmis_zinciri_dogrula(manifest, canli_lex_sha=canli_sha)
+            if sorted(uygulanan_fazlar) != manifest_fazlar:
                 manifest_uyusmazligi = True
                 manifest_detay = {
-                    "manifestSha256": beklenen_sha,
+                    "hata": (
+                        f"Doğrulanan faz kümesi ({sorted(uygulanan_fazlar)}) ile "
+                        f"manifest uygulamaGecmisi fazları ({manifest_fazlar}) uyuşmuyor."
+                    ),
+                    "manifestFazlar": manifest_fazlar,
+                    "uygulananFazlar": sorted(uygulanan_fazlar),
                     "canliSha256": canli_sha,
                 }
-        except Exception as e:
+        except (Exception, SystemExit) as e:
             manifest_uyusmazligi = True
-            manifest_detay = {"hata": str(e)}
+            manifest_detay = {"hata": str(e), "canliSha256": canli_sha}
 
     gecerli = (
         len(cakisma) == 0
@@ -571,15 +748,8 @@ def manifest_oku_ve_dogrula(manifest_yol: Path, lex_yol: Path, txn_dizin: Path) 
     if not isinstance(manifest, dict):
         raise SystemExit("HATA: Manifest kök yapısı sözlük değil — işlem reddedildi.")
 
-    beklenen = manifest.get("dosyalar", {}).get("lexemes.json", {}).get("sha256")
-    if not beklenen or not isinstance(beklenen, str):
-        raise SystemExit("HATA: Manifest içinde lexemes.json SHA-256 kaydı eksik — işlem reddedildi.")
-
     mevcut = sha256(lex_yol)
-    if mevcut != beklenen:
-        raise SystemExit(
-            f"HATA: Manifest SHA-256 uyuşmazlığı! Beklenen={beklenen}, Mevcut={mevcut} — işlem reddedildi."
-        )
+    manifest_gecmis_zinciri_dogrula(manifest, canli_lex_sha=mevcut)
     return manifest, mevcut, sha256(manifest_yol)
 
 
@@ -641,6 +811,7 @@ def faz_uygula_ve_yaz(
     txn_dizin: Path,
     final_yol: Path = VARSAYILAN_FINAL_YOL,
     faz2b_yol: Path = VARSAYILAN_FAZ2B_YOL,
+    faz2c1_yol: Path = VARSAYILAN_FAZ2C1_YOL,
     audit2c_yol: Path | None = VARSAYILAN_AUDIT2C_YOL,
     onayli_liste_yol: Path | None = None,
     onayli_liste_sha256: str | None = None,
@@ -665,7 +836,7 @@ def faz_uygula_ve_yaz(
 
     lexemeler, kapsayici, bicim, sarmalayici = lexemes_yukle(lex_yol)
     kume, aksiyon, yeni_tip, secim_veri, aktif_secim_yol = faz_kumesi(
-        final, faz_no, faz2b_yol=faz2b_yol, onayli_liste_yol=onayli_liste_yol
+        final, faz_no, faz2b_yol=faz2b_yol, faz2c1_yol=faz2c1_yol, onayli_liste_yol=onayli_liste_yol
     )
 
     # Düzeltme 3: Onaylı kenar listesi / seçim artefaktı SHA-256 kilidi
@@ -681,16 +852,23 @@ def faz_uygula_ve_yaz(
     indeks, cakisma, _ = canli_indeks(lexemeler)
 
     # Seçim artefaktı canlı lexemes.json SHA-256 kilidi taşıyorsa kontrol et (idempotent NOOP durumu dahil)
-    kilitli_lex_sha = secim_veri.get("canliLexemesSha256") if isinstance(secim_veri, dict) else None
+    kilitli_lex_sha = (
+        (secim_veri.get("canliLexemesSha256") or secim_veri.get("oncekiLexemesSha256"))
+        if isinstance(secim_veri, dict)
+        else None
+    )
     if isinstance(kilitli_lex_sha, str) and kilitli_lex_sha.strip():
         gercek_sha = sha256(lex_yol)
         idempotent_uygulandi = False
         if isinstance(manifest, dict):
-            for kayit in manifest.get("uygulamaGecmisi") or []:
+            manifest_gecmis_zinciri_dogrula(manifest, canli_lex_sha=gercek_sha)
+            for idx, kayit in enumerate(manifest.get("uygulamaGecmisi") or []):
+                kayit_fazi = manifest_kayit_fazi_coz(kayit, idx)
+                kayit_sonraki_sha = manifest_kayit_sonraki_sha_coz(kayit, idx)
                 if (
-                    str(kayit.get("faz")) == faz_no
-                    and kayit.get("oncekiSha256") == kilitli_lex_sha.strip()
-                    and kayit.get("yeniSha256") == gercek_sha
+                    kayit_fazi == faz_no
+                    and str(kayit.get("oncekiSha256", "")).strip().lower() == kilitli_lex_sha.strip().lower()
+                    and kayit_sonraki_sha == gercek_sha.lower()
                 ):
                     idempotent_uygulandi = True
                     break
@@ -1307,7 +1485,7 @@ def manifest_yaz(
 
 def main():
     p = argparse.ArgumentParser(description="TASK-GRAPH-001F kontrollü uygulama (SECURITY-R3)")
-    p.add_argument("--faz", type=str, choices=["1", "2c", "3", "4", "5"])
+    p.add_argument("--faz", type=str, choices=["1", "2c", "2c1", "3", "4", "5"])
     p.add_argument("--apply", action="store_true", help="Gerçek uygulama (varsayılan dry-run)")
     p.add_argument("--dogrula", action="store_true", help="Faz-duyarlı birebir eşleşme kontrolü")
     p.add_argument(
@@ -1328,6 +1506,7 @@ def main():
     p.add_argument("--final-yol", type=Path, default=VARSAYILAN_FINAL_YOL)
     p.add_argument("--manifest-yol", type=Path, default=VARSAYILAN_MANIFEST_YOL)
     p.add_argument("--faz2b-yol", type=Path, default=VARSAYILAN_FAZ2B_YOL)
+    p.add_argument("--faz2c1-yol", type=Path, default=VARSAYILAN_FAZ2C1_YOL)
     p.add_argument("--audit2c-yol", type=Path, default=VARSAYILAN_AUDIT2C_YOL)
     p.add_argument("--onayli-liste-yol", type=Path, default=None, help="Onaylı kenar listesi artefakt yolu")
     p.add_argument(
@@ -1393,6 +1572,7 @@ def main():
             manifest_yol=args.manifest_yol,
             uygulanan_fazlar=uygulanan,
             faz2b_yol=args.faz2b_yol,
+            faz2c1_yol=args.faz2c1_yol,
             onayli_liste_yol=args.onayli_liste_yol,
         )
         print(json.dumps(sonuc, ensure_ascii=False, indent=2))
@@ -1412,6 +1592,7 @@ def main():
         txn_dizin=args.txn_dizin,
         final_yol=args.final_yol,
         faz2b_yol=args.faz2b_yol,
+        faz2c1_yol=args.faz2c1_yol,
         audit2c_yol=args.audit2c_yol,
         onayli_liste_yol=args.onayli_liste_yol,
         onayli_liste_sha256=args.onayli_liste_sha256,

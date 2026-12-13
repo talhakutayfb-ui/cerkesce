@@ -565,5 +565,250 @@ class TaskGraph001FSecurityR3Tests(unittest.TestCase):
             self.assertEqual(dosya_sha256(env["manifest_yol"]), manifest_sha_dolu)
 
 
+    def test_11_manifest_altfaz_2c1_kanonik_2c1_ve_637_arsiv_dogrulamasi(self):
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            env = self._ortam_kur(td_path)
+            h0 = "a" * 64
+            h1 = "b" * 64
+
+            # Önce Faz 2c1 uygula ve manifest geçmişini Faz 1 + altFaz 2C-1 (sonrakiSha256 + gerçek arşiv şeması) biçimine dönüştür
+            r1 = self._calistir([
+                "--faz", "2c1",
+                "--apply",
+                "--lexemes-yol", str(env["lex_yol"]),
+                "--final-yol", str(env["final_yol"]),
+                "--manifest-yol", str(env["manifest_yol"]),
+                "--onayli-liste-yol", str(env["onayli_yol"]),
+                "--onayli-liste-sha256", env["onayli_sha"],
+                "--backup-dizin", str(env["backup_dizin"]),
+                "--arsiv-dizin", str(env["arsiv_dizin"]),
+                "--txn-dizin", str(env["txn_dizin"]),
+            ])
+            self.assertEqual(r1.returncode, 0, r1.stderr)
+            h2 = dosya_sha256(env["lex_yol"])
+
+            # Gerçek Faz 2C-1 arşiv şeması ('kayitlar' + 'cikarilanSayi' + 'oncekiLexemesSha256')
+            onayli_ham = json.loads(env["onayli_yol"].read_text(encoding="utf-8"))
+            arsiv_kume = next(v for v in onayli_ham.values() if isinstance(v, list))
+            arsiv_dosya = td_path / "graph_001f_faz2c1_uygulanan_test.json"
+            arsiv_dosya.write_text(
+                json.dumps(
+                    {
+                        "gorev": "TASK-GRAPH-001F Faz 2C-1",
+                        "tarihUtc": "20261213T122939Z",
+                        "oncekiLexemesSha256": h1,
+                        "cikarilanSayi": len(arsiv_kume),
+                        "kayitlar": arsiv_kume,
+                    },
+                    ensure_ascii=False,
+                    indent=2,
+                ),
+                encoding="utf-8",
+            )
+            arsiv_sha = dosya_sha256(arsiv_dosya)
+
+            manifest = json.loads(env["manifest_yol"].read_text(encoding="utf-8"))
+            manifest["uygulamaGecmisi"] = [
+                {
+                    "faz": 1,
+                    "tarih": "20261213-132930",
+                    "oncekiSha256": h0,
+                    "yeniSha256": h1,
+                },
+                {
+                    "altFaz": "2C-1",
+                    "tarihUtc": "20261213T122939Z",
+                    "oncekiSha256": h1,
+                    "sonrakiSha256": h2,
+                    "cikarilanKenar": len(arsiv_kume),
+                    "arsiv": str(arsiv_dosya),
+                },
+            ]
+            env["manifest_yol"].write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+
+            # 1) --dogrula tek başına altFaz '2C-1' -> kanonik '2c1' çözmeli ve arşivi kullanmalı
+            r_dogrula = self._calistir([
+                "--dogrula",
+                "--lexemes-yol", str(env["lex_yol"]),
+                "--final-yol", str(env["final_yol"]),
+                "--manifest-yol", str(env["manifest_yol"]),
+            ])
+            self.assertEqual(r_dogrula.returncode, 0, r_dogrula.stderr)
+            dogrula_json = json.loads(r_dogrula.stdout)
+            self.assertTrue(dogrula_json["gecerli"])
+            self.assertEqual(dogrula_json["uygulananFazlar"], ["1", "2c1"])
+            self.assertEqual(dogrula_json["eksikVeyaBozukSayisi"], 0)
+            self.assertEqual(dogrula_json["kaldirilmamisSayisi"], 0)
+
+            # 2) --faz 2c1 idempotent NOOP vermeli (2c1 kaydıyla eşleşir)
+            r_noop = self._calistir([
+                "--faz", "2c1",
+                "--apply",
+                "--lexemes-yol", str(env["lex_yol"]),
+                "--final-yol", str(env["final_yol"]),
+                "--manifest-yol", str(env["manifest_yol"]),
+                "--faz2c1-yol", str(arsiv_dosya),
+                "--onayli-liste-sha256", arsiv_sha,
+                "--backup-dizin", str(env["backup_dizin"]),
+                "--arsiv-dizin", str(env["arsiv_dizin"]),
+                "--txn-dizin", str(env["txn_dizin"]),
+            ])
+            self.assertEqual(r_noop.returncode, 0, r_noop.stderr)
+            self.assertIn('"durum": "NOOP"', r_noop.stdout)
+            self.assertEqual(dosya_sha256(env["lex_yol"]), h2)
+
+    def test_12_manifest_sha256_zincir_kopuklugu_ve_gecersiz_altfaz_reddi(self):
+        with tempfile.TemporaryDirectory() as td:
+            env = self._ortam_kur(Path(td))
+            h0 = "a" * 64
+            h1 = "b" * 64
+            h_bozuk = "c" * 64
+            h2 = env["lex_sha"]
+
+            # 1) SHA-256 zincir kopukluğu (h1 != h_bozuk) -> fail-closed
+            manifest = json.loads(env["manifest_yol"].read_text(encoding="utf-8"))
+            manifest["uygulamaGecmisi"] = [
+                {"faz": "1", "oncekiSha256": h0, "yeniSha256": h1},
+                {"altFaz": "2C-1", "oncekiSha256": h_bozuk, "sonrakiSha256": h2},
+            ]
+            env["manifest_yol"].write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+
+            r_kopuk = self._calistir([
+                "--faz", "2c1",
+                "--apply",
+                "--lexemes-yol", str(env["lex_yol"]),
+                "--final-yol", str(env["final_yol"]),
+                "--manifest-yol", str(env["manifest_yol"]),
+                "--onayli-liste-yol", str(env["onayli_yol"]),
+                "--onayli-liste-sha256", env["onayli_sha"],
+                "--backup-dizin", str(env["backup_dizin"]),
+                "--arsiv-dizin", str(env["arsiv_dizin"]),
+                "--txn-dizin", str(env["txn_dizin"]),
+            ])
+            self.assertNotEqual(r_kopuk.returncode, 0)
+            self.assertIn("zincir kopukluğu", r_kopuk.stderr)
+            self.assertEqual(dosya_sha256(env["lex_yol"]), h2)
+
+            # 2) Geçersiz altFaz etiketi ('2B') -> fail-closed
+            manifest["uygulamaGecmisi"] = [
+                {"altFaz": "2B", "oncekiSha256": h0, "sonrakiSha256": h2},
+            ]
+            env["manifest_yol"].write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+
+            r_gecersiz = self._calistir([
+                "--dogrula",
+                "--lexemes-yol", str(env["lex_yol"]),
+                "--final-yol", str(env["final_yol"]),
+                "--manifest-yol", str(env["manifest_yol"]),
+                "--onayli-liste-yol", str(env["onayli_yol"]),
+            ])
+            self.assertNotEqual(r_gecersiz.returncode, 0)
+            self.assertIn("geçersiz faz/altFaz etiketi", r_gecersiz.stderr)
+
+    def test_13_yanlis_faz_eslemesi_2c_vs_2c1_fail_uretir(self):
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            env = self._ortam_kur(td_path)
+            h0 = "a" * 64
+            h1 = env["lex_sha"]
+
+            # Senaryo: 2c havuzunda 2 kenar var ama 2c1 yalnızca 1 kenarlık alt-arşivi uyguladı
+            onayli_ham = json.loads(env["onayli_yol"].read_text(encoding="utf-8"))
+            liste_anahtar = next(k for k, v in onayli_ham.items() if isinstance(v, list))
+            tum_2c_kume = onayli_ham[liste_anahtar]
+            self.assertGreaterEqual(len(tum_2c_kume), 2)
+
+            alt_2c1_kume = [tum_2c_kume[0]]
+            arsiv_2c1_yol = td_path / "arsiv_2c1_alt.json"
+            arsiv_2c1_yol.write_text(
+                json.dumps(
+                    {
+                        "gorev": "TASK-GRAPH-001F Faz 2C-1",
+                        "oncekiLexemesSha256": h1,
+                        "cikarilanSayi": len(alt_2c1_kume),
+                        "kayitlar": alt_2c1_kume,
+                    },
+                    ensure_ascii=False,
+                    indent=2,
+                ),
+                encoding="utf-8",
+            )
+            arsiv_2c1_sha = dosya_sha256(arsiv_2c1_yol)
+
+            r_apply_2c1 = self._calistir([
+                "--faz", "2c1",
+                "--apply",
+                "--lexemes-yol", str(env["lex_yol"]),
+                "--final-yol", str(env["final_yol"]),
+                "--manifest-yol", str(env["manifest_yol"]),
+                "--faz2c1-yol", str(arsiv_2c1_yol),
+                "--onayli-liste-sha256", arsiv_2c1_sha,
+                "--backup-dizin", str(env["backup_dizin"]),
+                "--arsiv-dizin", str(env["arsiv_dizin"]),
+                "--txn-dizin", str(env["txn_dizin"]),
+            ])
+            self.assertEqual(r_apply_2c1.returncode, 0, r_apply_2c1.stderr)
+            h2 = dosya_sha256(env["lex_yol"])
+
+            manifest = json.loads(env["manifest_yol"].read_text(encoding="utf-8"))
+            manifest["uygulamaGecmisi"] = [
+                {"faz": 1, "oncekiSha256": h0, "yeniSha256": h1},
+                {
+                    "altFaz": "2C-1",
+                    "oncekiSha256": h1,
+                    "sonrakiSha256": h2,
+                    "arsiv": str(arsiv_2c1_yol),
+                },
+            ]
+            env["manifest_yol"].write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+
+            # A) Doğru kanonik faz (["1", "2c1"]) -> PASS
+            r_ok = self._calistir([
+                "--dogrula",
+                "--lexemes-yol", str(env["lex_yol"]),
+                "--final-yol", str(env["final_yol"]),
+                "--manifest-yol", str(env["manifest_yol"]),
+            ])
+            self.assertEqual(r_ok.returncode, 0, r_ok.stderr)
+            self.assertEqual(json.loads(r_ok.stdout)["uygulananFazlar"], ["1", "2c1"])
+
+            # B) Yanlış faz eşlemesi (--uygulanan-fazlar 1,2c) -> FAIL (returncode != 0 ve gecerli=False)
+            r_yanlis_faz = self._calistir([
+                "--dogrula",
+                "--uygulanan-fazlar", "1,2c",
+                "--lexemes-yol", str(env["lex_yol"]),
+                "--final-yol", str(env["final_yol"]),
+                "--manifest-yol", str(env["manifest_yol"]),
+                "--faz2b-yol", str(env["onayli_yol"]),
+            ])
+            self.assertNotEqual(r_yanlis_faz.returncode, 0)
+            yanlis_json = json.loads(r_yanlis_faz.stdout)
+            self.assertFalse(yanlis_json["gecerli"])
+            self.assertTrue(yanlis_json["manifestUyusmazligi"])
+            self.assertGreater(yanlis_json["kaldirilmamisSayisi"], 0)
+
+            # C) 2c ve 2c1 farklı operasyonlar: 2c1 uygulandı diye --faz 2c NOOP sayılmamalı
+            onayli_ham["canliLexemesSha256"] = h2
+            env["onayli_yol"].write_text(json.dumps(onayli_ham, ensure_ascii=False, indent=2), encoding="utf-8")
+            manifest.setdefault("onayliArtefaktlar", {})["2c"] = {
+                "dosya": env["onayli_yol"].name,
+                "sha256": dosya_sha256(env["onayli_yol"]),
+            }
+            env["manifest_yol"].write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+            r_dry_2c = self._calistir([
+                "--faz", "2c",
+                "--lexemes-yol", str(env["lex_yol"]),
+                "--final-yol", str(env["final_yol"]),
+                "--manifest-yol", str(env["manifest_yol"]),
+                "--faz2b-yol", str(env["onayli_yol"]),
+                "--audit2c-yol", str(td_path / "yok.json"),
+            ])
+            self.assertEqual(r_dry_2c.returncode, 0, r_dry_2c.stderr)
+            dry_2c_json = json.loads(r_dry_2c.stdout[r_dry_2c.stdout.index("{"):])
+            self.assertEqual(dry_2c_json["faz"], "2c")
+            self.assertEqual(dry_2c_json["uygulanacak"], len(tum_2c_kume) - len(alt_2c1_kume))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
