@@ -4,8 +4,9 @@
   "gitHead": "57306a09e83c0cb28667e989e96bf14b24a16587",
   "dosyalar": {
     "lexemes.json": {
-      "sha256": "bcb736c0a246073866d3e8c06b16735262a6b26e79b6bd42184bfff1e6e290ee",
-      "bayt": 72502912
+      "sha256": "dfd9d2366ca608266df879e6db7cbd4752b801e13b9dd09aef4dd1dcfb822507",
+      "bayt": 72502912,
+      "iliskiSayisi": 2186
     },
     "concepts.json": {
       "sha256": "215f3a5b148258ecb12b439b5841a7c5acfdd186f353ad28a09242db0c08c44c",
@@ -43,6 +44,16 @@
       "yeniSha256": "bcb736c0a246073866d3e8c06b16735262a6b26e79b6bd42184bfff1e6e290ee",
       "yedek": "lexemes_001f_faz1_20261213-132930.json",
       "arsiv": "graph_001f_faz1_uygulanan_20261213-132930.json"
+    },
+    {
+      "altFaz": "2C-1",
+      "tarihUtc": "20261213T122939Z",
+      "oncekiSha256": "bcb736c0a246073866d3e8c06b16735262a6b26e79b6bd42184bfff1e6e290ee",
+      "sonrakiSha256": "dfd9d2366ca608266df879e6db7cbd4752b801e13b9dd09aef4dd1dcfb822507",
+      "cikarilanKenar": 637,
+      "kalanKenar": 2186,
+      "yedek": "storage\\_backups\\lexemes_001f_faz2c1_20261213T122939Z.json",
+      "arsiv": "storage\\_archive\\graph_001f_faz2c1_uygulanan_20261213T122939Z.json"
     }
   ]
 }
