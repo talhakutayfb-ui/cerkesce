@@ -1,6 +1,6 @@
 # TASK-GRAPH-001F Faz 2A: Morphological / Thematic Separation Audit
 
-- **Tarih:** 2026-12-13 14:01:58
+- **Tarih:** 2026-12-13 14:04:30
 - **Mod:** `READ-ONLY AUDIT` (Canlı veri dosyalarına sıfır yazım yapılmıştır)
 - **Dayanak Karar:** Baş Mimar Karar Tutanağı (`eff6bdcd` — Faz 1 `13d6e2f1` CLOSED, QA `69dc189b` ACCEPTED, Faz 2 Veri Uygulaması `LOCKED`)
 - **Canlı `lexemes.json` SHA-256:** `bcb736c0a246073866d3e8c06b16735262a6b26e79b6bd42184bfff1e6e290ee` (Manifest uyumu: `PASS`)
@@ -552,82 +552,80 @@
 | 1292 | `morfolojik` | `L-PEZELHAFE` | пэзелъафэ | `RUNNY_NOSE` | `SYPHILIS` | `NOSE_AILMENT` | `root=R-PE / wf=WF-PE` | `ERISILEBILIR` | kök ailesi üyeliği |
 | 1293 | `morfolojik` | `L-PEIUE` | пэиуэ | `SYPHILIS` | `RUNNY_NOSE` | `NOSE_AILMENT` | `root=R-PE / wf=WF-PE` | `ERISILEBILIR` | kök ailesi üyeliği |
 
-## 4. Kontrol 3 — Yeniden Erişilemeyen İlişkiler (`ERISILEMEZ`)
-
-Toplam **70** ilişki, mevcut `lexemes.json` / `roots.json` / `word_families.json` bağlantıları üzerinden kaynak ile hedef kavram arasında ortak `rootId`, `rootIds` veya `wordFamilyId` eşleşmesi üretmemektedir:
+## 4. Kontrol 3 — Yeniden Erişilemeyen İlişkiler (`ERISILEMEZ` — 70 Kenar)
 
 | # | Alt-Tip | `lexemeId` | Form | Kaynak | Hedef | `via` | Kaynak `rootId` / `wfId` | Eksik Halka |
 | :---: | :---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 570 | `morfolojik` | `L-KHEZYR1UPE` | хьэзырӀупэ | `CARTRIDGE_CAP` | `ANTIQUE_BARREL_LOADING_SHOTGUNS` | `WEAPON_PART` | `root=R-PE / wf=WF-PE` | farklı kök/aile kümeleri |
-| 575 | `morfolojik` | `L-KBD-00086` | ӀурыуфӀыцӀыкӀын | `CRY` | `GRAY` | `COLOR` | `root=R-FIY / wf=WF-FIY` | farklı kök/aile kümeleri |
-| 576 | `morfolojik` | `L-KBD-00087` | ӀурыущхъуэнтӀыкӀын | `NUMB_LIPS` | `GRAY` | `COLOR` | `root=R-BZE / wf=WF-BZA` | farklı kök/aile kümeleri |
-| 577 | `morfolojik` | `L-KBD-00087` | ӀурыущхъуэнтӀыкӀын | `NUMB_LIPS` | `CRY` | `COLOR` | `root=R-BZE / wf=WF-BZA` | farklı kök/aile kümeleri |
-| 578 | `morfolojik` | `L-SHYQHUANE` | щыкъуанэ | `WIFE_MOTHER` | `WIFE_SISTER` | `KINSHIP` | `root=R-ANA / wf=WF-ANA` | farklı kök/aile kümeleri |
-| 579 | `morfolojik` | `L-SHYQHUANE` | щыкъуанэ | `WIFE_MOTHER` | `IN_LAWS` | `KINSHIP` | `root=R-ANA / wf=WF-ANA` | farklı kök/aile kümeleri |
-| 580 | `morfolojik` | `L-SHYQHUANE` | щыкъуанэ | `WIFE_MOTHER` | `WIFE_BROTHER` | `KINSHIP` | `root=R-ANA / wf=WF-ANA` | farklı kök/aile kümeleri |
-| 581 | `morfolojik` | `L-SHYQHUANE` | щыкъуанэ | `WIFE_MOTHER` | `WIFE_FATHER` | `KINSHIP` | `root=R-ANA / wf=WF-ANA` | farklı kök/aile kümeleri |
-| 582 | `morfolojik` | `L-SHYQHUANE` | щыкъуанэ | `WIFE_MOTHER` | `FIRSTBORN` | `KINSHIP` | `root=R-ANA / wf=WF-ANA` | farklı kök/aile kümeleri |
-| 583 | `morfolojik` | `L-SHYQHUKH` | щыкъухъыджэбз | `WIFE_SISTER` | `WIFE_MOTHER` | `KINSHIP` | `root=R-SHCH / wf=WF-SHCH` | farklı kök/aile kümeleri |
-| 586 | `morfolojik` | `L-SHYQHUKH` | щыкъухъыджэбз | `WIFE_SISTER` | `WIFE_FATHER` | `KINSHIP` | `root=R-SHCH / wf=WF-SHCH` | farklı kök/aile kümeleri |
-| 588 | `morfolojik` | `L-SHYQHU` | щыкъу | `IN_LAWS` | `WIFE_MOTHER` | `KINSHIP` | `root=R-SHCH / wf=WF-SHCH` | farklı kök/aile kümeleri |
-| 591 | `morfolojik` | `L-SHYQHU` | щыкъу | `IN_LAWS` | `WIFE_FATHER` | `KINSHIP` | `root=R-SHCH / wf=WF-SHCH` | farklı kök/aile kümeleri |
-| 593 | `morfolojik` | `L-SHYQHUSHCHALE` | щыкъу щӀалэ | `WIFE_BROTHER` | `WIFE_MOTHER` | `KINSHIP` | `root=R-SHCH / wf=WF-SCHALA` | farklı kök/aile kümeleri |
-| 598 | `morfolojik` | `L-SHYQHUADE` | щыкъу адэ | `WIFE_FATHER` | `IN_LAWS` | `KINSHIP` | `root=R-ADA / wf=WF-ADA` | farklı kök/aile kümeleri |
-| 599 | `morfolojik` | `L-SHYQHUADE` | щыкъу адэ | `WIFE_FATHER` | `FIRSTBORN` | `KINSHIP` | `root=R-ADA / wf=WF-ADA` | farklı kök/aile kümeleri |
-| 600 | `morfolojik` | `L-SHCHYPELHXU` | щыпэлъху | `FIRSTBORN` | `WIFE_MOTHER` | `KINSHIP` | `root=R-SHCH / wf=WF-SHCH` | farklı kök/aile kümeleri |
-| 604 | `morfolojik` | `L-SHCHYPELHXU` | щыпэлъху | `FIRSTBORN` | `WIFE_FATHER` | `KINSHIP` | `root=R-SHCH / wf=WF-SHCH` | farklı kök/aile kümeleri |
-| 623 | `morfolojik` | `L-SHCHYGHUE` | щыгъуэ | `MOURNING` | `PLANTING_TIME` | `TIME` | `root=R-SHCH / wf=WF-SHCH` | farklı kök/aile kümeleri |
-| 625 | `morfolojik` | `L-SHCHYGHUE` | щыгъуэ | `MOURNING` | `BREATHING_SPACE` | `TIME` | `root=R-SHCH / wf=WF-SHCH` | farklı kök/aile kümeleri |
-| 626 | `morfolojik` | `L-VERIFIED-01561` | щылэ | `SILK` | `PLANTING_TIME` | `TIME` | `root=R-SHCH / wf=WF-SHCH` | farklı kök/aile kümeleri |
-| 628 | `morfolojik` | `L-VERIFIED-01561` | щылэ | `SILK` | `BREATHING_SPACE` | `TIME` | `root=R-SHCH / wf=WF-SHCH` | farklı kök/aile kümeleri |
-| 629 | `morfolojik` | `L-VERIFIED-01804` | щыгъуэн | `MOURNING` | `PLANTING_TIME` | `TIME` | `root=R-SHCH / wf=WF-SHCH` | farklı kök/aile kümeleri |
-| 631 | `morfolojik` | `L-VERIFIED-01804` | щыгъуэн | `MOURNING` | `BREATHING_SPACE` | `TIME` | `root=R-SHCH / wf=WF-SHCH` | farklı kök/aile kümeleri |
-| 633 | `morfolojik` | `L-SHCHYNE` | щынэ | `LAMB` | `WORM` | `ANIMAL` | `root=R-SHCH / wf=WF-SHCH` | farklı kök/aile kümeleri |
-| 636 | `morfolojik` | `L-SHCHYNE` | щынэ | `LAMB` | `CRAYFISH` | `ANIMAL` | `root=R-SHCH / wf=WF-SHCH` | farklı kök/aile kümeleri |
-| 638 | `morfolojik` | `L-SHCHYR` | щыр | `CUB` | `WORM` | `ANIMAL` | `root=R-SHCH / wf=WF-SHCH` | farklı kök/aile kümeleri |
-| 641 | `morfolojik` | `L-SHCHYR` | щыр | `CUB` | `CRAYFISH` | `ANIMAL` | `root=R-SHCH / wf=WF-SHCH` | farklı kök/aile kümeleri |
-| 644 | `morfolojik` | `L-VERIFIED-00044` | щыды | `DONKEY` | `WORM` | `ANIMAL` | `root=R-SHCH / wf=WF-SHCH` | farklı kök/aile kümeleri |
-| 645 | `morfolojik` | `L-VERIFIED-00044` | щыды | `DONKEY` | `CRAYFISH` | `ANIMAL` | `root=R-SHCH / wf=WF-SHCH` | farklı kök/aile kümeleri |
-| 648 | `morfolojik` | `L-VERIFIED-01535` | щыдыбз | `SHEASS` | `WORM` | `ANIMAL` | `root=R-SHCH / wf=WF-SHCH` | farklı kök/aile kümeleri |
-| 649 | `morfolojik` | `L-VERIFIED-01535` | щыдыбз | `SHEASS` | `CRAYFISH` | `ANIMAL` | `root=R-SHCH / wf=WF-SHCH` | farklı kök/aile kümeleri |
-| 652 | `morfolojik` | `L-VERIFIED-02481` | щыхьагъу | `PICKED_ON` | `WORM` | `ANIMAL` | `root=R-SHCH / wf=WF-SHCH` | farklı kök/aile kümeleri |
-| 736 | `morfolojik` | `L-GUBGHUE` | губгъуэ | `STEPPE` | `FALLOW_LAND` | `FIELD` | `root=R-GUBGHWE / wf=WF-GUBGHWE` | farklı kök/aile kümeleri |
-| 864 | `morfolojik` | `L-SHCHYMYSHCH` | щымыщ | `STRANGER` | `ENEMY` | `RELATION` | `root=R-SHCH / wf=WF-SHCH` | farklı kök/aile kümeleri |
-| 868 | `morfolojik` | `L-SHCHYGHYNYZH` | щыгъыныжь | `OLD_CLOTHES` | `THROW` | `CLOTHES` | `root=R-SHCH / wf=WF-SHCH` | farklı kök/aile kümeleri |
-| 876 | `morfolojik` | `L-PEZHYGHE` | пэжыгъэ | `TRUTH` | `GENTLENESS` | `HONESTY` | `root=R-PE / wf=WF-PE` | farklı kök/aile kümeleri |
-| 878 | `morfolojik` | `L-WIKT-KBD-29416` | пэжырыщӀэ | `TRUTHFUL` | `GENTLENESS` | `HONESTY` | `root=R-PEZH / wf=WF-PEZH` | farklı kök/aile kümeleri |
-| 985 | `morfolojik` | `L-LHAKHSHE` | лъахъшэ | `LOW_HEIGHT` | `HEARTH_CHAIN` | `HEIGHT_LOW` | `root=R-SHE2 / wf=WF-SHA` | farklı kök/aile kümeleri |
-| 986 | `morfolojik` | `L-KBD-03355` | лъахъш | `HEARTH_CHAIN` | `LOW_HEIGHT` | `HEIGHT_LOW` | `root=R-LHE / wf=WF-LHE` | farklı kök/aile kümeleri |
-| 988 | `morfolojik` | `L-SHCHYM` | щым | `QUIET` | `DOG_BARK_VERB` | `SOUND` | `root=R-SHCH / wf=WF-SHCH` | farklı kök/aile kümeleri |
-| 993 | `morfolojik` | `L-KBD-00060` | Ӏуплъэгъуэ | `VIEW` | `SEEM` | `PERCEPTION` | `root=R-PLHE / wf=WF-PLHE` | farklı kök/aile kümeleri |
-| 995 | `morfolojik` | `L-KBD-00061` | Ӏуплъэжын | `LOOK_AGAIN` | `SEEM` | `PERCEPTION` | `root=R-PLHE / wf=WF-PLHE` | farklı kök/aile kümeleri |
-| 999 | `morfolojik` | `L-PEGUN` | пэгун | `BUCKET` | `TOY_BOX` | `CONTAINER` | `root=R-PE / wf=WF-PE` | farklı kök/aile kümeleri |
-| 1003 | `morfolojik` | `L-KBD-04837` | хьэӀусыпэ | `AUTHORITATIVE` | `TOY_BOX` | `CONTAINER` | `root=R-P / wf=WF-PE` | farklı kök/aile kümeleri |
-| 1006 | `morfolojik` | `L-PEGUNYKUE` | пэгуныкъу | `BUCKET_HANDLE` | `TOY_BOX` | `CONTAINER` | `root=R-PE / wf=WF-PE` | farklı kök/aile kümeleri |
-| 1042 | `morfolojik` | `L-HELU` | хьэлу | `FLATBREAD` | `BAGEL` | `BREAD` | `root=R-LHE / wf=WF-LHE` | farklı kök/aile kümeleri |
-| 1109 | `morfolojik` | `L-VERIFIED-02613` | нэщхы-гущх | `FACE` | `TERRIBLE` | `CHEERFUL` | `root=R-NE / wf=WF-NE-EXPRESSION` | farklı kök/aile kümeleri |
-| 1126 | `morfolojik` | `L-PEDZHEZHYN` | пэджэжын | `RESPOND` | `REPLY` | `ANSWER_CALL` | `root=R-J / wf=WF-PE` | farklı kök/aile kümeleri |
-| 1130 | `morfolojik` | `L-UNK-YBZE` | ӀункӀыбзэ | `KEY` | `CAULDRON` | `TOOL` | `root=R-UN / wf=WF-BZA` | farklı kök/aile kümeleri |
-| 1132 | `morfolojik` | `L-UNE` | Ӏунэ | `NAIL` | `CAULDRON` | `TOOL` | `root=R-1E / wf=WF-WNA` | farklı kök/aile kümeleri |
-| 1139 | `morfolojik` | `L-KBD-00906` | джэгупӀэ | `PLAYGROUND` | `LIP_CORNER` | `LOCATION` | `root=R-DZHE_1 / wf=WF-DZHE_1` | farklı kök/aile kümeleri |
-| 1145 | `morfolojik` | `L-VERIFIED-01933` | шхэпс | `GLUE_ADHESIVE` | `BARLEY_SOUP` | `SOUP_FOOD` | `root=R-PS / wf=WF-SHKHA` | farklı kök/aile kümeleri |
-| 1176 | `morfolojik` | `L-VERIFIED-00645` | нэхай | `SULLEN` | `SINLESS` | `INNOCENT` | `root=R-NE / wf=WF-NE-EXPRESSION` | farklı kök/aile kümeleri |
-| 1179 | `morfolojik` | `L-KBD-03723` | нэхей | `REVENGE` | `SINLESS` | `INNOCENT` | `root=R-NE / wf=WF-NE` | farklı kök/aile kümeleri |
-| 1219 | `morfolojik` | `L-KBD-04080` | пэкӀуэтэн | `ADVANCE` | `WALK_FORWARD` | `MOVE_FORWARD` | `root=R-KUET / wf=WF-PE` | farklı kök/aile kümeleri |
-| 1222 | `morfolojik` | `L-WIKT-KBD-33795` | пэрыкӀуэтэн | `APPROACH_FRONT` | `WALK_FORWARD` | `MOVE_FORWARD` | `root=R-KUET / wf=WF-KUET` | farklı kök/aile kümeleri |
-| 1224 | `morfolojik` | `L-WIKT-KBD-33830` | пэщӀэкӀуэтэн | `APPROACH_FRONT` | `WALK_FORWARD` | `MOVE_FORWARD` | `root=R-KUET / wf=WF-KUET` | farklı kök/aile kümeleri |
-| 1225 | `morfolojik` | `L-KBD-04101` | пэрыгъэтӀысхьэн | `SEAT_IN_FRONT` | `AMBUSH` | `CAUSATIVE_SIT` | `root=R-S / wf=WF-S` | farklı kök/aile kümeleri |
-| 1228 | `morfolojik` | `L-WIKT-KBD-33821` | пэщӀэгъэтӀысхьэн | `SEAT_UNDER_FRONT` | `AMBUSH` | `CAUSATIVE_SIT` | `root=R-S / wf=WF-S` | farklı kök/aile kümeleri |
-| 1234 | `morfolojik` | `L-WIKT-KBD-33791` | пэрыгъэщэтэн | `SLOW` | `ROLL_FORWARD_CAUS` | `CAUSATIVE_ROLL` | `root=R-SHCHET / wf=WF-SHCHET` | farklı kök/aile kümeleri |
-| 1253 | `morfolojik` | `L-KBD-04878` | хьэлӀамэцӀыртӀ | `PASTRY_SWEET` | `CORN_BREAD_PASTRY` | `TRADITIONAL_FOOD` | `root=R-LHE / wf=WF-LHE` | farklı kök/aile kümeleri |
-| 1255 | `morfolojik` | `L-KBD-04881` | хьэлывэдэлъхьэ | `STUFFED_PASTRY` | `CORN_BREAD_PASTRY` | `TRADITIONAL_FOOD` | `root=R-LHE / wf=WF-LHE` | farklı kök/aile kümeleri |
-| 1256 | `morfolojik` | `L-KBD-04882` | хьэлэжьей | `CORN_BREAD_PASTRY` | `PASTRY_SWEET` | `TRADITIONAL_FOOD` | `root=R-LEZH / wf=WF-LEZH` | farklı kök/aile kümeleri |
-| 1257 | `morfolojik` | `L-KBD-04882` | хьэлэжьей | `CORN_BREAD_PASTRY` | `STUFFED_PASTRY` | `TRADITIONAL_FOOD` | `root=R-LEZH / wf=WF-LEZH` | farklı kök/aile kümeleri |
-| 1279 | `morfolojik` | `L-PEKUEU` | пэкъуу | `RESIN` | `CROSSBILL` | `BIRD_SPECIES` | `root=R-PE / wf=WF-PE` | farklı kök/aile kümeleri |
-| 1280 | `morfolojik` | `L-KMOKSY-BIRD-021` | пэкъыу | `CROSSBILL` | `RESIN` | `BIRD_SPECIES` | `root=R-SHHYE / wf=WF-SHHA` | farklı kök/aile kümeleri |
-| 1281 | `morfolojik` | `L-PELHAUE` | пэлъауэ | `STRAIGHT_CINQUEFOIL` | `TOMATO` | `PLANT_SPECIES` | `root=R-P / wf=WF-PE` | farklı kök/aile kümeleri |
-| 1282 | `morfolojik` | `L-HAKUNOV-PLANT-043` | пэлъыркъиху | `BUTTERCUP` | `TOMATO` | `PLANT_SPECIES` | `root=R-PE / wf=WF-PE` | farklı kök/aile kümeleri |
-| 1283 | `morfolojik` | `L-HAKUNOV-PLANT-081` | пэлъкъауэ | `BUTTERCUP` | `TOMATO` | `PLANT_SPECIES` | `root=R-PE / wf=WF-PE` | farklı kök/aile kümeleri |
+| 570 | `morfolojik` | `L-KHEZYR1UPE` | хьэзырӀупэ | `CARTRIDGE_CAP` | `ANTIQUE_BARREL_LOADING_SHOTGUNS` | `WEAPON_PART` | `root=R-PE / wf=WF-PE` | farkli kok/aile kumeleri |
+| 575 | `morfolojik` | `L-KBD-00086` | ӀурыуфӀыцӀыкӀын | `CRY` | `GRAY` | `COLOR` | `root=R-FIY / wf=WF-FIY` | farkli kok/aile kumeleri |
+| 576 | `morfolojik` | `L-KBD-00087` | ӀурыущхъуэнтӀыкӀын | `NUMB_LIPS` | `GRAY` | `COLOR` | `root=R-BZE / wf=WF-BZA` | farkli kok/aile kumeleri |
+| 577 | `morfolojik` | `L-KBD-00087` | ӀурыущхъуэнтӀыкӀын | `NUMB_LIPS` | `CRY` | `COLOR` | `root=R-BZE / wf=WF-BZA` | farkli kok/aile kumeleri |
+| 578 | `morfolojik` | `L-SHYQHUANE` | щыкъуанэ | `WIFE_MOTHER` | `WIFE_SISTER` | `KINSHIP` | `root=R-ANA / wf=WF-ANA` | farkli kok/aile kumeleri |
+| 579 | `morfolojik` | `L-SHYQHUANE` | щыкъуанэ | `WIFE_MOTHER` | `IN_LAWS` | `KINSHIP` | `root=R-ANA / wf=WF-ANA` | farkli kok/aile kumeleri |
+| 580 | `morfolojik` | `L-SHYQHUANE` | щыкъуанэ | `WIFE_MOTHER` | `WIFE_BROTHER` | `KINSHIP` | `root=R-ANA / wf=WF-ANA` | farkli kok/aile kumeleri |
+| 581 | `morfolojik` | `L-SHYQHUANE` | щыкъуанэ | `WIFE_MOTHER` | `WIFE_FATHER` | `KINSHIP` | `root=R-ANA / wf=WF-ANA` | farkli kok/aile kumeleri |
+| 582 | `morfolojik` | `L-SHYQHUANE` | щыкъуанэ | `WIFE_MOTHER` | `FIRSTBORN` | `KINSHIP` | `root=R-ANA / wf=WF-ANA` | farkli kok/aile kumeleri |
+| 583 | `morfolojik` | `L-SHYQHUKH` | щыкъухъыджэбз | `WIFE_SISTER` | `WIFE_MOTHER` | `KINSHIP` | `root=R-SHCH / wf=WF-SHCH` | farkli kok/aile kumeleri |
+| 586 | `morfolojik` | `L-SHYQHUKH` | щыкъухъыджэбз | `WIFE_SISTER` | `WIFE_FATHER` | `KINSHIP` | `root=R-SHCH / wf=WF-SHCH` | farkli kok/aile kumeleri |
+| 588 | `morfolojik` | `L-SHYQHU` | щыкъу | `IN_LAWS` | `WIFE_MOTHER` | `KINSHIP` | `root=R-SHCH / wf=WF-SHCH` | farkli kok/aile kumeleri |
+| 591 | `morfolojik` | `L-SHYQHU` | щыкъу | `IN_LAWS` | `WIFE_FATHER` | `KINSHIP` | `root=R-SHCH / wf=WF-SHCH` | farkli kok/aile kumeleri |
+| 593 | `morfolojik` | `L-SHYQHUSHCHALE` | щыкъу щӀалэ | `WIFE_BROTHER` | `WIFE_MOTHER` | `KINSHIP` | `root=R-SHCH / wf=WF-SCHALA` | farkli kok/aile kumeleri |
+| 598 | `morfolojik` | `L-SHYQHUADE` | щыкъу адэ | `WIFE_FATHER` | `IN_LAWS` | `KINSHIP` | `root=R-ADA / wf=WF-ADA` | farkli kok/aile kumeleri |
+| 599 | `morfolojik` | `L-SHYQHUADE` | щыкъу адэ | `WIFE_FATHER` | `FIRSTBORN` | `KINSHIP` | `root=R-ADA / wf=WF-ADA` | farkli kok/aile kumeleri |
+| 600 | `morfolojik` | `L-SHCHYPELHXU` | щыпэлъху | `FIRSTBORN` | `WIFE_MOTHER` | `KINSHIP` | `root=R-SHCH / wf=WF-SHCH` | farkli kok/aile kumeleri |
+| 604 | `morfolojik` | `L-SHCHYPELHXU` | щыпэлъху | `FIRSTBORN` | `WIFE_FATHER` | `KINSHIP` | `root=R-SHCH / wf=WF-SHCH` | farkli kok/aile kumeleri |
+| 623 | `morfolojik` | `L-SHCHYGHUE` | щыгъуэ | `MOURNING` | `PLANTING_TIME` | `TIME` | `root=R-SHCH / wf=WF-SHCH` | farkli kok/aile kumeleri |
+| 625 | `morfolojik` | `L-SHCHYGHUE` | щыгъуэ | `MOURNING` | `BREATHING_SPACE` | `TIME` | `root=R-SHCH / wf=WF-SHCH` | farkli kok/aile kumeleri |
+| 626 | `morfolojik` | `L-VERIFIED-01561` | щылэ | `SILK` | `PLANTING_TIME` | `TIME` | `root=R-SHCH / wf=WF-SHCH` | farkli kok/aile kumeleri |
+| 628 | `morfolojik` | `L-VERIFIED-01561` | щылэ | `SILK` | `BREATHING_SPACE` | `TIME` | `root=R-SHCH / wf=WF-SHCH` | farkli kok/aile kumeleri |
+| 629 | `morfolojik` | `L-VERIFIED-01804` | щыгъуэн | `MOURNING` | `PLANTING_TIME` | `TIME` | `root=R-SHCH / wf=WF-SHCH` | farkli kok/aile kumeleri |
+| 631 | `morfolojik` | `L-VERIFIED-01804` | щыгъуэн | `MOURNING` | `BREATHING_SPACE` | `TIME` | `root=R-SHCH / wf=WF-SHCH` | farkli kok/aile kumeleri |
+| 633 | `morfolojik` | `L-SHCHYNE` | щынэ | `LAMB` | `WORM` | `ANIMAL` | `root=R-SHCH / wf=WF-SHCH` | farkli kok/aile kumeleri |
+| 636 | `morfolojik` | `L-SHCHYNE` | щынэ | `LAMB` | `CRAYFISH` | `ANIMAL` | `root=R-SHCH / wf=WF-SHCH` | farkli kok/aile kumeleri |
+| 638 | `morfolojik` | `L-SHCHYR` | щыр | `CUB` | `WORM` | `ANIMAL` | `root=R-SHCH / wf=WF-SHCH` | farkli kok/aile kumeleri |
+| 641 | `morfolojik` | `L-SHCHYR` | щыр | `CUB` | `CRAYFISH` | `ANIMAL` | `root=R-SHCH / wf=WF-SHCH` | farkli kok/aile kumeleri |
+| 644 | `morfolojik` | `L-VERIFIED-00044` | щыды | `DONKEY` | `WORM` | `ANIMAL` | `root=R-SHCH / wf=WF-SHCH` | farkli kok/aile kumeleri |
+| 645 | `morfolojik` | `L-VERIFIED-00044` | щыды | `DONKEY` | `CRAYFISH` | `ANIMAL` | `root=R-SHCH / wf=WF-SHCH` | farkli kok/aile kumeleri |
+| 648 | `morfolojik` | `L-VERIFIED-01535` | щыдыбз | `SHEASS` | `WORM` | `ANIMAL` | `root=R-SHCH / wf=WF-SHCH` | farkli kok/aile kumeleri |
+| 649 | `morfolojik` | `L-VERIFIED-01535` | щыдыбз | `SHEASS` | `CRAYFISH` | `ANIMAL` | `root=R-SHCH / wf=WF-SHCH` | farkli kok/aile kumeleri |
+| 652 | `morfolojik` | `L-VERIFIED-02481` | щыхьагъу | `PICKED_ON` | `WORM` | `ANIMAL` | `root=R-SHCH / wf=WF-SHCH` | farkli kok/aile kumeleri |
+| 736 | `morfolojik` | `L-GUBGHUE` | губгъуэ | `STEPPE` | `FALLOW_LAND` | `FIELD` | `root=R-GUBGHWE / wf=WF-GUBGHWE` | farkli kok/aile kumeleri |
+| 864 | `morfolojik` | `L-SHCHYMYSHCH` | щымыщ | `STRANGER` | `ENEMY` | `RELATION` | `root=R-SHCH / wf=WF-SHCH` | farkli kok/aile kumeleri |
+| 868 | `morfolojik` | `L-SHCHYGHYNYZH` | щыгъыныжь | `OLD_CLOTHES` | `THROW` | `CLOTHES` | `root=R-SHCH / wf=WF-SHCH` | farkli kok/aile kumeleri |
+| 876 | `morfolojik` | `L-PEZHYGHE` | пэжыгъэ | `TRUTH` | `GENTLENESS` | `HONESTY` | `root=R-PE / wf=WF-PE` | farkli kok/aile kumeleri |
+| 878 | `morfolojik` | `L-WIKT-KBD-29416` | пэжырыщӀэ | `TRUTHFUL` | `GENTLENESS` | `HONESTY` | `root=R-PEZH / wf=WF-PEZH` | farkli kok/aile kumeleri |
+| 985 | `morfolojik` | `L-LHAKHSHE` | лъахъшэ | `LOW_HEIGHT` | `HEARTH_CHAIN` | `HEIGHT_LOW` | `root=R-SHE2 / wf=WF-SHA` | farkli kok/aile kumeleri |
+| 986 | `morfolojik` | `L-KBD-03355` | лъахъш | `HEARTH_CHAIN` | `LOW_HEIGHT` | `HEIGHT_LOW` | `root=R-LHE / wf=WF-LHE` | farkli kok/aile kumeleri |
+| 988 | `morfolojik` | `L-SHCHYM` | щым | `QUIET` | `DOG_BARK_VERB` | `SOUND` | `root=R-SHCH / wf=WF-SHCH` | farkli kok/aile kumeleri |
+| 993 | `morfolojik` | `L-KBD-00060` | Ӏуплъэгъуэ | `VIEW` | `SEEM` | `PERCEPTION` | `root=R-PLHE / wf=WF-PLHE` | farkli kok/aile kumeleri |
+| 995 | `morfolojik` | `L-KBD-00061` | Ӏуплъэжын | `LOOK_AGAIN` | `SEEM` | `PERCEPTION` | `root=R-PLHE / wf=WF-PLHE` | farkli kok/aile kumeleri |
+| 999 | `morfolojik` | `L-PEGUN` | пэгун | `BUCKET` | `TOY_BOX` | `CONTAINER` | `root=R-PE / wf=WF-PE` | farkli kok/aile kumeleri |
+| 1003 | `morfolojik` | `L-KBD-04837` | хьэӀусыпэ | `AUTHORITATIVE` | `TOY_BOX` | `CONTAINER` | `root=R-P / wf=WF-PE` | farkli kok/aile kumeleri |
+| 1006 | `morfolojik` | `L-PEGUNYKUE` | пэгуныкъу | `BUCKET_HANDLE` | `TOY_BOX` | `CONTAINER` | `root=R-PE / wf=WF-PE` | farkli kok/aile kumeleri |
+| 1042 | `morfolojik` | `L-HELU` | хьэлу | `FLATBREAD` | `BAGEL` | `BREAD` | `root=R-LHE / wf=WF-LHE` | farkli kok/aile kumeleri |
+| 1109 | `morfolojik` | `L-VERIFIED-02613` | нэщхы-гущх | `FACE` | `TERRIBLE` | `CHEERFUL` | `root=R-NE / wf=WF-NE-EXPRESSION` | farkli kok/aile kumeleri |
+| 1126 | `morfolojik` | `L-PEDZHEZHYN` | пэджэжын | `RESPOND` | `REPLY` | `ANSWER_CALL` | `root=R-J / wf=WF-PE` | farkli kok/aile kumeleri |
+| 1130 | `morfolojik` | `L-UNK-YBZE` | ӀункӀыбзэ | `KEY` | `CAULDRON` | `TOOL` | `root=R-UN / wf=WF-BZA` | farkli kok/aile kumeleri |
+| 1132 | `morfolojik` | `L-UNE` | Ӏунэ | `NAIL` | `CAULDRON` | `TOOL` | `root=R-1E / wf=WF-WNA` | farkli kok/aile kumeleri |
+| 1139 | `morfolojik` | `L-KBD-00906` | джэгупӀэ | `PLAYGROUND` | `LIP_CORNER` | `LOCATION` | `root=R-DZHE_1 / wf=WF-DZHE_1` | farkli kok/aile kumeleri |
+| 1145 | `morfolojik` | `L-VERIFIED-01933` | шхэпс | `GLUE_ADHESIVE` | `BARLEY_SOUP` | `SOUP_FOOD` | `root=R-PS / wf=WF-SHKHA` | farkli kok/aile kumeleri |
+| 1176 | `morfolojik` | `L-VERIFIED-00645` | нэхай | `SULLEN` | `SINLESS` | `INNOCENT` | `root=R-NE / wf=WF-NE-EXPRESSION` | farkli kok/aile kumeleri |
+| 1179 | `morfolojik` | `L-KBD-03723` | нэхей | `REVENGE` | `SINLESS` | `INNOCENT` | `root=R-NE / wf=WF-NE` | farkli kok/aile kumeleri |
+| 1219 | `morfolojik` | `L-KBD-04080` | пэкӀуэтэн | `ADVANCE` | `WALK_FORWARD` | `MOVE_FORWARD` | `root=R-KUET / wf=WF-PE` | farkli kok/aile kumeleri |
+| 1222 | `morfolojik` | `L-WIKT-KBD-33795` | пэрыкӀуэтэн | `APPROACH_FRONT` | `WALK_FORWARD` | `MOVE_FORWARD` | `root=R-KUET / wf=WF-KUET` | farkli kok/aile kumeleri |
+| 1224 | `morfolojik` | `L-WIKT-KBD-33830` | пэщӀэкӀуэтэн | `APPROACH_FRONT` | `WALK_FORWARD` | `MOVE_FORWARD` | `root=R-KUET / wf=WF-KUET` | farkli kok/aile kumeleri |
+| 1225 | `morfolojik` | `L-KBD-04101` | пэрыгъэтӀысхьэн | `SEAT_IN_FRONT` | `AMBUSH` | `CAUSATIVE_SIT` | `root=R-S / wf=WF-S` | farkli kok/aile kumeleri |
+| 1228 | `morfolojik` | `L-WIKT-KBD-33821` | пэщӀэгъэтӀысхьэн | `SEAT_UNDER_FRONT` | `AMBUSH` | `CAUSATIVE_SIT` | `root=R-S / wf=WF-S` | farkli kok/aile kumeleri |
+| 1234 | `morfolojik` | `L-WIKT-KBD-33791` | пэрыгъэщэтэн | `SLOW` | `ROLL_FORWARD_CAUS` | `CAUSATIVE_ROLL` | `root=R-SHCHET / wf=WF-SHCHET` | farkli kok/aile kumeleri |
+| 1253 | `morfolojik` | `L-KBD-04878` | хьэлӀамэцӀыртӀ | `PASTRY_SWEET` | `CORN_BREAD_PASTRY` | `TRADITIONAL_FOOD` | `root=R-LHE / wf=WF-LHE` | farkli kok/aile kumeleri |
+| 1255 | `morfolojik` | `L-KBD-04881` | хьэлывэдэлъхьэ | `STUFFED_PASTRY` | `CORN_BREAD_PASTRY` | `TRADITIONAL_FOOD` | `root=R-LHE / wf=WF-LHE` | farkli kok/aile kumeleri |
+| 1256 | `morfolojik` | `L-KBD-04882` | хьэлэжьей | `CORN_BREAD_PASTRY` | `PASTRY_SWEET` | `TRADITIONAL_FOOD` | `root=R-LEZH / wf=WF-LEZH` | farkli kok/aile kumeleri |
+| 1257 | `morfolojik` | `L-KBD-04882` | хьэлэжьей | `CORN_BREAD_PASTRY` | `STUFFED_PASTRY` | `TRADITIONAL_FOOD` | `root=R-LEZH / wf=WF-LEZH` | farkli kok/aile kumeleri |
+| 1279 | `morfolojik` | `L-PEKUEU` | пэкъуу | `RESIN` | `CROSSBILL` | `BIRD_SPECIES` | `root=R-PE / wf=WF-PE` | farkli kok/aile kumeleri |
+| 1280 | `morfolojik` | `L-KMOKSY-BIRD-021` | пэкъыу | `CROSSBILL` | `RESIN` | `BIRD_SPECIES` | `root=R-SHHYE / wf=WF-SHHA` | farkli kok/aile kumeleri |
+| 1281 | `morfolojik` | `L-PELHAUE` | пэлъауэ | `STRAIGHT_CINQUEFOIL` | `TOMATO` | `PLANT_SPECIES` | `root=R-P / wf=WF-PE` | farkli kok/aile kumeleri |
+| 1282 | `morfolojik` | `L-HAKUNOV-PLANT-043` | пэлъыркъиху | `BUTTERCUP` | `TOMATO` | `PLANT_SPECIES` | `root=R-PE / wf=WF-PE` | farkli kok/aile kumeleri |
+| 1283 | `morfolojik` | `L-HAKUNOV-PLANT-081` | пэлъкъауэ | `BUTTERCUP` | `TOMATO` | `PLANT_SPECIES` | `root=R-PE / wf=WF-PE` | farkli kok/aile kumeleri |
 
 ## 5. Dry-Run ve Geri Dönüş (Rollback) Hazırlık Matrisi
 
