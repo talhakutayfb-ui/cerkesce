@@ -1,0 +1,453 @@
+﻿sourceFile,sourceForm,englishLabel,lexemeId,matchedForm,dialect,conceptId,conceptLabelTr,conceptInRegistry,matchStatus,parseMethod,sourceLine
+CAT.Anatomy.md,-,,,,,,,,NOT_FOUND,UNPARSED_FORM_ONLY,3
+CAT.Anatomy.md,къупщхьэ,- _bone,L-KUPXHE,къупщхьэ,COMMON,BONE,,true,EXACT_MATCH,WHITESPACE,4
+CAT.Anatomy.md,дзажэналъэ_ - _rib,cf. _dzaːʒa_ _side_ + _naːɬa_ _fiber,,,,,,,NOT_FOUND,PARENTHESIS,5
+CAT.Anatomy.md,Iупэ,- _lip,,,,,,,NOT_FOUND,WHITESPACE,6
+CAT.Anatomy.md,нэ,- _eye,L-NE,нэ,COMMON,EYE,,true,EXACT_MATCH,WHITESPACE,8
+CAT.Anatomy.md,напIэ,- _eye lid,,,,,,,NOT_FOUND,WHITESPACE,9
+CAT.Anatomy.md,Iэпкълъэпкъ,- _body,,,,,,,NOT_FOUND,WHITESPACE,10
+CAT.Anatomy.md,пэ,- _nose,L-PE,пэ,COMMON,NOSE,,true,EXACT_MATCH,WHITESPACE,11
+CAT.Anatomy.md,жьэ,- _mouth,L-ZHE,жьэ,COMMON,MOUTH,,true,EXACT_MATCH,WHITESPACE,12
+CAT.Anatomy.md,дзэ,- _tooth,L-DZE,дзэ,COMMON,ARMY,,true,EXACT_MATCH,WHITESPACE,13
+CAT.Anatomy.md,бзэгу,- _tongue,L-BZEGU,бзэгу,COMMON,TONGUE,,true,EXACT_MATCH,WHITESPACE,14
+CAT.Anatomy.md,тхьэкIумэ,- _ear,,,,,,,NOT_FOUND,WHITESPACE,15
+CAT.Anatomy.md,пщэ,- _neck,L-PSHCHE,пщэ,COMMON,NECK,,true,EXACT_MATCH,WHITESPACE,16
+CAT.Anatomy.md,тэмакъ,- _throat,L-TEMAK,тэмакъ,COMMON,THROAT,,true,EXACT_MATCH,WHITESPACE,17
+CAT.Anatomy.md,натIэ,- _foreheard,,,,,,,NOT_FOUND,WHITESPACE,18
+CAT.Anatomy.md,напэ,- _face,L-NAPE,напэ,COMMON,FACE,,true,EXACT_MATCH,WHITESPACE,19
+CAT.Anatomy.md,нэкIу,-,,,,,,,NOT_FOUND,WHITESPACE,20
+CAT.Anatomy.md,набдзэ,- _brow,L-NABDZE,набдзэ,COMMON,EYEBROW,,true,EXACT_MATCH,WHITESPACE,21
+CAT.Anatomy.md,нэбжьыц,- _eye lash,L-NEBZHYTS,нэбжьыц,COMMON,EYELASH,,true,EXACT_MATCH,WHITESPACE,22
+CAT.Anatomy.md,натIэзэрыхьэ,- _temple,,,,,,,NOT_FOUND,WHITESPACE,23
+CAT.Anatomy.md,нэзэрыхьэ,- _temple,,,,,,,NOT_FOUND,WHITESPACE,24
+CAT.Anatomy.md,нэкIущхьэ,- _cheek,,,,,,,NOT_FOUND,WHITESPACE,25
+CAT.Anatomy.md,жьэпкъ,- _chin,L-ZHEPKE-2,жьэпкъ,COMMON,JAW,,true,EXACT_MATCH,WHITESPACE,26
+CAT.Anatomy.md,дамэ,- _shoulder,L-DAME,дамэ,COMMON,WING,,true,EXACT_MATCH,WHITESPACE,28
+CAT.Anatomy.md,ныбэ,- _belly,L-NYBE,ныбэ,COMMON,BELLY,,true,EXACT_MATCH,WHITESPACE,29
+CAT.Anatomy.md,щахэ,- _groin,L-SHCHAXE,щахэ,KBD,GROIN,,true,EXACT_MATCH,WHITESPACE,30
+CAT.Anatomy.md,бгы,- _waist,L-BGY,бгы,COMMON,MOUNTAIN,,true,EXACT_MATCH,WHITESPACE,31
+CAT.Anatomy.md,куэ,- _hip,L-KUE,куэ,COMMON,THIGH,,true,EXACT_MATCH,WHITESPACE,32
+CAT.Anatomy.md,тхы,- _spine,L-TKHY,тхы,COMMON,BACK,,true,EXACT_MATCH,WHITESPACE,33
+CAT.Anatomy.md,Iэблэ,- _hand,,,,,,,NOT_FOUND,WHITESPACE,36
+CAT.Anatomy.md,Iэпщэ,- _wrist,,,,,,,NOT_FOUND,WHITESPACE,37
+CAT.Anatomy.md,Iэпэ,- _finger,,,,,,,NOT_FOUND,WHITESPACE,38
+CAT.Anatomy.md,Iэпхъуамбэ,- _finger on hand,,,,,,,NOT_FOUND,WHITESPACE,39
+CAT.Anatomy.md,IэфракIэ,- _elbow,,,,,,,NOT_FOUND,WHITESPACE,40
+CAT.Anatomy.md,лъакъуэ,- _leg,L-LHAKUE,лъакъуэ,COMMON,LEG_FOOT,,true,EXACT_MATCH,WHITESPACE,43
+CAT.Anatomy.md,лъапэ,-,L-LHAP1E,лъапэ,COMMON,TOE_FOOT_TIP,,true,EXACT_MATCH,WHITESPACE,44
+CAT.Anatomy.md,лъэпхъуамбэ,- _toes,L-LHEPXHUAMBE,лъэпхъуамбэ,COMMON,TOE,,true,EXACT_MATCH,WHITESPACE,45
+CAT.Anatomy.md,лъэпкъынэ,- _ankle,L-LHEPKEYNE,лъэпкъынэ,KBD,ANKLE,,true,EXACT_MATCH,WHITESPACE,46
+CAT.Anatomy.md,лъэдакъэ,- _heel,L-LHEDAKHE,лъэдакъэ,COMMON,HEEL,,true,EXACT_MATCH,WHITESPACE,47
+CAT.Anatomy.md,лъэгуажьэ,- _knee,L-LHEGUA,лъэгуажьэ,COMMON,KNEE,,true,EXACT_MATCH,WHITESPACE,48
+CAT.Animal.md,Iэщышхуэ,- *cattle,,,,,,,NOT_FOUND,WHITESPACE,2
+CAT.Animal.md,гуу,- _bull,L-VERIFIED-01113,гуу,KBD,BULL,,true,EXACT_MATCH,WHITESPACE,4
+CAT.Animal.md,хыв,- _bison,L-XYV,хыв,COMMON,WATER_BUFFALO,,true,EXACT_MATCH,WHITESPACE,5
+CAT.Animal.md,хьэрэ,- _bison,L-HERE,хьэрэ,COMMON,WATER_BUFFALO,,true,EXACT_MATCH,WHITESPACE,6
+CAT.Animal.md,вы,- _ox,L-VY,вы,COMMON,OX,,true,EXACT_MATCH,WHITESPACE,7
+CAT.Animal.md,жэм,- _cow,L-ZHEM,жэм,COMMON,COW,,true,EXACT_MATCH,WHITESPACE,8
+CAT.Animal.md,виплIэкъу,,,,,,,,NOT_FOUND,UNPARSED_FORM_ONLY,9
+CAT.Animal.md,мэл,- _sheep,L-MEL,мэл,COMMON,SHEEP,,true,EXACT_MATCH,WHITESPACE,12
+CAT.Animal.md,тIы,sheep,,,,,,,NOT_FOUND,WHITESPACE,13
+CAT.Animal.md,щынэ,- _lamb,L-SHCHYNE,щынэ,COMMON,LAMB,,true,EXACT_MATCH,WHITESPACE,14
+CAT.Animal.md,тхущIэ,- _five years old sheep,,,,,,,NOT_FOUND,WHITESPACE,15
+CAT.Animal.md,тIущIэ,- _two years old sheep,,,,,,,NOT_FOUND,WHITESPACE,16
+CAT.Animal.md,щынабгъэ,- _two years old infertile sheep,L-SHCHYNABGHE,щынабгъэ,KBD,TWO_YEAR_OLD_SHEEP,,true,EXACT_MATCH,WHITESPACE,17
+CAT.Animal.md,щыналъхуэ,- _gestating yearling ewe,L-SHCHYNALHXUE,щыналъхуэ,KBD,LAMBING,,true,EXACT_MATCH,WHITESPACE,18
+CAT.Animal.md,мэлщхьэзэ,- _sheep with chicken pox,L-MELSHXEZE,мэлщхьэзэ,KBD,SHEEP_WITH_SHEEPPOX,,true,EXACT_MATCH,WHITESPACE,19
+CAT.Animal.md,гъэлъэхъу,- *wether (castrated buck ram/sheep) ?,L-GHELHEKHU,гъэлъэхъу,COMMON,WETHER,,true,EXACT_MATCH,WHITESPACE,20
+CAT.Animal.md,гъэлъэхъутущIэ,,,,,,,,NOT_FOUND,UNPARSED_FORM_ONLY,21
+CAT.Animal.md,гъэлъэхъущыщIэ,,,,,,,,NOT_FOUND,UNPARSED_FORM_ONLY,22
+CAT.Animal.md,гъэлъэхъущIэ,,,,,,,,NOT_FOUND,UNPARSED_FORM_ONLY,23
+CAT.Animal.md,бжэн,"- _she-goat_, _ewe",L-BZHEN,бжэн,COMMON,GOAT,,true,EXACT_MATCH,WHITESPACE,26
+CAT.Animal.md,ажэ,- _he-goat,L-AZHE,ажэ,COMMON,BILLY_GOAT,,true,EXACT_MATCH,WHITESPACE,27
+CAT.Animal.md,чыцI,- _kid,,,,,,,NOT_FOUND,WHITESPACE,28
+CAT.Animal.md,дэджажэ,- _one years old goat,L-KBD-01020,дэджажэ,KBD,TWO_YEAR_OLD_GOAT,,true,EXACT_MATCH,WHITESPACE,29
+CAT.Animal.md,дэджэхъу,- _castrated goat_:,L-KBD-01023,дэджэхъу,KBD,CASTRATED_GOAT,,true,EXACT_MATCH,WHITESPACE,30
+CAT.Animal.md,хыщIэ,- _six years old castrated goat/sheep,,,,,,,NOT_FOUND,WHITESPACE,31
+CAT.Animal.md,къуршажэ,- _mountain goat,L-KUERSHAZHE,къуршажэ,KBD,MOUNTAIN_GOAT,,true,EXACT_MATCH,WHITESPACE,32
+CAT.Animal.md,кхъуэус,- *wild boar,,,,,,,NOT_FOUND,WHITESPACE,36
+CAT.Animal.md,кхъуэ,"- _pig_, _swine",L-KKHUHE,кхъуэ,KBD,PIG,,true,EXACT_MATCH,WHITESPACE,37
+CAT.Animal.md,кхъуэпIащэ_ - _boar,"lit. _кхъуэ_ _pig_ + _пIащэ_ _big, massive",,,,,,,NOT_FOUND,PARENTHESIS,38
+CAT.Animal.md,мэзыкхъуэ_ - _boar,lit. _мэз_ _forest_ + _кхъуэ_ _pig,,,,,,,NOT_FOUND,PARENTHESIS,39
+CAT.Animal.md,шыщIэ_ - _foal,horse baby/child,,,,,,,NOT_FOUND,PARENTHESIS,42
+CAT.Animal.md,нэбгъэф,- _1 to 2 years old foal,L-KBD-03682,нэбгъэф,KBD,ONE_TO_TWO_YEAR_OLD_FOAL,,true,EXACT_MATCH,WHITESPACE,43
+CAT.Animal.md,къунан,- _3 years old foal,L-VERIFIED-00618,къунан,COMMON,THREE_YEAR_OLD_FOAL,,true,EXACT_MATCH,WHITESPACE,44
+CAT.Animal.md,хакIуэ,- _stallion,,,,,,,NOT_FOUND,WHITESPACE,45
+CAT.Animal.md,хакIуэпщIэ,- _3-4 years old stallion,,,,,,,NOT_FOUND,WHITESPACE,46
+CAT.Animal.md,дунан,- _4 years old stallion,L-WIKT-KBD-30404,дунан,KBD,FOUR_YEAR_OLD_STALLION,,true,EXACT_MATCH,WHITESPACE,47
+CAT.Animal.md,алъпжьей,- _foal of a fairy tale horse,L-AUTO-00402,алъпжьей,COMMON,FOAL,,true,EXACT_MATCH,WHITESPACE,48
+CAT.Animal.md,шыд,- *donkey,L-SHYD,шыд,COMMON,DONKEY,,true,EXACT_MATCH,WHITESPACE,51
+CAT.Animal.md,благъуэ,- *dragon,L-BLAGHUE,благъуэ,COMMON,DRAGON,,true,EXACT_MATCH,WHITESPACE,53
+CAT.Animal.md,щыхь,- _deer,L-SHCHYH,щыхь,COMMON,DEER,,true,EXACT_MATCH,WHITESPACE,54
+CAT.Animal.md,бжьэу,"- _elk_, _moose",L-BZHEU,бжьэу,KBD,ELK,,true,EXACT_MATCH,WHITESPACE,55
+CAT.Animal.md,мыщэ,- _bear,L-MYSHE,мыщэ,COMMON,BEAR,,true,EXACT_MATCH,WHITESPACE,58
+CAT.Animal.md,дыгъужь_ - _wolf,lit. _old thief,,,,,,,NOT_FOUND,PARENTHESIS,59
+CAT.Animal.md,бажэдзэ,- _lynx,,,,,,,NOT_FOUND,WHITESPACE,60
+CAT.Animal.md,бажэ,- _fox,L-BAZHE,бажэ,COMMON,FOX,,true,EXACT_MATCH,WHITESPACE,61
+CAT.Animal.md,хьэ,- _dog,L-KHHE,хьэ,COMMON,DOG,,true,MULTIPLE_MATCHES,WHITESPACE,62
+CAT.Animal.md,хьэ,- _dog,L-KHHE-2,хьэ,COMMON,BARLEY,,true,MULTIPLE_MATCHES,WHITESPACE,62
+CAT.Animal.md,дзыгъуэ,- _mouse,L-DZYGHUE,дзыгъуэ,COMMON,MOUSE,,true,EXACT_MATCH,WHITESPACE,65
+CAT.Animal.md,дзыгъуэшхуэ,- _rat,L-KBD-00939,дзыгъуэшхуэ,KBD,RAT,,true,EXACT_MATCH,WHITESPACE,66
+CAT.Animal.md,дзыгъуэнэф,- _mouse,L-VERIFIED-02293,дзыгъуэнэф,KBD,BAT,,true,EXACT_MATCH,WHITESPACE,67
+CAT.Animal.md,кIэпхъ,- _squirrel,,,,,,,NOT_FOUND,WHITESPACE,68
+CAT.Animal.md,цыжьбанэ,- _hedgehog,L-VERIFIED-00082,цыжьбанэ,COMMON,HEDGEHOG,,true,EXACT_MATCH,WHITESPACE,69
+CAT.Animal.md,пыжьбанэ,- _hedgehog,L-KBD-04029,пыжьбанэ,KBD,HEDGEHOG,,true,EXACT_MATCH,WHITESPACE,70
+CAT.Animal.md,къундуз,- _beaver,L-VERIFIED-00135,къундуз,COMMON,OTTER,,true,EXACT_MATCH,WHITESPACE,71
+CAT.Animal.md,щIыIубнэф,- _mole,,,,,,,NOT_FOUND,WHITESPACE,72
+CAT.Animal.md,тхьэкIумэкIыхь_ - _rabbit,cf. _тхьэкIумэ_ _ear_ + _кIыхь_ _long,,,,,,,NOT_FOUND,PARENTHESIS,73
+CAT.Animal.md,шындырхъэу,- _lizard,,,,,,,NOT_FOUND,WHITESPACE,77
+CAT.Animal.md,хьэпщхупщ,"- _worms, caterpillars, snakes, lizards, beetles (only about crawlers)",L-HEPSHCHXUPSHCH,хьэпщхупщ,COMMON,WORM,,true,EXACT_MATCH,WHITESPACE,78
+CAT.Animal.md,хьэндыркъуакъуэ,"- _frog_, _toad",L-HENDYRKUEAKUEE,хьэндыркъуакъуэ,COMMON,FROG,,true,EXACT_MATCH,WHITESPACE,79
+CAT.Animal.md,хьэндыркъуакъуэцIэнлъ,,,,,,,,NOT_FOUND,UNPARSED_FORM_ONLY,80
+CAT.Animal.md,шылъэгу,- _turtle,L-SHYLHEGU,шылъэгу,KBD,TURTLE,,true,EXACT_MATCH,WHITESPACE,81
+CAT.Animal.md,псышындырхъо,- _newt,,,,,,,NOT_FOUND,WHITESPACE,82
+CAT.Animal.md,цIэ,- _louse,,,,,,,NOT_FOUND,WHITESPACE,87
+CAT.Animal.md,бжьыдзэ,- _flea,L-VERIFIED-02214,бжьыдзэ,COMMON,FLEA,,true,EXACT_MATCH,WHITESPACE,88
+CAT.Animal.md,цIыв,- _beetle,,,,,,,NOT_FOUND,WHITESPACE,89
+CAT.Animal.md,бадзэ_-,fly,,,,,,,NOT_FOUND,WHITESPACE,91
+CAT.Animal.md,бжьэ,- _bee,L-BZHE,бжьэ,COMMON,BEE,,true,EXACT_MATCH,WHITESPACE,92
+CAT.Animal.md,хъун,- _moth,L-KHUN-3,хъун,COMMON,MEADOW_GRASS,,true,EXACT_MATCH,WHITESPACE,93
+CAT.Animal.md,аргъуей,- _mosquito,L-ARGHUEY,аргъуей,KBD,MOSQUITO,,true,EXACT_MATCH,WHITESPACE,94
+CAT.Animal.md,гъудэ,- _botfly,L-GHUDE,гъудэ,KBD,BOTFLY,,true,EXACT_MATCH,WHITESPACE,95
+CAT.Animal.md,тхьэгъэлэдж,"- _firefly_, _glowworm",L-THEGHELEDZH,тхьэгъэлэдж,COMMON,DEITY,,true,EXACT_MATCH,WHITESPACE,96
+CAT.Animal.md,хьэндырабгъуэ,- _butterfly,L-HENDYRABGHUE,хьэндырабгъуэ,COMMON,BUTTERFLY,,true,EXACT_MATCH,WHITESPACE,98
+CAT.Animal.md,хьэмбылу,- _worm,L-HEMBYLU,хьэмбылу,COMMON,WORM,,true,EXACT_MATCH,WHITESPACE,99
+CAT.Animal.md,хьэпIацIэ,"- _worm_, _larva",,,,,,,NOT_FOUND,WHITESPACE,100
+CAT.Animal.md,хьэдзыгъуанэ,- _wasp,L-VERIFIED-00309,хьэдзыгъуанэ,COMMON,WASP,,true,EXACT_MATCH,WHITESPACE,101
+CAT.Animal.md,щIыбжьэ,- _bumble bee_ (_ɕʼə_ _earth_ + _bʑa_ _bee_),,,,,,,NOT_FOUND,WHITESPACE,103
+CAT.Animal.md,хьэндырабгъуэ,жгъей_ - _moth,L-HENDYRABGHUE,хьэндырабгъуэ,COMMON,BUTTERFLY,,true,EXACT_MATCH,WHITESPACE,104
+CAT.Animal.md,хьэдзыгъуанэшхуэ_ - _hornet,хьэдзыгъуанэ_ _wasp_ + _-шхуэ_ _big,,,,,,,NOT_FOUND,PARENTHESIS,105
+CAT.Animal.md,бадзапцIэ_ - _midge,бадзэ_ _fly_ + _пцIэ_ _??,,,,,,,NOT_FOUND,PARENTHESIS,106
+CAT.Animal.md,бадзэшхуэ_ - _horsefly,бадзэ_ _fly_ + _-шхуэ_ _big,,,,,,,NOT_FOUND,PARENTHESIS,107
+CAT.Animal.md,хъумпIэцIэдж,- _ant,,,,,,,NOT_FOUND,WHITESPACE,110
+CAT.Animal.md,елыркъэш,"- _crab_, _crayfish",L-VERIFIED-01905,елыркъэш,COMMON,CRAYFISH,,true,EXACT_MATCH,WHITESPACE,112
+CAT.Animal.md,бэдж,- _spider,L-BEDZH,бэдж,COMMON,SPIDER,,true,EXACT_MATCH,WHITESPACE,114
+CAT.Animal.md,мэлхьэпIэтIэ,- _tick,,,,,,,NOT_FOUND,WHITESPACE,115
+CAT.Animal.md,бзу,"- _bird_, _sparrow",L-BZU,бзу,COMMON,BIRD,,true,EXACT_MATCH,WHITESPACE,120
+CAT.Animal.md,къуалэбзу,- _wild bird,L-KUEALEBZU,къуалэбзу,COMMON,WILD_BIRD,,true,EXACT_MATCH,WHITESPACE,121
+CAT.Animal.md,джэд,- _chicken,L-DZHED,джэд,KBD,CHICKEN,,true,EXACT_MATCH,WHITESPACE,123
+CAT.Animal.md,адакъэ,- _rooster,L-ADAKEE,адакъэ,COMMON,ROOSTER,,true,EXACT_MATCH,WHITESPACE,124
+CAT.Animal.md,бэбыщ,- _duck,,,,,,,NOT_FOUND,WHITESPACE,126
+CAT.Animal.md,псыджэд_ - _duck,псы_ _water_ + _джэд_ _chicken,,,,,,,NOT_FOUND,PARENTHESIS,127
+CAT.Animal.md,къуаргъ,- _crow,L-KUEARGH,къуаргъ,COMMON,CROW,,true,EXACT_MATCH,WHITESPACE,129
+CAT.Animal.md,къуалэ,- _jackdaw,L-KBD-02591,къуалэ,KBD,JACKDAW,,true,EXACT_MATCH,WHITESPACE,130
+CAT.Animal.md,къанжэ,- _magpie,L-KEANZHE,къанжэ,COMMON,MAGPIE,,true,EXACT_MATCH,WHITESPACE,131
+CAT.Animal.md,къуэнщIэ_,qʷaːɮa - _rook,,,,,,,NOT_FOUND,WHITESPACE,132
+CAT.Animal.md,вынд_,къуалэжь_ - _raven,,,,,,,NOT_FOUND,WHITESPACE,134
+CAT.Animal.md,фикъ,- _grey crow,L-FIKE,фикъ,KBD,HOODED_CROW,,true,EXACT_MATCH,WHITESPACE,135
+CAT.Animal.md,къаз,- _goose,L-KEAZ,къаз,COMMON,GOOSE,,true,EXACT_MATCH,WHITESPACE,137
+CAT.Animal.md,къыу,- _swan,L-KEYU,къыу,COMMON,SWAN,,true,EXACT_MATCH,WHITESPACE,138
+CAT.Animal.md,къру,,L-KQRU,къру,COMMON,CRANE,,true,EXACT_MATCH,UNPARSED_FORM_ONLY,139
+CAT.Animal.md,бгъэ,- _eagle,L-BGHE,бгъэ,COMMON,EAGLE,,true,EXACT_MATCH,WHITESPACE,141
+CAT.Animal.md,къашыргъэ,- _hawk,L-KEASHYRGHE,къашыргъэ,COMMON,HAWK,,true,EXACT_MATCH,WHITESPACE,142
+CAT.Animal.md,тхьэрыкъуэ,"- _dove_, _pidgeon",L-THERYKUEE,тхьэрыкъуэ,KBD,PIGEON,,true,EXACT_MATCH,WHITESPACE,144
+CAT.Animal.md,жьынду,owl,L-ZHYNDU,жьынду,COMMON,OWL,,true,EXACT_MATCH,WHITESPACE,145
+CAT.Animal.md,бжэндэхъу,- _startling,L-BZHENDEKHU,бжэндэхъу,COMMON,STARLING,,true,EXACT_MATCH,WHITESPACE,146
+CAT.Animal.md,пцIэщхъуэ,- _swallow,,,,,,,NOT_FOUND,WHITESPACE,147
+CAT.Animal.md,хьэрхьуп,- _hoopoe,L-VERIFIED-01894,хьэрхьуп,COMMON,HOOPOE,,true,EXACT_MATCH,WHITESPACE,148
+CAT.Animal.md,жыгыуIу_ - _woodpecker,cf. _жыг_ _tree_ + _уIун,,,,,,,NOT_FOUND,PARENTHESIS,149
+CAT.Animal.md,кIыгуугу,- _cuckoo,,,,,,,NOT_FOUND,WHITESPACE,150
+CAT.Animal.md,бдзэжьей_ - _fish,cf. orginally meant _small fish,,,,,,,NOT_FOUND,PARENTHESIS,154
+CAT.Animal.md,бдзэ_ - _sturgeon,cf. in the past it probably meant _big fish,,,,,,,NOT_FOUND,PARENTHESIS,155
+CAT.Animal.md,аргъей,- _salmon,L-VERIFIED-01770,аргъей,KBD,SALMON,,true,EXACT_MATCH,WHITESPACE,156
+CAT.Animal.md,tʃʼaxʷ,- animals/birds with a white tail,,,,,,,NOT_FOUND,WHITESPACE,160
+CAT.Animal.md,qʷədaːmam,qʷaːrʁ tajsɕ_ - _a crow sits on the branch,,,,,,,NOT_FOUND,WHITESPACE,163
+CAT.Animal.md,wənaɕħam,tħarəqʷa tajsɕ_- _a pidgeon sits on the roof,,,,,,,NOT_FOUND,WHITESPACE,164
+CAT.Animal.md,жыгым,жьынду тесщ_ - _an owl sits on the tree,,,,,,,NOT_FOUND,WHITESPACE,165
+CAT.Animal.md,bʁar,qʷaːɮabzəw jən dədaɕ_ - _an eagle is a very big bird,,,,,,,NOT_FOUND,WHITESPACE,166
+CAT.Animal.md,bʁar,jəqʷətʃʼa qʷaːɮabzəw jənɕ_ - _an eagle is a very big bird,,,,,,,NOT_FOUND,WHITESPACE,167
+CAT.Animal.md,ʒəɣəwəʔʷər,qʷaːɮabzəw pʼaːɕaɕ_ -,,,,,,,NOT_FOUND,WHITESPACE,168
+CAT.Animal.md,sət,xʷada qʷaːɮabzəwxa ʁatxam qaɬataʒra_ - _which birds fly away in spring,,,,,,,NOT_FOUND,WHITESPACE,170
+CAT.Color.md,плъыжь,- red,L-PLHYZH,плъыжь,COMMON,RED,,true,EXACT_MATCH,WHITESPACE,3
+CAT.Color.md,гъуэплъ,- copper-red,L-KBD-00703,гъуэплъ,KBD,COPPER_RED,,true,EXACT_MATCH,WHITESPACE,4
+CAT.Color.md,плъыжьыфэ,"- reddish, pale red",L-PLHYZHYFE,плъыжьыфэ,COMMON,REDDISH,,true,EXACT_MATCH,WHITESPACE,5
+CAT.Color.md,цIыплъ,"- red, scarlet",,,,,,,NOT_FOUND,WHITESPACE,6
+CAT.Color.md,гъуэжь,- yellow,L-GHUEZHY,гъуэжь,COMMON,YELLOW,,true,EXACT_MATCH,WHITESPACE,8
+CAT.Color.md,гъуэ,- light yellow,L-GHUE,гъуэ,COMMON,BURROW,,true,EXACT_MATCH,WHITESPACE,9
+CAT.Color.md,щIыху,- blue,,,,,,,NOT_FOUND,WHITESPACE,11
+CAT.Color.md,удзыфэ,- green,L-UDZYFE,удзыфэ,COMMON,GREEN,,true,EXACT_MATCH,WHITESPACE,12
+CAT.Color.md,морэ,- brown,L-MORE,морэ,COMMON,BROWN,,true,EXACT_MATCH,WHITESPACE,14
+CAT.Color.md,гъуабжэ,"- _grey_, _brown",L-GHUABZHE,гъуабжэ,COMMON,GRAY,,true,EXACT_MATCH,WHITESPACE,15
+CAT.Color.md,щхъуэ,- _grey,L-SHHXHUE,щхъуэ,COMMON,GREY,,true,EXACT_MATCH,WHITESPACE,16
+CAT.Color.md,щхъуантIэ,"- _green_, _light blue",,,,,,,NOT_FOUND,WHITESPACE,17
+CAT.Color.md,хужь,- white,L-KHUZH,хужь,COMMON,WHITE,,true,EXACT_MATCH,WHITESPACE,18
+CAT.Color.md,фIыцIэ,- black,,,,,,,NOT_FOUND,WHITESPACE,19
+CAT.Color.md,tʃʼəfʼ,,,,,,,,NOT_FOUND,UNPARSED_FORM_ONLY,21
+CAT.Color.md,ʁʷa,- _ginger,,,,,,,NOT_FOUND,WHITESPACE,23
+CAT.Color.md,qʷaxʷ,- _brown grey,,,,,,,NOT_FOUND,WHITESPACE,24
+CAT.Color.md,brəwɮ,- _grey,,,,,,,NOT_FOUND,WHITESPACE,25
+CAT.Color.md,tχʷa,- _light ginger,,,,,,,NOT_FOUND,WHITESPACE,26
+CAT.Color.md,qaːɕχʷa,- _light blue,,,,,,,NOT_FOUND,WHITESPACE,27
+CAT.Color.md,pɬə,- red,,,,,,,NOT_FOUND,WHITESPACE,31
+CAT.Color.md,ʁʷa,- yellow,,,,,,,NOT_FOUND,WHITESPACE,32
+CAT.Color.md,xʷə,- white,,,,,,,NOT_FOUND,WHITESPACE,33
+CAT.Color.md,fʼə,- black,,,,,,,NOT_FOUND,WHITESPACE,34
+CAT.Color.md,qaːzʃərəfa,"- cremey, light yellowish (cf. _qaːzʃər_)",,,,,,,NOT_FOUND,WHITESPACE,40
+CAT.Color.md,wədzəfa_ - green,cf. _wədz_ _grass,,,,,,,NOT_FOUND,PARENTHESIS,41
+CAT.Color.md,ʃəbzəjjəfa,- bright red (cf. _ʃəbzəj_ _red pepper_),,,,,,,NOT_FOUND,WHITESPACE,42
+CAT.Color.md,tħambəɮəfa_ - _pink,cf._tħambəɮ_ _lungs,,,,,,,NOT_FOUND,PARENTHESIS,43
+CAT.Color.md,bʒandaχʷədʒadətʃʼaːfa,- _light blue_ (lit. _bʒandaχʷ_ _starling_ + _dʒadətʃʼa_ _egg_),,,,,,,NOT_FOUND,WHITESPACE,44
+CAT.Color.md,шакъафэ,,L-SHAKEAFE,шакъафэ,KBD,PURPLE,,true,EXACT_MATCH,UNPARSED_FORM_ONLY,45
+CAT.Color.md,ʃaːqaːfa_ - _violet,cf. _ʃaːqa_ _ink,,,,,,,NOT_FOUND,PARENTHESIS,46
+CAT.Color.md,гъуэжь-плъыжьыфэ,,L-VERIFIED-01308,гъуэжь-плъыжьыфэ,COMMON,ORANGE,,true,EXACT_MATCH,UNPARSED_FORM_ONLY,48
+CAT.Color.md,ʁʷaʑpɬəʑəfa_ - _orange,cf. _ʁʷaʑ_ _yellow_ + _pɬəʑ_ _red,,,,,,,NOT_FOUND,PARENTHESIS,49
+CAT.Color.md,-bza,and _-ps_ seem to denote the brighter version of the stem.,,,,,,,NOT_FOUND,WHITESPACE,52
+CAT.Color.md,ɕ'əxʷəbza_,ɕ'əxʷəps_ - bright blue,,,,,,,NOT_FOUND,WHITESPACE,53
+CAT.Color.md,fʼətsʼaːbza,,,,,,,,NOT_FOUND,UNPARSED_FORM_ONLY,54
+CAT.Color.md,pɬəʑəps,- solid red,,,,,,,NOT_FOUND,WHITESPACE,55
+CAT.Color.md,pɬəʑəbza,- bright red,,,,,,,NOT_FOUND,WHITESPACE,56
+CAT.Color.md,xʷəʔʷa,- _whitish,,,,,,,NOT_FOUND,WHITESPACE,59
+CAT.Color.md,fətsʼaʔʷa,- _blackish,,,,,,,NOT_FOUND,WHITESPACE,60
+CAT.Color.md,ɕ'əxʷsərəxʷəfa,- light blue,,,,,,,NOT_FOUND,WHITESPACE,62
+CAT.Color.md,ɕχʷaɕʼəxʷəfa,"- dark grey, grey with a blue tint",,,,,,,NOT_FOUND,WHITESPACE,64
+CAT.Color.md,pɬəʑʁʷaʑəfa,yellowish red,,,,,,,NOT_FOUND,WHITESPACE,65
+CAT.Color.md,pɬəʑfʼətsʼaːfa,dark red,,,,,,,NOT_FOUND,WHITESPACE,66
+CAT.Color.md,fʼətsʼapɬ,,,,,,,,NOT_FOUND,UNPARSED_FORM_ONLY,67
+CAT.Color.md,zaɕʼapɬan,zaɕʼawpɬan,,,,,,,NOT_FOUND,PARENTHESIS,70
+CAT.Color.md,wətsʼəpɬən,mawətsʼəpɬ,,,,,,,NOT_FOUND,PARENTHESIS,71
+CAT.Color.md,ɕʼawəfʼətsʼ ətʃʼən,ɕʼawwəfʼətsʼətʃʼ,,,,,,,NOT_FOUND,PARENTHESIS,74
+CAT.Color.md,zaɕʼawəfʼətsʼan,zaɕʼawwəfʼətsʼa,,,,,,,NOT_FOUND,PARENTHESIS,75
+CAT.Color.md,ʔʷərəwəfʼətsʼətʃʼən_ -,ʔʷərawwəfʼətsʼətʃʼ,,,,,,,NOT_FOUND,PARENTHESIS,76
+CAT.Color.md,ʔʷərəwəɕχʷantʼətʃʼən,-,,,,,,,NOT_FOUND,WHITESPACE,79
+CAT.Color.md,pəwəɕχʷantʼətʃʼən_ -,pawwəɕχʷantʼətʃʼ,,,,,,,NOT_FOUND,PARENTHESIS,80
+CAT.Color.md,wəɕχʷantʼən_ - (_mawəɕχʷantʼ_),ʔʷərawwəɕχʷantʼətʃʼ,,,,,,,NOT_FOUND,PARENTHESIS,81
+CAT.Family.md,This,category is about family.,,,,,,,NOT_FOUND,WHITESPACE,1
+CAT.Family.md,къуэ,"is the term for ""son"".",L-QUE,къуэ,COMMON,SON,,true,MULTIPLE_MATCHES,WHITESPACE,6
+CAT.Family.md,къуэ,"is the term for ""son"".",L-QUE-2,къуэ,COMMON,DEEP_RAVINE,,true,MULTIPLE_MATCHES,WHITESPACE,6
+CAT.Family.md,къуэ,"is the term for ""son"".",L-PREF-QUE,къуэ,COMMON,VERBAL_PREFIX,,true,MULTIPLE_MATCHES,WHITESPACE,6
+CAT.Family.md,тхьэмадэ,"""husband's father""",L-TKHEMADE,тхьэмадэ,COMMON,LEADER,,true,EXACT_MATCH,WHITESPACE,17
+CAT.Family.md,гуащэ,"""husband's mother""",L-GUASHE,гуащэ,COMMON,PRINCESS,,true,EXACT_MATCH,WHITESPACE,18
+CAT.Family.md,пщыкъуэ,"""husband's brother""",L-PSHCHYQHUE,пщыкъуэ,COMMON,HUSBAND_BROTHER,,true,EXACT_MATCH,WHITESPACE,19
+CAT.Family.md,пщыпхъу,"""husband's sister""",L-PSHCHYPHU,пщыпхъу,COMMON,HUSBAND_SISTER,,true,EXACT_MATCH,WHITESPACE,20
+CAT.Family.md,щыкъу,"адэ_ ""wife's father""",L-SHYQHU,щыкъу,COMMON,IN_LAWS,,true,EXACT_MATCH,WHITESPACE,23
+CAT.Family.md,щыкъу,"анэ_ ""wife's mother""",L-SHYQHU,щыкъу,COMMON,IN_LAWS,,true,EXACT_MATCH,WHITESPACE,24
+CAT.Family.md,щыкъу,"щIалэ_ ""wife's brother""",L-SHYQHU,щыкъу,COMMON,IN_LAWS,,true,EXACT_MATCH,WHITESPACE,25
+CAT.Family.md,щыкъу,"хъыджэбз_ ""wife's sister""",L-SHYQHU,щыкъу,COMMON,IN_LAWS,,true,EXACT_MATCH,WHITESPACE,26
+CAT.Family.md,фызабэ,- _widow,L-FYZABE,фызабэ,COMMON,WIDOW,,true,EXACT_MATCH,WHITESPACE,30
+CAT.Family.md,лIыгъуабэ,- _widower,,,,,,,NOT_FOUND,WHITESPACE,31
+CAT.Family.md,фызыншэ,хъуа лIы_ _widower_ (lit. _man who became womenless_),L-FYZYNSHE,фызыншэ,KBD,BACHELOR,,true,EXACT_MATCH,WHITESPACE,32
+CAT.Family.md,зеиншэ_,ибэ_ - _orphan,,,,,,,NOT_FOUND,WHITESPACE,33
+CAT.Family.md,[[CAT.People]],,,,,,,,NOT_FOUND,UNPARSED_FORM_ONLY,36
+CAT.Flora.md,жыг,- _tree,L-ZHYG,жыг,COMMON,TREE,,true,EXACT_MATCH,WHITESPACE,2
+CAT.Flora.md,пхъэхуей,- _birch tree,L-PKHEXUEY,пхъэхуей,COMMON,BIRCH,,true,EXACT_MATCH,WHITESPACE,3
+CAT.Flora.md,дэшхуей,- _walnut tree,L-KBD-01077,дэшхуей,KBD,WALNUT_TREE,,true,EXACT_MATCH,WHITESPACE,4
+CAT.Flora.md,жыгей,- _oak tree,L-ZHYGEY,жыгей,KBD,OAK_TREE,,true,EXACT_MATCH,WHITESPACE,5
+CAT.Flora.md,дэжьей,- _hazel tree,L-PLANT-008,дэжьей,COMMON,HAZELNUT,,true,EXACT_MATCH,WHITESPACE,6
+CAT.Flora.md,уэздыгъей,- _pine,L-UEZDYGHEY,уэздыгъей,COMMON,PINE,,true,EXACT_MATCH,WHITESPACE,7
+CAT.Flora.md,псей,- _fir,L-PSEY-2,псей,COMMON,FIR_TREE,,true,EXACT_MATCH,WHITESPACE,8
+CAT.Flora.md,кедр,- _cedar,L-KEDR,кедр,COMMON,CEDAR,,true,EXACT_MATCH,WHITESPACE,9
+CAT.Flora.md,бзииху,- _linden,L-BZHYXHU,бзииху,COMMON,LINDEN,,true,EXACT_MATCH,WHITESPACE,10
+CAT.Flora.md,щиху,- _poplar,L-SHCHIXU,щиху,COMMON,POPLAR,,true,EXACT_MATCH,WHITESPACE,11
+CAT.Flora.md,кIей,- _ash tree,,,,,,,NOT_FOUND,WHITESPACE,12
+CAT.Flora.md,пхъэщабэ,- _aspen,L-PKHEZHABE2,пхъэщабэ,COMMON,ASPEN,,true,EXACT_MATCH,WHITESPACE,13
+CAT.Flora.md,шэзэещэ,- _maple,,,,,,,NOT_FOUND,WHITESPACE,14
+CAT.Flora.md,Iэрысэ,- _a cultivated plant (lit. sown by hand).,,,,,,,NOT_FOUND,WHITESPACE,18
+CAT.Flora.md,дэ,- _nut,L-DE,дэ,COMMON,WE,,true,EXACT_MATCH,WHITESPACE,19
+CAT.Flora.md,дэжьейIэрысэ,- _hazelnut,,,,,,,NOT_FOUND,WHITESPACE,20
+CAT.Flora.md,щIыпцIэщIыдэ,- _almond,,,,,,,NOT_FOUND,WHITESPACE,21
+CAT.Flora.md,пхъы,- _carrot,L-PKHY,пхъы,COMMON,CARROT,,true,EXACT_MATCH,WHITESPACE,24
+CAT.Flora.md,балыджэ,- _turnip,L-BALYDZHE,балыджэ,COMMON,RADISH,,true,EXACT_MATCH,WHITESPACE,25
+CAT.Flora.md,кIэртIоф,- _potato,,,,,,,NOT_FOUND,WHITESPACE,26
+CAT.Flora.md,жэгундэ,- _beet,L-DEGHUNDE,жэгундэ,KBD,RED_BEET,,true,EXACT_MATCH,WHITESPACE,27
+CAT.Flora.md,гъыныплъ,- _beet,,,,,,,NOT_FOUND,WHITESPACE,28
+CAT.Flora.md,къэбыстэ,- _cabbage,L-K1EBYSTE,къэбыстэ,COMMON,CABBAGE,,true,EXACT_MATCH,WHITESPACE,29
+CAT.Flora.md,бжьын,- _onion,L-BZHYN,бжьын,COMMON,SEMINAL_ONION,,true,EXACT_MATCH,WHITESPACE,30
+CAT.Flora.md,бжьыныху,- _garlic,L-BZHYNYXHU,бжьыныху,COMMON,GARLIC,,true,EXACT_MATCH,WHITESPACE,31
+CAT.Flora.md,джэшхъурей,- _pea,L-DZHESHKHUREY,джэшхъурей,COMMON,PEA,,true,EXACT_MATCH,WHITESPACE,32
+CAT.Flora.md,нэхъут,- _pea,L-HAKUNOV-PLANT-080,нэхъут,KBD,CHICKPEA,,true,EXACT_MATCH,WHITESPACE,33
+CAT.Flora.md,джэш,- _bean,L-DZHESH,джэш,COMMON,BEAN,,true,EXACT_MATCH,WHITESPACE,34
+CAT.Flora.md,губгъуэджэш,- _lentil,L-AUTO-00482,губгъуэджэш,KBD,LENTIL,,true,EXACT_MATCH,WHITESPACE,35
+CAT.Flora.md,нащэгъэфIэIу,- _dill,,,,,,,NOT_FOUND,WHITESPACE,36
+CAT.Flora.md,къуэн,- _parsley,L-AUTO-00771,къуэн,COMMON,CORIANDER,,true,EXACT_MATCH,WHITESPACE,37
+CAT.Flora.md,шыбжийдэгу,- _eggplant,,,,,,,NOT_FOUND,WHITESPACE,38
+CAT.Flora.md,бэдрэжан,- _tomato,L-BEDREZHAN,бэдрэжан,COMMON,TOMATO,,true,EXACT_MATCH,WHITESPACE,39
+CAT.Flora.md,помидор,- _tomato,L-POMIDOR,помидор,COMMON,TOMATO,,true,EXACT_MATCH,WHITESPACE,40
+CAT.Flora.md,нащэ,- _cucumber,L-NAKHE,нащэ,COMMON,CUCUMBER,,true,EXACT_MATCH,WHITESPACE,41
+CAT.Flora.md,щIыгыныху,- _celery,,,,,,,NOT_FOUND,WHITESPACE,42
+CAT.Flora.md,къэбжьей,- _zucchini,,,,,,,NOT_FOUND,WHITESPACE,43
+CAT.Flora.md,къэб,- _pumpkin,L-KQEB,къэб,COMMON,PUMPKIN,,true,EXACT_MATCH,WHITESPACE,44
+CAT.Flora.md,балыджэ,- _radish,L-BALYDZHE,балыджэ,COMMON,RADISH,,true,EXACT_MATCH,WHITESPACE,45
+CAT.Flora.md,удз,гъэгъа_ - _flower,L-UDZ,удз,KBD,GRASS,,true,EXACT_MATCH,WHITESPACE,48
+CAT.Flora.md,дыгъэгъазэ,- _sun flower,L-DYGHEGHEZ,дыгъэгъазэ,COMMON,DECEMBER,,true,EXACT_MATCH,WHITESPACE,49
+CAT.Flora.md,гуащэнабдзэ_ - _rose,cf. _гуащэ_ _princess; puppet; stepmother_ + _набдзэ_ _brow,,,,,,,NOT_FOUND,PARENTHESIS,50
+CAT.Flora.md,бжьынгъагъэ,- _tulip,,,,,,,NOT_FOUND,WHITESPACE,51
+CAT.Flora.md,шынэшынэ,- _daisy,,,,,,,NOT_FOUND,WHITESPACE,52
+CAT.Flora.md,къандзидзэ,-,,,,,,,NOT_FOUND,WHITESPACE,53
+CAT.Flora.md,дадийщхьэху,-,L-WIKT-KBD-29535,дадийщхьэху,KBD,SCENTLESS_FALSE_MAYWEED,,true,EXACT_MATCH,WHITESPACE,54
+CAT.Flora.md,аIуудз,- _lily,,,,,,,NOT_FOUND,WHITESPACE,55
+CAT.Flora.md,мэхъыч,- _carnation,L-VERIFIED-01870,мэхъыч,COMMON,CLOVE,,true,EXACT_MATCH,WHITESPACE,56
+CAT.Flora.md,епэр,- _violet,L-EPER,епэр,COMMON,VIOLET,,true,EXACT_MATCH,WHITESPACE,57
+CAT.Flora.md,мэракIуэ,"- _berry_, _strawberry",,,,,,,NOT_FOUND,WHITESPACE,59
+CAT.Flora.md,мэракIуэ,- _strawberry,,,,,,,NOT_FOUND,WHITESPACE,60
+CAT.Flora.md,мэракIуапцIэ,- _black berry,,,,,,,NOT_FOUND,WHITESPACE,61
+CAT.Flora.md,мамкъут,- _raspberry,L-MAMKUT,мамкъут,COMMON,RASPBERRY,,true,EXACT_MATCH,WHITESPACE,62
+CAT.Flora.md,пырамыжь,- _blueberry,L-PYRAMYZH,пырамыжь,COMMON,BLUEBERRY,,true,EXACT_MATCH,WHITESPACE,63
+CAT.Flora.md,шыгъулдыплъыжь,- _lingonberry,,,,,,,NOT_FOUND,WHITESPACE,64
+CAT.Flora.md,санэ,- _currant,L-SANE,санэ,COMMON,GRAPE,,true,EXACT_MATCH,WHITESPACE,65
+CAT.Flora.md,гуэдз,- _wheat,L-GUEDZ,гуэдз,COMMON,WHEAT,,true,EXACT_MATCH,WHITESPACE,67
+CAT.Flora.md,хугу,- _millet,L-KHUGU,хугу,KBD,MILLET,,true,EXACT_MATCH,WHITESPACE,68
+CAT.Flora.md,ху,- _millet,L-XU,ху,COMMON,MILLET,,true,EXACT_MATCH,WHITESPACE,69
+CAT.Flora.md,мэшы,- _millet,,,,,,,NOT_FOUND,WHITESPACE,70
+CAT.Flora.md,гъэху,- _late variety millet,L-GHEXU,гъэху,KBD,MILLET,,true,EXACT_MATCH,WHITESPACE,71
+CAT.Flora.md,ашэху,- _white millet,L-VERIFIED-01912,ашэху,COMMON,CEREAL,,true,EXACT_MATCH,WHITESPACE,72
+CAT.Flora.md,хугъуэ,- _yellow millet,L-KBD-04648,хугъуэ,KBD,MILLET,,true,EXACT_MATCH,WHITESPACE,73
+CAT.Flora.md,ашэплъ,- _red millet,L-AUTO-00414,ашэплъ,COMMON,FOXTAIL_MILLET,,true,EXACT_MATCH,WHITESPACE,74
+CAT.Flora.md,гъавэ,- _sort of millet,L-GHAVE,гъавэ,COMMON,CEREAL,,true,EXACT_MATCH,WHITESPACE,75
+CAT.Flora.md,хуфIыцIэ,- _black millet,,,,,,,NOT_FOUND,WHITESPACE,76
+CAT.Flora.md,шырдзэ,- _sort of millet,,,,,,,NOT_FOUND,WHITESPACE,77
+CAT.Flora.md,вагъуэплъ,- _sort of millet,L-VAGHUEPLH,вагъуэплъ,KBD,HEAVEN_MARS,,true,EXACT_MATCH,WHITESPACE,78
+CAT.Flora.md,цIырамыщ,- _chumisa,,,,,,,NOT_FOUND,WHITESPACE,79
+CAT.Flora.md,джэгуэрэ,- _sorghum,,,,,,,NOT_FOUND,WHITESPACE,80
+CAT.Flora.md,хьэ,- _barley,L-KHHE,хьэ,COMMON,DOG,,true,MULTIPLE_MATCHES,WHITESPACE,81
+CAT.Flora.md,хьэ,- _barley,L-KHHE-2,хьэ,COMMON,BARLEY,,true,MULTIPLE_MATCHES,WHITESPACE,81
+CAT.Flora.md,хьэпцIий,- _rye,,,,,,,NOT_FOUND,WHITESPACE,82
+CAT.Flora.md,зэнтхъ,- _oat,L-ZANTKHE,зэнтхъ,COMMON,OAT,,true,EXACT_MATCH,WHITESPACE,83
+CAT.Nature.md,baʃ,- _stick,,,,,,,NOT_FOUND,WHITESPACE,1
+CAT.Nature.md,gʷaɮ,- _lake,,,,,,,NOT_FOUND,WHITESPACE,5
+CAT.Nature.md,уафэгъуагъуэ,,L-WAFEGHUAGHUE,уафэгъуагъуэ,COMMON,THUNDER,,true,EXACT_MATCH,UNPARSED_FORM_ONLY,7
+CAT.Nature.md,waːfaʁʷaːʁʷa,- _thunder,,,,,,,NOT_FOUND,WHITESPACE,8
+CAT.Nature.md,уафэхъуэпскI,щыблэ,,,,,,,NOT_FOUND,WHITESPACE,9
+CAT.Nature.md,waːfaχʷapstʃʼ_,ɕəbɮa_ - _lightning_ (cf. _waːfa_ _sky_ + _χʷapstʃʼ _sparking of lightning_),,,,,,,NOT_FOUND,WHITESPACE,10
+CAT.Nature.md,waːfar,χʷapstʃʼaːɕ - _lightning flashed,,,,,,,NOT_FOUND,WHITESPACE,11
+CAT.Nature.md,waʃx,- _rain,,,,,,,NOT_FOUND,WHITESPACE,13
+CAT.Nature.md,waɮbaːna,- _long rain,,,,,,,NOT_FOUND,WHITESPACE,14
+CAT.Nature.md,qajʃxən,intr.,,,,,,,NOT_FOUND,PARENTHESIS,15
+CAT.Nature.md,waʃx,qawʃx_ - _it rains,,,,,,,NOT_FOUND,WHITESPACE,16
+CAT.Nature.md,waʃx,qaʃxaːɕ_ - _it rained,,,,,,,NOT_FOUND,WHITESPACE,17
+CAT.Nature.md,waʃx,qaʃxənəw_ - _it will rain,,,,,,,NOT_FOUND,WHITESPACE,18
+CAT.Nature.md,was,,,,,,,,NOT_FOUND,UNPARSED_FORM_ONLY,20
+CAT.Nature.md,qajsən,intr.,,,,,,,NOT_FOUND,PARENTHESIS,21
+CAT.Nature.md,was,qaws_ - _it snows,,,,,,,NOT_FOUND,WHITESPACE,22
+CAT.Nature.md,was,qasaːɕ_ - _it snowed,,,,,,,NOT_FOUND,WHITESPACE,23
+CAT.Nature.md,was,qasənəw_ - _it will snow,,,,,,,NOT_FOUND,WHITESPACE,24
+CAT.Nature.md,wa,,,,,,,,NOT_FOUND,UNPARSED_FORM_ONLY,26
+CAT.Nature.md,qajxən,intr.,,,,,,,NOT_FOUND,PARENTHESIS,27
+CAT.Nature.md,wa,qawx_ - _it hails,,,,,,,NOT_FOUND,WHITESPACE,28
+CAT.Nature.md,wa,qaxaːɕ_ - _it hailed,,,,,,,NOT_FOUND,WHITESPACE,29
+CAT.Nature.md,wa,qaxənəw_ - _it will hail,,,,,,,NOT_FOUND,WHITESPACE,30
+CAT.Number.md,The,base cardinals are:,,,,,,,NOT_FOUND,WHITESPACE,3
+CAT.Number.md,зы,- _one,L-ZY,зы,COMMON,ONE,,true,EXACT_MATCH,WHITESPACE,4
+CAT.Number.md,тIу,- _two,,,,,,,NOT_FOUND,WHITESPACE,5
+CAT.Number.md,щы,- _three,L-SHCHY,щы,COMMON,THREE,,true,EXACT_MATCH,WHITESPACE,6
+CAT.Number.md,плIы,- _four,,,,,,,NOT_FOUND,WHITESPACE,7
+CAT.Number.md,тху,- _five,L-TXU,тху,KBD,FIVE,,true,EXACT_MATCH,WHITESPACE,8
+CAT.Number.md,хы,- _six,L-KHY,хы,COMMON,SEA,,true,EXACT_MATCH,WHITESPACE,9
+CAT.Number.md,блы,- _seven,L-BLY,блы,COMMON,SEVEN,,true,EXACT_MATCH,WHITESPACE,10
+CAT.Number.md,и,- _eight,,,,,,,NOT_FOUND,WHITESPACE,11
+CAT.Number.md,бгъу,- _nine,L-BGHWU,бгъу,COMMON,SURFACE,,true,EXACT_MATCH,WHITESPACE,12
+CAT.Number.md,пщIы,- _ten,,,,,,,NOT_FOUND,WHITESPACE,13
+CAT.Number.md,щэ,- _hundred,L-SHHE,щэ,KBD,FAT,,true,EXACT_MATCH,WHITESPACE,14
+CAT.Number.md,мин,- _thousand,L-MIN,мин,COMMON,THOUSAND,,true,EXACT_MATCH,WHITESPACE,15
+CAT.Number.md,мелуан,- _ten thousand,L-MELUAN,мелуан,COMMON,MILLION,,true,EXACT_MATCH,WHITESPACE,16
+CAT.Number.md,пщIыкIуз,- _eleven,,,,,,,NOT_FOUND,WHITESPACE,20
+CAT.Number.md,пщIыкIутI,- _twelve,,,,,,,NOT_FOUND,WHITESPACE,21
+CAT.Number.md,пщIыкIущ,- _thirteen,,,,,,,NOT_FOUND,WHITESPACE,22
+CAT.Number.md,пщIыкIуплI,- _fourteen,,,,,,,NOT_FOUND,WHITESPACE,23
+CAT.Number.md,пщIыкIутху,- _fifteen,,,,,,,NOT_FOUND,WHITESPACE,24
+CAT.Number.md,пщIыкIух,- _sixteen,,,,,,,NOT_FOUND,WHITESPACE,25
+CAT.Number.md,пщIыкIубл,- _seventeen,,,,,,,NOT_FOUND,WHITESPACE,26
+CAT.Number.md,пщIыкIуий,- _eighteen,,,,,,,NOT_FOUND,WHITESPACE,27
+CAT.Number.md,пщIыкIубгъу,- _nineteen,,,,,,,NOT_FOUND,WHITESPACE,28
+CAT.Number.md,тIощI,- _twenty,,,,,,,NOT_FOUND,WHITESPACE,32
+CAT.Number.md,щэщI_,тIощIрэ пщIырэ_ - _thirty,,,,,,,NOT_FOUND,WHITESPACE,33
+CAT.Number.md,плIыщI_,тIощIитI_ - _forty,,,,,,,NOT_FOUND,WHITESPACE,34
+CAT.Number.md,тхущI_,щэныкъуэ_ - _fifty,,,,,,,NOT_FOUND,WHITESPACE,35
+CAT.Number.md,хыщI_,тIощIищ_ - _sixty,,,,,,,NOT_FOUND,WHITESPACE,36
+CAT.Number.md,блыщI,- _seventy,,,,,,,NOT_FOUND,WHITESPACE,37
+CAT.Number.md,ищI_,"тIощIиплI_, _пщIей_ - _eighty",,,,,,,NOT_FOUND,WHITESPACE,38
+CAT.Number.md,бгъущI,- _ninety,,,,,,,NOT_FOUND,WHITESPACE,39
+CAT.Number.md,Besides,some tens have alternative forms.,,,,,,,NOT_FOUND,WHITESPACE,41
+CAT.Number.md,fifty,"can be expressed as _щэныкъуэ_, which basically means _half hundred_.",,,,,,,NOT_FOUND,WHITESPACE,42
+CAT.Number.md,forty,"and _sixty_ can be represented in base 20, as _тIощIитI_ and _тIощIищ_. And while _eighty_ does not have the analogous form of _тIощIиплI_, it does have _пщIей_.",,,,,,,NOT_FOUND,WHITESPACE,43
+CAT.Number.md,хыщIрэ,бгъущIрэ_ - sixty nine,,,,,,,NOT_FOUND,WHITESPACE,45
+CAT.Number.md,ищIрэ,ирэ_ - eighty eight,,,,,,,NOT_FOUND,WHITESPACE,46
+CAT.Number.md,зызытI_-,one-two,,,,,,,NOT_FOUND,WHITESPACE,48
+CAT.Number.md,зытIыщ,- two-three,,,,,,,NOT_FOUND,WHITESPACE,49
+CAT.Number.md,зыщыплI_-,three-four,,,,,,,NOT_FOUND,WHITESPACE,50
+CAT.Number.md,зыплIытху,- four-five,,,,,,,NOT_FOUND,WHITESPACE,51
+CAT.Number.md,зытхух,- five-six,L-ZYTXUX,зытхух,COMMON,SUITOR,,true,EXACT_MATCH,WHITESPACE,52
+CAT.Number.md,зыхыбл,- six-seven,L-AUTO-00643,зыхыбл,COMMON,APPROXIMATELY_SIX_OR_SEVEN,,true,EXACT_MATCH,WHITESPACE,53
+CAT.Number.md,зыблий,- seven-eight,,,,,,,NOT_FOUND,WHITESPACE,54
+CAT.Number.md,зиибгъу,- eight-nine,,,,,,,NOT_FOUND,WHITESPACE,55
+CAT.Number.md,ja-,-aːna,,,,,,,NOT_FOUND,WHITESPACE,58
+CAT.Number.md,jazaːna,- _first,,,,,,,NOT_FOUND,WHITESPACE,59
+CAT.Number.md,jatʼwaːna,- _second,,,,,,,NOT_FOUND,WHITESPACE,60
+CAT.Number.md,jaɕaːna,- _third,,,,,,,NOT_FOUND,WHITESPACE,61
+CAT.Number.md,japɬʼaːna,- _forth,,,,,,,NOT_FOUND,WHITESPACE,62
+CAT.Number.md,jatxʷaːna,- _fifth,,,,,,,NOT_FOUND,WHITESPACE,63
+CAT.Number.md,jaxaːna,- _sixth,,,,,,,NOT_FOUND,WHITESPACE,64
+CAT.Number.md,jabɮaːna,- _seventh,,,,,,,NOT_FOUND,WHITESPACE,65
+CAT.Number.md,jajaːna,- _eighth,,,,,,,NOT_FOUND,WHITESPACE,66
+CAT.Number.md,jabʁʷaːna,- _ninth,,,,,,,NOT_FOUND,WHITESPACE,67
+CAT.Number.md,japɕʼaːna,- _tenth,,,,,,,NOT_FOUND,WHITESPACE,68
+CAT.Occupation.md,бдзэжьеящэ_ - _fisher,cf. _бдзэжьей_ _fish,,,,,,,NOT_FOUND,PARENTHESIS,2
+CAT.Time.md,сыт,щыгъуи_ - _always,L-SYT,сыт,COMMON,WHAT,,true,EXACT_MATCH,WHITESPACE,4
+CAT.Time.md,зэпымыууэ,- _without stopping,L-ZEPYMYUUE,зэпымыууэ,COMMON,CONTINUOUSLY,,true,EXACT_MATCH,WHITESPACE,5
+CAT.Time.md,зэпымычу,,L-ZEPYMYCHU,зэпымычу,COMMON,CONSTANT_CONTINUOUS,,true,EXACT_MATCH,UNPARSED_FORM_ONLY,6
+CAT.Time.md,зэзэмызэ,- _sometimes,L-ZEZEMYZE,зэзэмызэ,COMMON,SOMETIMES,,true,EXACT_MATCH,WHITESPACE,7
+CAT.Time.md,зэикI,- _never,,,,,,,NOT_FOUND,WHITESPACE,8
+CAT.Time.md,щIэх-щIэхыурэ,- _frequently,,,,,,,NOT_FOUND,WHITESPACE,9
+CAT.Time.md,иджы,- _now,L-IDZHY,иджы,COMMON,NOW,,true,EXACT_MATCH,WHITESPACE,11
+CAT.Time.md,иджыпсту,- _now,L-IDZHYPSTU,иджыпсту,COMMON,NOW,,true,EXACT_MATCH,WHITESPACE,12
+CAT.Time.md,щIэхыу_ - _now,in a short while,,,,,,,NOT_FOUND,PARENTHESIS,13
+CAT.Time.md,икIэщIыпIэкIэ,- _immediately,,,,,,,NOT_FOUND,WHITESPACE,14
+CAT.Time.md,зэзэмызэ,"къэхъу_, _гъуэтыгъуей",L-ZEZEMYZE,зэзэмызэ,COMMON,SOMETIMES,,true,EXACT_MATCH,WHITESPACE,15
+CAT.Time.md,куэдрэ,узыхуэмызэ,L-KUEDRE,куэдрэ,COMMON,DEVAMLI,,true,EXACT_MATCH,WHITESPACE,16
+CAT.Time.md,нобэ,- _today,L-NOBE,нобэ,COMMON,TODAY,,true,EXACT_MATCH,WHITESPACE,19
+CAT.Time.md,нышэдибэ,- today's morning,L-NYSHEDIBE,нышэдибэ,COMMON,THIS_MORNING,,true,EXACT_MATCH,WHITESPACE,20
+CAT.Time.md,ныщхьэбэ,- _today's evening,L-NYSHCHHEBE,ныщхьэбэ,KBD,BU_AKSAM,,true,EXACT_MATCH,WHITESPACE,21
+CAT.Time.md,пщыхьэщхьэ,- _today's evening,L-PSHCHYKHESHCH,пщыхьэщхьэ,COMMON,EVENING,,true,EXACT_MATCH,WHITESPACE,22
+CAT.Time.md,ныжэбэ,"- _today's night_, _tonight",L-NYZHEBE,ныжэбэ,COMMON,TONIGHT,,true,EXACT_MATCH,WHITESPACE,23
+CAT.Time.md,пщэдей,- _tomorrow,L-PSHCHEDEY,пщэдей,COMMON,TOMORROW,,true,EXACT_MATCH,WHITESPACE,25
+CAT.Time.md,пщэдей,жэщ_ - _tomorrow evening,L-PSHCHEDEY,пщэдей,COMMON,TOMORROW,,true,EXACT_MATCH,WHITESPACE,26
+CAT.Time.md,пщэдеймыщкIэ,- _1 day after tomorrow,,,,,,,NOT_FOUND,WHITESPACE,28
+CAT.Time.md,къабыщкIэж,- _2 days after tomorrow,,,,,,,NOT_FOUND,WHITESPACE,30
+CAT.Time.md,пщэдджыжь,- _morning,L-PSHEDDZHYZH,пщэдджыжь,COMMON,MORNING,,true,EXACT_MATCH,WHITESPACE,34
+CAT.Time.md,дыгъуасэ,- _yesterday,L-DYGHUASE,дыгъуасэ,COMMON,YESTERDAY,,true,EXACT_MATCH,WHITESPACE,36
+CAT.Time.md,дыгъуэпшыхь,- _yesterday evening,L-DYGHUEPSHYH,дыгъуэпшыхь,COMMON,YESTERDAY_EVENING,,true,EXACT_MATCH,WHITESPACE,37
+CAT.Time.md,вэсэмахуэ,- _day before yesterday,L-VESEMAKHUE,вэсэмахуэ,COMMON,DAY_BEFORE_YESTERDAY,,true,EXACT_MATCH,WHITESPACE,39
+CAT.Time.md,вэсэпшыхь,- _day before yesterday evening,L-VESEPSHYH,вэсэпшыхь,KBD,EVENING,,true,EXACT_MATCH,WHITESPACE,40
+CAT.Time.md,вэсэжэщ,- _day before yesterday night,L-VESEZHESHCH,вэсэжэщ,KBD,AT_NIGHT,,true,EXACT_MATCH,WHITESPACE,41
+CAT.Time.md,нэгъабэ,- _last year,L-NEGHABE,нэгъабэ,KBD,LAST_YEAR,,true,EXACT_MATCH,WHITESPACE,43
+CAT.Time.md,секунд,- _second,L-SEKYND,секунд,COMMON,SECOND,,true,EXACT_MATCH,WHITESPACE,51
+CAT.Time.md,дакъикъэ,- _minute,L-DAKYQE,дакъикъэ,COMMON,MINUTE,,true,EXACT_MATCH,WHITESPACE,52
+CAT.Time.md,сыхьэт,- _hour,L-SYKHET,сыхьэт,COMMON,HOUR,,true,EXACT_MATCH,WHITESPACE,53
+CAT.Time.md,тхьэмахуэ,- _week,L-TKHEMAKHUE,тхьэмахуэ,COMMON,WEEK,,true,EXACT_MATCH,WHITESPACE,56
+CAT.Time.md,блыщхьэ,- _Monday,L-BLYSHCHE,блыщхьэ,COMMON,MONDAY,,true,EXACT_MATCH,WHITESPACE,58
+CAT.Time.md,гъубж,- _Tuesday,L-VERIFIED-02018,гъубж,COMMON,TUESDAY,,true,EXACT_MATCH,WHITESPACE,59
+CAT.Time.md,бэрэжьей,- _Wednesday,L-BEREZHEY,бэрэжьей,COMMON,ELDERBERRY,,true,EXACT_MATCH,WHITESPACE,60
+CAT.Time.md,махуэку,- _Thursday,L-MAXUEKU,махуэку,COMMON,THURSDAY,,true,EXACT_MATCH,WHITESPACE,61
+CAT.Time.md,мэрем,- _Friday,L-MEREM-2,мэрем,COMMON,FRIDAY,,true,EXACT_MATCH,WHITESPACE,62
+CAT.Time.md,щэбэт,- _Saturday,L-SHEBET,щэбэт,COMMON,SATURDAY,,true,EXACT_MATCH,WHITESPACE,63
+CAT.Time.md,тхьэмахуэ,- _Sunday,L-TKHEMAKHUE,тхьэмахуэ,COMMON,WEEK,,true,EXACT_MATCH,WHITESPACE,64
+CAT.Time.md,гъатхэ,- _Spring,L-GHATXE,гъатхэ,COMMON,SPRING,,true,EXACT_MATCH,WHITESPACE,68
+CAT.Time.md,гъамахуэ,- _Summer,,,,,,,NOT_FOUND,WHITESPACE,69
+CAT.Time.md,бжьыхьэ,- _Fall,L-BZHYHE,бжьыхьэ,COMMON,AUTUMN,,true,EXACT_MATCH,WHITESPACE,70
+CAT.Time.md,щIымахуэ,- _Winter,,,,,,,NOT_FOUND,WHITESPACE,71
+CAT.Time.md,жэщымрэ,махуэмрэ зэхуэдиз щыхъу зэман_ - _equinox,,,,,,,NOT_FOUND,WHITESPACE,73
+CAT.Time.md,махуэм,и кIыхьыгъуэ зэман_ - _summer solstice,L-MAXUEM,махуэм,COMMON,DAYTIME,,true,EXACT_MATCH,WHITESPACE,74
+CAT.Time.md,махуэм,и кIэщIыгъуэ зэман_ - _winter solstice,L-MAXUEM,махуэм,COMMON,DAYTIME,,true,EXACT_MATCH,WHITESPACE,75
+CAT.Time.md,щIышылэ_ - _January,cf. _щIы_ _cold_ +,,,,,,,NOT_FOUND,PARENTHESIS,82
+CAT.Time.md,мазае,- _February,L-MAZAE,мазае,COMMON,FEBRUARY,,true,EXACT_MATCH,WHITESPACE,83
+CAT.Time.md,гъатхэпэ,- _March,L-GHATKHEPE,гъатхэпэ,COMMON,SPRING,,true,EXACT_MATCH,WHITESPACE,85
+CAT.Time.md,мэлыжь,- _April,,,,,,,NOT_FOUND,WHITESPACE,86
+CAT.Time.md,накъыгъэ,- _May,L-NAKYGHE,накъыгъэ,COMMON,FLOWER,,true,EXACT_MATCH,WHITESPACE,87
+CAT.Time.md,мэкъуауэгъуэ_ - _June,cf. _уэгъуэ_ _hit,,,,,,,NOT_FOUND,PARENTHESIS,90
+CAT.Time.md,бадзэуэгъуэ_ - _July,cf. _бадзэ_ _fly_ + _уэгъуэ_ _hit,,,,,,,NOT_FOUND,PARENTHESIS,91
+CAT.Time.md,шыщхьэIу,- _August,,,,,,,NOT_FOUND,WHITESPACE,92
+CAT.Time.md,фокIадэ_ - _September,cf. _фо_ _honey_ + _кIадэ_ _tub,,,,,,,NOT_FOUND,PARENTHESIS,93
+CAT.Time.md,Iуэгъуэ,- _October,,,,,,,NOT_FOUND,WHITESPACE,94
+CAT.Time.md,щэкIуэгъуэ_ - _November,"cf. _щэкIуэ_ _hunter, hunting_ + _гъуэ_ _time",,,,,,,NOT_FOUND,PARENTHESIS,95
+CAT.Time.md,дыгъэгъазэ_ - _December,cf. _дыгъэ_ _sun_ + _гъазэ_ _turning,,,,,,,NOT_FOUND,PARENTHESIS,96
+CAT.Time.md,гъатхэпэ,- _March,L-GHATKHEPE,гъатхэпэ,COMMON,SPRING,,true,EXACT_MATCH,WHITESPACE,101
+CAT.Time.md,гъатхэку,- _April,L-WIKT-KBD-28312,гъатхэку,KBD,APRIL,,true,EXACT_MATCH,WHITESPACE,102
+CAT.Time.md,гъатхэкIэ,- _May,,,,,,,NOT_FOUND,WHITESPACE,103
+CAT.Time.md,гъамахуэпэ,- _June,,,,,,,NOT_FOUND,WHITESPACE,105
+CAT.Time.md,гъамахуэку,- _July,,,,,,,NOT_FOUND,WHITESPACE,106
+CAT.Time.md,гъамахуэкIэ,- _August,,,,,,,NOT_FOUND,WHITESPACE,107
+CAT.Time.md,бжьыхьэпэ,- _September,L-WIKT-KBD-28313,бжьыхьэпэ,KBD,SEPTEMBER,,true,EXACT_MATCH,WHITESPACE,109
+CAT.Time.md,бжьыхьэку,- _October,L-WIKT-KBD-28314,бжьыхьэку,KBD,OCTOBER,,true,EXACT_MATCH,WHITESPACE,110
+CAT.Time.md,бжьыхьэкIэ,- _November,,,,,,,NOT_FOUND,WHITESPACE,111
+CAT.Time.md,щIымахуэпэ,- _December,,,,,,,NOT_FOUND,WHITESPACE,113
+CAT.Time.md,щIымахуэку,- _January,,,,,,,NOT_FOUND,WHITESPACE,114
+CAT.Time.md,щIымахуэкIэ,- _February,,,,,,,NOT_FOUND,WHITESPACE,115
