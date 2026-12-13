@@ -1,0 +1,48 @@
+{
+  "gorev": "TASK-GRAPH-001F Faz 0 — kaynak veri hash kaydı",
+  "tarih": "2026-12-13",
+  "gitHead": "57306a09e83c0cb28667e989e96bf14b24a16587",
+  "dosyalar": {
+    "lexemes.json": {
+      "sha256": "bcb736c0a246073866d3e8c06b16735262a6b26e79b6bd42184bfff1e6e290ee",
+      "bayt": 72502912
+    },
+    "concepts.json": {
+      "sha256": "215f3a5b148258ecb12b439b5841a7c5acfdd186f353ad28a09242db0c08c44c",
+      "bayt": 2495430
+    },
+    "word_families.json": {
+      "sha256": "b21c6b82cddbab3277ec2138ba32392ab7ff68b9305d6a7afc6a23f6ed89e763",
+      "bayt": 3081740
+    },
+    "families.json": {
+      "sha256": "cc5260c178640b894db2f16ff8f58e8866bc1b98a18d10ab8310f45888d0b242",
+      "bayt": 2427143
+    },
+    "roots.json": {
+      "sha256": "1c9e1ff1e1c9852923b4bcf0c4a35d6a95087c20af40fd78013a852a8281db77",
+      "bayt": 3302097
+    }
+  },
+  "birebirKontrol": {
+    "canliToplam": 3628,
+    "cakismaSayisi": 0,
+    "siniflandirmadaOlupCanlidaOlmayan": 0,
+    "eksikOrnekler": [],
+    "canlidaOlupSiniflandirmadaOlmayan": 0,
+    "fazlalikOrnekler": []
+  },
+  "not": "Uygulama öncesi durum kilidi: --apply öncesinde bu hash'ler doğrulanmalıdır.",
+  "uygulamaGecmisi": [
+    {
+      "faz": 1,
+      "tarih": "20261213-132930",
+      "aksiyon": "kaldir",
+      "uygulananKenar": 805,
+      "oncekiSha256": "3b56b6f119c3a6492baa6b3c9db7e3c340ff9417f11948191461392950a9bcca",
+      "yeniSha256": "bcb736c0a246073866d3e8c06b16735262a6b26e79b6bd42184bfff1e6e290ee",
+      "yedek": "lexemes_001f_faz1_20261213-132930.json",
+      "arsiv": "graph_001f_faz1_uygulanan_20261213-132930.json"
+    }
+  ]
+}
