@@ -3,7 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import Link from 'next/link';
 import { DiscoveryRelationType } from '@/domain/discovery/types/DiscoveryRelationType';
-import { ConceptRelationList, RelatedConceptItem } from '@/ui/components/discovery/ConceptRelationList';
+import { ConceptRelationList, DiscoveryRelatedConceptItem } from '@/ui/components/discovery/ConceptRelationList';
 import { RelationBadge } from '@/ui/components/discovery/RelationBadge';
 import { ConceptGraphAdapter } from '@/domain/discovery/adapters/ConceptGraphAdapter';
 import { CytoscapeProjectionAdapter } from '@/domain/discovery/adapters/CytoscapeProjectionAdapter';
@@ -250,7 +250,7 @@ export default async function ConceptDetailPage({ params }: PageProps) {
     .map((t) => t.trim())
     .filter((t) => t.length >= 3);
 
-  const neighborConcepts: RelatedConceptItem[] = [];
+  const neighborConcepts: DiscoveryRelatedConceptItem[] = [];
   if (trTokens.length > 0) {
     for (const [cKey, cVal] of Object.entries(conceptWords)) {
       if (cKey === conceptKey) continue;
