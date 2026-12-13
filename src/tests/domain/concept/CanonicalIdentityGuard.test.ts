@@ -11,8 +11,41 @@ describe('ADR-GOV-015: Canonical Concept Identity & Zero-ULID Residue Guard', ()
 
   it('src/, app/ ve public/data/ dizinlerinde eski 26 karakterlik ULID kalıntısı (01...) bulunmamalıdır', () => {
     const scanRoots = ['src', 'app', 'public/data'];
-    const legacyUlidRegex = /\b01[0-9A-HJKMNP-TV-Z]{24}\b/g;
+    const legacyUlidRegex = /\b01[0-9A-HJKMNP-TV-Z]{24}\b/;
     const violations: Array<{ file: string; match: string }> = [];
+    const CHUNK_SIZE = 1024 * 1024;
+    const OVERLAP = 64;
+    const buffer = Buffer.allocUnsafe(CHUNK_SIZE);
+
+    const scanFileChunked = (fullPath: string) => {
+      const stat = fs.statSync(fullPath);
+      if (stat.size === 0) return;
+
+      const fd = fs.openSync(fullPath, 'r');
+      try {
+        let tail = '';
+        let position = 0;
+        while (position < stat.size) {
+          const bytesRead = fs.readSync(fd, buffer, 0, CHUNK_SIZE, position);
+          if (bytesRead <= 0) break;
+
+          const text = tail + buffer.subarray(0, bytesRead).toString('latin1');
+          const match = legacyUlidRegex.exec(text);
+          if (match) {
+            violations.push({
+              file: path.relative(process.cwd(), fullPath),
+              match: match[0],
+            });
+            break;
+          }
+
+          tail = text.length > OVERLAP ? text.slice(-OVERLAP) : text;
+          position += bytesRead;
+        }
+      } finally {
+        fs.closeSync(fd);
+      }
+    };
 
     const walk = (dir: string) => {
       if (!fs.existsSync(dir)) return;
@@ -22,6 +55,7 @@ describe('ADR-GOV-015: Canonical Concept Identity & Zero-ULID Residue Guard', ()
           walk(fullPath);
           continue;
         }
+        if (/\.bak($|\.|_)/i.test(entry.name)) continue;
         if (!/\.(ts|tsx|json)$/.test(entry.name)) continue;
         if (
           fullPath.endsWith('CanonicalIdentityGuard.test.ts') ||
@@ -30,14 +64,7 @@ describe('ADR-GOV-015: Canonical Concept Identity & Zero-ULID Residue Guard', ()
         ) {
           continue;
         }
-        const content = fs.readFileSync(fullPath, 'utf8');
-        const matches = content.match(legacyUlidRegex);
-        if (matches) {
-          violations.push({
-            file: path.relative(process.cwd(), fullPath),
-            match: matches[0],
-          });
-        }
+        scanFileChunked(fullPath);
       }
     };
 

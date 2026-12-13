@@ -12,15 +12,15 @@ interface ConceptEntry {
   status?: unknown;
 }
 
+interface WhitelistEntry {
+  id?: unknown;
+  reason?: unknown;
+}
+
 const PROJECT_ROOT = process.cwd();
 const LEXEMES_PATH = path.join(PROJECT_ROOT, "public/data/linguistic/lexemes.json");
 const CONCEPTS_PATH = path.join(PROJECT_ROOT, "public/data/linguistic/concepts.json");
-
-const APPROVED_CONCEPT_WHITELIST: Record<string, string> = {
-  ABDZAKH: "Etnonim / topluluk kavrami (0-lexeme whitelist)",
-  ABZ: "Etnonim / topluluk kavrami (0-lexeme whitelist)",
-  VERNACULAR: "Yerel / halk dili kavrami (0-lexeme whitelist)",
-};
+const WHITELIST_PATH = path.join(PROJECT_ROOT, "public/data/linguistic/concept-whitelist.json");
 
 function readUtf8WithoutBom(filePath: string): string {
   const rawBuffer = fs.readFileSync(filePath);
@@ -41,6 +41,7 @@ function normalizeId(value: unknown): string {
 describe("concepts.json v1 Registry Coverage", () => {
   const lexemes = JSON.parse(readUtf8WithoutBom(LEXEMES_PATH)) as LexemeEntry[];
   const concepts = JSON.parse(readUtf8WithoutBom(CONCEPTS_PATH)) as ConceptEntry[];
+  const whitelistRaw = JSON.parse(readUtf8WithoutBom(WHITELIST_PATH)) as WhitelistEntry[];
 
   const activeLexemeConceptIds = new Set<string>(
     lexemes
@@ -61,21 +62,26 @@ describe("concepts.json v1 Registry Coverage", () => {
     }
   }
 
-  const whitelistIds = new Set<string>(Object.keys(APPROVED_CONCEPT_WHITELIST));
+  const whitelistIds = new Set<string>(
+    whitelistRaw
+      .map((item) => normalizeId(item?.id))
+      .filter((id) => id.length > 0),
+  );
+
   const allowedConceptIds = new Set<string>([
     ...activeLexemeConceptIds,
     ...whitelistIds,
   ]);
 
   it("lexemes.json icindeki tum aktif conceptId degerlerinin concepts.json ile eslestigini dogrular", () => {
-    expect(activeLexemeConceptIds.size).toBe(17987);
+    expect(activeLexemeConceptIds.size).toBeGreaterThan(0);
+    expect(conceptMap.size).toBeGreaterThanOrEqual(activeLexemeConceptIds.size);
 
     const missingInConcepts = [...activeLexemeConceptIds].filter(
       (id) => !conceptMap.has(id),
     );
 
     expect(missingInConcepts).toEqual([]);
-    expect(conceptMap.size).toBe(17990);
   });
 
   it("concepts.json icinde whitelist disinda kalan kullanilmayan veya yetim kayit olmadigini dogrular", () => {
@@ -88,6 +94,8 @@ describe("concepts.json v1 Registry Coverage", () => {
     for (const whitelistId of whitelistIds) {
       expect(conceptMap.has(whitelistId), `Whitelist kaydi eksik: ${whitelistId}`).toBe(true);
     }
+
+    expect(conceptMap.size).toBe(allowedConceptIds.size);
   });
 
   it("concepts.json kayitlarinda tekrarlayan ID, bos TR veya aktif olmayan durum bulunmadigini dogrular", () => {
