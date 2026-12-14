@@ -23685,7 +23685,7 @@
       "adyghe": "бжей",
       "kabardian": "бжей"
     },
-    "concept": "OAK",
+    "concept": "BEECH",
     "conceptId": "BEECH",
     "pos": "noun",
     "senses": [
@@ -445655,7 +445655,7 @@
     "root": "тху",
     "rootForm": "тху",
     "dialect": "COMMON",
-    "concept": "OAK",
+    "concept": "HORNBEAM",
     "conceptId": "HORNBEAM",
     "pos": "noun",
     "senses": [
@@ -973635,7 +973635,7 @@
       "adyghe": "жыгеилъэ",
       "kabardian": "жыгеилъэ"
     },
-    "concept": "OAK",
+    "concept": "OAK_WOODLAND",
     "conceptId": "OAK_WOODLAND",
     "pos": "noun",
     "senses": [
