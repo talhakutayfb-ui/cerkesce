@@ -8617,8 +8617,10 @@
   },
   {
     "id": "BEECH",
-    "tr": "kayın / gürgen ağacı",
-    "status": "active"
+    "tr": "kayin agaci",
+    "status": "active",
+    "en": "beech",
+    "ru": "buk"
   },
   {
     "id": "BEECHNUT",
@@ -53265,7 +53267,7 @@
   },
   {
     "id": "INSECT",
-    "tr": "çift kanatlılar (sinek ve sivrisinek takımı)",
+    "tr": "böcek",
     "status": "active"
   },
   {
@@ -72207,7 +72209,7 @@
   },
   {
     "id": "NUMBER",
-    "tr": "numara, ölçü, sayı, oda",
+    "tr": "sayı, numara",
     "status": "active"
   },
   {
@@ -82660,7 +82662,7 @@
   },
   {
     "id": "PURPLE",
-    "tr": "kahverengi",
+    "tr": "mor",
     "status": "active"
   },
   {
@@ -116975,7 +116977,7 @@
   },
   {
     "id": "WEATHER",
-    "tr": "açık, güneşli güzel hava",
+    "tr": "hava durumu",
     "status": "active"
   },
   {
@@ -121393,6 +121395,20 @@
   {
     "id": "VERNACULAR",
     "tr": "yerel, halk dili",
+    "status": "active"
+  },
+  {
+    "id": "HORNBEAM",
+    "tr": "gurgen agaci",
+    "en": "hornbeam",
+    "ru": "grab",
+    "status": "active"
+  },
+  {
+    "id": "OAK_WOODLAND",
+    "tr": "meselik",
+    "en": "oak woodland",
+    "ru": "dubnyak",
     "status": "active"
   }
 ]
