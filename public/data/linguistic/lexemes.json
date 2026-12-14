@@ -54963,8 +54963,8 @@
       "adyghe": "етӀуанэ",
       "kabardian": "етӀуанэ"
     },
-    "concept": "EYE",
-    "conceptId": "EYE",
+    "concept": "SECOND_ORDINAL",
+    "conceptId": "SECOND_ORDINAL",
     "pos": "num",
     "senses": [
       {
@@ -2583533,5 +2583533,53 @@
     "ar": "جلد",
     "ady": "шъо",
     "relatedConcepts": []
+  },
+  {
+    "id": "L-UE-YOU",
+    "form": "уэ",
+    "dialect": "KBD",
+    "pos": "pron",
+    "partOfSpeech": "pron",
+    "rootId": "R-U",
+    "rootIds": [
+      "R-U"
+    ],
+    "wordFamilyId": "WF-UE-HAIL",
+    "conceptId": "YOU",
+    "conceptIds": [
+      "YOU"
+    ],
+    "meaning": "sen (2. tekil şahıs zamiri)",
+    "senses": [
+      {
+        "meaning": "sen (2. tekil şahıs zamiri)",
+        "conceptId": "YOU",
+        "pos": "pron"
+      }
+    ]
+  },
+  {
+    "id": "L-O-YOU",
+    "form": "о",
+    "dialect": "ADY",
+    "pos": "pron",
+    "partOfSpeech": "pron",
+    "rootId": "R-U",
+    "rootIds": [
+      "R-U"
+    ],
+    "wordFamilyId": "WF-UE-HAIL",
+    "conceptId": "YOU",
+    "conceptIds": [
+      "YOU"
+    ],
+    "meaning": "sen (2. tekil şahıs zamiri)",
+    "senses": [
+      {
+        "meaning": "sen (2. tekil şahıs zamiri)",
+        "conceptId": "YOU",
+        "pos": "pron"
+      }
+    ]
   }
 ]
