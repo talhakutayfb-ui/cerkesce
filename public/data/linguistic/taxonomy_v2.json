@@ -1,0 +1,4999 @@
+{
+  "schemaVersion": "2.0.0",
+  "taskId": "TASK-TAXO-V2-IMPLEMENT",
+  "mod": "LIVE — TASK-GRAPH-002 / TASK-TAXO-V2-IMPLEMENT",
+  "kaynak": "storage/taxonomy_v2_candidates.json (12 APPROVED)",
+  "kanitSozlesmesi": "K8 — TASK_TAXO_002N_HIERARCHY_EVIDENCE_CONTRACT",
+  "kanonikYon": "HYPONYM_TO_HYPERNYM",
+  "updatedAt": "2026-12-14T05:10:00Z",
+  "notlar": [
+    "V5: diske yalnız alt→üst yönü (HYPONYM→HYPERNYM) yazılır; HYPERNYM→HYPONYM runtime türetilir.",
+    "12 onaylı kenar: 3 TREE + 9 CREATURE (VERIFIED_LEXICAL_AND_CONCEPT); тхуей staging karantinasında tutuldu.",
+    "Yeni CAT/concept üretilmedi; tüm conceptId kayıtları concepts.json içinde doğrulandı.",
+    "TASK-TAXO-002O pilot dalgasi: +61 HYPONYM->HYPERNYM kenari eklendi (MEB 2012 + 10 CAT); 13 PART_OF adayi storage/taxonomy_v2_pilot_candidates.json icinde ayrildi.",
+    "TASK-TAXO-002O-P3: +210 tek-kelime Ingilizce HYPONYM->HYPERNYM kenari eklendi (MEB 2021 + temel alanlar)."
+  ],
+  "edgeCount": 415,
+  "edges": [
+    {
+      "hyponymConceptId": "PINE",
+      "hypernymConceptId": "TREE",
+      "hyponymForm": "уэздыгъей",
+      "hyponymLexemeId": "L-UEZDYGHEY",
+      "hypernymLexemeId": "L-ZHYG",
+      "evidence": {
+        "class": "E1-claim",
+        "source": "КЧЯ s.446",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "ASH_TREE",
+      "hypernymConceptId": "TREE",
+      "hyponymForm": "кӀей",
+      "hyponymLexemeId": "L-K1EY",
+      "hypernymLexemeId": "L-ZHYG",
+      "evidence": {
+        "class": "E1-claim",
+        "source": "КЧЯ s.446",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "OAK_TREE",
+      "hypernymConceptId": "TREE",
+      "hyponymForm": "жыгей",
+      "hyponymLexemeId": "L-ZHYGEY",
+      "hypernymLexemeId": "L-ZHYG",
+      "evidence": {
+        "class": "E1-claim",
+        "source": "КЧЯ s.446",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "HORSE",
+      "hypernymConceptId": "CREATURE",
+      "hyponymForm": "шы",
+      "hyponymLexemeId": "L-SHY",
+      "hypernymLexemeId": "L-PSEUSHHE",
+      "evidence": {
+        "class": "E1-claim",
+        "source": "КЧЯ s.447 bağlamı",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "COW",
+      "hypernymConceptId": "CREATURE",
+      "hyponymForm": "жэм",
+      "hyponymLexemeId": "L-ZHEM",
+      "hypernymLexemeId": "L-PSEUSHHE",
+      "evidence": {
+        "class": "E1-claim",
+        "source": "КЧЯ s.447 bağlamı",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SHEEP",
+      "hypernymConceptId": "CREATURE",
+      "hyponymForm": "мэл",
+      "hyponymLexemeId": "L-MEL",
+      "hypernymLexemeId": "L-PSEUSHHE",
+      "evidence": {
+        "class": "E1-claim",
+        "source": "КЧЯ s.447 bağlamı",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "GOAT",
+      "hypernymConceptId": "CREATURE",
+      "hyponymForm": "бжэн",
+      "hyponymLexemeId": "L-BZHEN",
+      "hypernymLexemeId": "L-PSEUSHHE",
+      "evidence": {
+        "class": "E1-claim",
+        "source": "КЧЯ s.447 bağlamı",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "OX",
+      "hypernymConceptId": "CREATURE",
+      "hyponymForm": "вы",
+      "hyponymLexemeId": "L-VY",
+      "hypernymLexemeId": "L-PSEUSHHE",
+      "evidence": {
+        "class": "E1-claim",
+        "source": "КЧЯ s.447 bağlamı",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "BULL",
+      "hypernymConceptId": "CREATURE",
+      "hyponymForm": "гуу",
+      "hyponymLexemeId": "L-VERIFIED-01113",
+      "hypernymLexemeId": "L-PSEUSHHE",
+      "evidence": {
+        "class": "E1-claim",
+        "source": "КЧЯ s.447 bağlamı",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "WATER_BUFFALO",
+      "hypernymConceptId": "CREATURE",
+      "hyponymForm": "хыв",
+      "hyponymLexemeId": "L-XYV",
+      "hypernymLexemeId": "L-PSEUSHHE",
+      "evidence": {
+        "class": "E1-claim",
+        "source": "КЧЯ s.447 bağlamı",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "DONKEY",
+      "hypernymConceptId": "CREATURE",
+      "hyponymForm": "шыд",
+      "hyponymLexemeId": "L-SHYD",
+      "hypernymLexemeId": "L-PSEUSHHE",
+      "evidence": {
+        "class": "E1-claim",
+        "source": "КЧЯ s.447 bağlamı",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "MULE",
+      "hypernymConceptId": "CREATURE",
+      "hyponymForm": "къыдыр",
+      "hyponymLexemeId": "L-KBD-02686",
+      "hypernymLexemeId": "L-PSEUSHHE",
+      "evidence": {
+        "class": "E1-claim",
+        "source": "КЧЯ s.447 bağlamı",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "ANIMAL",
+      "hypernymConceptId": "CREATURE",
+      "hyponymForm": "елэн",
+      "hyponymLexemeId": "L-ELEN",
+      "hypernymLexemeId": "L-PSEUSHHE",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O (CAT.Animal / MEB 2012 псэущхьэ)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "BIRD",
+      "hypernymConceptId": "ANIMAL",
+      "hyponymForm": "бзу",
+      "hyponymLexemeId": "L-BZU",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E3",
+        "source": "Priority2_CAT_Animal",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "FISH",
+      "hypernymConceptId": "ANIMAL",
+      "hyponymForm": "бдзэжьей",
+      "hyponymLexemeId": "L-BDZEZHEY",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E3",
+        "source": "Priority2_CAT_Animal",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "LAMB",
+      "hypernymConceptId": "ANIMAL",
+      "hyponymForm": "щынэ",
+      "hyponymLexemeId": "L-SHCHYNE",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E3",
+        "source": "Priority2_CAT_Animal",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "WETHER",
+      "hypernymConceptId": "ANIMAL",
+      "hyponymForm": "гъэлъэхъу",
+      "hyponymLexemeId": "L-GHELHEKHU",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E3",
+        "source": "Priority2_CAT_Animal",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "BILLY_GOAT",
+      "hypernymConceptId": "ANIMAL",
+      "hyponymForm": "ажэ",
+      "hyponymLexemeId": "L-AZHE",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E3",
+        "source": "Priority2_CAT_Animal",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "MOUNTAIN_GOAT",
+      "hypernymConceptId": "ANIMAL",
+      "hyponymForm": "къуршажэ",
+      "hyponymLexemeId": "L-KUERSHAZHE",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E3",
+        "source": "Priority2_CAT_Animal",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "CHICKEN",
+      "hypernymConceptId": "BIRD",
+      "hyponymForm": "джэд",
+      "hyponymLexemeId": "L-DZHED",
+      "hypernymLexemeId": "L-BZU",
+      "evidence": {
+        "class": "E2",
+        "source": "Priority1_MEB_2012",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "TREE",
+      "hypernymConceptId": "PLANT",
+      "hyponymForm": "мей",
+      "hyponymLexemeId": "L-MEY-2",
+      "hypernymLexemeId": "L-KOFE",
+      "evidence": {
+        "class": "E3",
+        "source": "Priority2_CAT_Flora",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "VEGETABLE",
+      "hypernymConceptId": "PLANT",
+      "hyponymForm": "хадэхэкӀ",
+      "hyponymLexemeId": "L-XADEXEK1",
+      "hypernymLexemeId": "L-KOFE",
+      "evidence": {
+        "class": "E3",
+        "source": "Priority2_CAT_Flora",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "FRUIT",
+      "hypernymConceptId": "PLANT",
+      "hyponymForm": "гуава",
+      "hyponymLexemeId": "L-GUAVA",
+      "hypernymLexemeId": "L-KOFE",
+      "evidence": {
+        "class": "E3",
+        "source": "Priority2_CAT_Flora",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "FLOWER",
+      "hypernymConceptId": "PLANT",
+      "hyponymForm": "гъэгъа",
+      "hyponymLexemeId": "L-GHEGHA",
+      "hypernymLexemeId": "L-KOFE",
+      "evidence": {
+        "class": "E3",
+        "source": "Priority2_CAT_Flora",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "BIRCH",
+      "hypernymConceptId": "TREE",
+      "hyponymForm": "пхъэхуей",
+      "hyponymLexemeId": "L-PKHEXUEY",
+      "hypernymLexemeId": "L-MEY-2",
+      "evidence": {
+        "class": "E3",
+        "source": "Priority2_CAT_Flora",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "WALNUT_TREE",
+      "hypernymConceptId": "TREE",
+      "hyponymForm": "дэшхуей",
+      "hyponymLexemeId": "L-KBD-01077",
+      "hypernymLexemeId": "L-MEY-2",
+      "evidence": {
+        "class": "E3",
+        "source": "Priority2_CAT_Flora",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "FIR_TREE",
+      "hypernymConceptId": "TREE",
+      "hyponymForm": "псей",
+      "hyponymLexemeId": "L-PSEY-2",
+      "hypernymLexemeId": "L-MEY-2",
+      "evidence": {
+        "class": "E3",
+        "source": "Priority2_CAT_Flora",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "CEDAR",
+      "hypernymConceptId": "TREE",
+      "hyponymForm": "кедр",
+      "hyponymLexemeId": "L-KEDR",
+      "hypernymLexemeId": "L-MEY-2",
+      "evidence": {
+        "class": "E3",
+        "source": "Priority2_CAT_Flora",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "LINDEN",
+      "hypernymConceptId": "TREE",
+      "hyponymForm": "бзииху",
+      "hyponymLexemeId": "L-BZHYXHU",
+      "hypernymLexemeId": "L-MEY-2",
+      "evidence": {
+        "class": "E3",
+        "source": "Priority2_CAT_Flora",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "POPLAR",
+      "hypernymConceptId": "TREE",
+      "hyponymForm": "щиху",
+      "hyponymLexemeId": "L-SHCHIXU",
+      "hypernymLexemeId": "L-MEY-2",
+      "evidence": {
+        "class": "E3",
+        "source": "Priority2_CAT_Flora",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "ASPEN",
+      "hypernymConceptId": "TREE",
+      "hyponymForm": "пхъэщабэ",
+      "hyponymLexemeId": "L-PKHEZHABE2",
+      "hypernymLexemeId": "L-MEY-2",
+      "evidence": {
+        "class": "E3",
+        "source": "Priority2_CAT_Flora",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "CARROT",
+      "hypernymConceptId": "VEGETABLE",
+      "hyponymForm": "пхъы",
+      "hyponymLexemeId": "L-PKHY",
+      "hypernymLexemeId": "L-XADEXEK1",
+      "evidence": {
+        "class": "E3",
+        "source": "Priority2_CAT_Flora",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "RADISH",
+      "hypernymConceptId": "VEGETABLE",
+      "hyponymForm": "балыджэ",
+      "hyponymLexemeId": "L-BALYDZHE",
+      "hypernymLexemeId": "L-XADEXEK1",
+      "evidence": {
+        "class": "E3",
+        "source": "Priority2_CAT_Flora",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "RED_BEET",
+      "hypernymConceptId": "VEGETABLE",
+      "hyponymForm": "Чыплъ",
+      "hyponymLexemeId": "L-BITKI-00220",
+      "hypernymLexemeId": "L-XADEXEK1",
+      "evidence": {
+        "class": "E3",
+        "source": "Priority2_CAT_Flora",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "HAZELNUT",
+      "hypernymConceptId": "FRUIT",
+      "hyponymForm": "дэжьей",
+      "hyponymLexemeId": "L-PLANT-008",
+      "hypernymLexemeId": "L-GUAVA",
+      "evidence": {
+        "class": "E3",
+        "source": "Priority2_CAT_Flora",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "GRAPE",
+      "hypernymConceptId": "FRUIT",
+      "hyponymForm": "санэ",
+      "hyponymLexemeId": "L-SANE",
+      "hypernymLexemeId": "L-GUAVA",
+      "evidence": {
+        "class": "E2",
+        "source": "Priority1_MEB_2012",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "RED",
+      "hypernymConceptId": "COLOR",
+      "hyponymForm": "плъыжь",
+      "hyponymLexemeId": "L-PLHYZH",
+      "hypernymLexemeId": "L-VERIFIED-00079",
+      "evidence": {
+        "class": "E2",
+        "source": "Priority2_CAT_Color",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "COPPER_RED",
+      "hypernymConceptId": "COLOR",
+      "hyponymForm": "гъуатӀэ",
+      "hyponymLexemeId": "L-GHUAT-E",
+      "hypernymLexemeId": "L-VERIFIED-00079",
+      "evidence": {
+        "class": "E2",
+        "source": "Priority2_CAT_Color",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "REDDISH",
+      "hypernymConceptId": "COLOR",
+      "hyponymForm": "плъыфэ",
+      "hyponymLexemeId": "L-PLHYFE",
+      "hypernymLexemeId": "L-VERIFIED-00079",
+      "evidence": {
+        "class": "E2",
+        "source": "Priority2_CAT_Color",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "YELLOW",
+      "hypernymConceptId": "COLOR",
+      "hyponymForm": "гъуэжь",
+      "hyponymLexemeId": "L-GHUEZHY",
+      "hypernymLexemeId": "L-VERIFIED-00079",
+      "evidence": {
+        "class": "E2",
+        "source": "Priority2_CAT_Color",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "GREEN",
+      "hypernymConceptId": "COLOR",
+      "hyponymForm": "удзыфэ",
+      "hyponymLexemeId": "L-UDZYFE",
+      "hypernymLexemeId": "L-VERIFIED-00079",
+      "evidence": {
+        "class": "E2",
+        "source": "Priority2_CAT_Color",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "BROWN",
+      "hypernymConceptId": "COLOR",
+      "hyponymForm": "морэ",
+      "hyponymLexemeId": "L-MORE",
+      "hypernymLexemeId": "L-VERIFIED-00079",
+      "evidence": {
+        "class": "E2",
+        "source": "Priority2_CAT_Color",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "GRAY",
+      "hypernymConceptId": "COLOR",
+      "hyponymForm": "гъуабжэ",
+      "hyponymLexemeId": "L-GHUABZHE",
+      "hypernymLexemeId": "L-VERIFIED-00079",
+      "evidence": {
+        "class": "E2",
+        "source": "Priority2_CAT_Color",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "GREY",
+      "hypernymConceptId": "COLOR",
+      "hyponymForm": "щхъуэ",
+      "hyponymLexemeId": "L-SHHXHUE",
+      "hypernymLexemeId": "L-VERIFIED-00079",
+      "evidence": {
+        "class": "E2",
+        "source": "Priority2_CAT_Color",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "WHITE",
+      "hypernymConceptId": "COLOR",
+      "hyponymForm": "хужь",
+      "hyponymLexemeId": "L-KHUZH",
+      "hypernymLexemeId": "L-VERIFIED-00079",
+      "evidence": {
+        "class": "E2",
+        "source": "Priority2_CAT_Color",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "PURPLE",
+      "hypernymConceptId": "COLOR",
+      "hyponymForm": "шакъафэ",
+      "hyponymLexemeId": "L-SHAKEAFE",
+      "hypernymLexemeId": "L-VERIFIED-00079",
+      "evidence": {
+        "class": "E2",
+        "source": "Priority2_CAT_Color",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "ORANGE",
+      "hypernymConceptId": "COLOR",
+      "hyponymForm": "гъуэжь-плъыжьыфэ",
+      "hyponymLexemeId": "L-VERIFIED-01308",
+      "hypernymLexemeId": "L-VERIFIED-00079",
+      "evidence": {
+        "class": "E2",
+        "source": "Priority2_CAT_Color",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "DAY",
+      "hypernymConceptId": "TIME",
+      "hyponymForm": "салют",
+      "hyponymLexemeId": "L-AUTO-00981",
+      "hypernymLexemeId": "L-OKHTE",
+      "evidence": {
+        "class": "E2",
+        "source": "Priority1_MEB_2012",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "MONTH",
+      "hypernymConceptId": "TIME",
+      "hyponymForm": "мазэ",
+      "hyponymLexemeId": "L-MAZE",
+      "hypernymLexemeId": "L-OKHTE",
+      "evidence": {
+        "class": "E2",
+        "source": "Priority2_CAT_Time",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SEASON",
+      "hypernymConceptId": "TIME",
+      "hyponymForm": "гъэм и теплъэгъуэ",
+      "hyponymLexemeId": "L-AUTO-01323",
+      "hypernymLexemeId": "L-OKHTE",
+      "evidence": {
+        "class": "E2",
+        "source": "Priority2_CAT_Time",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "TODAY",
+      "hypernymConceptId": "DAY",
+      "hyponymForm": "нобэ",
+      "hyponymLexemeId": "L-NOBE",
+      "hypernymLexemeId": "L-AUTO-00981",
+      "evidence": {
+        "class": "E2",
+        "source": "Priority2_CAT_Time",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "TOMORROW",
+      "hypernymConceptId": "DAY",
+      "hyponymForm": "пщэдей",
+      "hyponymLexemeId": "L-PSHCHEDEY",
+      "hypernymLexemeId": "L-AUTO-00981",
+      "evidence": {
+        "class": "E2",
+        "source": "Priority2_CAT_Time",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "YESTERDAY",
+      "hypernymConceptId": "DAY",
+      "hyponymForm": "дыгъуасэ",
+      "hyponymLexemeId": "L-DYGHUASE",
+      "hypernymLexemeId": "L-AUTO-00981",
+      "evidence": {
+        "class": "E2",
+        "source": "Priority2_CAT_Time",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "ONE",
+      "hypernymConceptId": "NUMBER",
+      "hyponymForm": "яз",
+      "hyponymLexemeId": "L-YAZ",
+      "hypernymLexemeId": "L-NOMER",
+      "evidence": {
+        "class": "E2",
+        "source": "Priority2_CAT_Number",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "TWO",
+      "hypernymConceptId": "NUMBER",
+      "hyponymForm": "тӀу",
+      "hyponymLexemeId": "L-T1U",
+      "hypernymLexemeId": "L-NOMER",
+      "evidence": {
+        "class": "E2",
+        "source": "Priority2_CAT_Number",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "THREE",
+      "hypernymConceptId": "NUMBER",
+      "hyponymForm": "щы",
+      "hyponymLexemeId": "L-SHCHY",
+      "hypernymLexemeId": "L-NOMER",
+      "evidence": {
+        "class": "E2",
+        "source": "Priority2_CAT_Number",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "FIVE",
+      "hypernymConceptId": "NUMBER",
+      "hyponymForm": "тху",
+      "hyponymLexemeId": "L-TXU",
+      "hypernymLexemeId": "L-NOMER",
+      "evidence": {
+        "class": "E2",
+        "source": "Priority2_CAT_Number",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SEVEN",
+      "hypernymConceptId": "NUMBER",
+      "hyponymForm": "блы",
+      "hyponymLexemeId": "L-BLY",
+      "hypernymLexemeId": "L-NOMER",
+      "evidence": {
+        "class": "E2",
+        "source": "Priority2_CAT_Number",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "THOUSAND",
+      "hypernymConceptId": "NUMBER",
+      "hyponymForm": "мин",
+      "hyponymLexemeId": "L-MIN",
+      "hypernymLexemeId": "L-NOMER",
+      "evidence": {
+        "class": "E2",
+        "source": "Priority2_CAT_Number",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "MILLION",
+      "hypernymConceptId": "NUMBER",
+      "hyponymForm": "мелуан",
+      "hyponymLexemeId": "L-MELUAN",
+      "hypernymLexemeId": "L-NOMER",
+      "evidence": {
+        "class": "E2",
+        "source": "Priority2_CAT_Number",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "FIRST",
+      "hypernymConceptId": "NUMBER",
+      "hyponymForm": "ипэ",
+      "hyponymLexemeId": "L-IPE",
+      "hypernymLexemeId": "L-NOMER",
+      "evidence": {
+        "class": "E2",
+        "source": "Priority1_MEB_2012",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SECOND_ORDINAL",
+      "hypernymConceptId": "NUMBER",
+      "hyponymForm": "етӀанэрей",
+      "hyponymLexemeId": "L-ET1ANEREY",
+      "hypernymLexemeId": "L-NOMER",
+      "evidence": {
+        "class": "E2",
+        "source": "Priority1_MEB_2012",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "THIRD",
+      "hypernymConceptId": "NUMBER",
+      "hyponymForm": "ещанэ",
+      "hyponymLexemeId": "L-ESHCHANE",
+      "hypernymLexemeId": "L-NOMER",
+      "evidence": {
+        "class": "E2",
+        "source": "Priority1_MEB_2012",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "FIFTH",
+      "hypernymConceptId": "NUMBER",
+      "hyponymForm": "етхуанэ",
+      "hyponymLexemeId": "L-ETXUANE",
+      "hypernymLexemeId": "L-NOMER",
+      "evidence": {
+        "class": "E2",
+        "source": "Priority1_MEB_2012",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SON",
+      "hypernymConceptId": "FAMILY",
+      "hyponymForm": "къуэ",
+      "hyponymLexemeId": "L-QUE",
+      "hypernymLexemeId": "L-ANESH",
+      "evidence": {
+        "class": "E2",
+        "source": "Priority2_CAT_Family",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "HUSBAND_BROTHER",
+      "hypernymConceptId": "FAMILY",
+      "hyponymForm": "пщыкъуэ",
+      "hyponymLexemeId": "L-PSHCHYQHUE",
+      "hypernymLexemeId": "L-ANESH",
+      "evidence": {
+        "class": "E2",
+        "source": "Priority2_CAT_Family",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "HUSBAND_SISTER",
+      "hypernymConceptId": "FAMILY",
+      "hyponymForm": "пщыпхъу",
+      "hyponymLexemeId": "L-PSHCHYPHU",
+      "hypernymLexemeId": "L-ANESH",
+      "evidence": {
+        "class": "E2",
+        "source": "Priority2_CAT_Family",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "IN_LAWS",
+      "hypernymConceptId": "FAMILY",
+      "hyponymForm": "щыкъу",
+      "hyponymLexemeId": "L-SHYQHU",
+      "hypernymLexemeId": "L-ANESH",
+      "evidence": {
+        "class": "E2",
+        "source": "Priority2_CAT_Family",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "BREAD",
+      "hypernymConceptId": "FOOD",
+      "hyponymForm": "щӀакхъуэ",
+      "hyponymLexemeId": "L-SH1AKHQUE",
+      "hypernymLexemeId": "L-SHYPS",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "CHEESE",
+      "hypernymConceptId": "FOOD",
+      "hyponymForm": "коц",
+      "hyponymLexemeId": "L-KOTS-2",
+      "hypernymLexemeId": "L-SHYPS",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "BUTTER",
+      "hypernymConceptId": "FOOD",
+      "hyponymForm": "тхъуцӀынэ",
+      "hyponymLexemeId": "L-TKHUTS-YNE",
+      "hypernymLexemeId": "L-SHYPS",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "MILK",
+      "hypernymConceptId": "FOOD",
+      "hyponymForm": "гъэш",
+      "hyponymLexemeId": "L-VERIFIED-00368",
+      "hypernymLexemeId": "L-SHYPS",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "HONEY",
+      "hypernymConceptId": "FOOD",
+      "hyponymForm": "фо",
+      "hyponymLexemeId": "L-FO",
+      "hypernymLexemeId": "L-SHYPS",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "MEAT",
+      "hypernymConceptId": "FOOD",
+      "hyponymForm": "лы",
+      "hyponymLexemeId": "L-LY",
+      "hypernymLexemeId": "L-SHYPS",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SOUP",
+      "hypernymConceptId": "FOOD",
+      "hyponymForm": "шэдэс",
+      "hyponymLexemeId": "L-AUTO-01186",
+      "hypernymLexemeId": "L-SHYPS",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SALT",
+      "hypernymConceptId": "FOOD",
+      "hyponymForm": "шыун",
+      "hyponymLexemeId": "L-SHYUN",
+      "hypernymLexemeId": "L-SHYPS",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SUGAR",
+      "hypernymConceptId": "FOOD",
+      "hyponymForm": "фошыгъу",
+      "hyponymLexemeId": "L-FOSHYGHU",
+      "hypernymLexemeId": "L-SHYPS",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "EGG",
+      "hypernymConceptId": "FOOD",
+      "hyponymForm": "кугъуэ",
+      "hyponymLexemeId": "L-KUGHUE",
+      "hypernymLexemeId": "L-SHYPS",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "TEA",
+      "hypernymConceptId": "FOOD",
+      "hyponymForm": "щай",
+      "hyponymLexemeId": "L-SHCHAY",
+      "hypernymLexemeId": "L-SHYPS",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "CAKE",
+      "hypernymConceptId": "FOOD",
+      "hyponymForm": "торт",
+      "hyponymLexemeId": "L-TORT",
+      "hypernymLexemeId": "L-SHYPS",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "DOUGH",
+      "hypernymConceptId": "FOOD",
+      "hyponymForm": "тхьэв",
+      "hyponymLexemeId": "L-THEV",
+      "hypernymLexemeId": "L-SHYPS",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "PORRIDGE",
+      "hypernymConceptId": "FOOD",
+      "hyponymForm": "кашэ",
+      "hyponymLexemeId": "L-VERIFIED-00786",
+      "hypernymLexemeId": "L-SHYPS",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "APPLE",
+      "hypernymConceptId": "FRUIT",
+      "hyponymForm": "Апщын",
+      "hyponymLexemeId": "L-APSHCHYN",
+      "hypernymLexemeId": "L-GUAVA",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "PEAR",
+      "hypernymConceptId": "FRUIT",
+      "hyponymForm": "кхъужь",
+      "hyponymLexemeId": "L-KHUZH-2",
+      "hypernymLexemeId": "L-GUAVA",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "PLUM",
+      "hypernymConceptId": "FRUIT",
+      "hyponymForm": "Пщыжьы",
+      "hyponymLexemeId": "L-PSHCHYZHY",
+      "hypernymLexemeId": "L-GUAVA",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "CHERRY",
+      "hypernymConceptId": "FRUIT",
+      "hyponymForm": "зэ",
+      "hyponymLexemeId": "L-ZE",
+      "hypernymLexemeId": "L-GUAVA",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "PEACH",
+      "hypernymConceptId": "FRUIT",
+      "hyponymForm": "къыцэ",
+      "hyponymLexemeId": "L-KYTS1E",
+      "hypernymLexemeId": "L-GUAVA",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "APRICOT",
+      "hypernymConceptId": "FRUIT",
+      "hyponymForm": "хуэрэджэ",
+      "hyponymLexemeId": "L-VERIFIED-01099",
+      "hypernymLexemeId": "L-GUAVA",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "MELON",
+      "hypernymConceptId": "FRUIT",
+      "hyponymForm": "Къаун",
+      "hyponymLexemeId": "L-BITKI-00110",
+      "hypernymLexemeId": "L-GUAVA",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "WATERMELON",
+      "hypernymConceptId": "FRUIT",
+      "hyponymForm": "Къарапыз",
+      "hyponymLexemeId": "L-BITKI-00109",
+      "hypernymLexemeId": "L-GUAVA",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "BERRY",
+      "hypernymConceptId": "FRUIT",
+      "hyponymForm": "мэракӀуэ",
+      "hyponymLexemeId": "L-MERAK1UE",
+      "hypernymLexemeId": "L-GUAVA",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "STRAWBERRY",
+      "hypernymConceptId": "FRUIT",
+      "hyponymForm": "мэракӀуэ Ӏэрысэ",
+      "hyponymLexemeId": "L-AUTO-01469",
+      "hypernymLexemeId": "L-GUAVA",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "WALNUT",
+      "hypernymConceptId": "FRUIT",
+      "hyponymForm": "дэшхуэ",
+      "hyponymLexemeId": "L-DESHXUE",
+      "hypernymLexemeId": "L-GUAVA",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "QUINCE",
+      "hypernymConceptId": "FRUIT",
+      "hyponymForm": "Айуэ",
+      "hyponymLexemeId": "L-BITKI-00003",
+      "hypernymLexemeId": "L-GUAVA",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "POMEGRANATE",
+      "hypernymConceptId": "FRUIT",
+      "hyponymForm": "нар",
+      "hyponymLexemeId": "L-NAR",
+      "hypernymLexemeId": "L-GUAVA",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "FIG",
+      "hypernymConceptId": "FRUIT",
+      "hyponymForm": "ахъо",
+      "hyponymLexemeId": "L-VERIFIED-02334",
+      "hypernymLexemeId": "L-GUAVA",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "POTATO",
+      "hypernymConceptId": "VEGETABLE",
+      "hyponymForm": "Кэртоф",
+      "hyponymLexemeId": "L-BITKI-00092",
+      "hypernymLexemeId": "L-XADEXEK1",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "ONION",
+      "hypernymConceptId": "VEGETABLE",
+      "hyponymForm": "бжьынхужь",
+      "hyponymLexemeId": "L-HAKUNOV-PLANT-106",
+      "hypernymLexemeId": "L-XADEXEK1",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "GARLIC",
+      "hypernymConceptId": "VEGETABLE",
+      "hyponymForm": "бжьыныху",
+      "hyponymLexemeId": "L-BZHYNYXHU",
+      "hypernymLexemeId": "L-XADEXEK1",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "TOMATO",
+      "hypernymConceptId": "VEGETABLE",
+      "hyponymForm": "Щугу",
+      "hyponymLexemeId": "L-BITKI-00255",
+      "hypernymLexemeId": "L-XADEXEK1",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "CUCUMBER",
+      "hypernymConceptId": "VEGETABLE",
+      "hyponymForm": "нащэ",
+      "hyponymLexemeId": "L-NAKHE",
+      "hypernymLexemeId": "L-XADEXEK1",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "CABBAGE",
+      "hypernymConceptId": "VEGETABLE",
+      "hyponymForm": "къэбыстэ",
+      "hyponymLexemeId": "L-K1EBYSTE",
+      "hypernymLexemeId": "L-XADEXEK1",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "BEAN",
+      "hypernymConceptId": "VEGETABLE",
+      "hyponymForm": "боб",
+      "hyponymLexemeId": "L-BOB",
+      "hypernymLexemeId": "L-XADEXEK1",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "PEA",
+      "hypernymConceptId": "VEGETABLE",
+      "hyponymForm": "джэршжьей",
+      "hyponymLexemeId": "L-DZHERSHZHEY",
+      "hypernymLexemeId": "L-XADEXEK1",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "PEPPER",
+      "hypernymConceptId": "VEGETABLE",
+      "hyponymForm": "шыбжий",
+      "hyponymLexemeId": "L-SHYBZHIY",
+      "hypernymLexemeId": "L-XADEXEK1",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "PUMPKIN",
+      "hypernymConceptId": "VEGETABLE",
+      "hyponymForm": "къэб",
+      "hyponymLexemeId": "L-KQEB",
+      "hypernymLexemeId": "L-XADEXEK1",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "CORN",
+      "hypernymConceptId": "PLANT",
+      "hyponymForm": "нартыху",
+      "hyponymLexemeId": "L-NARTYXU",
+      "hypernymLexemeId": "L-KOFE",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "WHEAT",
+      "hypernymConceptId": "PLANT",
+      "hyponymForm": "гуэдз",
+      "hyponymLexemeId": "L-GUEDZ",
+      "hypernymLexemeId": "L-KOFE",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "BARLEY",
+      "hypernymConceptId": "PLANT",
+      "hyponymForm": "хьэ",
+      "hyponymLexemeId": "L-KHHE-2",
+      "hypernymLexemeId": "L-KOFE",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "OATS",
+      "hypernymConceptId": "PLANT",
+      "hyponymForm": "дзэнтхъ",
+      "hyponymLexemeId": "L-AUTO-00535",
+      "hypernymLexemeId": "L-KOFE",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "MILLET",
+      "hypernymConceptId": "PLANT",
+      "hyponymForm": "ху",
+      "hyponymLexemeId": "L-XU",
+      "hypernymLexemeId": "L-KOFE",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SHIRT",
+      "hypernymConceptId": "CLOTHING",
+      "hyponymForm": "джанэ",
+      "hyponymLexemeId": "L-DZHANE",
+      "hypernymLexemeId": "L-SHCHYGHYN",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "COAT",
+      "hypernymConceptId": "CLOTHING",
+      "hyponymForm": "бэлъто",
+      "hyponymLexemeId": "L-BELHTO",
+      "hypernymLexemeId": "L-SHCHYGHYN",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "HAT",
+      "hypernymConceptId": "CLOTHING",
+      "hyponymForm": "пыӀэ",
+      "hyponymLexemeId": "L-PY-E",
+      "hypernymLexemeId": "L-SHCHYGHYN",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "CAP",
+      "hypernymConceptId": "CLOTHING",
+      "hyponymForm": "пилоткэ",
+      "hyponymLexemeId": "L-PILOTKE",
+      "hypernymLexemeId": "L-SHCHYGHYN",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SHOE",
+      "hypernymConceptId": "CLOTHING",
+      "hyponymForm": "кӀэрэхъ",
+      "hyponymLexemeId": "L-KBD-02274",
+      "hypernymLexemeId": "L-SHCHYGHYN",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "BOOT",
+      "hypernymConceptId": "CLOTHING",
+      "hyponymForm": "къатыр",
+      "hyponymLexemeId": "L-VERIFIED-00088",
+      "hypernymLexemeId": "L-SHCHYGHYN",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "BELT",
+      "hypernymConceptId": "CLOTHING",
+      "hyponymForm": "бгырыпх",
+      "hyponymLexemeId": "L-BGYRYPX",
+      "hypernymLexemeId": "L-SHCHYGHYN",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "GLOVE",
+      "hypernymConceptId": "CLOTHING",
+      "hyponymForm": "Ӏэлъэ",
+      "hyponymLexemeId": "L-ELHE",
+      "hypernymLexemeId": "L-SHCHYGHYN",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "TROUSERS",
+      "hypernymConceptId": "CLOTHING",
+      "hyponymForm": "гъуэншэдж",
+      "hyponymLexemeId": "L-GHUENSHEDZH",
+      "hypernymLexemeId": "L-SHCHYGHYN",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SCARF",
+      "hypernymConceptId": "CLOTHING",
+      "hyponymForm": "шарф",
+      "hyponymLexemeId": "L-SHARF",
+      "hypernymLexemeId": "L-SHCHYGHYN",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "HOUSE",
+      "hypernymConceptId": "BUILDING",
+      "hyponymForm": "унэ",
+      "hyponymLexemeId": "L-UNE-2",
+      "hypernymLexemeId": "L-UXUEK-E",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SCHOOL",
+      "hypernymConceptId": "BUILDING",
+      "hyponymForm": "школ",
+      "hyponymLexemeId": "L-SHKOL",
+      "hypernymLexemeId": "L-UXUEK-E",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "HOSPITAL",
+      "hypernymConceptId": "BUILDING",
+      "hyponymForm": "уӀэгъэщ",
+      "hyponymLexemeId": "L-U1EGHESHCH",
+      "hypernymLexemeId": "L-UXUEK-E",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "CHURCH",
+      "hypernymConceptId": "BUILDING",
+      "hyponymForm": "члисэ",
+      "hyponymLexemeId": "L-CHLISE",
+      "hypernymLexemeId": "L-UXUEK-E",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "TOWER",
+      "hypernymConceptId": "BUILDING",
+      "hyponymForm": "вышкэ",
+      "hyponymLexemeId": "L-VYSHKE",
+      "hypernymLexemeId": "L-UXUEK-E",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "MILL",
+      "hypernymConceptId": "BUILDING",
+      "hyponymForm": "щхьэл",
+      "hyponymLexemeId": "L-SHHXHEL",
+      "hypernymLexemeId": "L-UXUEK-E",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "BARN",
+      "hypernymConceptId": "BUILDING",
+      "hyponymForm": "гуэн",
+      "hyponymLexemeId": "L-GUEN",
+      "hypernymLexemeId": "L-UXUEK-E",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "PALACE",
+      "hypernymConceptId": "BUILDING",
+      "hyponymForm": "уардэунэ",
+      "hyponymLexemeId": "L-VERIFIED-02258",
+      "hypernymLexemeId": "L-UXUEK-E",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SHOP",
+      "hypernymConceptId": "BUILDING",
+      "hyponymForm": "цех",
+      "hyponymLexemeId": "L-TSEX",
+      "hypernymLexemeId": "L-UXUEK-E",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "STORE",
+      "hypernymConceptId": "BUILDING",
+      "hyponymForm": "гъэтӀылъын",
+      "hyponymLexemeId": "L-WIKT-KBD-31086",
+      "hypernymLexemeId": "L-UXUEK-E",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "LIBRARY",
+      "hypernymConceptId": "BUILDING",
+      "hyponymForm": "библиотекэ",
+      "hyponymLexemeId": "L-BIBLIOTEKE",
+      "hypernymLexemeId": "L-UXUEK-E",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "AXE",
+      "hypernymConceptId": "TOOL",
+      "hyponymForm": "уэщ",
+      "hyponymLexemeId": "L-UESHCH",
+      "hypernymLexemeId": "L-STANOK",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "KNIFE",
+      "hypernymConceptId": "TOOL",
+      "hyponymForm": "хыщӀэ",
+      "hyponymLexemeId": "L-XYSHCH-E",
+      "hypernymLexemeId": "L-STANOK",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SAW",
+      "hypernymConceptId": "TOOL",
+      "hyponymForm": "пхъэх",
+      "hyponymLexemeId": "L-PKHEX",
+      "hypernymLexemeId": "L-STANOK",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "NEEDLE",
+      "hypernymConceptId": "TOOL",
+      "hyponymForm": "мастапцӀэ",
+      "hyponymLexemeId": "L-KBD-03486",
+      "hypernymLexemeId": "L-STANOK",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SCISSORS",
+      "hypernymConceptId": "TOOL",
+      "hyponymForm": "лэныстэ",
+      "hyponymLexemeId": "L-LENYSTE",
+      "hypernymLexemeId": "L-STANOK",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "PLOUGH",
+      "hypernymConceptId": "TOOL",
+      "hyponymForm": "пхъэӀэщэ",
+      "hyponymLexemeId": "L-PKHE-ESHCHE",
+      "hypernymLexemeId": "L-STANOK",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SICKLE",
+      "hypernymConceptId": "TOOL",
+      "hyponymForm": "гъубжэ",
+      "hyponymLexemeId": "L-GHUBZHE",
+      "hypernymLexemeId": "L-STANOK",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SCYTHE",
+      "hypernymConceptId": "TOOL",
+      "hyponymForm": "шэмэдж",
+      "hyponymLexemeId": "L-SHEMEDZH",
+      "hypernymLexemeId": "L-STANOK",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "RAKE",
+      "hypernymConceptId": "TOOL",
+      "hyponymForm": "етхъухын",
+      "hyponymLexemeId": "L-WIKT-KBD-31213",
+      "hypernymLexemeId": "L-STANOK",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "CHISEL",
+      "hypernymConceptId": "TOOL",
+      "hyponymForm": "бдзы",
+      "hyponymLexemeId": "L-BDZY",
+      "hypernymLexemeId": "L-STANOK",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "MEDICINE",
+      "hypernymConceptId": "HEALTH",
+      "hyponymForm": "хущхъуэ",
+      "hyponymLexemeId": "L-XUSHCHKHUE",
+      "hypernymLexemeId": "L-KHUEKHU",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "FEVER",
+      "hypernymConceptId": "DISEASE",
+      "hyponymForm": "плъыгъэ",
+      "hyponymLexemeId": "L-KBD-03849",
+      "hypernymLexemeId": "L-SHXY",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "COUGH",
+      "hypernymConceptId": "DISEASE",
+      "hyponymForm": "псчэ",
+      "hyponymLexemeId": "L-PSCHE",
+      "hypernymLexemeId": "L-SHXY",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "HEADACHE",
+      "hypernymConceptId": "DISEASE",
+      "hyponymForm": "щхьэуз",
+      "hyponymLexemeId": "L-SHCHHEUZ",
+      "hypernymLexemeId": "L-SHXY",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "NEWSPAPER",
+      "hypernymConceptId": "MEDIA",
+      "hyponymForm": "газет",
+      "hyponymLexemeId": "L-GAZET",
+      "hypernymLexemeId": "L-SMI",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "RADIO",
+      "hypernymConceptId": "MEDIA",
+      "hyponymForm": "тын",
+      "hyponymLexemeId": "L-TYN-3",
+      "hypernymLexemeId": "L-SMI",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "TELEVISION",
+      "hypernymConceptId": "MEDIA",
+      "hyponymForm": "телевизор",
+      "hyponymLexemeId": "L-TELEVIZOR",
+      "hypernymLexemeId": "L-SMI",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "MAGAZINE",
+      "hypernymConceptId": "MEDIA",
+      "hyponymForm": "журнал",
+      "hyponymLexemeId": "L-ZHURNAL",
+      "hypernymLexemeId": "L-SMI",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "FILM",
+      "hypernymConceptId": "MEDIA",
+      "hyponymForm": "фильм",
+      "hyponymLexemeId": "L-FILM",
+      "hypernymLexemeId": "L-SMI",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "INTERNET",
+      "hypernymConceptId": "MEDIA",
+      "hyponymForm": "интернет",
+      "hyponymLexemeId": "L-INTERNET",
+      "hypernymLexemeId": "L-SMI",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "JOURNEY",
+      "hypernymConceptId": "TRAVEL",
+      "hyponymForm": "гъуэгуакӀуэ",
+      "hyponymLexemeId": "L-KBD-00670",
+      "hypernymLexemeId": "L-KBD-02140",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "TOURISM",
+      "hypernymConceptId": "TRAVEL",
+      "hyponymForm": "туризм",
+      "hyponymLexemeId": "L-KBD-04381",
+      "hypernymLexemeId": "L-KBD-02140",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "TRADE",
+      "hypernymConceptId": "COMMERCE",
+      "hyponymForm": "сату",
+      "hyponymLexemeId": "L-SATU",
+      "hypernymLexemeId": "L-AUTO-01553",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "TRADITION",
+      "hypernymConceptId": "CULTURE",
+      "hyponymForm": "хабзэ",
+      "hyponymLexemeId": "L-KHABZE",
+      "hypernymLexemeId": "L-SHCHENXABZE",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "CUSTOM",
+      "hypernymConceptId": "CULTURE",
+      "hyponymForm": "зэрихабзэу",
+      "hyponymLexemeId": "L-VERIFIED-00375",
+      "hypernymLexemeId": "L-SHCHENXABZE",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "MUSIC",
+      "hypernymConceptId": "CULTURE",
+      "hyponymForm": "марш",
+      "hyponymLexemeId": "L-MARSH",
+      "hypernymLexemeId": "L-SHCHENXABZE",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "DANCE",
+      "hypernymConceptId": "CULTURE",
+      "hyponymForm": "хьэту",
+      "hyponymLexemeId": "L-HETU",
+      "hypernymLexemeId": "L-SHCHENXABZE",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SONG",
+      "hypernymConceptId": "CULTURE",
+      "hyponymForm": "уэрэд",
+      "hyponymLexemeId": "L-UERED",
+      "hypernymLexemeId": "L-SHCHENXABZE",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "FESTIVAL",
+      "hypernymConceptId": "CULTURE",
+      "hyponymForm": "теуэ-тешэ",
+      "hyponymLexemeId": "L-APAZHEV-G10-13",
+      "hypernymLexemeId": "L-SHCHENXABZE",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "WEDDING",
+      "hypernymConceptId": "CULTURE",
+      "hyponymForm": "фызышэ",
+      "hyponymLexemeId": "L-FYZYSHE",
+      "hypernymLexemeId": "L-SHCHENXABZE",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "HOLIDAY",
+      "hypernymConceptId": "CULTURE",
+      "hyponymForm": "махуэшхуэ",
+      "hyponymLexemeId": "L-MAKHUESHHUE",
+      "hypernymLexemeId": "L-SHCHENXABZE",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "ART",
+      "hypernymConceptId": "CULTURE",
+      "hyponymForm": "искусствэ",
+      "hyponymLexemeId": "L-ISKUSSTVE",
+      "hypernymLexemeId": "L-SHCHENXABZE",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "LITERATURE",
+      "hypernymConceptId": "CULTURE",
+      "hyponymForm": "литературэ",
+      "hyponymLexemeId": "L-LITERATURE",
+      "hypernymLexemeId": "L-SHCHENXABZE",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "POEM",
+      "hypernymConceptId": "LITERATURE",
+      "hyponymForm": "поэмэ",
+      "hyponymLexemeId": "L-POEME",
+      "hypernymLexemeId": "L-LITERATURE",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "POETRY",
+      "hypernymConceptId": "LITERATURE",
+      "hyponymForm": "усэ",
+      "hyponymLexemeId": "L-USE-2",
+      "hypernymLexemeId": "L-LITERATURE",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "STORY",
+      "hypernymConceptId": "LITERATURE",
+      "hyponymForm": "еуэрэ",
+      "hyponymLexemeId": "L-APAZHEV-P1-029",
+      "hypernymLexemeId": "L-LITERATURE",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "TALE",
+      "hypernymConceptId": "LITERATURE",
+      "hyponymForm": "псысэ",
+      "hyponymLexemeId": "L-PSYSE",
+      "hypernymLexemeId": "L-LITERATURE",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "FABLE",
+      "hypernymConceptId": "LITERATURE",
+      "hyponymForm": "баснэ",
+      "hyponymLexemeId": "L-BASNE",
+      "hypernymLexemeId": "L-LITERATURE",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "PROVERB",
+      "hypernymConceptId": "LITERATURE",
+      "hyponymForm": "псалъэжь",
+      "hyponymLexemeId": "L-PSALHEZH",
+      "hypernymLexemeId": "L-LITERATURE",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "EPIC",
+      "hypernymConceptId": "LITERATURE",
+      "hyponymForm": "жьэрыӀуэтэж",
+      "hyponymLexemeId": "L-ZHERY1UETEZH",
+      "hypernymLexemeId": "L-LITERATURE",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "DRAMA",
+      "hypernymConceptId": "LITERATURE",
+      "hyponymForm": "драмэ",
+      "hyponymLexemeId": "L-DRAME",
+      "hypernymLexemeId": "L-LITERATURE",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "MYTH",
+      "hypernymConceptId": "LITERATURE",
+      "hyponymForm": "миф",
+      "hyponymLexemeId": "L-KBD-03517",
+      "hypernymLexemeId": "L-LITERATURE",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "LESSON",
+      "hypernymConceptId": "EDUCATION",
+      "hyponymForm": "дерс",
+      "hyponymLexemeId": "L-DERS",
+      "hypernymLexemeId": "L-GHESENYGHE",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "EXAM",
+      "hypernymConceptId": "EDUCATION",
+      "hyponymForm": "экзамен",
+      "hyponymLexemeId": "L-EKZAMEN",
+      "hypernymLexemeId": "L-GHESENYGHE",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "DOCTOR",
+      "hypernymConceptId": "PROFESSION",
+      "hyponymForm": "врач",
+      "hyponymLexemeId": "L-VRACH",
+      "hypernymLexemeId": "L-SENEHAT",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "TEACHER",
+      "hypernymConceptId": "PROFESSION",
+      "hyponymForm": "егъэджакӀуэ",
+      "hyponymLexemeId": "L-PROMPT-00022",
+      "hypernymLexemeId": "L-SENEHAT",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "ENGINEER",
+      "hypernymConceptId": "PROFESSION",
+      "hyponymForm": "инженер",
+      "hyponymLexemeId": "L-INZHENER",
+      "hypernymLexemeId": "L-SENEHAT",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "FARMER",
+      "hypernymConceptId": "PROFESSION",
+      "hyponymForm": "фермер",
+      "hyponymLexemeId": "L-FERMER",
+      "hypernymLexemeId": "L-SENEHAT",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SHEPHERD",
+      "hypernymConceptId": "PROFESSION",
+      "hyponymForm": "шыхъуэ",
+      "hyponymLexemeId": "L-SHYKHUE",
+      "hypernymLexemeId": "L-SENEHAT",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "HUNTER",
+      "hypernymConceptId": "PROFESSION",
+      "hyponymForm": "щакӀуей",
+      "hyponymLexemeId": "L-SHCHAK-UEY",
+      "hypernymLexemeId": "L-SENEHAT",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "CARPENTER",
+      "hypernymConceptId": "PROFESSION",
+      "hyponymForm": "пхъащӀэ",
+      "hyponymLexemeId": "L-PKHASHCH-E",
+      "hypernymLexemeId": "L-SENEHAT",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "COOK",
+      "hypernymConceptId": "PROFESSION",
+      "hyponymForm": "пщафӀэ",
+      "hyponymLexemeId": "L-KBD-03988",
+      "hypernymLexemeId": "L-SENEHAT",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "DRIVER",
+      "hypernymConceptId": "PROFESSION",
+      "hyponymForm": "шыгуху",
+      "hyponymLexemeId": "L-SHYGUXU",
+      "hypernymLexemeId": "L-SENEHAT",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SOLDIER",
+      "hypernymConceptId": "PROFESSION",
+      "hyponymForm": "сэлэт",
+      "hyponymLexemeId": "L-SELET",
+      "hypernymLexemeId": "L-SENEHAT",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "JUDGE",
+      "hypernymConceptId": "PROFESSION",
+      "hyponymForm": "хеящӀэ",
+      "hyponymLexemeId": "L-XEYASHCH-E",
+      "hypernymLexemeId": "L-SENEHAT",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "LAWYER",
+      "hypernymConceptId": "PROFESSION",
+      "hyponymForm": "уэчыл",
+      "hyponymLexemeId": "L-UECHYL",
+      "hypernymLexemeId": "L-SENEHAT",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "WRITER",
+      "hypernymConceptId": "PROFESSION",
+      "hyponymForm": "автор",
+      "hyponymLexemeId": "L-KBD-00246",
+      "hypernymLexemeId": "L-SENEHAT",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "POET",
+      "hypernymConceptId": "PROFESSION",
+      "hyponymForm": "поэт",
+      "hyponymLexemeId": "L-VERIFIED-02716",
+      "hypernymLexemeId": "L-SENEHAT",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SINGER",
+      "hypernymConceptId": "PROFESSION",
+      "hyponymForm": "уэрэджыӀакӀуэ",
+      "hyponymLexemeId": "L-UEREDZHY-AK-UE",
+      "hypernymLexemeId": "L-SENEHAT",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "MERCHANT",
+      "hypernymConceptId": "PROFESSION",
+      "hyponymForm": "дэжыг",
+      "hyponymLexemeId": "L-AUTO-00552",
+      "hypernymLexemeId": "L-SENEHAT",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "JUSTICE",
+      "hypernymConceptId": "LAW",
+      "hyponymForm": "захуагъэ",
+      "hyponymLexemeId": "L-ZAKHUAGHE",
+      "hypernymLexemeId": "L-ZAKON",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "OATH",
+      "hypernymConceptId": "LAW",
+      "hyponymForm": "икърар",
+      "hyponymLexemeId": "L-KBD-02081",
+      "hypernymLexemeId": "L-ZAKON",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "MOUNTAIN",
+      "hypernymConceptId": "NATURE",
+      "hyponymForm": "бгы",
+      "hyponymLexemeId": "L-BGY",
+      "hypernymLexemeId": "L-KBD-03861",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "RIVER",
+      "hypernymConceptId": "NATURE",
+      "hyponymForm": "псыежэх",
+      "hyponymLexemeId": "L-PSYEJEH",
+      "hypernymLexemeId": "L-KBD-03861",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "LAKE",
+      "hypernymConceptId": "NATURE",
+      "hyponymForm": "гуэл",
+      "hyponymLexemeId": "L-GUALE",
+      "hypernymLexemeId": "L-KBD-03861",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SEA",
+      "hypernymConceptId": "NATURE",
+      "hyponymForm": "хы",
+      "hyponymLexemeId": "L-KHY",
+      "hypernymLexemeId": "L-KBD-03861",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "FOREST",
+      "hypernymConceptId": "NATURE",
+      "hyponymForm": "мэз",
+      "hyponymLexemeId": "L-MEZ",
+      "hypernymLexemeId": "L-KBD-03861",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "FIELD",
+      "hypernymConceptId": "NATURE",
+      "hyponymForm": "вагъэ",
+      "hyponymLexemeId": "L-VAGHE",
+      "hypernymLexemeId": "L-KBD-03861",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "VALLEY",
+      "hypernymConceptId": "NATURE",
+      "hyponymForm": "ауз",
+      "hyponymLexemeId": "L-AUZ-2",
+      "hypernymLexemeId": "L-KBD-03861",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SKY",
+      "hypernymConceptId": "NATURE",
+      "hyponymForm": "уафэ",
+      "hyponymLexemeId": "L-UAFE",
+      "hypernymLexemeId": "L-KBD-03861",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SUN",
+      "hypernymConceptId": "NATURE",
+      "hyponymForm": "дыгъэ",
+      "hyponymLexemeId": "L-DYGHE",
+      "hypernymLexemeId": "L-KBD-03861",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "STAR",
+      "hypernymConceptId": "NATURE",
+      "hyponymForm": "вагон",
+      "hyponymLexemeId": "L-VAGON",
+      "hypernymLexemeId": "L-KBD-03861",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "WIND",
+      "hypernymConceptId": "NATURE",
+      "hyponymForm": "жьы",
+      "hyponymLexemeId": "L-ZHY",
+      "hypernymLexemeId": "L-KBD-03861",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "CLOUD",
+      "hypernymConceptId": "NATURE",
+      "hyponymForm": "пшэ",
+      "hyponymLexemeId": "L-PSHE",
+      "hypernymLexemeId": "L-KBD-03861",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "FIRE",
+      "hypernymConceptId": "NATURE",
+      "hyponymForm": "мафӀэс",
+      "hyponymLexemeId": "L-MAF-ES",
+      "hypernymLexemeId": "L-KBD-03861",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "WATER",
+      "hypernymConceptId": "NATURE",
+      "hyponymForm": "псы",
+      "hyponymLexemeId": "L-PSY",
+      "hypernymLexemeId": "L-KBD-03861",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "EARTH",
+      "hypernymConceptId": "NATURE",
+      "hyponymForm": "щӀы",
+      "hyponymLexemeId": "L-SH1Y",
+      "hypernymLexemeId": "L-KBD-03861",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "ICE",
+      "hypernymConceptId": "NATURE",
+      "hyponymForm": "мыл",
+      "hyponymLexemeId": "L-MYL",
+      "hypernymLexemeId": "L-KBD-03861",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "EAGLE",
+      "hypernymConceptId": "BIRD",
+      "hyponymForm": "бгъэ",
+      "hyponymLexemeId": "L-BGHE",
+      "hypernymLexemeId": "L-BZU",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "HAWK",
+      "hypernymConceptId": "BIRD",
+      "hyponymForm": "къаргъэ",
+      "hyponymLexemeId": "L-KARGHE",
+      "hypernymLexemeId": "L-BZU",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "CROW",
+      "hypernymConceptId": "BIRD",
+      "hyponymForm": "къуаргъ",
+      "hyponymLexemeId": "L-KUEARGH",
+      "hypernymLexemeId": "L-BZU",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "RAVEN",
+      "hypernymConceptId": "BIRD",
+      "hyponymForm": "къуалэжь",
+      "hyponymLexemeId": "L-WIKT-KBD-28116",
+      "hypernymLexemeId": "L-BZU",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "OWL",
+      "hypernymConceptId": "BIRD",
+      "hyponymForm": "жьынду",
+      "hyponymLexemeId": "L-ZHYNDU",
+      "hypernymLexemeId": "L-BZU",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "PIGEON",
+      "hypernymConceptId": "BIRD",
+      "hyponymForm": "тхьэрыкъуэ",
+      "hyponymLexemeId": "L-THERYKUEE",
+      "hypernymLexemeId": "L-BZU",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "DUCK",
+      "hypernymConceptId": "BIRD",
+      "hyponymForm": "бабыщ",
+      "hyponymLexemeId": "L-BABYSHCH",
+      "hypernymLexemeId": "L-BZU",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "GOOSE",
+      "hypernymConceptId": "BIRD",
+      "hyponymForm": "къаз",
+      "hyponymLexemeId": "L-KEAZ",
+      "hypernymLexemeId": "L-BZU",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SWAN",
+      "hypernymConceptId": "BIRD",
+      "hyponymForm": "къыу",
+      "hyponymLexemeId": "L-KEYU",
+      "hypernymLexemeId": "L-BZU",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SPARROW",
+      "hypernymConceptId": "BIRD",
+      "hyponymForm": "бзуужь",
+      "hyponymLexemeId": "L-BZUUZH",
+      "hypernymLexemeId": "L-BZU",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "CRANE",
+      "hypernymConceptId": "BIRD",
+      "hyponymForm": "къру",
+      "hyponymLexemeId": "L-KQRU",
+      "hypernymLexemeId": "L-BZU",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "WOODPECKER",
+      "hypernymConceptId": "BIRD",
+      "hyponymForm": "пхъэуӀу",
+      "hyponymLexemeId": "L-WIKT-KBD-30250",
+      "hypernymLexemeId": "L-BZU",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "CUCKOO",
+      "hypernymConceptId": "BIRD",
+      "hyponymForm": "кӀыгуугу",
+      "hyponymLexemeId": "L-KBD-02178",
+      "hypernymLexemeId": "L-BZU",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "ROOSTER",
+      "hypernymConceptId": "BIRD",
+      "hyponymForm": "адакъэ",
+      "hyponymLexemeId": "L-ADAKEE",
+      "hypernymLexemeId": "L-BZU",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "WOLF",
+      "hypernymConceptId": "ANIMAL",
+      "hyponymForm": "дыгъужь",
+      "hyponymLexemeId": "L-DYGHUZHY",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "BEAR",
+      "hypernymConceptId": "ANIMAL",
+      "hyponymForm": "мыщэ",
+      "hyponymLexemeId": "L-MYSHE",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "FOX",
+      "hypernymConceptId": "ANIMAL",
+      "hyponymForm": "бажэ",
+      "hyponymLexemeId": "L-BAZHE",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "DEER",
+      "hypernymConceptId": "ANIMAL",
+      "hyponymForm": "щыхь",
+      "hyponymLexemeId": "L-SHCHYH",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "RABBIT",
+      "hypernymConceptId": "ANIMAL",
+      "hyponymForm": "тхьэкӀумэкӀыхь",
+      "hyponymLexemeId": "L-TKHEK1UMECH1YH",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "DOG",
+      "hypernymConceptId": "ANIMAL",
+      "hyponymForm": "хьэ",
+      "hyponymLexemeId": "L-KHHE",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "CAT",
+      "hypernymConceptId": "ANIMAL",
+      "hyponymForm": "нау",
+      "hyponymLexemeId": "L-NAU",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "PIG",
+      "hypernymConceptId": "ANIMAL",
+      "hyponymForm": "къо",
+      "hyponymLexemeId": "L-KEO",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "BOAR",
+      "hypernymConceptId": "ANIMAL",
+      "hyponymForm": "кхъуэхъу",
+      "hyponymLexemeId": "L-KHUEKHU-KBD",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "LION",
+      "hypernymConceptId": "ANIMAL",
+      "hyponymForm": "аслъэн",
+      "hyponymLexemeId": "L-ASLHEN",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "TIGER",
+      "hypernymConceptId": "ANIMAL",
+      "hyponymForm": "тигр",
+      "hyponymLexemeId": "L-TIGR",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "MOUSE",
+      "hypernymConceptId": "ANIMAL",
+      "hyponymForm": "дзыгъуэ",
+      "hyponymLexemeId": "L-DZYGHUE",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "RAT",
+      "hypernymConceptId": "ANIMAL",
+      "hyponymForm": "дзыгъуэшхуэ",
+      "hyponymLexemeId": "L-KBD-00939",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SQUIRREL",
+      "hypernymConceptId": "ANIMAL",
+      "hyponymForm": "кӀэпхъ",
+      "hyponymLexemeId": "L-K-EPKH",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SNAKE",
+      "hypernymConceptId": "ANIMAL",
+      "hyponymForm": "блэ",
+      "hyponymLexemeId": "L-BLE",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "FROG",
+      "hypernymConceptId": "ANIMAL",
+      "hyponymForm": "хьэндыркъуакъуэ",
+      "hyponymLexemeId": "L-HENDYRKUEAKUEE",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "TURTLE",
+      "hypernymConceptId": "ANIMAL",
+      "hyponymForm": "шывакъэ",
+      "hyponymLexemeId": "L-KBD-05064",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "LIZARD",
+      "hypernymConceptId": "ANIMAL",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "TASK-TAXO-002O-P3 (MEB 2021 / single-word English)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "BULL",
+      "hypernymConceptId": "ANIMAL",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Animal.md + LEXEMES(L-VERIFIED-01113)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "OX",
+      "hypernymConceptId": "ANIMAL",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Animal.md + LEXEMES(L-VY)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "COW",
+      "hypernymConceptId": "ANIMAL",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Animal.md + LEXEMES(L-ZHEM)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SHEEP",
+      "hypernymConceptId": "ANIMAL",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Animal.md + LEXEMES(L-MEL)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "RAM",
+      "hypernymConceptId": "ANIMAL",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Animal.md + LEXEMES(L-T-Y)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "GOAT",
+      "hypernymConceptId": "ANIMAL",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Animal.md + LEXEMES(L-BZHEN)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "KID",
+      "hypernymConceptId": "ANIMAL",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Animal.md + LEXEMES(L-CHYTS)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "FOAL",
+      "hypernymConceptId": "ANIMAL",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Animal.md + LEXEMES(L-SHYSHCH-E)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "STALLION",
+      "hypernymConceptId": "ANIMAL",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Animal.md + LEXEMES(L-XAK-UE)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "DONKEY",
+      "hypernymConceptId": "ANIMAL",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Animal.md + LEXEMES(L-SHYD)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "ELK",
+      "hypernymConceptId": "ANIMAL",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Animal.md + LEXEMES(L-BZHEU)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "HEDGEHOG",
+      "hypernymConceptId": "ANIMAL",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Animal.md + LEXEMES(L-VERIFIED-00082)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "OTTER",
+      "hypernymConceptId": "ANIMAL",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Animal.md + LEXEMES(L-VERIFIED-00135)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "MOLE",
+      "hypernymConceptId": "ANIMAL",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Animal.md + LEXEMES(L-SHCH-Y-UBNEF)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "FLEA",
+      "hypernymConceptId": "INSECT",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Animal.md + LEXEMES(L-VERIFIED-02214)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "BEETLE",
+      "hypernymConceptId": "INSECT",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Animal.md + LEXEMES(L-TS-YV)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "HOUSEFLY",
+      "hypernymConceptId": "INSECT",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Animal.md + LEXEMES(L-BADZE)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "BEE",
+      "hypernymConceptId": "INSECT",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Animal.md + LEXEMES(L-BZHE)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "MOSQUITO",
+      "hypernymConceptId": "INSECT",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Animal.md + LEXEMES(L-ARGHUEY)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "BOTFLY",
+      "hypernymConceptId": "INSECT",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Animal.md + LEXEMES(L-GHUDE)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "BUTTERFLY",
+      "hypernymConceptId": "INSECT",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Animal.md + LEXEMES(L-HENDYRABGHUE)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "WASP",
+      "hypernymConceptId": "INSECT",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Animal.md + LEXEMES(L-VERIFIED-00309)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "BUMBLEBEE",
+      "hypernymConceptId": "INSECT",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Animal.md + LEXEMES(L-SHCH-YBZHE)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "MIDGE",
+      "hypernymConceptId": "INSECT",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Animal.md + LEXEMES(L-BADZAPTS-E)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "ANT",
+      "hypernymConceptId": "INSECT",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Animal.md + LEXEMES(L-KHUMP1ETS1EDZH)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "COOT",
+      "hypernymConceptId": "BIRD",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Animal.md + LEXEMES(L-PSYDZHED)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "JACKDAW",
+      "hypernymConceptId": "BIRD",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Animal.md + LEXEMES(L-KBD-02591)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "MAGPIE",
+      "hypernymConceptId": "BIRD",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Animal.md + LEXEMES(L-KEANZHE)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "ROOK",
+      "hypernymConceptId": "BIRD",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Animal.md + LEXEMES(L-VYND)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "STARLING",
+      "hypernymConceptId": "BIRD",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Animal.md + LEXEMES(L-BZHENDEKHU)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "HOOPOE",
+      "hypernymConceptId": "BIRD",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Animal.md + LEXEMES(L-VERIFIED-01894)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "STURGEON",
+      "hypernymConceptId": "FISH",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Animal.md + LEXEMES(L-BDZE)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SALMON",
+      "hypernymConceptId": "FISH",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Animal.md + LEXEMES(L-VERIFIED-01770)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SCARLET",
+      "hypernymConceptId": "COLOR",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Color.md + LEXEMES(L-TS-YPLH)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "BLUE",
+      "hypernymConceptId": "COLOR",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Color.md + LEXEMES(L-COLOR-BLUE)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "BLACK",
+      "hypernymConceptId": "COLOR",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Color.md + LEXEMES(L-COLOR-BLACK)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "PINK",
+      "hypernymConceptId": "COLOR",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Color.md + LEXEMES(L-THEMBYLYFE)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "FATHER",
+      "hypernymConceptId": "KINSHIP",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Family.md + LEXEMES(L-ADE)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "MOTHER",
+      "hypernymConceptId": "KINSHIP",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Family.md + LEXEMES(L-ANE)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "GRANDFATHER",
+      "hypernymConceptId": "KINSHIP",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Family.md + LEXEMES(L-DADE)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "GRANDMOTHER",
+      "hypernymConceptId": "KINSHIP",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Family.md + LEXEMES(L-NANE)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SON",
+      "hypernymConceptId": "KINSHIP",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Family.md + LEXEMES(L-QUE)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "BROTHER",
+      "hypernymConceptId": "KINSHIP",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Family.md + LEXEMES(L-KUEESH)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "DAUGHTER",
+      "hypernymConceptId": "KINSHIP",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Family.md + LEXEMES(L-PKHU)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SISTER",
+      "hypernymConceptId": "KINSHIP",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Family.md + LEXEMES(L-SHYPHUE)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "WIDOW",
+      "hypernymConceptId": "KINSHIP",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Family.md + LEXEMES(L-FYZABE)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "WIDOWER",
+      "hypernymConceptId": "KINSHIP",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Family.md + LEXEMES(L-L1YGHUABE)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "ORPHAN",
+      "hypernymConceptId": "KINSHIP",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Family.md + LEXEMES(L-ZEYNSHE)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "CORNFLOWER",
+      "hypernymConceptId": "FLOWER",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Flora.md + LEXEMES(L-GUASHENABDZE)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "LILY",
+      "hypernymConceptId": "FLOWER",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Flora.md + LEXEMES(L-PLANT-004)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "VIOLET",
+      "hypernymConceptId": "FLOWER",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Flora.md + LEXEMES(L-EPER)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "ALMOND",
+      "hypernymConceptId": "FRUIT",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Flora.md + LEXEMES(L-SHCHYPTS1ESHCHYDE)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "BLACKBERRY",
+      "hypernymConceptId": "FRUIT",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Flora.md + LEXEMES(L-KBD-03586)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "RASPBERRY",
+      "hypernymConceptId": "FRUIT",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Flora.md + LEXEMES(L-MAMKUT)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "BLUEBERRY",
+      "hypernymConceptId": "FRUIT",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Flora.md + LEXEMES(L-PYRAMYZH)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "CARROT",
+      "hypernymConceptId": "FOOD",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Flora.md + LEXEMES(L-PKHY)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "RADISH",
+      "hypernymConceptId": "FOOD",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Flora.md + LEXEMES(L-BALYDZHE)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "POTATO",
+      "hypernymConceptId": "FOOD",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Flora.md + LEXEMES(L-K1ERT1OF)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "CABBAGE",
+      "hypernymConceptId": "FOOD",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Flora.md + LEXEMES(L-K1EBYSTE)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "GARLIC",
+      "hypernymConceptId": "FOOD",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Flora.md + LEXEMES(L-BZHYNYXHU)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "PEA",
+      "hypernymConceptId": "FOOD",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Flora.md + LEXEMES(L-DZHESHKHUREY)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "CHICKPEA",
+      "hypernymConceptId": "FOOD",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Flora.md + LEXEMES(L-HAKUNOV-PLANT-080)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "BEAN",
+      "hypernymConceptId": "FOOD",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Flora.md + LEXEMES(L-DZHESH)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "LENTIL",
+      "hypernymConceptId": "FOOD",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Flora.md + LEXEMES(L-AUTO-00482)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "CORIANDER",
+      "hypernymConceptId": "FOOD",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Flora.md + LEXEMES(L-AUTO-00771)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "TOMATO",
+      "hypernymConceptId": "FOOD",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Flora.md + LEXEMES(L-BEDREZHAN)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "CUCUMBER",
+      "hypernymConceptId": "FOOD",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Flora.md + LEXEMES(L-NAKHE)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "CELERY",
+      "hypernymConceptId": "FOOD",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Flora.md + LEXEMES(L-SHCH-YGYNYXU)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "PUMPKIN",
+      "hypernymConceptId": "FOOD",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Flora.md + LEXEMES(L-KQEB)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "WHEAT",
+      "hypernymConceptId": "FOOD",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Flora.md + LEXEMES(L-GUEDZ)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "MILLET",
+      "hypernymConceptId": "FOOD",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Flora.md + LEXEMES(L-KHUGU)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "CEREAL",
+      "hypernymConceptId": "FOOD",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Flora.md + LEXEMES(L-TS-YRAMYSHCH)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "RYE",
+      "hypernymConceptId": "FOOD",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Flora.md + LEXEMES(L-HEPTS-IY)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "OAT",
+      "hypernymConceptId": "FOOD",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Flora.md + LEXEMES(L-ZANTKHE)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "THUNDER",
+      "hypernymConceptId": "WEATHER",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Nature.md + LEXEMES(L-WAFEGHUAGHUE)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "LIGHTNING",
+      "hypernymConceptId": "WEATHER",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Nature.md + LEXEMES(L-SHYBLE)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "RAIN",
+      "hypernymConceptId": "WEATHER",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Nature.md + LEXEMES(L-UESHX)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SNOW",
+      "hypernymConceptId": "WEATHER",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Nature.md + LEXEMES(L-UES)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "HAIL",
+      "hypernymConceptId": "WEATHER",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Nature.md + LEXEMES(L-UE)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "FOUR",
+      "hypernymConceptId": "NUMBER",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Number.md + LEXEMES(L-PL1Y)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "TEN",
+      "hypernymConceptId": "NUMBER",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Number.md + LEXEMES(L-PSH1Y)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "TWELVE",
+      "hypernymConceptId": "NUMBER",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Number.md + LEXEMES(L-PSHCHYK1UT1)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "TWENTY",
+      "hypernymConceptId": "NUMBER",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Number.md + LEXEMES(L-T1OSHCH1)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "THIRTY",
+      "hypernymConceptId": "NUMBER",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Number.md + LEXEMES(L-SHCHESHCH1)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "FORTY",
+      "hypernymConceptId": "NUMBER",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Number.md + LEXEMES(L-PL1YSHCH1)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "FIFTY",
+      "hypernymConceptId": "NUMBER",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Number.md + LEXEMES(L-TKHUSHCH)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SIXTY",
+      "hypernymConceptId": "NUMBER",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Number.md + LEXEMES(L-XYSHCH1)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SEVENTY",
+      "hypernymConceptId": "NUMBER",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Number.md + LEXEMES(L-BLYSHCH1)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "EIGHTY",
+      "hypernymConceptId": "NUMBER",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Number.md + LEXEMES(L-ISHCH1)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "NINETY",
+      "hypernymConceptId": "NUMBER",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Number.md + LEXEMES(L-BGHUSHCH)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SIXTH",
+      "hypernymConceptId": "NUMBER",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Number.md + LEXEMES(L-EXANE)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SEVENTH",
+      "hypernymConceptId": "NUMBER",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Number.md + LEXEMES(L-EBLANE)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "EIGHTH",
+      "hypernymConceptId": "NUMBER",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Number.md + LEXEMES(L-EYANE)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "NINTH",
+      "hypernymConceptId": "NUMBER",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Number.md + LEXEMES(L-EBGHUANE)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "TENTH",
+      "hypernymConceptId": "NUMBER",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Number.md + LEXEMES(L-APAZHEV-P1-027)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "FISHER",
+      "hypernymConceptId": "OCCUPATION",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Occupation.md + LEXEMES(L-BDZEZHEYASHE)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "MONDAY",
+      "hypernymConceptId": "DAY",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Time.md + LEXEMES(L-BLYSHCHE)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "TUESDAY",
+      "hypernymConceptId": "DAY",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Time.md + LEXEMES(L-VERIFIED-02018)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "THURSDAY",
+      "hypernymConceptId": "DAY",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Time.md + LEXEMES(L-MAXUEKU)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "FRIDAY",
+      "hypernymConceptId": "DAY",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Time.md + LEXEMES(L-MEREM-2)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SATURDAY",
+      "hypernymConceptId": "DAY",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CAT.Time.md + LEXEMES(L-SHEBET)",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SKIRT",
+      "hypernymConceptId": "CLOTHING",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(skirt); EN(skirt); TR(etek))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "WAISTCOAT",
+      "hypernymConceptId": "CLOTHING",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(waistcoat); EN(vest,waistcoat); TR(yelek))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "DISGUST",
+      "hypernymConceptId": "EMOTION",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(disgust); EN(disgust); TR(tiksinti))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "LOVE",
+      "hypernymConceptId": "EMOTION",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(love); EN(love); TR(aşk))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SORROW",
+      "hypernymConceptId": "EMOTION",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(sorrow); EN(sorrow); TR(keder,üzüntü))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "BRASS",
+      "hypernymConceptId": "MATERIAL",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(brass); EN(brass); TR(bronz))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "CHALK",
+      "hypernymConceptId": "MATERIAL",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(chalk); EN(chalk); TR(tebeşir))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "COTTON",
+      "hypernymConceptId": "MATERIAL",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(cotton); EN(cotton); TR(pamuk))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "FELT",
+      "hypernymConceptId": "MATERIAL",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(felt); EN(felt); TR(keçe))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "ANTHEM",
+      "hypernymConceptId": "MUSIC",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(anthem); EN(anthem); TR(marş))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "VIOLIN",
+      "hypernymConceptId": "MUSIC",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(violin); EN(violin); TR(keman))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SWIMMING",
+      "hypernymConceptId": "SPORT",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(swimming); EN(swimming); TR(yüzme))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "ANVIL",
+      "hypernymConceptId": "TOOL",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(anvil); EN(anvil); TR(örs))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SPEAR",
+      "hypernymConceptId": "WEAPON",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(spear); EN(lance,spear); TR(mızrak))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "DEW",
+      "hypernymConceptId": "WEATHER",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(dew); EN(dew); TR(çiy))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "DROUGHT",
+      "hypernymConceptId": "WEATHER",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(drought); EN(drought); TR(kuraklık))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "RAINBOW",
+      "hypernymConceptId": "WEATHER",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E1",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(rainbow); EN(rainbow); TR(gökkuşağı))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "APRON",
+      "hypernymConceptId": "CLOTHING",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(apron); TR(önlük))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "CLOAK",
+      "hypernymConceptId": "CLOTHING",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(cloak); TR(palto))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "VEST",
+      "hypernymConceptId": "CLOTHING",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(vest); TR(yelek))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "ANGER",
+      "hypernymConceptId": "EMOTION",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(anger); TR(kızgınlık,öfke))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "ANXIETY",
+      "hypernymConceptId": "EMOTION",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(anxiety); TR(endişe,kaygı))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "COMPASSION",
+      "hypernymConceptId": "EMOTION",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(compassion); TR(merhamet))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "ENVY",
+      "hypernymConceptId": "EMOTION",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(envy); EN(envy))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "FEAR",
+      "hypernymConceptId": "EMOTION",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(fear); TR(korku))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "GRIEF",
+      "hypernymConceptId": "EMOTION",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(grief); TR(keder,üzüntü))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "HAPPINESS",
+      "hypernymConceptId": "EMOTION",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(happiness); TR(mutluluk))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "HATRED",
+      "hypernymConceptId": "EMOTION",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(hatred); TR(nefret))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "HOPE",
+      "hypernymConceptId": "EMOTION",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(hope); TR(umut))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "JEALOUSY",
+      "hypernymConceptId": "EMOTION",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(jealousy); TR(kıskançlık))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "JOY",
+      "hypernymConceptId": "EMOTION",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(joy); TR(sevinç))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "PRIDE",
+      "hypernymConceptId": "EMOTION",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(pride); TR(gurur))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SADNESS",
+      "hypernymConceptId": "EMOTION",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(sadness); TR(üzüntü))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SHAME",
+      "hypernymConceptId": "EMOTION",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(shame); TR(utanç))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "TERROR",
+      "hypernymConceptId": "EMOTION",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(terror); TR(dehşet))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "ASH",
+      "hypernymConceptId": "MATERIAL",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(ash); TR(kül))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "BRONZE",
+      "hypernymConceptId": "MATERIAL",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(bronze); TR(bronz))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "CLAY",
+      "hypernymConceptId": "MATERIAL",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(clay); TR(kil))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "COAL",
+      "hypernymConceptId": "MATERIAL",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(coal); TR(kömür))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "COPPER",
+      "hypernymConceptId": "MATERIAL",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(copper); TR(bakır))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "GLASS",
+      "hypernymConceptId": "MATERIAL",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(glass); TR(cam))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "LINEN",
+      "hypernymConceptId": "MATERIAL",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(linen); TR(keten))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SAND",
+      "hypernymConceptId": "MATERIAL",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(sand); TR(kum))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SILVER",
+      "hypernymConceptId": "MATERIAL",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(silver); TR(gümüş))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "STEEL",
+      "hypernymConceptId": "MATERIAL",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(steel); TR(çelik))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "TIN",
+      "hypernymConceptId": "MATERIAL",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(tin); TR(kalay))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "WOOD",
+      "hypernymConceptId": "MATERIAL",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(wood); TR(odun))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "WOOL",
+      "hypernymConceptId": "MATERIAL",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(wool); TR(yün))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "ACCORDION",
+      "hypernymConceptId": "MUSIC",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(accordion); TR(akordeon))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "BALLAD",
+      "hypernymConceptId": "MUSIC",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(ballad); EN(ballad))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "DRUM",
+      "hypernymConceptId": "MUSIC",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(drum); TR(davul))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "FLUTE",
+      "hypernymConceptId": "MUSIC",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(flute); TR(flüt,kaval))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "HARP",
+      "hypernymConceptId": "MUSIC",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(harp); TR(arp))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "LULLABY",
+      "hypernymConceptId": "MUSIC",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(lullaby); TR(ninni))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "RHYTHM",
+      "hypernymConceptId": "MUSIC",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(rhythm); TR(ritim))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "TUNE",
+      "hypernymConceptId": "MUSIC",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(tune); TR(ezgi))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "ARCHERY",
+      "hypernymConceptId": "SPORT",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(archery); TR(okçuluk))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "CHESS",
+      "hypernymConceptId": "SPORT",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(chess); TR(satranç))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "AWL",
+      "hypernymConceptId": "TOOL",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(awl); TR(biz))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "PLIERS",
+      "hypernymConceptId": "TOOL",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(pliers); TR(kerpeten,maşa))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "WHETSTONE",
+      "hypernymConceptId": "TOOL",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(whetstone); TR(bileği taşı))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "BULLET",
+      "hypernymConceptId": "WEAPON",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(bullet); TR(kurşun,mermi))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "DAGGER",
+      "hypernymConceptId": "WEAPON",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(dagger); TR(hançer,kama))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SHIELD",
+      "hypernymConceptId": "WEAPON",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(shield); TR(kalkan))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SWORD",
+      "hypernymConceptId": "WEAPON",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(sword); TR(kılıç))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "WHIP",
+      "hypernymConceptId": "WEAPON",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(whip); TR(kamçı))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "BLIZZARD",
+      "hypernymConceptId": "WEATHER",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(blizzard); TR(tipi))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "BREEZE",
+      "hypernymConceptId": "WEATHER",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(breeze); TR(esinti))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "FOG",
+      "hypernymConceptId": "WEATHER",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(fog); TR(pus,sis))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "FROST",
+      "hypernymConceptId": "WEATHER",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (ID(frost); TR(ayaz,don))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SASH",
+      "hypernymConceptId": "CLOTHING",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (EN(belt); TR(kuşak))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    },
+    {
+      "hyponymConceptId": "SNOWSTORM",
+      "hypernymConceptId": "WEATHER",
+      "hyponymForm": "шындырхъуо",
+      "hyponymLexemeId": "L-VERIFIED-01928",
+      "hypernymLexemeId": "L-ELEN",
+      "evidence": {
+        "class": "E2",
+        "source": "CANONICAL_CONCEPTS_LEXEMES_K8 (EN(blizzard); TR(tipi))",
+        "status": "VERIFIED_LEXICAL_AND_CONCEPT"
+      }
+    }
+  ]
+}
