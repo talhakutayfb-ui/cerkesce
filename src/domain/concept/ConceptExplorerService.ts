@@ -19,6 +19,8 @@ import type {
   ConceptGraphData,
   ConceptGraphEdge,
   ConceptGraphNode,
+  ConceptHierarchy,
+  ConceptHierarchyItem,
   ConceptLexemeSummary,
   ConceptStats,
   DialectDistributionItem,
@@ -56,6 +58,7 @@ interface RawFamily {
 }
 
 const LINGUISTIC_DIR = path.join(process.cwd(), 'public', 'data', 'linguistic');
+const TAXONOMY_V2_PATH = path.join(LINGUISTIC_DIR, 'taxonomy_v2.json');
 
 /** Grafikte gösterilecek maksimum leksem düğümü (aşılırsa truncated=true). */
 const MAX_GRAPH_LEXEMES = 100;
@@ -64,7 +67,19 @@ let lexemeIndex: Map<string, RawLexeme[]> | null = null;
 let rootLabels: Map<string, string> | null = null;
 let familyLabels: Map<string, string> | null = null;
 let familyRootIds: Map<string, string[]> | null = null;
+let hierarchyEdges: TaxonomyV2Edge[] | null = null;
 const dtoCache = new Map<string, ConceptExplorerDTO>();
+
+/**
+ * Taksonomi V2 kenarı — taxonomy_v2.json (TASK-TAXO-V2-IMPLEMENT).
+ * K8 V5: kanonik depolama yönü HYPONYM→HYPERNYM (alt→üst); ters yön
+ * (hypernym→hyponym listesi) runtime'da bu kenarlardan türetilir.
+ */
+export interface TaxonomyV2Edge {
+  hyponymConceptId: string;
+  hypernymConceptId: string;
+  evidence?: { class?: unknown; source?: unknown; status?: unknown };
+}
 
 function readJsonArray(fileName: string): unknown[] {
   const raw = fs.readFileSync(path.join(LINGUISTIC_DIR, fileName), 'utf8').replace(/^\uFEFF/, '');
@@ -132,8 +147,54 @@ function ensureFamilyRootIds(): Map<string, string[]> {
   return map;
 }
 
-function toLexemeSummary(lx: RawLexeme): ConceptLexemeSummary {
-  const explanations = Array.isArray(lx.explanations) ? lx.explanations : [];
+/**
+ * taxonomy_v2.json dosyasını yükler (dosya yoksa boş dizi — V2 opsiyonel katman).
+ * Geçersiz biçimli kenarlar sessizce atlanmaz: yalnızca iki ucunda da geçerli
+ * string conceptId olan kenarlar indekse girer; yapısal denetim validate:data'ya aittir.
+ */
+function ensureHierarchyEdges(): TaxonomyV2Edge[] {
+  if (hierarchyEdges) return hierarchyEdges;
+  let edges: TaxonomyV2Edge[] = [];
+  if (fs.existsSync(TAXONOMY_V2_PATH)) {
+    try {
+      const raw = JSON.parse(fs.readFileSync(TAXONOMY_V2_PATH, 'utf8').replace(/^﻿/, ''));
+      const list = Array.isArray(raw?.edges) ? raw.edges : [];
+      edges = list.filter(
+        (e: unknown): e is TaxonomyV2Edge =>
+          !!e &&
+          typeof e === 'object' &&
+          typeof (e as TaxonomyV2Edge).hyponymConceptId === 'string' &&
+          (e as TaxonomyV2Edge).hyponymConceptId.trim().length > 0 &&
+          typeof (e as TaxonomyV2Edge).hypernymConceptId === 'string' &&
+          (e as TaxonomyV2Edge).hypernymConceptId.trim().length > 0,
+      );
+    } catch {
+      edges = [];
+    }
+  }
+  hierarchyEdges = edges;
+  return edges;
+}
+
+/**
+ * Kavramın hiyerarşi görünümünü üretir (saf fonksiyon — test edilebilirlik için ayrı).
+ * hypernyms: kenardan doğrudan (X alt → üst); hyponyms: runtime türetmesi (V5).
+ */
+export function resolveHierarchy(edges: readonly TaxonomyV2Edge[], conceptId: string): ConceptHierarchy {
+  const hypernyms: ConceptHierarchyItem[] = [];
+  const hyponyms: ConceptHierarchyItem[] = [];
+  for (const e of edges) {
+    if (e.hyponymConceptId === conceptId) {
+      hypernyms.push({ conceptId: e.hypernymConceptId, source: asString(e.evidence?.source) });
+    }
+    if (e.hypernymConceptId === conceptId) {
+      hyponyms.push({ conceptId: e.hyponymConceptId, source: asString(e.evidence?.source) });
+    }
+  }
+  return { hypernyms, hyponyms };
+}
+
+function toLexemeSummary(lx: RawLexeme): ConceptLexemeSummary {  const explanations = Array.isArray(lx.explanations) ? lx.explanations : [];
   const firstExplanation = explanations[0] as { kbd?: unknown } | undefined;
   const examples = Array.isArray(lx.examples) ? lx.examples : [];
   const dialects: string[] = [];
@@ -312,6 +373,7 @@ function buildDto(conceptId: string): ConceptExplorerDTO {
 
   // Hesaplamalar return nesnesinden ÖNCE yapılır; nesne içinde yalnızca atama yer alır.
   const relatedConcepts = collectSemanticRelated(lexemes);
+  const hierarchy = resolveHierarchy(ensureHierarchyEdges(), conceptId);
   const title = catalogEntry?.tr?.trim() || getConceptDisplayNameTr(conceptId) || conceptId;
 
   return {
@@ -323,6 +385,7 @@ function buildDto(conceptId: string): ConceptExplorerDTO {
     families,
     lexemes: lexemeSummaries,
     relatedConcepts,
+    hierarchy,
     dialectDistribution,
     synonyms: [...synonyms],
     examples,
@@ -352,5 +415,6 @@ export function clearConceptExplorerCache(): void {
   rootLabels = null;
   familyLabels = null;
   familyRootIds = null;
+  hierarchyEdges = null;
   dtoCache.clear();
 }

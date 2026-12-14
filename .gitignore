@@ -193,3 +193,11 @@ storage/
 /pos-conflict-summary.json
 /yeni_*.json
 scripts/*.code.mjs
+.aider*
+
+# TASK-TAXO-V2: canli taksonomi V2 verisi versiyonlanir (data/ kuralinin istisnasi)
+!public/data/
+public/data/**
+!public/data/linguistic/
+public/data/linguistic/**
+!public/data/linguistic/taxonomy_v2.json

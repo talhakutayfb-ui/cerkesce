@@ -1,5 +1,12 @@
+import fs from "node:fs";
+import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { clearConceptExplorerCache, getConceptExplorer } from "../domain/concept/ConceptExplorerService";
+import {
+  clearConceptExplorerCache,
+  getConceptExplorer,
+  resolveHierarchy,
+  type TaxonomyV2Edge,
+} from "../domain/concept/ConceptExplorerService";
 import { getConceptDisplayNameTr } from "../domain/concept/ConceptRegistry";
 
 describe("ConceptExplorerService", () => {
@@ -63,4 +70,57 @@ describe("ConceptExplorerService", () => {
       expect(allowedTypes.has(node.nodeType)).toBe(true);
     }
   });
+});
+
+/**
+ * TASK-TAXO-V2-IMPLEMENT — Taksonomi V2 hiyerarşi çözümlemesi.
+ * K8 V5: diske yalnız HYPONYM→HYPERNYM yönü yazılır; ters yön runtime'da
+ * resolveHierarchy tarafından türetilir.
+ */
+describe("Taksonomi V2 — resolveHierarchy", () => {
+  const STAGING_PATH = path.join(process.cwd(), "storage", "taxonomy_v2_staging.json");
+  const LIVE_PATH = path.join(process.cwd(), "public", "data", "linguistic", "taxonomy_v2.json");
+
+  /** Gerçek staging artefaktı üzerinden tüketicinin saf çözümleyicisi. */
+  function loadStagingEdges(): TaxonomyV2Edge[] {
+    const raw = JSON.parse(fs.readFileSync(STAGING_PATH, "utf-8"));
+    return raw.edges as TaxonomyV2Edge[];
+  }
+
+  it("staging verisiyle: PINE'in hypernym'i TREE, TREE'in hyponym'leri PINE ve ASH_TREE", () => {
+    const edges = loadStagingEdges();
+    const pine = resolveHierarchy(edges, "PINE");
+    expect(pine.hypernyms.map((h) => h.conceptId)).toEqual(["TREE"]);
+    expect(pine.hypernyms[0].source).toBe("КЧЯ s.446");
+
+    const tree = resolveHierarchy(edges, "TREE");
+    expect(tree.hypernyms).toEqual([]);
+    expect(tree.hyponyms.map((h) => h.conceptId).sort()).toEqual(["ASH_TREE", "PINE"]);
+  });
+
+  it("staging verisiyle: CREATURE'in 9 hyponym'i vardır ve hiçbiri kendi kendisi değildir", () => {
+    const edges = loadStagingEdges();
+    const creature = resolveHierarchy(edges, "CREATURE");
+    expect(creature.hyponyms.length).toBe(9);
+    expect(creature.hyponyms.every((h) => h.conceptId !== "CREATURE")).toBe(true);
+    // Kanıt kaynağı taşınır (K8 — kanıtsız canlı kenar olmaz)
+    expect(creature.hyponyms.every((h) => typeof h.source === "string" && h.source.length > 0)).toBe(true);
+  });
+
+  it("boş kenar seti ve eşleşmeyen kavram için boş hiyerarşi döner", () => {
+    expect(resolveHierarchy([], "TREE")).toEqual({ hypernyms: [], hyponyms: [] });
+    expect(resolveHierarchy(loadStagingEdges(), "__YOK__")).toEqual({ hypernyms: [], hyponyms: [] });
+  });
+
+  // Canlı dosya (apply onayı sonrası oluşur) varken uç-uca entegrasyon;
+  // apply öncesi otomatik atlanır.
+  it.skipIf(!fs.existsSync(LIVE_PATH))(
+    "canlı taxonomy_v2.json ile: getConceptExplorer('PINE').hierarchy TREE içerir",
+    () => {
+      clearConceptExplorerCache();
+      const dto = getConceptExplorer("PINE");
+      expect(dto.hierarchy?.hypernyms.map((h) => h.conceptId)).toEqual(["TREE"]);
+      expect(getConceptDisplayNameTr("TREE")).toBeTruthy();
+    },
+  );
 });

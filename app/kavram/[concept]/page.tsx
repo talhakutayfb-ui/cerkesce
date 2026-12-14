@@ -25,6 +25,7 @@ import {
   Text,
 } from '@radix-ui/themes';
 import { getConceptExplorer } from '@/domain/concept/ConceptExplorerService';
+import { getConceptDisplayNameTr } from '@/domain/concept/ConceptRegistry';
 import type { ConceptExplorerDTO, DialectDistributionItem } from '@/domain/concept/ConceptExplorerDTO';
 import { ConceptGraphCanvas } from '@/ui/components/discovery/ConceptGraphCanvas';
 import type { CytoscapeElementData } from '@/ui/components/discovery/ConceptGraphCanvas';
@@ -390,6 +391,53 @@ export default async function KavramDetailPage({ params }: PageProps) {
               <Badge key={s} variant="soft" size="2">
                 {s}
               </Badge>
+            ))}
+          </Flex>
+        </Section>
+      )}
+      {/* Taksonomi V2 — Üst/Alt Kavram (TASK-TAXO-V2-IMPLEMENT, K8 V5) */}
+      {dto.hierarchy && dto.hierarchy.hypernyms.length > 0 && (
+        <Section size="1">
+          <Heading size="4" mb="3">
+            Üst Kavram{' '}
+            <Text size="2" color="gray" weight="regular">
+              ({dto.hierarchy.hypernyms.length})
+            </Text>
+          </Heading>
+          <Flex gap="2" wrap="wrap">
+            {dto.hierarchy.hypernyms.map((h) => (
+              <Link
+                key={`hypernym::${h.conceptId}`}
+                href={`/kavram/${encodeURIComponent(h.conceptId)}`}
+                style={{ textDecoration: 'none' }}
+              >
+                <Badge variant="soft" size="2" color="indigo" title={h.source ? `${h.conceptId} · ${h.source}` : h.conceptId}>
+                  {getConceptDisplayNameTr(h.conceptId) || h.conceptId}
+                </Badge>
+              </Link>
+            ))}
+          </Flex>
+        </Section>
+      )}
+      {dto.hierarchy && dto.hierarchy.hyponyms.length > 0 && (
+        <Section size="1">
+          <Heading size="4" mb="3">
+            Alt Kavramlar{' '}
+            <Text size="2" color="gray" weight="regular">
+              ({dto.hierarchy.hyponyms.length})
+            </Text>
+          </Heading>
+          <Flex gap="2" wrap="wrap">
+            {dto.hierarchy.hyponyms.map((h) => (
+              <Link
+                key={`hyponym::${h.conceptId}`}
+                href={`/kavram/${encodeURIComponent(h.conceptId)}`}
+                style={{ textDecoration: 'none' }}
+              >
+                <Badge variant="soft" size="2" color="cyan" title={h.source ? `${h.conceptId} · ${h.source}` : h.conceptId}>
+                  {getConceptDisplayNameTr(h.conceptId) || h.conceptId}
+                </Badge>
+              </Link>
             ))}
           </Flex>
         </Section>

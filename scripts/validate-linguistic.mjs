@@ -271,6 +271,63 @@ if (fs.existsSync(WORD_FAMILIES_PATH)) {
   checks.push([`EN etiketi eksik kavram (${conceptTotal - enMissing} dolu)`, enMissing, conceptTotal - 11111 + slack]);
   checks.push([`RU etiketi eksik kavram (${conceptTotal - ruMissing} dolu)`, ruMissing, conceptTotal - 10935 + slack]);
   checks.push([`AR etiketi eksik kavram (${conceptTotal - arMissing} dolu)`, arMissing, conceptTotal - 9609 + slack]);
+
+  // === TASK-TAXO-V2-IMPLEMENT: Taksonomi V2 (taxonomy_v2.json) kontrolleri ===
+  // K8 sözleşmesi: kavram düzeyi HYPONYM→HYPERNYM kenarları; registry referansı,
+  // self-link, mükerrer, döngü ve kanıtsız kenar denetimi. Dosya yoksa atlanır
+  // (V2 opsiyonel katmandır; apply onayıyla oluşur).
+  const TAXO_V2_PATH = path.join(ROOT_DIR, 'public', 'data', 'linguistic', 'taxonomy_v2.json');
+  if (fs.existsSync(TAXO_V2_PATH)) {
+    const taxo = readJson(TAXO_V2_PATH);
+    const edges = Array.isArray(taxo?.edges) ? taxo.edges : [];
+    let taxoBrokenRef = 0;
+    let taxoSelfLink = 0;
+    let taxoDuplicate = 0;
+    let taxoNoEvidence = 0;
+    const seenPairs = new Set();
+    const childrenOf = new Map(); // hypernym -> Set<hyponym> (döngü tespiti için)
+    for (const e of edges) {
+      const hy = typeof e?.hyponymConceptId === 'string' ? e.hyponymConceptId.trim() : '';
+      const pe = typeof e?.hypernymConceptId === 'string' ? e.hypernymConceptId.trim() : '';
+      if (!hy || !pe) { taxoBrokenRef += 1; continue; }
+      if (!conceptIds.has(hy) || !conceptIds.has(pe)) taxoBrokenRef += 1;
+      if (hy === pe) taxoSelfLink += 1;
+      const pairKey = `${hy}\u0000${pe}`;
+      if (seenPairs.has(pairKey)) taxoDuplicate += 1;
+      seenPairs.add(pairKey);
+      // K8: her canlı kenarın kanıt kaydı olmalı (class + source)
+      const ev = e.evidence;
+      if (!ev || typeof ev.class !== 'string' || !ev.class.trim() || typeof ev.source !== 'string' || !ev.source.trim()) {
+        taxoNoEvidence += 1;
+      }
+      if (!childrenOf.has(pe)) childrenOf.set(pe, new Set());
+      childrenOf.get(pe).add(hy);
+    }
+    // Döngü: DFS — bir kenar (üst→alt) eklenince döngü oluşur ancak alt zaten üst'e ulaşıyorsa
+    let taxoCycles = 0;
+    const reaches = (from, to, visited = new Set()) => {
+      if (from === to) return true;
+      visited.add(from);
+      for (const child of childrenOf.get(from) || []) {
+        if (!visited.has(child) && reaches(child, to, visited)) return true;
+      }
+      return false;
+    };
+    for (const pairKey of seenPairs) {
+      const [hy, pe] = pairKey.split('\u0000');
+      // kenar hariç tutulmadan: alt'tan üst'e başka yol var mı?
+      const savedChild = childrenOf.get(pe);
+      savedChild.delete(hy);
+      const cyc = reaches(hy, pe);
+      savedChild.add(hy);
+      if (cyc) taxoCycles += 1;
+    }
+    checks.push(['Taksonomi V2 kirik concept referansi', taxoBrokenRef, 0]);
+    checks.push(['Taksonomi V2 self-link', taxoSelfLink, 0]);
+    checks.push(['Taksonomi V2 mukerrer kenar', taxoDuplicate, 0]);
+    checks.push(['Taksonomi V2 dongu', taxoCycles, 0]);
+    checks.push(['Taksonomi V2 kanitsiz canli kenar', taxoNoEvidence, 0]);
+  }
 }
 
 console.log('='.repeat(60));

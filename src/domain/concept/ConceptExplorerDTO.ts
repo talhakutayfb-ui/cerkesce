@@ -43,6 +43,22 @@ export interface ConceptEtymologySummary {
   notes?: string;
 }
 
+/**
+ * Taksonomi V2 — kavram hiyerarşisi ögesi (TASK-TAXO-V2-IMPLEMENT).
+ * Kenarlar kavram düzeyindedir; kanonik depolama yönü HYPONYM→HYPERNYM'dir
+ * (K8 V5). `hypernyms` doğrudan kenardan, `hyponyms` runtime türetmesinden gelir.
+ */
+export interface ConceptHierarchyItem {
+  conceptId: string;
+  /** K8 kanıt kaynağı (ör. "КЧЯ s.446") — gösterim/denetim amaçlı. */
+  source?: string;
+}
+
+export interface ConceptHierarchy {
+  hypernyms: ConceptHierarchyItem[];
+  hyponyms: ConceptHierarchyItem[];
+}
+
 export interface ConceptExplorerDTO {
   conceptId: string;
   title: string;
@@ -56,6 +72,8 @@ export interface ConceptExplorerDTO {
   examples: string[];
   etymology: ConceptEtymologySummary;
   relatedConcepts?: RelatedConceptItem[];
+  /** Taksonomi V2 — üst/alt kavramlar (taxonomy_v2.json; dosya yoksa boş). */
+  hierarchy?: ConceptHierarchy;
   /** Grafik görünümü için hazır düğüm/kenar verisi (ConceptGraphCanvas uyumlu) */
   graph?: ConceptGraphData;
 }
