@@ -1,3 +1,4 @@
+import { verifyCurationAccess } from '@/lib/security/curationGuard';
 import { NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
@@ -9,6 +10,8 @@ const LEX_PATH = path.join(process.cwd(), "public/data/linguistic/lexemes.json")
 const ROOTS_PATH = path.join(process.cwd(), "public/data/linguistic/roots.json");
 const s = (v: unknown) => (typeof v === "string" ? v : v == null ? "" : String(v));
 export async function POST(req: Request) {
+  const denied = await verifyCurationAccess(req);
+  if (denied) return denied;
   try {
     const body = await req.json() as { updates?: Array<{ id: string; patch: Record<string, unknown> }>; confirmStructural?: boolean };
     const updates = body.updates ?? [];

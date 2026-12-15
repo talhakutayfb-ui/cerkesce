@@ -59,7 +59,7 @@ function toOptionItem(item: any): { id: string; label: string } | null {
 }
 
 export async function GET(req: Request) {
-  const denied = verifyCurationAccess(req);
+  const denied = await verifyCurationAccess(req);
   if (denied) return denied;
 
   try {
@@ -92,7 +92,7 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
-  const denied = verifyCurationAccess(req);
+  const denied = await verifyCurationAccess(req);
   if (denied) return denied;
 
   try {

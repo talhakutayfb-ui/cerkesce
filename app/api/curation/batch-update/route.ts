@@ -5,7 +5,7 @@ import { verifyCurationAccess } from '@/lib/security/curationGuard';
 import { scheduleReportRefresh } from '@/infra/governance/reportRefresh';
 
 export async function POST(req: Request) {
-  const denied = verifyCurationAccess(req);
+  const denied = await verifyCurationAccess(req);
   if (denied) return denied;
 
   try {

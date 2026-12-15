@@ -1,3 +1,4 @@
+import { verifyCurationAccess } from '@/lib/security/curationGuard';
 import { NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
@@ -20,6 +21,8 @@ function loadList(p: string) {
 }
 
 export async function PATCH(req: Request) {
+  const denied = await verifyCurationAccess(req);
+  if (denied) return denied;
   try {
     const body = await req.json() as { id?: string; tr?: string; literalMeaning?: string; rootIds?: unknown; wordFamilyId?: string; conceptId?: string };
     const id = str(body.id);

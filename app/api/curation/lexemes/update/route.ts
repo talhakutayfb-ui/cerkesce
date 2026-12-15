@@ -35,7 +35,7 @@ function project(row: any) {
 }
 
 export async function POST(req: NextRequest) {
-  const denied = verifyCurationAccess(req);
+  const denied = await verifyCurationAccess(req);
   if (denied) return denied;
 
   const url = new URL(req.url);

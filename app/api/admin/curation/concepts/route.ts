@@ -91,7 +91,7 @@ function read(kind: keyof typeof filenames) {
 }
 
 export async function GET(req: NextRequest) {
-  const guardDenied = verifyCurationAccess(req);
+  const guardDenied = await verifyCurationAccess(req);
   if (guardDenied) return guardDenied;
 
   const denied = authorize(req);
@@ -118,7 +118,7 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  const guardDenied = verifyCurationAccess(req);
+  const guardDenied = await verifyCurationAccess(req);
   if (guardDenied) return guardDenied;
 
   const denied = authorize(req);

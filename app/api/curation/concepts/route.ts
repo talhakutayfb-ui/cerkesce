@@ -5,7 +5,7 @@ import fs from 'fs';
 import path from 'path';
 
 export async function GET(req: Request) {
-  const denied = verifyCurationAccess(req);
+  const denied = await verifyCurationAccess(req);
   if (denied) return denied;
 
   try {

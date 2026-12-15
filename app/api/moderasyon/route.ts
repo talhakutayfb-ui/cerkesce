@@ -1,3 +1,4 @@
+import { verifyCurationAccess } from '@/lib/security/curationGuard';
 import { NextRequest, NextResponse } from 'next/server';
 import { CollaborativeModerationService } from '@/domain/collaboration/services/CollaborativeModerationService';
 import { hydrateService, saveProposals } from '@/lib/moderation/proposalStore';
@@ -51,6 +52,8 @@ export async function POST(req: NextRequest) {
 }
 
 export async function PATCH(req: NextRequest) {
+  const denied = await verifyCurationAccess(req);
+  if (denied) return denied;
   const body = await req.json().catch(() => null);
   const { proposalId, action, moderatorId } = body || {};
   if (!proposalId || !moderatorId || (action !== 'APPROVED' && action !== 'REJECTED')) {

@@ -49,13 +49,20 @@ function installFsMocks(files: Record<string, string>) {
   }) as any);
 }
 
-async function callRoute(method: string, body?: unknown, query = "") {
+async function callRoute(method: string, body?: unknown, query = "", opts?: { unauthenticated?: boolean }) {
+  const headers: Record<string, string> = { "Content-Type": "application/json" };
+  if (method === "PATCH" && !opts?.unauthenticated) {
+    process.env.AUTH_SECRET = "test-moderasyon-secret";
+    const { createSessionToken, SESSION_COOKIE } = await import("../../lib/auth/session");
+    const token = await createSessionToken("mod@cerkesce.org", "YONETICI", process.env.AUTH_SECRET);
+    headers["Cookie"] = `${SESSION_COOKIE}=${token}`;
+  }
   const { PATCH, POST, GET } = await import("../../../app/api/moderasyon/route");
   const fn = method === "POST" ? POST : method === "PATCH" ? PATCH : GET;
   const res = await fn(
     new Request(`http://localhost/api/moderasyon${query}`, {
       method,
-      headers: { "Content-Type": "application/json" },
+      headers,
       body: body ? JSON.stringify(body) : undefined,
     }) as any
   );
@@ -166,5 +173,17 @@ describe("/api/moderasyon — kalıcılık uçtan uca", () => {
     const { status, json } = await callRoute("GET", undefined, "");
     expect(status).toBe(200);
     expect(json.proposals).toHaveLength(1);
+  });
+
+  it("PATCH yetkisiz istek 401 doner, öneri durumu değişmez", async () => {
+    installFsMocks({ [PROPOSALS_PATH]: JSON.stringify([validProposal]) });
+    const { status } = await callRoute(
+      "PATCH",
+      { proposalId: "prop-001", action: "APPROVED", moderatorId: "mod-9" },
+      "",
+      { unauthenticated: true }
+    );
+    expect(status).toBe(401);
+    expect(writes[PROPOSALS_PATH]).toBeUndefined();
   });
 });

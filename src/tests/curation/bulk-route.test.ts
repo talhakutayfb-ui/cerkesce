@@ -84,11 +84,18 @@ function installFsMocks() {
   vi.spyOn(fs, "existsSync").mockImplementation(((p: any) => String(p) in files || realExists(p)) as any);
 }
 
-async function callRoute(body: unknown) {
+async function callRoute(body: unknown, opts?: { unauthenticated?: boolean }) {
+  process.env.AUTH_SECRET = "test-bulk-route-secret";
+  const { createSessionToken, SESSION_COOKIE } = await import("../../lib/auth/session");
+  const token = await createSessionToken("admin@cerkesce.org", "YONETICI", process.env.AUTH_SECRET);
+  const headers: Record<string, string> = { "Content-Type": "application/json" };
+  if (!opts?.unauthenticated) {
+    headers["Cookie"] = `${SESSION_COOKIE}=${token}`;
+  }
   const { POST } = await import("../../../app/api/curation/bulk/route");
   const res = await POST(new Request("http://localhost/api/curation/bulk", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers,
     body: JSON.stringify(body),
   }));
   return { status: res.status, json: await res.json() };
@@ -268,5 +275,19 @@ describe("bulk route kompakt JSON, rootId ve meaning senkronu", () => {
     expect(written.find((x: any) => x.id === "L-MATCH-TR").meaning).toBe("yeni1");
     expect(written.find((x: any) => x.id === "L-MATCH-LIT").meaning).toBe("yeni2");
     expect(written.find((x: any) => x.id === "L-CUSTOM").meaning).toBe("ozel anlam");
+  });
+});
+
+describe("TASK-SEC-AUTH-001: bulk route yetki kontrolu", () => {
+  it("yetkisiz POST istegi 401 doner ve dosya yazmaz", async () => {
+    vi.restoreAllMocks();
+    installFsMocks();
+    const { status, json } = await callRoute(
+      { updates: [{ id: "L-OK", patch: { translations: { tr: "yetkisiz" } } }] },
+      { unauthenticated: true }
+    );
+    expect(status).toBe(401);
+    expect(json.success).toBe(false);
+    expect(writes[LEX_PATH]).toBeUndefined();
   });
 });

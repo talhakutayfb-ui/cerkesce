@@ -1,3 +1,4 @@
+import { verifyCurationAccess } from '@/lib/security/curationGuard';
 import { NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
@@ -13,6 +14,8 @@ function sha256Hex(buf: Buffer): string {
 }
 
 export async function POST(req: Request) {
+  const denied = await verifyCurationAccess(req);
+  if (denied) return denied;
   try {
     const body = (await req.json()) as {
       updates?: Array<{ id: string; patch: Record<string, unknown> }>;

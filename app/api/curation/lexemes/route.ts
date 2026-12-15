@@ -113,7 +113,7 @@ function writeArrayFile(file: string, data: any, containerKey: string | null, ro
 }
 
 export async function PATCH(req: NextRequest) {
-  const denied = verifyCurationAccess(req);
+  const denied = await verifyCurationAccess(req);
   if (denied) return denied;
 
   try {
