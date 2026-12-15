@@ -1,9 +1,10 @@
 'use client';
 
 import React, { useRef, useEffect, useState, useCallback, useMemo } from 'react';
+import Link from 'next/link';
 import {
   BookOpen, Check, Copy, Share2, X, Volume2, ChevronRight, ChevronDown,
-  Languages, Zap, Users, Globe, Star, Quote, Sparkles,
+  Languages, Zap, Users, Globe, Star, Quote, Sparkles, GitBranch,
 } from 'lucide-react';
 import {
   Card, Flex, Grid, Box, Text, Heading, Badge, Button, IconButton, Table, Separator, Callout,
@@ -20,6 +21,8 @@ import { CorpusExplorerService } from '@/domain/discovery/services/CorpusExplore
 import { CorpusExplorerResult } from '@/domain/discovery/dto/CorpusExplorerDTO';
 import { resolveDialectVariantDisplay } from '@/lib/linguistic/dialectVariantsHelper';
 import { generateNounDeclension } from '@/lib/linguistic/declensionGenerator';
+import { loadTaxoV2Uimap } from '@/lib/linguistic/taxonomyV2Uimap';
+import { loadCefrUimap, type CefrUimapBadge } from '@/lib/linguistic/cefrUimap';
 
 const FEATURED_PRIORITY = ['yamışa', 'yamisha', 'yamısha', 'şıgaje', 'abaze', 'aşemez', 'huvaj'];
 
@@ -312,6 +315,12 @@ export default function KelimeDetayDrawer({
 }: KelimeDetayDrawerProps) {
   const [corpusData, setCorpusData] = useState<CorpusExplorerResult | null>(null);
   const [familyInfo, setFamilyInfo] = useState<WordFamilyInfo | null>(null);
+  const [hierarchy, setHierarchy] = useState<{
+    hypernyms: { conceptId: string; label?: string; source?: string }[];
+    hyponyms: { conceptId: string; label?: string; source?: string }[];
+  } | null>(null);
+  // TASK-CEFR-UI-005: CEFR pedagojik rozetleri (kayıt yoksa null — bölüm gizlenir).
+  const [cefrBadges, setCefrBadges] = useState<CefrUimapBadge[] | null>(null);
   const [showAllFamily, setShowAllFamily] = useState(false);
   const [declensionOpen, setDeclensionOpen] = useState(false);
   const [familyOpen, setFamilyOpen] = useState(false);
@@ -336,6 +345,29 @@ export default function KelimeDetayDrawer({
       .then((dicts) => corpusExplorerServiceRef.current?.loadDictionaries(dicts))
       .catch((e) => console.warn('CorpusExplorerService: dictionaries yuklenemedi', e));
   }, []);
+
+  // Taksonomi V2 (TASK-TAXO-V2): kavramın üst/alt kavramlarını statik UI-map'ten çözümle.
+  // Not: production'da /api/* express-api'ye rewrite edildiği için (next.config.ts)
+  // istemci tarafı /data altındaki statik dosyaları kullanır (dictionaries.json deseni).
+  useEffect(() => {
+    const conceptId = seciliKelime?.conceptId ? String(seciliKelime.conceptId).trim().toUpperCase() : '';
+    if (!conceptId) { setHierarchy(null); setCefrBadges(null); return; }
+    let iptal = false;
+    // TASK-CEFR-UI-005: CEFR pedagojik rozetleri de aynı Lexeme.conceptId bağlantısıyla
+    // statik UI-map'ten çözümlenir (modül düzeyi tek indirme — kart/panel başına istek yok).
+    loadCefrUimap().then((m) => { if (!iptal) setCefrBadges(m?.[conceptId] ?? null); });
+    loadTaxoV2Uimap().then((concepts) => {
+      if (iptal) return;
+      const rec = concepts?.[conceptId];
+      setHierarchy(rec && (rec.hypernyms?.length || rec.hyponyms?.length)
+        ? {
+            hypernyms: (rec.hypernyms || []).map((x) => ({ conceptId: x.id, label: x.tr })),
+            hyponyms: (rec.hyponyms || []).map((x) => ({ conceptId: x.id, label: x.tr })),
+          }
+        : null);
+    });
+    return () => { iptal = true; };
+  }, [seciliKelime?.conceptId]);
 
   useEffect(() => {
     if (!corpusExplorerServiceRef.current || !seciliKelime) { setCorpusData(null); return; }
@@ -795,6 +827,144 @@ const variantDisplay = resolveDialectVariantDisplay({
               )}
             </Card>
           )}
+
+          {hierarchy && (hierarchy.hypernyms.length > 0 || hierarchy.hyponyms.length > 0) && (
+            <Card size="1" variant="surface" style={{ borderLeft: '4px solid var(--green-8)' }}>
+              <Flex direction="column" gap="2" py="1" px="1">
+                <Flex justify="between" align="center">
+                  <Flex align="center" gap="2">
+                    <GitBranch size={15} className="text-[var(--purple-9)]" aria-hidden="true" />
+                    <Text size="2" weight="bold" color="green">Kavram</Text>
+                  </Flex>
+                  <Badge size="1" color="orange" variant="soft">
+                    {String(seciliKelime.conceptId || '')}
+                  </Badge>
+                </Flex>
+                {hierarchy.hypernyms.length > 0 && (
+                  <Flex gap="2" align="center" wrap="wrap">
+                    <Text size="1" color="gray">Üst kavram</Text>
+                    {hierarchy.hypernyms.slice(0, 3).map((h) => (
+                      <Link
+                        key={`ust-${h.conceptId}`}
+                        href={`/kavram/${encodeURIComponent(h.conceptId)}`}
+                        style={{ textDecoration: 'none' }}
+                      >
+                        <Badge
+                          size="1"
+                          color="violet"
+                          variant="soft"
+                          title={`Üst kavram: ${h.conceptId}${h.source ? ` · ${h.source}` : ''}`}
+                        >
+                          ↑ {h.label || h.conceptId}
+                        </Badge>
+                      </Link>
+                    ))}
+                    {hierarchy.hypernyms.length > 3 && (
+                      <Link href={`/kavram/${encodeURIComponent(String(seciliKelime.conceptId || ''))}`} style={{ textDecoration: 'none' }}>
+                        <Badge size="1" color="gray" variant="soft">
+                          +{hierarchy.hypernyms.length - 3}
+                        </Badge>
+                      </Link>
+                    )}
+                  </Flex>
+                )}
+                <Separator size="4" />
+                <Flex gap="1" wrap="wrap" align="center">
+                  <Text size="1" color="gray" mr="1">Alt kavramlar</Text>
+                  {hierarchy.hyponyms.length === 0 ? (
+                    <Text size="1" color="gray">Alt kavram yok</Text>
+                  ) : (
+                    <>
+                      {hierarchy.hyponyms.slice(0, 8).map((h) => (
+                        <Link
+                          key={`alt-${h.conceptId}`}
+                          href={`/kavram/${encodeURIComponent(h.conceptId)}`}
+                          style={{ textDecoration: 'none' }}
+                        >
+                          <Badge
+                            size="1"
+                            color="cyan"
+                            variant="soft"
+                            title={`Alt kavram: ${h.conceptId}${h.source ? ` · ${h.source}` : ''}`}
+                          >
+                            ↓ {h.label || h.conceptId}
+                          </Badge>
+                        </Link>
+                      ))}
+                      {hierarchy.hyponyms.length > 8 && (
+                        <Link href={`/kavram/${encodeURIComponent(String(seciliKelime.conceptId || ''))}`} style={{ textDecoration: 'none' }}>
+                          <Badge size="1" color="gray" variant="soft">
+                            +{hierarchy.hyponyms.length - 8} alt kavram
+                          </Badge>
+                        </Link>
+                      )}
+                    </>
+                  )}
+                </Flex>
+                <Link
+                  href={`/kavram/${encodeURIComponent(String(seciliKelime.conceptId || ''))}`}
+                  style={{ textDecoration: 'none' }}
+                >
+                  <Badge size="1" color="green" variant="solid">
+                    Kavram detayına git →
+                  </Badge>
+                </Link>
+              </Flex>
+            </Card>
+          )}
+
+          {/* TASK-CEFR-UI-005 — CEFR pedagojik rozetleri: Lexeme.conceptId bağlantısıyla
+              statik UI-map'ten; kayıt yoksa kart render edilmez (sahte düzey yok).
+              Mevcut morfoloji/aile/kavram/lehçe panellerinden BAĞIMSIZ kompakt kart. */}
+          {cefrBadges && cefrBadges.length > 0 && (() => {
+            const levels = [...new Set(cefrBadges.map((b) => b.level))];
+            const levelColor = (level: string): 'green' | 'blue' | 'purple' =>
+              level.startsWith('A') ? 'green' : level.startsWith('B') ? 'blue' : 'purple';
+            const nonTax = cefrBadges.filter((b) => b.taxonomyStatus && b.taxonomyStatus !== 'LINKED');
+            const REASON_TR: Record<string, string> = {
+              pronoun_or_interrogative: 'zamir · soru sözcüğü',
+              conjunction_adposition_or_discourse_adverb: 'bağlaç · edat · söylem zarfı',
+              adjective_quantifier_or_phrase_modifier: 'sıfat · niceleyici · ifade değiştirici',
+            };
+            const reasons = [...new Set(nonTax.map((b) => b.taxonomyExclusionReason).filter(Boolean))] as string[];
+            const functional = reasons.length > 0 && reasons.every(
+              (r) => r === 'pronoun_or_interrogative' || r === 'conjunction_adposition_or_discourse_adverb',
+            );
+            return (
+              <Card size="1" variant="surface">
+                <Flex direction="column" gap="1" py="1" px="1">
+                  <Flex justify="between" align="center">
+                    <Text size="2" weight="bold" color="grass">Dil Öğrenme Düzeyi</Text>
+                    <Badge size="1" color="gray" variant="soft">CEFR</Badge>
+                  </Flex>
+                  <Flex gap="1" wrap="wrap" align="center">
+                    {levels.map((level) => {
+                      const themes = cefrBadges.filter((b) => b.level === level).map((b) => b.cefrId).filter(Boolean);
+                      return (
+                        <Badge
+                          key={level}
+                          size="1"
+                          variant="soft"
+                          color={levelColor(level)}
+                          title={`Düzey ${level}${themes.length ? ` · Tema: ${themes.join(', ')}` : ''} · CEFR pedagojik sınıflandırması`}
+                        >
+                          {level}
+                        </Badge>
+                      );
+                    })}
+                  </Flex>
+                  {nonTax.length > 0 && (
+                    <Text size="1" color="gray">
+                      {functional
+                        ? 'İşlevsel sözcük: taksonomik IS-A hiyerarşisine dahil edilmez.'
+                        : 'Taksonomi dışı: kavramın eksik olduğu anlamına gelmez.'}{' '}
+                      {reasons.length > 0 && `(${reasons.map((r) => REASON_TR[r] ?? r).join(', ')})`}
+                    </Text>
+                  )}
+                </Flex>
+              </Card>
+            );
+          })()}
 
           {(seciliKelime.rootIds?.length || seciliKelime.wordFamilyId || seciliKelime.conceptId) && (
             <Card size="1" variant="surface">

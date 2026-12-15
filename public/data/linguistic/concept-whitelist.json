@@ -1,1 +1,28 @@
-[{"id":"VERNACULAR","tr":"yerel, halk dili","reason":"dilbilim terimi — kavram tanımı bekleniyor"},{"id":"OAK","tr":"Mese agaci","reason":"OAK_TREE tekrari - lexeme kalmadi, bilerek bos birakildi, taksonomiye girmez"}]
+[
+  {
+    "id": "VERNACULAR",
+    "tr": "yerel, halk dili",
+    "reason": "dilbilim terimi — kavram tanımı bekleniyor"
+  },
+  {
+    "id": "OAK",
+    "tr": "Mese agaci",
+    "reason": "OAK_TREE tekrari - lexeme kalmadi, bilerek bos birakildi, taksonomiye girmez"
+  },
+  {
+    "id": "BLACK_WINGED_STILT",
+    "reason": "Kürasyon sonrası korunan kavram (uzunbacak kuşu)"
+  },
+  {
+    "id": "BOOTED_EAGLE",
+    "reason": "Kürasyon sonrası korunan kavram (küçük kartal)"
+  },
+  {
+    "id": "FRANCOLIN",
+    "reason": "Kürasyon sonrası korunan kavram (turaç)"
+  },
+  {
+    "id": "SACRED_IBIS",
+    "reason": "Kürasyon sonrası korunan kavram (kutsal ibis)"
+  }
+]

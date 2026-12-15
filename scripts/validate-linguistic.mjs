@@ -327,6 +327,34 @@ if (fs.existsSync(WORD_FAMILIES_PATH)) {
     checks.push(['Taksonomi V2 mukerrer kenar', taxoDuplicate, 0]);
     checks.push(['Taksonomi V2 dongu', taxoCycles, 0]);
     checks.push(['Taksonomi V2 kanitsiz canli kenar', taxoNoEvidence, 0]);
+
+    // UI-map senkronu: taxonomy_v2_uimap.json (KelimeDetayDrawer tüketiyor) SSOT ile
+    // aynı olmalı — sapma varsa `node scripts/build_taxonomy_v2_uimap.mjs` yeniden koşulmalı.
+    const UIMAP_PATH = path.join(ROOT_DIR, 'public', 'data', 'linguistic', 'taxonomy_v2_uimap.json');
+    if (fs.existsSync(UIMAP_PATH)) {
+      const trMap = readJson(path.join(ROOT_DIR, 'public', 'data', 'linguistic', 'concept-tr.json'));
+      const expected = {};
+      const push = (cid, bag, item) => {
+        const rec = (expected[cid] ??= { hypernyms: [], hyponyms: [] });
+        if (!rec[bag].some((x) => x.id === item.id)) rec[bag].push(item);
+      };
+      for (const e of edges) {
+        const hy = String(e?.hyponymConceptId || '').trim();
+        const pe = String(e?.hypernymConceptId || '').trim();
+        if (!hy || !pe || hy === pe) continue;
+        push(hy, 'hypernyms', { id: pe, tr: trMap[pe] || pe });
+        push(pe, 'hyponyms', { id: hy, tr: trMap[hy] || hy });
+      }
+      let uimapDrift = 0;
+      try {
+        const uimap = readJson(UIMAP_PATH);
+        const got = JSON.stringify(uimap?.concepts ?? {});
+        uimapDrift = got === JSON.stringify(expected) ? 0 : 1;
+      } catch {
+        uimapDrift = 1;
+      }
+      checks.push(['Taksonomi V2 UI-map sapmasi (yeni uretim gerekli)', uimapDrift, 0]);
+    }
   }
 }
 
@@ -372,6 +400,49 @@ if (failed) {
       process.exit(1);
     } else {
       console.log("  [PASS] " + _lbl + " : 0 (limit <= 0)");
+    }
+  }
+  // TASK-CEFR-UI-005: cefr_uimap.json senkronu — istemci tüketimi (Drawer,
+  // /explorer) storage'daki CEFR master envanteriyle aynı olmalı. Sapma varsa
+  // `node scripts/build_cefr_uimap.mjs` yeniden koşulmalı.
+  {
+    const CEFR_MASTER = path.join(ROOT_DIR, 'storage', 'cefr_a1_c2_master.json');
+    const CEFR_UIMAP = path.join(ROOT_DIR, 'public', 'data', 'linguistic', 'cefr_uimap.json');
+    if (fs.existsSync(CEFR_MASTER) && fs.existsSync(CEFR_UIMAP)) {
+      const LEVEL_RE = /^[A-C][12]$/;
+      const master = readJson(CEFR_MASTER);
+      const items = Array.isArray(master?.items) ? master.items : [];
+      const expected = {};
+      for (const item of items) {
+        if (item === null || typeof item !== 'object') continue;
+        const cid = String(item.canonicalConceptId ?? '').trim().toUpperCase();
+        const level = String(item.cefrLevel ?? '').trim().toUpperCase();
+        if (!cid || !LEVEL_RE.test(level)) continue;
+        const arr = (expected[cid] ??= []);
+        arr.push({
+          level,
+          cefrId: String(item.cefrId ?? '') || undefined,
+          section: String(item.section ?? '') || undefined,
+          firstAppearedLevel: String(item.firstAppearedLevel ?? '') || undefined,
+          isCrossLevelRepeat: item.isCrossLevelRepeat === true,
+          taxonomyStatus: String(item.taxonomyStatus ?? '') || undefined,
+          taxonomyExclusionReason: String(item.taxonomyExclusionReason ?? '') || undefined,
+        });
+      }
+      let cefrDrift = 0;
+      try {
+        const uimap = readJson(CEFR_UIMAP);
+        cefrDrift = JSON.stringify(uimap?.concepts ?? {}) === JSON.stringify(expected) ? 0 : 1;
+      } catch {
+        cefrDrift = 1;
+      }
+      const lbl = 'CEFR UI-map sapmasi (yeni uretim gerekli)'.padEnd(47);
+      if (cefrDrift > 0) {
+        console.log('  [FAIL] ' + lbl + ' : ' + cefrDrift + ' (limit <= 0)');
+        console.log('\nSONUC: KONTROLLER BASARISIZ (CEFR UI-map)');
+        process.exit(1);
+      }
+      console.log('  [PASS] ' + lbl + ' : 0 (limit <= 0)');
     }
   }
 console.log('\nSONUC: TUM KONTROLLER GECTI');

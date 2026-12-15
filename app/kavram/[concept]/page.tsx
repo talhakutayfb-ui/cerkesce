@@ -92,10 +92,12 @@ function toCytoscapeData(graph: NonNullable<ConceptExplorerDTO['graph']>): Cytos
     HAS_ROOT: 'ROOT',
     HAS_FAMILY: 'ROOT',
     FAMILY_HAS_ROOT: 'ROOT',
+    HAS_HYPERNYM: 'HIERARCHY',
+    HAS_HYPONYM: 'HIERARCHY',
   };
   return {
     nodes: graph.nodes.map((n) => ({
-      data: { id: n.id, label: n.label, nodeType: n.nodeType, dialect: n.dialect },
+      data: { id: n.id, label: n.label, nodeType: n.nodeType, dialect: n.dialect, ...(n.evidence ? { evidence: n.evidence } : {}) },
     })),
     edges: graph.edges.map((e) => ({
       data: { source: e.source, target: e.target, relationType: relMap[e.relation] ?? 'CHILD' },
@@ -157,7 +159,7 @@ export default async function KavramDetailPage({ params }: PageProps) {
               ({dto.graph.nodes.length} düğüm · {dto.graph.edges.length} kenar)
             </Text>
           </Heading>
-          <ConceptGraphCanvas data={toCytoscapeData(dto.graph)} rootLabel={dto.title} />
+          <ConceptGraphCanvas data={toCytoscapeData(dto.graph)} rootLabel={dto.title} defaultRelation="HIERARCHY" />
           {dto.graph.truncated && (
             <Text as="p" size="1" color="gray" mt="2">
               Grafik 100 leksem ile sınırlandı — tamamı gösterilmiyor.
@@ -395,6 +397,124 @@ export default async function KavramDetailPage({ params }: PageProps) {
           </Flex>
         </Section>
       )}
+      {/* TASK-CEFR-UI-002 — Ata Yolları: taxonomy_v2 kenarlarından hesaplanan
+          yukarı yönlü zincirler (kök → ... → en yakın üst). Çoklu ebeveyn ayrı
+          yollar; ilişkisiz kavramda bölüm render edilmez (sahte yol yok). */}
+      {dto.hierarchy?.ancestorPaths && dto.hierarchy.ancestorPaths.length > 0 && (
+        <Section size="1">
+          <Heading size="4" mb="3">
+            Ata Yolları{' '}
+            <Text size="2" color="gray" weight="regular">
+              ({dto.hierarchy.ancestorPaths.length} yol · kanıtlı is_a)
+            </Text>
+          </Heading>
+          <Flex direction="column" gap="2">
+            {dto.hierarchy.ancestorPaths.map((path, pathIndex) => (
+              <Flex key={`path-${pathIndex}`} align="center" gap="1" wrap="wrap">
+                {path.map((h, i) => (
+                  <React.Fragment key={`path-${pathIndex}-${h.conceptId}`}>
+                    {i > 0 && (
+                      <Text size="1" color="gray">
+                        ›
+                      </Text>
+                    )}
+                    <Link
+                      href={`/kavram/${encodeURIComponent(h.conceptId)}`}
+                      style={{ textDecoration: 'none' }}
+                    >
+                      <Badge
+                        variant="soft"
+                        size="2"
+                        color="indigo"
+                        title={h.source ? `${h.conceptId} · ${h.source}` : h.conceptId}
+                      >
+                        {h.label || h.conceptId}
+                      </Badge>
+                    </Link>
+                  </React.Fragment>
+                ))}
+                <Text size="1" color="gray">
+                  ›
+                </Text>
+                <Badge variant="solid" size="2" color="violet">
+                  {dto.title}
+                </Badge>
+              </Flex>
+            ))}
+          </Flex>
+        </Section>
+      )}
+      {/* TASK-CEFR-UI-003 — Dil Öğrenme Düzeyi (CEFR): kavramın pedagojik niteliği.
+          Salt-okunur türetim; taksonomik üst kavram DEĞİLDİR. Kayıt yoksa bölüm
+          render edilmez (sahte düzey yok); tüm düzeyler ve temalar korunur. */}
+      {dto.cefr && dto.cefr.length > 0 && (() => {
+        const byLevel = new Map<string, { cefrIds: string[]; sections: string[] }>();
+        for (const badge of dto.cefr) {
+          const entry = byLevel.get(badge.level) ?? { cefrIds: [], sections: [] };
+          if (badge.cefrId) entry.cefrIds.push(badge.cefrId);
+          if (badge.section && !entry.sections.includes(badge.section)) entry.sections.push(badge.section);
+          byLevel.set(badge.level, entry);
+        }
+        const levelColor = (level: string): 'green' | 'blue' | 'purple' =>
+          level.startsWith('A') ? 'green' : level.startsWith('B') ? 'blue' : 'purple';
+        return (
+          <Section size="1">
+            <Heading size="4" mb="3">
+              Dil Öğrenme Düzeyi{' '}
+              <Text size="2" color="gray" weight="regular">
+                (CEFR · {dto.cefr.length} kayıt)
+              </Text>
+            </Heading>
+            <Flex gap="2" wrap="wrap" align="center">
+              <Text size="2" color="gray">CEFR:</Text>
+              {[...byLevel.entries()].map(([level, entry]) => (
+                <Badge
+                  key={level}
+                  variant="soft"
+                  size="2"
+                  color={levelColor(level)}
+                  title={`Düzey ${level}${entry.sections.length ? ` · ${entry.sections.join(', ')}` : ''}${
+                    entry.cefrIds.length ? ` · Tema: ${entry.cefrIds.join(', ')}` : ''
+                  } · Kaynak: pedagojik CEFR envanteri`}
+                >
+                  {level}
+                </Badge>
+              ))}
+            </Flex>
+            {dto.cefr.some((b) => b.isCrossLevelRepeat) && (
+              <Text as="p" size="1" color="gray" mt="2">
+                Bu kavram birden fazla düzeyde karşılık bulur (cross-level tekrar); tüm kayıtlar korunur.
+              </Text>
+            )}
+            {/* TASK-CEFR-UI-004 — taksonomi dışı pedagojik durum: yalnızca gerçek
+                taxonomyStatus/taxonomyExclusionReason alanlarıyla gösterilir.
+                Taksonomi dışı olmak ≠ kavram eksik: kavram kayıtlıdır, yalnızca
+                IS-A hiyerarşisine dahil edilmez (kanonik conceptId bağlantısı ayrıdır). */}
+            {(() => {
+              const nonTax = dto.cefr!.filter((b) => b.taxonomyStatus && b.taxonomyStatus !== 'LINKED');
+              if (nonTax.length === 0) return null;
+              const REASON_TR: Record<string, string> = {
+                pronoun_or_interrogative: 'zamir · soru sözcüğü',
+                conjunction_adposition_or_discourse_adverb: 'bağlaç · edat · söylem zarfı',
+                adjective_quantifier_or_phrase_modifier: 'sıfat · niceleyici · ifade değiştirici',
+              };
+              const reasons = [...new Set(nonTax.map((b) => b.taxonomyExclusionReason).filter(Boolean))] as string[];
+              const functional = reasons.every(
+                (r) => r === 'pronoun_or_interrogative' || r === 'conjunction_adposition_or_discourse_adverb',
+              );
+              const reasonLabel = reasons.map((r) => REASON_TR[r] ?? r).join(', ');
+              return (
+                <Text as="p" size="1" color="gray" mt="2">
+                  {functional
+                    ? 'İşlevsel sözcük: taksonomik IS-A hiyerarşisine dahil edilmez.'
+                    : 'Taksonomi dışı: kavramın eksik olduğu anlamına gelmez.'}{' '}
+                  Kavram kayıtlıdır; pedagojik sınıflandırma ({reasonLabel}) CEFR öğrenme sınıflandırmasıdır.
+                </Text>
+              );
+            })()}
+          </Section>
+        );
+      })()}
       {/* Taksonomi V2 — Üst/Alt Kavram (TASK-TAXO-V2-IMPLEMENT, K8 V5) */}
       {dto.hierarchy && dto.hierarchy.hypernyms.length > 0 && (
         <Section size="1">

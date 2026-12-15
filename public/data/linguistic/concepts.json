@@ -53,7 +53,7 @@
   },
   {
     "id": "ABILITY",
-    "tr": "yüzme stili",
+    "tr": "yetenek, beceri, yapabilme gücü",
     "status": "active"
   },
   {
@@ -9361,7 +9361,7 @@
   },
   {
     "id": "BETWEEN",
-    "tr": "arasında veya içinde çürütmek",
+    "tr": "arasında, ortasında",
     "status": "active"
   },
   {
@@ -11029,7 +11029,7 @@
   },
   {
     "id": "BIRTH",
-    "tr": "sağmal",
+    "tr": "doğum, doğmak",
     "status": "active",
     "en": "birth",
     "ru": "лъым. 1.",
@@ -13573,7 +13573,7 @@
   },
   {
     "id": "BROADCAST",
-    "tr": "transmission",
+    "tr": "yayın, radyo ve televizyon yayını",
     "status": "active"
   },
   {
@@ -14793,7 +14793,7 @@
     "status": "active"
   },
   {
-    "id": "BUTCE",
+    "id": "BUDGET",
     "tr": "bütçe",
     "status": "active",
     "en": "budget",
@@ -19514,7 +19514,7 @@
   },
   {
     "id": "CLAIM",
-    "tr": "şırk",
+    "tr": "talep, iddia, başvuru",
     "status": "active"
   },
   {
@@ -22829,7 +22829,7 @@
   },
   {
     "id": "CONTAINER",
-    "tr": "Sandık",
+    "tr": "kap, kutu",
     "status": "active"
   },
   {
@@ -29085,7 +29085,7 @@
   },
   {
     "id": "DISCOURSE",
-    "tr": "böylelıkle",
+    "tr": "söylem, konuşma",
     "status": "active"
   },
   {
@@ -29786,7 +29786,7 @@
   },
   {
     "id": "DO",
-    "tr": "tadıl",
+    "tr": "yapmak, etmek",
     "status": "active"
   },
   {
@@ -30744,7 +30744,7 @@
   },
   {
     "id": "DRESS",
-    "tr": "yapmak",
+    "tr": "elbise, kadın elbisesi",
     "status": "active"
   },
   {
@@ -33286,7 +33286,7 @@
   },
   {
     "id": "EMOTION",
-    "tr": "Duygu",
+    "tr": "duygu",
     "status": "active"
   },
   {
@@ -33765,7 +33765,7 @@
   },
   {
     "id": "ENTERPRISE",
-    "tr": "kombayn",
+    "tr": "işletme, kombinat",
     "status": "active",
     "en": "enterprise",
     "ru": "комбинат",
@@ -36901,7 +36901,7 @@
   },
   {
     "id": "FEELING",
-    "tr": "Sağlam",
+    "tr": "duygu, his",
     "status": "active",
     "en": "feeling, sense, sensation",
     "ru": "чувство, ощущение",
@@ -40376,7 +40376,7 @@
   },
   {
     "id": "FORTRESS",
-    "tr": "disiplin",
+    "tr": "kale, hisar",
     "status": "active",
     "en": "fortress, fort",
     "ru": "крепость, форт."
@@ -41710,7 +41710,7 @@
   },
   {
     "id": "FURNITURE",
-    "tr": "beşik",
+    "tr": "mobilya, ev eşyası",
     "status": "active"
   },
   {
@@ -44482,7 +44482,7 @@
   },
   {
     "id": "GRAIN",
-    "tr": "tahıl, hububat (başaklı tahıllar)",
+    "tr": "tahıl, hububat",
     "status": "active"
   },
   {
@@ -53627,7 +53627,7 @@
   },
   {
     "id": "INTELLIGENCE",
-    "tr": "consideration",
+    "tr": "zekâ, anlayış, kavrayış",
     "status": "active"
   },
   {
@@ -56540,7 +56540,7 @@
   },
   {
     "id": "KEY",
-    "tr": "Kilit",
+    "tr": "anahtar",
     "status": "active"
   },
   {
@@ -59171,7 +59171,7 @@
   },
   {
     "id": "LEFT",
-    "tr": "geçiştirmek",
+    "tr": "sol, sol taraf",
     "status": "active"
   },
   {
@@ -61045,7 +61045,7 @@
   },
   {
     "id": "LOAN",
-    "tr": "emanet 1",
+    "tr": "ödünç, borç, kredi",
     "status": "active"
   },
   {
@@ -62040,7 +62040,7 @@
     "ar": "معتدل"
   },
   {
-    "id": "LUKS",
+    "id": "LUXURY",
     "tr": "lüks",
     "status": "active",
     "en": "luks",
@@ -68584,7 +68584,7 @@
   },
   {
     "id": "MORALITY",
-    "tr": "conscientiously",
+    "tr": "ahlaklılık, dürüstlük",
     "status": "active"
   },
   {
@@ -74362,7 +74362,7 @@
   },
   {
     "id": "OTOBUS",
-    "tr": "uçuş",
+    "tr": "otobüs",
     "status": "active",
     "en": "bus",
     "ru": "автобус",
@@ -78012,7 +78012,7 @@
   },
   {
     "id": "PILLOW",
-    "tr": "Yastık\"",
+    "tr": "Yastık",
     "status": "active"
   },
   {
@@ -86356,7 +86356,7 @@
   },
   {
     "id": "RESIST",
-    "tr": "çelişmek",
+    "tr": "direnmek, karşı koymak",
     "status": "active"
   },
   {
@@ -93694,7 +93694,7 @@
   },
   {
     "id": "SHOES",
-    "tr": "ayakkabı, bot",
+    "tr": "bağcıklı ayakkabı, bot",
     "status": "active",
     "en": "lace-up shoes or boots",
     "ru": "туфли, ботинки на шнурках."
@@ -95078,7 +95078,7 @@
   },
   {
     "id": "SITUATION",
-    "tr": "prenses",
+    "tr": "durum, koşul, vaziyet",
     "status": "active"
   },
   {
@@ -97142,7 +97142,7 @@
   },
   {
     "id": "SOCIETY",
-    "tr": "ortaklık",
+    "tr": "toplum, cemiyet",
     "status": "active",
     "en": "society, organization, association",
     "ru": "общество, организация",
@@ -98246,7 +98246,7 @@
   },
   {
     "id": "SPECIES",
-    "tr": "milliyet",
+    "tr": "tür, cins; halk",
     "status": "active"
   },
   {
@@ -107168,7 +107168,7 @@
   },
   {
     "id": "TICKET",
-    "tr": "karne",
+    "tr": "bilet, fiş",
     "status": "active"
   },
   {
@@ -110333,7 +110333,7 @@
   },
   {
     "id": "TRANSPORT",
-    "tr": "nakliyeci",
+    "tr": "taşıma, nakliye",
     "status": "active"
   },
   {
@@ -113251,7 +113251,7 @@
   },
   {
     "id": "UNLESS",
-    "tr": "kısa not, kısa yazı",
+    "tr": "-medikçe, -mezse, yoksa",
     "status": "active",
     "en": "unless, if not, otherwise",
     "ru": "заметка, краткая запись"
@@ -120569,7 +120569,7 @@
     "ar": "أخيليا ذات الألف ورقة (نبات طبّي)"
   },
   {
-    "id": "YATIRIM",
+    "id": "INVESTMENT",
     "tr": "yatırım, katkı",
     "status": "active",
     "en": "investment, addition, deposit",

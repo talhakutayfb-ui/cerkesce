@@ -11261,7 +11261,7 @@
         "WRINKLE",
         "WRINKLE_SKIN",
         "WRITE",
-        "YATIRIM",
+        "INVESTMENT",
         "YON",
         "YOU"
       ],
@@ -24427,7 +24427,7 @@
       "kabardian": "дзэ"
     },
     "productivity": {
-      "lemmaCount": 88,
+      "lemmaCount": 89,
       "corpusFrequency": 573,
       "compoundCount": 2,
       "adyFreq": 506,
@@ -24525,7 +24525,6 @@
         "L-DZEGASE",
         "L-KEBKITKHU",
         "L-EDZEKHUL1EN",
-        "L-GISHEV-085",
         "L-GISHEV-238"
       ],
       "conceptIds": [
@@ -24683,7 +24682,6 @@
       "L-DZEGASE",
       "L-KEBKITKHU",
       "L-EDZEKHUL1EN",
-      "L-GISHEV-085",
       "L-GISHEV-238"
     ]
   },
@@ -24982,7 +24980,7 @@
       "kabardian": "бзу"
     },
     "productivity": {
-      "lemmaCount": 53,
+      "lemmaCount": 59,
       "corpusFrequency": 124,
       "compoundCount": 1,
       "adyFreq": 1,
@@ -25047,12 +25045,9 @@
         "L-BRATOV-BIRD-064",
         "L-BRATOV-010",
         "L-BRATOV-012",
-        "L-BRATOV-013",
-        "L-BRATOV-014",
         "L-BRATOV-019",
         "L-BRATOV-020",
         "L-BRATOV-025",
-        "L-BRATOV-026",
         "L-GISHEV-234"
       ],
       "conceptIds": [
@@ -25129,12 +25124,9 @@
       "L-BRATOV-BIRD-064",
       "L-BRATOV-010",
       "L-BRATOV-012",
-      "L-BRATOV-013",
-      "L-BRATOV-014",
       "L-BRATOV-019",
       "L-BRATOV-020",
       "L-BRATOV-025",
-      "L-BRATOV-026",
       "L-GISHEV-234"
     ]
   },
@@ -39033,7 +39025,7 @@
     "primaryMeaning": "cam, camdan",
     "productivity": {
       "corpusFrequency": 74,
-      "lemmaCount": 9
+      "lemmaCount": 8
     },
     "wordFamily": {
       "id": "WF-ABD",
@@ -39045,9 +39037,7 @@
         "L-ABDZHYBZ",
         "L-ABDZHLHESHCH",
         "L-ABDZHGHEBAGHUE",
-        "L-ABDZHYFE",
-        "L-AUTO-00099",
-        "L-GISHEV-061"
+        "L-ABDZHYFE"
       ],
       "conceptIds": [
         "FOR",
@@ -39065,9 +39055,7 @@
       "L-ABDZHYBZ",
       "L-ABDZHLHESHCH",
       "L-ABDZHGHEBAGHUE",
-      "L-ABDZHYFE",
-      "L-AUTO-00099",
-      "L-GISHEV-061"
+      "L-ABDZHYFE"
     ],
     "meaning": "cam, camdan",
     "translations": {
@@ -40335,7 +40323,6 @@
         "L-DZAZHENALEKHER",
         "L-KHEKHYGUE-37964",
         "L-GISHEV-227",
-        "L-GISHEV-331",
         "L-GISHEV-409"
       ],
       "conceptIds": [
@@ -40391,7 +40378,6 @@
       "L-DZAZHENALEKHER",
       "L-KHEKHYGUE-37964",
       "L-GISHEV-227",
-      "L-GISHEV-331",
       "L-GISHEV-409"
     ]
   },
@@ -40793,7 +40779,6 @@
         "L-VERIFIED-00750",
         "L-APAZHEV-P1-038",
         "L-BRATOV-BIRD-001",
-        "L-BRATOV-001",
         "L-BRATOV-027"
       ],
       "id": "WF-ADA",
@@ -40813,11 +40798,10 @@
       "L-VERIFIED-00750",
       "L-APAZHEV-P1-038",
       "L-BRATOV-BIRD-001",
-      "L-BRATOV-001",
       "L-BRATOV-027"
     ],
     "productivity": {
-      "lemmaCount": 6,
+      "lemmaCount": 7,
       "corpusFrequency": 592
     },
     "meaning": "baba tarafından akraba",
@@ -41318,7 +41302,6 @@
         "L-KHEKHYGUE-37936",
         "L-KHEKHYGUE-38011",
         "L-APAZHEV-YON-001",
-        "L-BRATOV-017",
         "L-GISHEV-131"
       ],
       "id": "WF-BGHA",
@@ -41419,11 +41402,10 @@
       "L-KHEKHYGUE-37936",
       "L-KHEKHYGUE-38011",
       "L-APAZHEV-YON-001",
-      "L-BRATOV-017",
       "L-GISHEV-131"
     ],
     "productivity": {
-      "lemmaCount": 57,
+      "lemmaCount": 58,
       "corpusFrequency": 88
     }
   },
@@ -100384,7 +100366,7 @@
     "primaryMeaning": "bütçe",
     "secondaryMeanings": [],
     "semanticDomains": [
-      "BUTCE"
+      "BUDGET"
     ],
     "lexemeIds": [
       "L-VERIFIED-02049"
@@ -100402,7 +100384,7 @@
         "L-VERIFIED-02049"
       ],
       "conceptIds": [
-        "BUTCE"
+        "BUDGET"
       ]
     }
   },
@@ -113269,8 +113251,7 @@
       "L-SHCH1ETKHYK1YZHA",
       "L-DAMYGERYTKH",
       "L-TKHAME",
-      "L-TKHERY1UATE",
-      "L-GISHEV-468"
+      "L-TKHERY1UATE"
     ],
     "productivity": {
       "lexemeCount": 116,
@@ -113397,8 +113378,7 @@
         "L-SHCH1ETKHYK1YZHA",
         "L-DAMYGERYTKH",
         "L-TKHAME",
-        "L-TKHERY1UATE",
-        "L-GISHEV-468"
+        "L-TKHERY1UATE"
       ],
       "conceptIds": [
         "ABOUT_HOOFED_ANIMALS",
@@ -198101,7 +198081,7 @@
       "conceptIds": [
         "CHEAP",
         "EXORBITANT",
-        "LUKS",
+        "LUXURY",
         "MORE_EXPENSIVE_THAN",
         "PRAISE_TOGETHER",
         "SLIGHT",
@@ -209241,17 +209221,19 @@
     "wordFamily": {
       "id": "WF-PYNDZHYR",
       "lexemeIds": [
-        "L-AUTO-00090"
+        "L-AUTO-00090",
+        "L-GISHEV-061"
       ],
       "conceptIds": [
         "CAM"
       ]
     },
     "lexemeIds": [
-      "L-AUTO-00090"
+      "L-AUTO-00090",
+      "L-GISHEV-061"
     ],
     "productivity": {
-      "lemmaCount": 1,
+      "lemmaCount": 2,
       "corpusFrequency": 0
     }
   },
@@ -214854,7 +214836,8 @@
       "L-ROMAN",
       "L-SVYAZ",
       "L-KBD-04607",
-      "L-OSETIN"
+      "L-OSETIN",
+      "L-POEZD"
     ],
     "etymologyType": "loanword",
     "donorLanguage": "rus",

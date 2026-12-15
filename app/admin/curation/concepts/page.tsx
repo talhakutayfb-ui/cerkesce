@@ -2,9 +2,13 @@
 
 import { useEffect, useState, useMemo } from "react";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
+import { Badge, Card, Flex, Text } from "@radix-ui/themes";
 import ConceptGraph from "../../../kavramlar/ConceptGraph";
+import { KurasyonKarti } from "@/components/dictionary/KurasyonKarti";
+import { loadCefrUimap, type CefrUimap, type CefrUimapBadge } from "@/lib/linguistic/cefrUimap";
 
 type Lexeme = { id: string; _revision: string; [key: string]: any };
+type TaxoEdge = { hyponymConceptId: string; hypernymConceptId: string; evidence?: { class?: string; source?: string } };
 
 function text(v: any): string { if (v===undefined||v===null) return ''; return typeof v==='string'? v : JSON.stringify(v); }
 function isObject(v:any){ return v!==null && typeof v==='object' && !Array.isArray(v); }
@@ -44,6 +48,42 @@ export default function ConceptsGraphPage() {
       setRows(data); setEditing(null); setCurrent(prev=> prev!==null&&data.some((l:Lexeme)=>concept(l)===prev)? prev : (data.length? concept(data[0]) : null));
     }catch(e){ setError(e instanceof Error? e.message : String(e)); } finally{ setLoading(false);} }
   useEffect(()=>{ void load(); },[]);
+
+  // TASK-TAXO-UI-002: Kürasyon Kartı (staging) — kanıtlı V2 is_a kenarları
+  // taxonomy_v2.json'dan istemcide çözümlenir; kart canlı JSON'a yazmaz.
+  const [taxoEdges, setTaxoEdges] = useState<TaxoEdge[] | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/data/linguistic/taxonomy_v2.json', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (!cancelled) setTaxoEdges(Array.isArray(d?.edges) ? d.edges : null); })
+      .catch(() => { if (!cancelled) setTaxoEdges(null); });
+    return () => { cancelled = true; };
+  }, []);
+  const hierarchy = useMemo(() => {
+    if (!taxoEdges || !current) return null;
+    const hypernyms: { conceptId: string; source?: string; evidenceClass?: string }[] = [];
+    const hyponyms: { conceptId: string; source?: string; evidenceClass?: string }[] = [];
+    for (const e of taxoEdges) {
+      if (e.hyponymConceptId === current) hypernyms.push({ conceptId: e.hypernymConceptId, source: e.evidence?.source, evidenceClass: e.evidence?.class });
+      if (e.hypernymConceptId === current) hyponyms.push({ conceptId: e.hyponymConceptId, source: e.evidence?.source, evidenceClass: e.evidence?.class });
+    }
+    return hypernyms.length || hyponyms.length ? { hypernyms, hyponyms } : null;
+  }, [taxoEdges, current]);
+
+  // TASK-CEFR-UI-006: CEFR pedagojik kanıtları — mevcut cefr_uimap yükleyicisi
+  // yeniden kullanılır (modül düzeyi tek indirme). SALT-OKUNUR: kart yalnızca
+  // görüntüler; Kabul/Red/İnceleme kararları CEFR verilerini DEĞİŞTİRMEZ.
+  const [cefrMap, setCefrMap] = useState<CefrUimap | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    loadCefrUimap().then((m) => { if (!cancelled) setCefrMap(m); });
+    return () => { cancelled = true; };
+  }, []);
+  const cefrRecords: CefrUimapBadge[] | null = useMemo(
+    () => (current && cefrMap ? cefrMap[current] ?? null : null),
+    [cefrMap, current],
+  );
 
   const validConcepts = useMemo(()=>{
     const s = new Set<string>();
@@ -144,6 +184,82 @@ const allKeys = Object.keys(groups).sort((a,b)=> a.localeCompare(b));
           </div>
 
           <div style={{ marginTop:12 }}><b>Dil Formları • 3×2 • Gerçek Çerkesçe Önce</b><div style={{ fontSize:12, color:'#64748b' }}>6 dil için form ve çeviri kartları • KBD önce sıralı • Lehçe kontrollü • IPA yalnızca l.ipa varsa • ConceptRegistry entegre</div></div>
+
+          {/* TASK-TAXO-UI-002 — Kürasyon Kartı (staging): kanıtlı V2 is_a kenarları
+              taxonomy_v2.json'dan; kararlar canlı JSON'a yazılmaz. */}
+          {current && hierarchy && (
+            <div style={{ marginTop: 16 }}>
+              <KurasyonKarti
+                conceptId={current}
+                labelTr={text(selected[0]?.translations?.tr) || current}
+                hypernyms={hierarchy.hypernyms}
+                hyponyms={hierarchy.hyponyms}
+                lexemes={selected.slice(0, 12).map((l) => ({
+                  id: l.id,
+                  lemma: text(l.form),
+                  conceptId: current,
+                  dialects: l.dialect ? [String(l.dialect).toUpperCase()] : [],
+                }))}
+              />
+            </div>
+          )}
+
+          {/* TASK-CEFR-UI-006 — CEFR Pedagojik Kanıtları (SALT-OKUNUR):
+              mevcut cefr_uimap yükleyicisinden; kavramın Lexeme.conceptId
+              bağlantısıyla eşleştirilir. Tüm kayıtlar (çoklu düzey + aynı düzeyde
+              farklı temalar) korunur; kayıt yoksa kart render edilmez.
+              Kabul/Red/İnceleme kararları bu verileri değiştirmez. */}
+          {current && cefrRecords && cefrRecords.length > 0 && (
+            <Card size="2" variant="surface" mt="4" style={{ borderTop: '4px solid var(--grass-8)' }}>
+              <Flex direction="column" gap="2">
+                <Flex justify="between" align="center" wrap="wrap" gap="2">
+                  <Text size="3" weight="bold">CEFR Pedagojik Kanıtları</Text>
+                  <Badge color="grass" variant="soft">salt-okunur · {cefrRecords.length} kayıt</Badge>
+                </Flex>
+                <Text size="1" color="gray" style={{ fontFamily: 'var(--code-font-family)' }}>
+                  Kanonik conceptId: {current}
+                </Text>
+                {cefrRecords.map((rec, i) => {
+                  const levelColor = rec.level.startsWith('A') ? 'green' : rec.level.startsWith('B') ? 'blue' : 'purple';
+                  const linked = rec.taxonomyStatus === 'LINKED';
+                  const REASON_TR: Record<string, string> = {
+                    pronoun_or_interrogative: 'zamir · soru sözcüğü',
+                    conjunction_adposition_or_discourse_adverb: 'bağlaç · edat · söylem zarfı',
+                    adjective_quantifier_or_phrase_modifier: 'sıfat · niceleyici · ifade değiştirici',
+                  };
+                  return (
+                    <Flex key={`${rec.level}-${rec.cefrId ?? i}`} direction="column" gap="1" style={{ borderLeft: '3px solid var(--gray-5)', paddingLeft: 10 }}>
+                      <Flex gap="2" align="center" wrap="wrap">
+                        <Badge color={levelColor} variant="soft">{rec.level}</Badge>
+                        {rec.cefrId && <Text size="1" style={{ fontFamily: 'var(--code-font-family)' }}>kayıt: {rec.cefrId}</Text>}
+                        {rec.isCrossLevelRepeat && <Badge color="amber" variant="soft" size="1">cross-level tekrar</Badge>}
+                        {rec.firstAppearedLevel && rec.firstAppearedLevel !== rec.level && (
+                          <Text size="1" color="gray">ilk görülme: {rec.firstAppearedLevel}</Text>
+                        )}
+                      </Flex>
+                      <Text size="1" color="gray">
+                        Tema/bölüm: {rec.section || '—'}
+                      </Text>
+                      <Flex gap="2" align="center" wrap="wrap">
+                        <Badge color={linked ? 'green' : 'gray'} variant="outline" size="1">
+                          {rec.taxonomyStatus || 'durum yok'}
+                        </Badge>
+                        {!linked && rec.taxonomyExclusionReason && (
+                          <Text size="1" color="gray">
+                            dışlama gerekçesi: {REASON_TR[rec.taxonomyExclusionReason] ?? rec.taxonomyExclusionReason}
+                          </Text>
+                        )}
+                      </Flex>
+                    </Flex>
+                  );
+                })}
+                <Text size="1" color="gray">
+                  Kaynak: storage/cefr_a1_c2_master.json (cefr_uimap türevi) · CEFR pedagojik katmandır, taksonomik IS-A kaynağı değildir.
+                  Bu kanıtlar düzenlenemez; kabul/red/inceleme kararları CEFR verilerini değiştirmez.
+                </Text>
+              </Flex>
+            </Card>
+          )}
 
           {selected.slice(0,1).map(l=>{
             const dLab = dialectLabel(l.dialect);

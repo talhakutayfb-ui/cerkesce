@@ -201,3 +201,5 @@ public/data/**
 !public/data/linguistic/
 public/data/linguistic/**
 !public/data/linguistic/taxonomy_v2.json
+!public/data/linguistic/taxonomy_v2_uimap.json
+!public/data/linguistic/cefr_uimap.json

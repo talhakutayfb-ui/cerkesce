@@ -14,6 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { getConceptCatalogEntry, getConceptDisplayNameTr } from './ConceptRegistry';
 import type {
+  ConceptCefrBadge,
   ConceptEtymologySummary,
   ConceptExplorerDTO,
   ConceptGraphData,
@@ -59,6 +60,8 @@ interface RawFamily {
 
 const LINGUISTIC_DIR = path.join(process.cwd(), 'public', 'data', 'linguistic');
 const TAXONOMY_V2_PATH = path.join(LINGUISTIC_DIR, 'taxonomy_v2.json');
+/** TASK-CEFR-UI-003: pedagojik CEFR kaynağı (SSOT değil; opsiyonel katman). */
+const CEFR_MASTER_PATH = path.join(process.cwd(), 'storage', 'cefr_a1_c2_master.json');
 
 /** Grafikte gösterilecek maksimum leksem düğümü (aşılırsa truncated=true). */
 const MAX_GRAPH_LEXEMES = 100;
@@ -68,6 +71,7 @@ let rootLabels: Map<string, string> | null = null;
 let familyLabels: Map<string, string> | null = null;
 let familyRootIds: Map<string, string[]> | null = null;
 let hierarchyEdges: TaxonomyV2Edge[] | null = null;
+let cefrIndex: Map<string, ConceptCefrBadge[]> | null = null;
 const dtoCache = new Map<string, ConceptExplorerDTO>();
 
 /**
@@ -179,19 +183,148 @@ function ensureHierarchyEdges(): TaxonomyV2Edge[] {
 /**
  * Kavramın hiyerarşi görünümünü üretir (saf fonksiyon — test edilebilirlik için ayrı).
  * hypernyms: kenardan doğrudan (X alt → üst); hyponyms: runtime türetmesi (V5).
+ * ancestorPaths (TASK-CEFR-UI-002): taxonomy_v2 kenarlarından hesaplanan yukarı
+ * yönlü ata zincirleri — kök → ... → en yakın üst sıralı; kavramın kendisi hariç.
+ * Çoklu ebeveyn ayrı yollar olarak korunur (tek sahte yol üretilmez); ilişkisi
+ * olmayan kavramda boş dizi döner. CEFR kaynakları (hypernymsV2/ancestorsV2
+ * metinleri) UI kaynağı DEĞİLDİR — yalnızca kanonik kenarlar esas alınır.
  */
 export function resolveHierarchy(edges: readonly TaxonomyV2Edge[], conceptId: string): ConceptHierarchy {
   const hypernyms: ConceptHierarchyItem[] = [];
   const hyponyms: ConceptHierarchyItem[] = [];
   for (const e of edges) {
     if (e.hyponymConceptId === conceptId) {
-      hypernyms.push({ conceptId: e.hypernymConceptId, source: asString(e.evidence?.source) });
+      hypernyms.push({
+        conceptId: e.hypernymConceptId,
+        source: asString(e.evidence?.source),
+        evidenceClass: asString((e.evidence as { class?: unknown } | undefined)?.class),
+        label: getConceptDisplayNameTr(e.hypernymConceptId) || undefined,
+      });
     }
     if (e.hypernymConceptId === conceptId) {
-      hyponyms.push({ conceptId: e.hyponymConceptId, source: asString(e.evidence?.source) });
+      hyponyms.push({
+        conceptId: e.hyponymConceptId,
+        source: asString(e.evidence?.source),
+        evidenceClass: asString((e.evidence as { class?: unknown } | undefined)?.class),
+        label: getConceptDisplayNameTr(e.hyponymConceptId) || undefined,
+      });
     }
   }
-  return { hypernyms, hyponyms };
+  return { hypernyms, hyponyms, ancestorPaths: resolveAncestorPaths(edges, conceptId) };
+}
+
+/** Ata zinciri güvenlik sınırları: derinlik (döngü koruması) ve yol sayısı. */
+const MAX_ANCESTOR_DEPTH = 32;
+const MAX_ANCESTOR_PATHS = 24;
+
+/**
+ * Yukarı yönlü tüm basit ata yollarını hesaplar (TASK-CEFR-UI-002).
+ * Her yol ATALAR dizisidir: [kök, ..., en yakın üst] — kavramın kendisi hariç.
+ * Çoklu ebeveyn → ayrı yollar; döngü → yolda görülen düğüm tekrar girmez;
+ * üst kavramı olmayan (ilişkisiz) kavram → boş dizi (sahte yol yok).
+ * Saf fonksiyon: yalnızca taxonomy_v2 kenarlarından türetir.
+ */
+export function resolveAncestorPaths(edges: readonly TaxonomyV2Edge[], conceptId: string): ConceptHierarchyItem[][] {
+  const key = (conceptId ?? '').trim().toUpperCase();
+  if (!key) return [];
+  const parentMap = new Map<string, TaxonomyV2Edge[]>();
+  for (const e of edges) {
+    const hy = String(e?.hyponymConceptId ?? '').trim().toUpperCase();
+    const pe = String(e?.hypernymConceptId ?? '').trim().toUpperCase();
+    if (!hy || !pe || hy === pe) continue;
+    const arr = parentMap.get(hy) ?? [];
+    arr.push(e);
+    parentMap.set(hy, arr);
+  }
+  const itemOf = (cid: string, e: TaxonomyV2Edge): ConceptHierarchyItem => ({
+    conceptId: cid,
+    source: asString(e.evidence?.source),
+    evidenceClass: asString((e.evidence as { class?: unknown } | undefined)?.class),
+    label: getConceptDisplayNameTr(cid) || undefined,
+  });
+  const paths: ConceptHierarchyItem[][] = [];
+  // Derinlik öncelikli yürüyüş: acc başa eklemeli (unshift) birikir; kavramdan
+  // yukarı çıkıldıkça yeni ata öne geçer — tamamlandığında dizi doğal olarak
+  // kök → en yakın üst sıralıdır (ek reverse gerekmez).
+  const walk = (id: string, acc: ConceptHierarchyItem[], seen: Set<string>) => {
+    if (paths.length >= MAX_ANCESTOR_PATHS || acc.length > MAX_ANCESTOR_DEPTH) return;
+    const parents = parentMap.get(id);
+    if (!parents || parents.length === 0) {
+      if (acc.length > 0) paths.push([...acc]);
+      return;
+    }
+    for (const e of parents) {
+      const pid = String(e.hypernymConceptId ?? '').trim().toUpperCase();
+      if (!pid || seen.has(pid)) continue; // döngü koruması
+      acc.unshift(itemOf(pid, e));
+      seen.add(pid);
+      walk(pid, acc, seen);
+      seen.delete(pid);
+      acc.shift();
+    }
+  };
+  walk(key, [], new Set([key]));
+  return paths;
+}
+
+/**
+ * TASK-CEFR-UI-003 — CEFR pedagojik rozetleri (salt-okunur türetim).
+ * =================================================================================
+ * Kaynak: storage/cefr_a1_c2_master.json (cefr_b2_combined.json master'ın tam
+ * alt kümesidir — 120/120 doğrulandı; ayrıca okunmaz, çift kayıt üretilmez).
+ * CEFR, kavramın PEDAGOJİK niteliğidir; taksonomik üst kavramı değildir:
+ *   - Taksonomi V2 tek kanonik IS-A kaynağı olarak kalır.
+ *   - Düzeyler Lexeme içine YAZILMAZ, temalar taksonomi kenarına DÖNÜŞTÜRÜLMEZ.
+ *   - Dosya yoksa/geçersizse boş döner (opsiyonel katman; sahte A1 üretilmez).
+ * Aynı kavramın tüm kayıtları korunur: farklı düzeyler (ör. ALONE: A1+A2) VE
+ * aynı düzeydeki farklı temalar (ör. WOMAN: A1-name + A1-wife) ayırt edilir.
+ */
+const CEFR_LEVEL_RE = /^[A-C][12]$/;
+const CEFR_SOURCE = 'cefr_a1_c2_master.json';
+
+function ensureCefrIndex(): Map<string, ConceptCefrBadge[]> {
+  if (cefrIndex) return cefrIndex;
+  const map = new Map<string, ConceptCefrBadge[]>();
+  try {
+    if (fs.existsSync(CEFR_MASTER_PATH)) {
+      const raw = JSON.parse(fs.readFileSync(CEFR_MASTER_PATH, 'utf8').replace(/^﻿/, ''));
+      const items = Array.isArray(raw?.items) ? raw.items : [];
+      for (const item of items) {
+        if (item === null || typeof item !== 'object') continue;
+        const cid = String((item as Record<string, unknown>).canonicalConceptId ?? '').trim().toUpperCase();
+        const level = String((item as Record<string, unknown>).cefrLevel ?? '').trim().toUpperCase();
+        if (!cid || !CEFR_LEVEL_RE.test(level)) continue;
+        const badge: ConceptCefrBadge = {
+          level: level as ConceptCefrBadge['level'],
+          cefrId: asString((item as Record<string, unknown>).cefrId) || undefined,
+          section: asString((item as Record<string, unknown>).section) || undefined,
+          firstAppearedLevel: asString((item as Record<string, unknown>).firstAppearedLevel) || undefined,
+          isCrossLevelRepeat: (item as Record<string, unknown>).isCrossLevelRepeat === true,
+          // TASK-CEFR-UI-004: pedagojik taksonomi durumu — yalnızca gerçek alanla.
+          taxonomyStatus: asString((item as Record<string, unknown>).taxonomyStatus) || undefined,
+          taxonomyExclusionReason: asString((item as Record<string, unknown>).taxonomyExclusionReason) || undefined,
+          source: CEFR_SOURCE,
+        };
+        const arr = map.get(cid) ?? [];
+        arr.push(badge);
+        map.set(cid, arr);
+      }
+    }
+  } catch {
+    // CEFR pedagojik katmanı opsiyoneldir — hata durumunda boş indeks.
+  }
+  cefrIndex = map;
+  return map;
+}
+
+/**
+ * Kavrama bağlı tüm CEFR pedagojik kayıtlarını döndürür (saf görünümlü okuma;
+ * kayıt yoksa boş dizi — tek düzeye zorlanmaz, hiçbir kayıt atlanmaz).
+ */
+export function resolveCefrBadges(conceptId: string): ConceptCefrBadge[] {
+  const key = (conceptId ?? '').trim().toUpperCase();
+  if (!key) return [];
+  return ensureCefrIndex().get(key) ?? [];
 }
 
 function toLexemeSummary(lx: RawLexeme): ConceptLexemeSummary {  const explanations = Array.isArray(lx.explanations) ? lx.explanations : [];
@@ -255,7 +388,7 @@ function collectSemanticRelated(lexemes: RawLexeme[]): RelatedConceptItem[] {
   return semanticRelated;
 }
 
-/** Grafik verisi: kavram → leksemler → kökler/aileler; aile → kök. */
+/** Grafik verisi: kavram → leksemler → kökler/aileler; aile → kök; + Taksonomi V2 üst/alt kavramlar. */
 function buildGraph(
   conceptId: string,
   title: string,
@@ -276,6 +409,29 @@ function buildGraph(
   };
 
   addNode({ id: conceptId, label: title || conceptId, nodeType: 'concept' });
+
+  // Taksonomi V2 (TASK-TAXO-V2): üst kavram düğümleri (kavram→üst) ve alt
+  // kavram düğümleri (kavram→alt). K8 V5 yönü korunur: kenarın adı
+  // HAS_HYPERNYM/HAS_HYPONYM kavramın kendi perspektifinden yazılır.
+  const hierarchy = resolveHierarchy(ensureHierarchyEdges(), conceptId);
+  for (const h of hierarchy.hypernyms) {
+    addNode({
+      id: h.conceptId,
+      label: getConceptDisplayNameTr(h.conceptId) || h.conceptId,
+      nodeType: 'concept',
+      evidence: h.source,
+    });
+    addEdge(conceptId, h.conceptId, 'HAS_HYPERNYM');
+  }
+  for (const h of hierarchy.hyponyms) {
+    addNode({
+      id: h.conceptId,
+      label: getConceptDisplayNameTr(h.conceptId) || h.conceptId,
+      nodeType: 'concept',
+      evidence: h.source,
+    });
+    addEdge(conceptId, h.conceptId, 'HAS_HYPONYM');
+  }
 
   const truncated = lexemeSummaries.length > MAX_GRAPH_LEXEMES;
   for (const lx of lexemeSummaries.slice(0, MAX_GRAPH_LEXEMES)) {
@@ -386,6 +542,7 @@ function buildDto(conceptId: string): ConceptExplorerDTO {
     lexemes: lexemeSummaries,
     relatedConcepts,
     hierarchy,
+    cefr: resolveCefrBadges(conceptId),
     dialectDistribution,
     synonyms: [...synonyms],
     examples,
@@ -404,6 +561,30 @@ export function getConceptExplorer(rawConceptId: string): ConceptExplorerDTO {
   return dto;
 }
 
+/**
+ * Taksonomi V2 — tek kavramın hiyerarşisi (harici tüketiciler için).
+ * Kavram Ağı (/kavram-agi) ve benzeri yüzeyler doğrudan kullanabilir.
+ */
+export function getHierarchyForConcept(conceptId: string): ConceptHierarchy {
+  const key = (conceptId ?? '').trim().toUpperCase();
+  return resolveHierarchy(ensureHierarchyEdges(), key);
+}
+
+/**
+ * Taksonomi V2 — tüm üst kavram indeksi (conceptId → üst kavram kayıtları).
+ * Toplu listeler (/kavramlar) için tek geçişte üretilir.
+ */
+export function getHypernymIndex(): Map<string, ConceptHierarchyItem[]> {
+  const edges = ensureHierarchyEdges();
+  const index = new Map<string, ConceptHierarchyItem[]>();
+  for (const e of edges) {
+    const arr = index.get(e.hyponymConceptId) ?? [];
+    arr.push({ conceptId: e.hypernymConceptId, source: asString(e.evidence?.source) });
+    index.set(e.hyponymConceptId, arr);
+  }
+  return index;
+}
+
 /** Önbellekteki DTO sayısı (test/gözlem amaçlı). */
 export function getConceptExplorerCacheSize(): number {
   return dtoCache.size;
@@ -416,5 +597,6 @@ export function clearConceptExplorerCache(): void {
   familyLabels = null;
   familyRootIds = null;
   hierarchyEdges = null;
+  cefrIndex = null;
   dtoCache.clear();
 }
