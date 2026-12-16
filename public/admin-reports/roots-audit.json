@@ -1,12 +1,18 @@
 {
-  "generatedAt": "2026-12-12T11:10:23.465Z",
+  "generatedAt": "2026-12-16T11:47:46.767Z",
   "rootIdMissing": 0,
   "rootIdsMissing": 0,
   "rootIdMissingWhenRootIdsPresent": 0,
   "rootIdMismatch": 0,
   "brokenRootRefs": 0,
-  "unusedRoots": 0,
-  "orphanRoots": [],
+  "unusedRoots": 1,
+  "orphanRoots": [
+    {
+      "id": "R-GHU",
+      "form": "гъу",
+      "primaryMeaning": "Kabardey-Çerkes alfabesinin 8. harfi (ğu); saban topuğu"
+    }
+  ],
   "unusedWordFamilies": 0,
   "orphanWordFamilies": [],
   "rootIdMissingSamples": []

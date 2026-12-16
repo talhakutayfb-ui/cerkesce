@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-12T11:10:23.465Z",
+  "generatedAt": "2026-12-16T11:47:46.768Z",
   "posDistribution": {
-    "noun": 18949,
+    "noun": 18942,
     "verb": 15913,
-    "adj": 3349,
+    "adj": 3348,
     "part": 91,
     "num": 124,
     "propn": 198,
     "adv": 1785,
     "interj": 245,
     "conj": 32,
-    "pron": 78,
+    "pron": 80,
     "prefix": 41,
     "adp": 40,
     "symbol": 28,
@@ -19,8 +19,8 @@
   "posEmpty": 0,
   "invalidPos": 0,
   "posMismatch": 0,
-  "formDuplicateGroups": 41,
-  "formDuplicateRecords": 88,
+  "formDuplicateGroups": 42,
+  "formDuplicateRecords": 90,
   "duplicateGroups": [
     {
       "form": "фэ",
@@ -42,6 +42,13 @@
         "L-BGHUE",
         "L-BGHUE-ADV",
         "L-BGHUE-RAM"
+      ]
+    },
+    {
+      "form": "уэ",
+      "ids": [
+        "L-UE",
+        "L-UE-YOU"
       ]
     },
     {

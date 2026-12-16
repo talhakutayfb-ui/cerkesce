@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T11:10:23.465Z",
-  "trCyrillic": 0,
+  "generatedAt": "2026-12-16T11:47:46.768Z",
+  "trCyrillic": 1,
   "trArabic": 0,
   "enCyrillic": 0,
   "enArabic": 0,
@@ -8,12 +8,17 @@
   "trEnglishFull": 0,
   "trEnglishMixed": 0,
   "trEqualsEn": 2,
-  "trEmpty": 0,
+  "trEmpty": 2,
   "enEmpty": 0,
   "arEmpty": 0,
   "ruEmpty": 0,
   "samples": {
-    "trCyrillic": [],
+    "trCyrillic": [
+      {
+        "id": "L-POEZD",
+        "value": "tren (Rusça alıntı; yerli biçim: мафӀэгу / мэшӀоку)"
+      }
+    ],
     "trArabic": [],
     "enCyrillic": [],
     "enArabic": [],

@@ -6,19 +6,24 @@ import KavramlarExplorer, {
   ConceptTranslationGroup,
   ConceptMemberLexeme,
 } from '@/components/dictionary/KavramlarExplorer';
+import { getHypernymIndex } from '@/domain/concept/ConceptExplorerService';
+import { getConceptDisplayNameTr } from '@/domain/concept/ConceptRegistry';
 import { normalizePalochka } from '@/domain/utils/normalizePalochka';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 export const metadata: Metadata = {
-  title: 'Kavram ve Çeviri Grupları | Çerkesçe Sözlük',
+  title: 'Kavram ve Çeviri Grupları | Çerkesce Sözlük',
   description: 'Adıgece ve Kabardeyce kelimeleri ortak Türkçe ve çok dilli kavram çekirdekleri altında karşılaştırın.',
 };
 
 interface RawLexeme {
   id: string;
   form: string;
+  status?: string;
+  isLemma?: boolean;
+  corpusFrequency?: number;
   dialect?: string;
   pos?: string;
   partOfSpeech?: string;
@@ -26,6 +31,7 @@ interface RawLexeme {
   conceptId?: string;
   wordFamilyId?: string;
   rootIds?: string[];
+  etymologyType?: string;
   translations?: { tr?: string | string[]; en?: string | string[]; ru?: string | string[]; ar?: string | string[] };
   dialectVariants?: { adyghe?: string; kabardian?: string };
 }
@@ -38,6 +44,24 @@ function toStringArray(val?: string | string[]): string[] {
 
 function humanizeConceptId(conceptId: string): string {
   return conceptId.replace(/^C[-_]/, '').replace(/[_-]+/g, ' ').toLowerCase().replace(/\b\w/g, (ch) => ch.toUpperCase());
+}
+
+/** TASK-CONCEPT-LEXICAL-CLASSIFICATION-002: Önekler ve çekimli/varyant biçimler ana kavram kartlarından ayrılır (sözlükte korunur). */
+function isExcludedFromConceptCards(item: RawLexeme): boolean {
+  const pos = String(item.pos || item.partOfSpeech || '').trim().toLowerCase();
+  if (pos === 'prefix' || pos === 'symbol') return true;
+  const etym = String(item.etymologyType || '').trim().toLowerCase();
+  if (etym === 'affix' || etym === 'variant') return true;
+  return false;
+}
+
+function getLexemePriority(item: RawLexeme): number {
+  let score = 0;
+  if (item.isLemma === true) score += 100;
+  if (item.id.startsWith('L-VERIFIED-')) score += 50;
+  else if (!item.id.startsWith('L-KBDNEW-') && !item.id.startsWith('L-AUTO-')) score += 20;
+  score += Math.min(Number(item.corpusFrequency || 0), 30);
+  return score;
 }
 
 export default function KavramlarPage() {
@@ -54,7 +78,10 @@ export default function KavramlarPage() {
   try {
     if (fs.existsSync(lexPath)) {
       const parsed = JSON.parse(fs.readFileSync(lexPath, 'utf-8').replace(/^\uFEFF/, ''));
-      rawList = (Array.isArray(parsed) ? parsed : Array.isArray(parsed?.lexemes) ? parsed.lexemes : []).filter((l: any) => l?.status !== 'uncertain');
+      const allItems: RawLexeme[] = Array.isArray(parsed) ? parsed : Array.isArray(parsed?.lexemes) ? parsed.lexemes : [];
+      rawList = allItems
+        .filter((l) => l?.status !== 'uncertain' && !isExcludedFromConceptCards(l))
+        .sort((a, b) => getLexemePriority(b) - getLexemePriority(a));
     }
   } catch {
     rawList = [];
@@ -99,6 +126,7 @@ export default function KavramlarPage() {
     enArr.forEach((t) => bucket!.enSet.add(t));
     ruArr.forEach((t) => bucket!.ruSet.add(t));
 
+    const etymologyType = String(item.etymologyType || '').trim().toLowerCase() || undefined;
     const rawDialect = String(item.dialect || 'COMMON').toUpperCase();
     const baseDialect: 'ADY' | 'KBD' | 'COMMON' = rawDialect === 'ADY' ? 'ADY' : rawDialect === 'KBD' ? 'KBD' : 'COMMON';
 
@@ -126,6 +154,7 @@ export default function KavramlarPage() {
         ipa: item.ipa,
         wordFamilyId: item.wordFamilyId,
         rootIds: item.rootIds,
+        etymologyType,
         translations: { tr: trArr, en: enArr, ru: ruArr, ar: arArr },
         dialectVariants: resolvedVariants,
       });
@@ -141,6 +170,7 @@ export default function KavramlarPage() {
         ipa: item.ipa,
         wordFamilyId: item.wordFamilyId,
         rootIds: item.rootIds,
+        etymologyType,
         translations: { tr: trArr, en: enArr, ru: ruArr, ar: arArr },
         dialectVariants: resolvedVariants,
       });
@@ -156,6 +186,7 @@ export default function KavramlarPage() {
         ipa: item.ipa,
         wordFamilyId: item.wordFamilyId,
         rootIds: item.rootIds,
+        etymologyType,
         translations: { tr: trArr, en: enArr, ru: ruArr, ar: arArr },
         dialectVariants: resolvedVariants,
       });
@@ -198,9 +229,24 @@ export default function KavramlarPage() {
     });
   }
 
+  // Taksonomi V2 (TASK-TAXO-V2): kavram başına üst kavram çipleri (kanıtlı is_a).
+  const hypernymsByConcept: Record<string, { id: string; tr: string }[]> = {};
+  try {
+    for (const [cid, items] of getHypernymIndex()) {
+      hypernymsByConcept[cid] = items.map((h) => ({
+        id: h.conceptId,
+        tr: getConceptDisplayNameTr(h.conceptId) || h.conceptId,
+      }));
+    }
+  } catch { /* V2 katmanı opsiyonel: dosya yoksa çip gösterilmez */ }
+
   return (
     <main className="min-h-screen">
-      <KavramlarExplorer groups={groups} totalLexemeCount={rawList.length} />
+      <KavramlarExplorer
+        groups={groups}
+        totalLexemeCount={rawList.length}
+        hypernymsByConcept={hypernymsByConcept}
+      />
     </main>
   );
 }

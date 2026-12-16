@@ -1,116 +1,252 @@
 {
-  "generatedAt": "2026-12-12T11:10:23.466Z",
+  "generatedAt": "2026-12-16T11:47:46.769Z",
   "dialectDistribution": {
-    "KBD": 31814,
+    "KBD": 31811,
     "COMMON": 7542,
-    "ADY": 2397
+    "ADY": 2394
   },
   "invalidDialect": 0,
   "apazhevMarked": 518,
   "apazhevAdy": 0,
   "apazhevSamples": [],
-  "multiDialectForms": 14,
-  "crossDialectPairs": {
-    "COMMON+KBD": 11,
-    "ADY+COMMON": 3
-  },
-  "multiDialectSamples": [
+  "multiDialectForms": 0,
+  "crossDialectPairs": {},
+  "multiDialectSamples": [],
+  "homonymCrossDialectForms": 15,
+  "homonymSamples": [
+    {
+      "form": "уэ",
+      "entries": [
+        {
+          "id": "L-UE",
+          "dialect": "COMMON",
+          "conceptId": "HAIL"
+        },
+        {
+          "id": "L-UE-YOU",
+          "dialect": "KBD",
+          "conceptId": "YOU"
+        }
+      ]
+    },
     {
       "form": "шхэн",
-      "dialects": [
-        "COMMON",
-        "KBD"
+      "entries": [
+        {
+          "id": "L-SHKHEN",
+          "dialect": "COMMON",
+          "conceptId": "EAT"
+        },
+        {
+          "id": "L-SHKHEN-2",
+          "dialect": "COMMON",
+          "conceptId": "PLASTER"
+        },
+        {
+          "id": "L-SHKHEN-3",
+          "dialect": "KBD",
+          "conceptId": "SCRATCH"
+        }
       ]
     },
     {
       "form": "кӀэщӀ",
-      "dialects": [
-        "COMMON",
-        "KBD"
+      "entries": [
+        {
+          "id": "L-K1ESH1",
+          "dialect": "COMMON",
+          "conceptId": "SHORT"
+        },
+        {
+          "id": "L-K1ESH1-2",
+          "dialect": "KBD",
+          "conceptId": "CLOTHING"
+        }
       ]
     },
     {
       "form": "щхьэпс",
-      "dialects": [
-        "COMMON",
-        "KBD"
+      "entries": [
+        {
+          "id": "L-SHHYEPS",
+          "dialect": "COMMON",
+          "conceptId": "ROPE"
+        },
+        {
+          "id": "L-SHHYEPS-2",
+          "dialect": "KBD",
+          "conceptId": "FRIVOLOUS"
+        }
       ]
     },
     {
       "form": "хуей",
-      "dialects": [
-        "COMMON",
-        "KBD"
+      "entries": [
+        {
+          "id": "L-XUEY",
+          "dialect": "COMMON",
+          "conceptId": "WANT"
+        },
+        {
+          "id": "L-XUEY-2",
+          "dialect": "KBD",
+          "conceptId": "CLEARING"
+        }
       ]
     },
     {
       "form": "шыр",
-      "dialects": [
-        "COMMON",
-        "KBD"
+      "entries": [
+        {
+          "id": "L-SHYR",
+          "dialect": "COMMON",
+          "conceptId": "CUB"
+        },
+        {
+          "id": "L-SHYR-2",
+          "dialect": "KBD",
+          "conceptId": "SOUND"
+        }
       ]
     },
     {
       "form": "гуп",
-      "dialects": [
-        "COMMON",
-        "KBD"
+      "entries": [
+        {
+          "id": "L-GUP",
+          "dialect": "COMMON",
+          "conceptId": "COLLECTIVE"
+        },
+        {
+          "id": "L-GUP-2",
+          "dialect": "KBD",
+          "conceptId": "GREETING"
+        }
       ]
     },
     {
       "form": "лей",
-      "dialects": [
-        "COMMON",
-        "KBD"
+      "entries": [
+        {
+          "id": "L-LEY",
+          "dialect": "COMMON",
+          "conceptId": "EXCESSIVE"
+        },
+        {
+          "id": "L-LEY-2",
+          "dialect": "KBD",
+          "conceptId": "CRUEL"
+        }
       ]
     },
     {
       "form": "еуэн",
-      "dialects": [
-        "COMMON",
-        "KBD"
+      "entries": [
+        {
+          "id": "L-EUEN",
+          "dialect": "COMMON",
+          "conceptId": "HIT"
+        },
+        {
+          "id": "L-EUEN-2",
+          "dialect": "KBD",
+          "conceptId": "SPROUT"
+        }
       ]
     },
     {
       "form": "лъабжьэ",
-      "dialects": [
-        "COMMON",
-        "KBD"
+      "entries": [
+        {
+          "id": "L-LHABZHE",
+          "dialect": "COMMON",
+          "conceptId": "ROOT"
+        },
+        {
+          "id": "L-LHABZHE-2",
+          "dialect": "KBD",
+          "conceptId": "PROPERTY"
+        }
       ]
     },
     {
       "form": "шу",
-      "dialects": [
-        "COMMON",
-        "KBD"
+      "entries": [
+        {
+          "id": "L-SHU",
+          "dialect": "COMMON",
+          "conceptId": "HORSEMAN"
+        },
+        {
+          "id": "L-SHU-2",
+          "dialect": "KBD",
+          "conceptId": "THREAD"
+        },
+        {
+          "id": "L-SHU-3",
+          "dialect": "KBD",
+          "conceptId": "BIRD_CALL"
+        }
       ]
     },
     {
       "form": "дамыгъэ",
-      "dialects": [
-        "COMMON",
-        "KBD"
+      "entries": [
+        {
+          "id": "L-DAMYGHE",
+          "dialect": "COMMON",
+          "conceptId": "MARK"
+        },
+        {
+          "id": "L-DAMYGHE-2",
+          "dialect": "KBD",
+          "conceptId": "SILVER"
+        }
       ]
     },
     {
       "form": "тыгъэ",
-      "dialects": [
-        "ADY",
-        "COMMON"
+      "entries": [
+        {
+          "id": "L-TYGHE",
+          "dialect": "COMMON",
+          "conceptId": "GIFT"
+        },
+        {
+          "id": "L-TYGHE-SUN-ADY",
+          "dialect": "ADY",
+          "conceptId": "SUN"
+        }
       ]
     },
     {
       "form": "хьэӀу",
-      "dialects": [
-        "ADY",
-        "COMMON"
+      "entries": [
+        {
+          "id": "L-PLANT-014",
+          "dialect": "COMMON",
+          "conceptId": "GRAIN"
+        },
+        {
+          "id": "L-AUTO-00249",
+          "dialect": "ADY",
+          "conceptId": "BARLEY"
+        }
       ]
     },
     {
       "form": "къурпэн",
-      "dialects": [
-        "ADY",
-        "COMMON"
+      "entries": [
+        {
+          "id": "L-KURPEN",
+          "dialect": "COMMON",
+          "conceptId": "BLIZZARD"
+        },
+        {
+          "id": "L-KURPEN-ADY",
+          "dialect": "ADY",
+          "conceptId": "EARTH"
+        }
       ]
     }
   ]
