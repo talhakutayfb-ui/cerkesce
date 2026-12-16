@@ -42,8 +42,8 @@ function toStringArray(val?: string | string[]): string[] {
   return String(val).split(/[,;]/).map((v) => v.trim()).filter(Boolean);
 }
 
-const ADY_EXCLUSIVE_GRAPHEMES = /(?:чъ|жъ|шъ|шӀ)/i;
-const KBD_EXCLUSIVE_GRAPHEMES = /щӀ/i;
+const ADY_EXCLUSIVE_GRAPHEMES = /(?:чъ|жъ|шъ|чӀ|шӀ)/i;
+const KBD_EXCLUSIVE_GRAPHEMES = /(?:кхъ|щӀ|фӀ)/i;
 
 function normalizeFormKey(value: string): string {
   return normalizePalochka(value).trim().toLocaleLowerCase('ru');
