@@ -189,7 +189,7 @@ export default function YonetimPage() {
                 <Badge color="violet" variant="soft" size="2">/admin/yonetim</Badge>
               </Flex>
               <Text size="3" color="gray" mt="2" as="div">
-                Çerkesçe Sözlük • Kürasyon modülleri ve yönetim panoları tek merkezde
+                Çerkesce Sözlük • Kürasyon modülleri ve yönetim panoları tek merkezde
               </Text>
             </Box>
           </Flex>

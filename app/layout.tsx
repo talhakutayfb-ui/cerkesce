@@ -15,13 +15,13 @@ import { TemaBaslatici } from '@/components/features/TemaBaslatici';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Çerkesçe Sözlük',
-  description: 'Çerkesçe - Türkçe - İngilizce - Rusça - Arapça Sözlük Platformu',
+  title: 'Çerkesce Sözlük',
+  description: 'Çerkesce - Türkçe - İngilizce - Rusça - Arapça Sözlük Platformu',
   manifest: '/manifest.webmanifest',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
-    title: 'Çerkesçe',
+    title: 'Çerkesce',
   },
   icons: {
     icon: '/icons/favicon.ico',
@@ -42,7 +42,7 @@ export default function RootLayout({
         <meta name="theme-color" content="#d97706" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-        <meta name="apple-mobile-web-app-title" content="Çerkesçe" />
+        <meta name="apple-mobile-web-app-title" content="Çerkesce" />
         <link rel="apple-touch-icon" href="/icons/favicon.svg" />
       </head>
       <body

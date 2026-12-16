@@ -73,7 +73,7 @@ export const Footer: React.FC<FooterProps> = ({ onKaynaklarAc }) => {
               <span className="text-blue-400">
                 <BookOpenIcon />
               </span>
-              <h3 className="text-lg font-bold text-white">Çerkesçe Sözlük</h3>
+              <h3 className="text-lg font-bold text-white">Çerkesce Sözlük</h3>
             </div>
             <p className="text-sm text-slate-400 mb-4">
               Açık kaynak, çok dilli bilgi motoru.
@@ -180,7 +180,7 @@ export const Footer: React.FC<FooterProps> = ({ onKaynaklarAc }) => {
         <div className="flex flex-col md:flex-row justify-between items-center gap-2 text-xs">
           <div className="text-slate-400">
             <p>
-              © 2026 Çerkesçe Sözlük.{' '}
+              © 2026 Çerkesce Sözlük.{' '}
               <a
                 href="https://creativecommons.org/licenses/by-sa/4.0/"
                 target="_blank"

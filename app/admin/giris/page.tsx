@@ -74,7 +74,7 @@ export default function AdminGirisPage() {
             </span>
             <div>
               <h1 className="text-lg font-bold text-slate-900 dark:text-slate-100">Yönetici Girişi</h1>
-              <p className="text-xs text-slate-500 dark:text-slate-400">Çerkesçe Sözlük yönetim alanı</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Çerkesce Sözlük yönetim alanı</p>
             </div>
           </div>
 
