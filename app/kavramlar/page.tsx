@@ -42,6 +42,27 @@ function toStringArray(val?: string | string[]): string[] {
   return String(val).split(/[,;]/).map((v) => v.trim()).filter(Boolean);
 }
 
+const ADY_EXCLUSIVE_GRAPHEMES = /(?:чъ|жъ|шъ|шӀ)/i;
+const KBD_EXCLUSIVE_GRAPHEMES = /щӀ/i;
+
+function normalizeFormKey(value: string): string {
+  return normalizePalochka(value).trim().toLocaleLowerCase('ru');
+}
+
+function isVerifiedCrossDialectForm(
+  candidate: string,
+  primaryForm: string,
+  targetDialect: 'ADY' | 'KBD',
+): boolean {
+  if (!candidate) return false;
+  const candidateKey = normalizeFormKey(candidate);
+  const primaryKey = normalizeFormKey(primaryForm);
+  if (!candidateKey || candidateKey === primaryKey) return false;
+  if (targetDialect === 'KBD' && ADY_EXCLUSIVE_GRAPHEMES.test(candidate)) return false;
+  if (targetDialect === 'ADY' && KBD_EXCLUSIVE_GRAPHEMES.test(candidate)) return false;
+  return true;
+}
+
 function humanizeConceptId(conceptId: string): string {
   return conceptId.replace(/^C[-_]/, '').replace(/[_-]+/g, ' ').toLowerCase().replace(/\b\w/g, (ch) => ch.toUpperCase());
 }
@@ -133,21 +154,29 @@ export default function KavramlarPage() {
     const dbAdy = normalizePalochka(String(item.dialectVariants?.adyghe || '').trim());
     const dbKbd = normalizePalochka(String(item.dialectVariants?.kabardian || '').trim());
 
-    const adyForm = dbAdy
-      || (baseDialect === 'ADY' || baseDialect === 'COMMON' ? form : '');
+    const adyForm = baseDialect === 'COMMON'
+      ? (dbAdy || form)
+      : baseDialect === 'ADY'
+        ? (dbAdy || form)
+        : (isVerifiedCrossDialectForm(dbAdy, form, 'ADY') ? dbAdy : '');
 
-    const kbdForm = dbKbd
-      || (baseDialect === 'KBD' || baseDialect === 'COMMON' ? form : '');
+    const kbdForm = baseDialect === 'COMMON'
+      ? (dbKbd || form)
+      : baseDialect === 'KBD'
+        ? (dbKbd || form)
+        : (isVerifiedCrossDialectForm(dbKbd, form, 'KBD') ? dbKbd : '');
 
     const resolvedVariants = {
       adyghe: adyForm || undefined,
       kabardian: kbdForm || undefined,
     };
 
-    if (adyForm && !bucket.seenForms.has(`ADY:${adyForm}`)) {
-      bucket.seenForms.add(`ADY:${adyForm}`);
-      bucket.adyLexemes.push({
-        id: baseDialect === 'ADY' ? item.id : `${item.id}-ady`,
+    if (adyForm) {
+      const adyNorm = normalizeFormKey(adyForm);
+      const adyKey = `ADY:${adyNorm}`;
+      const isDirectAdy = baseDialect === 'ADY';
+      const nextAdyEntry: ConceptMemberLexeme = {
+        id: isDirectAdy ? item.id : `${item.id}-ady`,
         form: adyForm,
         dialect: 'ADY',
         partOfSpeech: String(item.pos || item.partOfSpeech || '').trim(),
@@ -157,13 +186,26 @@ export default function KavramlarPage() {
         etymologyType,
         translations: { tr: trArr, en: enArr, ru: ruArr, ar: arArr },
         dialectVariants: resolvedVariants,
-      });
+      };
+      if (!bucket.seenForms.has(adyKey)) {
+        bucket.seenForms.add(adyKey);
+        bucket.adyLexemes.push(nextAdyEntry);
+      } else if (isDirectAdy) {
+        const syntheticIdx = bucket.adyLexemes.findIndex(
+          (l) => normalizeFormKey(l.form) === adyNorm && l.id.endsWith('-ady'),
+        );
+        if (syntheticIdx !== -1) {
+          bucket.adyLexemes[syntheticIdx] = nextAdyEntry;
+        }
+      }
     }
 
-    if (kbdForm && !bucket.seenForms.has(`KBD:${kbdForm}`)) {
-      bucket.seenForms.add(`KBD:${kbdForm}`);
-      bucket.kbdLexemes.push({
-        id: baseDialect === 'KBD' ? item.id : `${item.id}-kbd`,
+    if (kbdForm) {
+      const kbdNorm = normalizeFormKey(kbdForm);
+      const kbdKey = `KBD:${kbdNorm}`;
+      const isDirectKbd = baseDialect === 'KBD';
+      const nextKbdEntry: ConceptMemberLexeme = {
+        id: isDirectKbd ? item.id : `${item.id}-kbd`,
         form: kbdForm,
         dialect: 'KBD',
         partOfSpeech: String(item.pos || item.partOfSpeech || '').trim(),
@@ -173,11 +215,23 @@ export default function KavramlarPage() {
         etymologyType,
         translations: { tr: trArr, en: enArr, ru: ruArr, ar: arArr },
         dialectVariants: resolvedVariants,
-      });
+      };
+      if (!bucket.seenForms.has(kbdKey)) {
+        bucket.seenForms.add(kbdKey);
+        bucket.kbdLexemes.push(nextKbdEntry);
+      } else if (isDirectKbd) {
+        const syntheticIdx = bucket.kbdLexemes.findIndex(
+          (l) => normalizeFormKey(l.form) === kbdNorm && l.id.endsWith('-kbd'),
+        );
+        if (syntheticIdx !== -1) {
+          bucket.kbdLexemes[syntheticIdx] = nextKbdEntry;
+        }
+      }
     }
 
-    if (baseDialect === 'COMMON' && !bucket.seenForms.has(`COMMON:${form}`)) {
-      bucket.seenForms.add(`COMMON:${form}`);
+    const commonKey = `COMMON:${normalizeFormKey(form)}`;
+    if (baseDialect === 'COMMON' && !bucket.seenForms.has(commonKey)) {
+      bucket.seenForms.add(commonKey);
       bucket.commonLexemes.push({
         id: item.id,
         form,
