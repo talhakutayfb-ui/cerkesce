@@ -33,9 +33,56 @@ export interface CytoscapeElementData {
 interface ConceptGraphCanvasProps {
   data: CytoscapeElementData;
   rootLabel?: string;
+  /**
+   * İlk açılışta etkin ilişki filtresi (TASK-TAXO-UI-002 P0).
+   * 'HIERARCHY' verildiğinde graf yalnızca kanıtlı V2 üst/alt kavramları
+   * gösterir; Root/Family/Lexeme ve ilgili kavramlar isteğe bağlı açılır.
+   */
+  defaultRelation?: 'ALL' | 'CHILD' | 'ROOT' | 'RELATED' | 'HIERARCHY';
 }
 
-type RelationFilter = 'ALL' | 'CHILD' | 'ROOT' | 'RELATED';
+type RelationFilter = 'ALL' | 'CHILD' | 'ROOT' | 'RELATED' | 'HIERARCHY';
+
+/**
+ * Başlangıçta render edilecek en fazla uydu düğümü (TASK-TAXO-UI-002 P1).
+ * APPROACH gibi ~477 düğümlü ağlarda ilk açılışta her şey render edilmez;
+ * kalan düğümler filtre/arama ile daraltılarak görünür.
+ */
+const MAX_RENDER_NODES = 96;
+
+/** Düğümün GERÇEK türü — nodeType'a göre (TASK-TAXO-UI-002: WF-BGHA 'Kavram' değil). */
+const NODE_TYPE_LABELS: Record<string, string> = {
+  ROOT: 'Kavram (Merkez)',
+  CONCEPT: 'Kavram',
+  concept: 'Kavram',
+  lexeme: 'Leksem',
+  WORD: 'Leksem',
+  root: 'Kök',
+  family: 'Kelime Ailesi',
+};
+
+function nodeTypeLabelOf(node: { data?: { id?: unknown; nodeType?: unknown } } | undefined): string {
+  const t = String(node?.data?.nodeType ?? '');
+  if (NODE_TYPE_LABELS[t]) return NODE_TYPE_LABELS[t];
+  const id = String(node?.data?.id ?? '');
+  if (id.startsWith('WF-')) return 'Kelime Ailesi';
+  if (/^R[-_]/.test(id)) return 'Kök';
+  return t || 'Kavram';
+}
+
+/**
+ * parseNodeLabel, köşeli parantez/parantez içermeyen BÜYÜK harf etiketlere
+ * (ör. 'WF-BGHA') varsayılan olarak 'Kavram' secondary'si atar. Gerçek tür
+ * nodeType'tan çözümlenir; etikette anlamlı secondary (tr [ID] / lemma (KBD))
+ * varsa korunur.
+ */
+function secondaryLabelOf(
+  node: { data?: { id?: unknown; label?: unknown; nodeType?: unknown } } | undefined,
+  parsed: { primary: string; secondary: string },
+): string {
+  if (parsed.secondary && parsed.secondary !== 'Kavram') return parsed.secondary;
+  return nodeTypeLabelOf(node);
+}
 
 
 const REL_META: Record<
@@ -65,16 +112,23 @@ const REL_META: Record<
     dash: '3,4',
     icon: Link2,
   },
+  HIERARCHY: {
+    label: 'Üst / Alt Kavram',
+    color: '#7c3aed',
+    border: 'rgba(124,58,237,0.35)',
+    dot: '#6D28D9',
+    icon: GitBranch,
+  },
 };
 
 function getRelTheme(rel?: string) {
   return REL_META[String(rel || 'CHILD').toUpperCase()] ?? REL_META.CHILD;
 }
 
-export function ConceptGraphCanvas({ data, rootLabel }: ConceptGraphCanvasProps) {
+export function ConceptGraphCanvas({ data, rootLabel, defaultRelation }: ConceptGraphCanvasProps) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
-  const [relFilter, setRelFilter] = useState<RelationFilter>('ALL');
+  const [relFilter, setRelFilter] = useState<RelationFilter>(defaultRelation ?? 'ALL');
   const [nodeSearch, setNodeSearch] = useState('');
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
@@ -95,7 +149,7 @@ export function ConceptGraphCanvas({ data, rootLabel }: ConceptGraphCanvasProps)
   }, [edges]);
 
   const counts = useMemo(() => {
-    const c = { ALL: 0, CHILD: 0, ROOT: 0, RELATED: 0 } as Record<RelationFilter, number>;
+    const c = { ALL: 0, CHILD: 0, ROOT: 0, RELATED: 0, HIERARCHY: 0 } as Record<RelationFilter, number>;
     if (!rootNode) return c;
     for (const n of nodes) {
       if (n.data.id === rootNode.data.id) continue;
@@ -119,29 +173,46 @@ export function ConceptGraphCanvas({ data, rootLabel }: ConceptGraphCanvasProps)
     });
   }, [nodes, rootNode, edgeMap, relFilter, q]);
 
+  // TASK-TAXO-UI-002 P1: büyük ağlarda başlangıçta tüm düğümler render edilmez.
+  const visibleSatellites = useMemo(() => satellites.slice(0, MAX_RENDER_NODES), [satellites]);
+  const hiddenCount = satellites.length - visibleSatellites.length;
+
   const layout = useMemo(() => {
-    const width = 1040, height = 700, cx = width / 2, cy = height / 2;
+    const list = visibleSatellites;
     const pos = new Map<string, { x: number; y: number; w: number; h: number }>();
-    
+
+    // Dinamik halkalar: halka kapasitesi = elips yarı-çevresi / düğüm başına ~185px
+    // (düğüm w:180). ANIMAL/APPROACH gibi yoğun ağlarda sabit 3 halka yerine
+    // uydu sayısına göre büyüyen halkalar üretilir — düğüm çakışması kontrol altında.
+    const rings: Array<{ rx: number; ry: number; start: number; end: number }> = [];
+    let idx = 0;
+    for (let k = 0; idx < list.length; k++) {
+      const rx = 230 + 120 * k;
+      const ry = Math.round(rx * 0.68);
+      const cap = Math.max(6, Math.floor((Math.PI * (rx + ry)) / 185));
+      rings.push({ rx, ry, start: idx, end: Math.min(idx + cap, list.length) });
+      idx += cap;
+    }
+
+    const maxRx = rings.length ? rings[rings.length - 1].rx : 230;
+    const maxRy = rings.length ? rings[rings.length - 1].ry : 156;
+    const width = Math.max(1040, 2 * maxRx + 260);
+    const height = Math.max(700, 2 * maxRy + 200);
+    const cx = width / 2, cy = height / 2;
+
     // Kök Düğüm: Boyutlar artırıldı (w: 240, h: 72)
     if (rootNode) pos.set(rootNode.data.id, { x: Math.round(cx * 100) / 100, y: Math.round(cy * 100) / 100, w: 240, h: 72 });
 
-    const rings: Array<[number, number | undefined, number, number]> = [
-      [0, 9, 230, 155],
-      [9, 22, 370, 255],
-      [22, undefined, 450, 310],
-    ];
-
-    for (const [start, end, rx, ry] of rings) {
-      const slice = satellites.slice(start, end);
+    for (const { rx, ry, start, end } of rings) {
+      const slice = list.slice(start, end);
       slice.forEach((n, i) => {
         const a = (i / Math.max(1, slice.length)) * 2 * Math.PI - Math.PI / 2;
         // Uydu Düğüm: Boyutlar artırıldı (w: 180, h: 54)
         pos.set(n.data.id, { x: Math.round((cx + rx * Math.cos(a)) * 100) / 100, y: Math.round((cy + ry * Math.sin(a)) * 100) / 100, w: 180, h: 54 });
       });
     }
-    return { width, height, cx, cy, pos };
-  }, [rootNode, satellites]);
+    return { width, height, cx, cy, pos, rings };
+  }, [rootNode, visibleSatellites]);
 
   const focusId = hoveredId || selectedId;
 
@@ -153,8 +224,10 @@ export function ConceptGraphCanvas({ data, rootLabel }: ConceptGraphCanvasProps)
     return {
       id: node.data.id,
       rel,
+      typeLabel: nodeTypeLabelOf(node),
       dialect: String(node.data.dialect || ''),
       depth: typeof node.data.depth === 'number' ? node.data.depth : null,
+      evidence: typeof node.data.evidence === 'string' && node.data.evidence.trim() ? node.data.evidence.trim() : null,
       parsed: parseNodeLabel(node.data.label || node.data.id, node.data.id),
     };
   }, [selectedId, rootNode, nodes, edgeMap]);
@@ -210,7 +283,8 @@ export function ConceptGraphCanvas({ data, rootLabel }: ConceptGraphCanvasProps)
                   Kavram İlişki Ağı
                 </CardTitle>
                 <CardDescription className="mt-0.5 font-mono text-xs text-slate-600">
-                  {satellites.length + 1} düğüm · {satellites.length} bağlantı
+                  {visibleSatellites.length + 1} düğüm · {visibleSatellites.length} bağlantı
+                  {hiddenCount > 0 && ` · ${hiddenCount} düğüm filtre kapsamında gizli`}
                 </CardDescription>
               </div>
             </div>
@@ -245,6 +319,7 @@ export function ConceptGraphCanvas({ data, rootLabel }: ConceptGraphCanvasProps)
                   {counts.CHILD > 0 && <option value="CHILD">Kelimeler ({counts.CHILD})</option>}
                   {counts.ROOT > 0 && <option value="ROOT">Kök ({counts.ROOT})</option>}
                   {counts.RELATED > 0 && <option value="RELATED">İlişkili ({counts.RELATED})</option>}
+                  <option value="HIERARCHY">Üst/Alt Kavram ({counts.HIERARCHY})</option>
                 </select>
                 <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
               </div>
@@ -316,13 +391,13 @@ export function ConceptGraphCanvas({ data, rootLabel }: ConceptGraphCanvasProps)
                 </defs>
 
                 <g transform={`translate(${(layout.cx + pan.x).toFixed(2)},${(layout.cy + pan.y).toFixed(2)}) scale(${zoom}) translate(${(-layout.cx).toFixed(2)},${(-layout.cy).toFixed(2)})`}>
-                  {[230, 370, 450].map((r, i) => (
-                    <g key={r}>
+                  {layout.rings.map((ring, i) => (
+                    <g key={`ring-${ring.rx}`}>
                       <ellipse
                         cx={layout.cx}
                         cy={layout.cy}
-                        rx={r}
-                        ry={r * 0.68}
+                        rx={ring.rx}
+                        ry={ring.ry}
                         fill="none"
                         stroke="rgba(100,116,139,0.25)"
                         strokeWidth="1"
@@ -339,7 +414,7 @@ export function ConceptGraphCanvas({ data, rootLabel }: ConceptGraphCanvasProps)
                     </g>
                   ))}
 
-                  {satellites.map((node) => {
+                  {visibleSatellites.map((node) => {
                     const tp = layout.pos.get(node.data.id);
                     const rp = layout.pos.get(rootNode.data.id);
                     if (!tp || !rp) return null;
@@ -368,12 +443,14 @@ export function ConceptGraphCanvas({ data, rootLabel }: ConceptGraphCanvasProps)
                     );
                   })}
 
-                  {satellites.map((node, i) => {
+                  {visibleSatellites.map((node, i) => {
                     const p = layout.pos.get(node.data.id);
                     if (!p) return null;
                     const rel = edgeMap.get(node.data.id) || 'CHILD';
                     const theme = getRelTheme(rel);
                     const parsed = parseNodeLabel(node.data.label || node.data.id, node.data.id);
+                    // TASK-TAXO-UI-002: 'Kavram' varsayılan secondary'si yerine düğümün GERÇEK türü.
+                    const secondary = secondaryLabelOf(node, parsed);
                     const isSel = selectedId === node.data.id;
                     const isHov = hoveredId === node.data.id;
                     const dim = Boolean(focusId && focusId !== rootNode.data.id && !isSel && !isHov);
@@ -408,17 +485,17 @@ export function ConceptGraphCanvas({ data, rootLabel }: ConceptGraphCanvasProps)
                           strokeWidth={isSel ? 2 : 1.2}
                           style={{ transition: 'all .15s' }}
                         />
-                        <circle cx={-p.w / 2 + 14} cy={parsed.secondary ? -6 : 0} r={4} fill={theme.dot} />
+                        <circle cx={-p.w / 2 + 14} cy={secondary ? -6 : 0} r={4} fill={theme.dot} />
                         {/* Font boyutu 12.5 -> 14.5 yapıldı */}
-                        <text x={-p.w / 2 + 26} y={parsed.secondary ? -2 : 5} fontSize="14.5" textAnchor="start">
+                        <text x={-p.w / 2 + 26} y={secondary ? -2 : 5} fontSize="14.5" textAnchor="start">
                           {splitHighlight(clip(parsed.primary, 18), q).map((part, j) => (
                             <tspan key={j} fill={part.m ? '#b45309' : '#0F172A'} fontWeight={part.m ? 800 : 700}>{part.t}</tspan>
                           ))}
                         </text>
-                        {parsed.secondary && (
+                        {secondary && (
                           /* Font boyutu 10 -> 12 yapıldı */
                           <text x={-p.w / 2 + 26} y={16} fill="#475569" fontSize="12" textAnchor="start">
-                            {clip(parsed.secondary, 22)}
+                            {clip(secondary, 22)}
                           </text>
                         )}
                       </g>
@@ -466,12 +543,25 @@ export function ConceptGraphCanvas({ data, rootLabel }: ConceptGraphCanvasProps)
                 </g>
               </svg>
 
-              {satellites.length === 0 && (
+              {visibleSatellites.length === 0 && (
                 <div className="absolute inset-0 z-20 flex items-center justify-center">
                   <div className="rounded-xl border border-slate-300 bg-white px-6 py-4 text-center ring-1 ring-slate-200">
-                    <Search className="mx-auto mb-2 h-6 w-6 text-slate-500" />
-                    <p className="text-sm font-semibold text-slate-900">Eşleşen düğüm yok</p>
-                    <p className="mt-1 text-xs text-slate-600">Arama sorgusunu temizleyin veya filtreyi değiştirin.</p>
+                    {relFilter === 'HIERARCHY' ? (
+                      <>
+                        <GitBranch className="mx-auto mb-2 h-6 w-6 text-violet-500" />
+                        <p className="text-sm font-semibold text-slate-900">Kanıtlı üst/alt kavram (is_a) bağlantısı yok</p>
+                        <p className="mt-1 text-xs text-slate-600">
+                          Bu kavram için Taksonomi V2'de kanıtlı hiyerarşi kenarı bulunmuyor — sahte bağlantı gösterilmez.
+                          Kök, aile ve leksem bağlantıları için filtreyi değiştirin.
+                        </p>
+                      </>
+                    ) : (
+                      <>
+                        <Search className="mx-auto mb-2 h-6 w-6 text-slate-500" />
+                        <p className="text-sm font-semibold text-slate-900">Eşleşen düğüm yok</p>
+                        <p className="mt-1 text-xs text-slate-600">Arama sorgusunu temizleyin veya filtreyi değiştirin.</p>
+                      </>
+                    )}
                   </div>
                 </div>
               )}
@@ -530,6 +620,10 @@ export function ConceptGraphCanvas({ data, rootLabel }: ConceptGraphCanvasProps)
                           <strong className="text-slate-900">{rootParsed.primary}</strong>
                         </div>
                         <div className="flex justify-between">
+                          <span>Düğüm Türü:</span>
+                          <strong className="text-slate-900">{selectedDetail.typeLabel}</strong>
+                        </div>
+                        <div className="flex justify-between">
                           <span>Düğüm ID:</span>
                           <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-indigo-600 break-all">{selectedDetail.id}</code>
                         </div>
@@ -539,15 +633,24 @@ export function ConceptGraphCanvas({ data, rootLabel }: ConceptGraphCanvasProps)
                             <span className="font-mono text-slate-700">{selectedDetail.depth}</span>
                           </div>
                         )}
+                        {selectedDetail.evidence && (
+                          <div className="flex justify-between gap-2">
+                            <span className="shrink-0">Kanıt (K8):</span>
+                            <span className="text-right font-medium text-slate-700">{selectedDetail.evidence}</span>
+                          </div>
+                        )}
                       </CardContent>
                     </Card>
 
                     <div className="flex flex-col gap-2 pt-1">
-                      {selectedDetail.rel === 'RELATED' ? (
-                        <a href={`/kavram/${encodeURIComponent(selectedDetail.id)}`} className="inline-flex w-full items-center justify-center rounded-xl bg-amber-500 px-3 py-2 text-xs font-bold text-white hover:bg-amber-600">
+                      {selectedDetail.rel === 'RELATED' || selectedDetail.rel === 'HIERARCHY' ? (
+                        <a
+                          href={`/kavram/${encodeURIComponent(selectedDetail.id)}`}
+                          className={`inline-flex w-full items-center justify-center rounded-xl px-3 py-2 text-xs font-bold text-white ${selectedDetail.rel === 'HIERARCHY' ? 'bg-violet-600 hover:bg-violet-700' : 'bg-amber-500 hover:bg-amber-600'}`}
+                        >
                           <span className="inline-flex w-full items-center gap-2">
                             <GitBranch className="h-4 w-4" />
-                            Kavram Ağını İncele
+                            {selectedDetail.rel === 'HIERARCHY' ? 'Kavram Detayına Git' : 'Kavram Ağını İncele'}
                             <ArrowUpRight className="ml-auto h-3.5 w-3.5 opacity-70" />
                           </span>
                         </a>
