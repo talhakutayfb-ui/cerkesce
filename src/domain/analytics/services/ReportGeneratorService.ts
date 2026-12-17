@@ -42,7 +42,7 @@ export class ReportGeneratorService {
     options: ReportOptions = {}
   ): ReportResult {
     const title = options.title || 'Kavram Ağı Raporu';
-    const author = options.author || 'Çerkesçe Platform';
+    const author = options.author || 'Çerkesce Platform';
     const includeStats = options.includeStats !== false;
 
     // Derece hesabı: merkez kavram (en yüksek dereceli düğüm) ve izole düğümler için

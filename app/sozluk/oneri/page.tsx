@@ -46,7 +46,7 @@ export default function KelimeOnerPage() {
   const submit = async () => {
     setError("");
     if (!form.word.trim() || !form.meaning.trim() || !form.author.trim()) {
-      setError("Çerkesçe kelime, Türkçe anlamı ve adınız alanları zorunludur.");
+      setError("Çerkesce kelime, Türkçe anlamı ve adınız alanları zorunludur.");
       return;
     }
     setSending(true);
@@ -88,7 +88,7 @@ export default function KelimeOnerPage() {
             <div>
               <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Kelime Öner</h1>
               <p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                Sözlükte eksik olduğunu düşündüğün bir Çerkesçe kelimeyi buradan önerebilirsin.
+                Sözlükte eksik olduğunu düşündüğün bir Çerkesce kelimeyi buradan önerebilirsin.
                 Önerileri sözlük ekibimiz inceler; onaylananlar sözlüğe eklenir.
               </p>
             </div>
@@ -103,7 +103,7 @@ export default function KelimeOnerPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label htmlFor="oner-word" className="mb-1 block text-xs font-semibold text-slate-600 dark:text-slate-300">
-                Çerkesçe kelime <span className="text-rose-500">*</span>
+                Çerkesce kelime <span className="text-rose-500">*</span>
               </label>
               <input id="oner-word" className={inputCls} placeholder="örn: унэ" value={form.word}
                 onChange={e => setForm({ ...form, word: e.target.value })} />

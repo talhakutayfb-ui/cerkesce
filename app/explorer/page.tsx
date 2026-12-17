@@ -181,7 +181,7 @@ export default function ExplorerPage() {
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Çerkesçe kelime, Latin yazım veya Türkçe anlam girin (örn. псы, su, нэ)..."
+          placeholder="Çerkesce kelime, Latin yazım veya Türkçe anlam girin (örn. псы, su, нэ)..."
           className="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"
         />
         <button

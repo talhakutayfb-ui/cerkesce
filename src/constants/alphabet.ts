@@ -5,7 +5,7 @@
 export type KeyboardLang = 'circassian' | 'tr' | 'en' | 'ru' | 'ar';
 
 export const LANG_OPTIONS = [
-  { id: 'circassian' as KeyboardLang, label: 'Çerkesçe', flag: '🌐' },
+  { id: 'circassian' as KeyboardLang, label: 'Çerkesce', flag: '🌐' },
   { id: 'tr' as KeyboardLang, label: 'Türkçe', flag: '🇹🇷' },
   { id: 'en' as KeyboardLang, label: 'English', flag: '🇬🇧' },
   { id: 'ru' as KeyboardLang, label: 'Русский', flag: '🇷🇺' },

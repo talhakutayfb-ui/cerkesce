@@ -2,7 +2,7 @@
 
 * **Statü:** Kabul Edildi
 * **Tarih:** Ağustos 2026
-* **Yazar:** Çerkesçe Sözlük Geliştirme Ekibi
+* **Yazar:** Çerkesce Sözlük Geliştirme Ekibi
 
 ## Bağlam (Context)
 Çeviri anlamlarında hedef dil bilgisinin olmaması çok dilli altyapıyı zorlaştırıyordu. Ayrıca grup nesnelerinde

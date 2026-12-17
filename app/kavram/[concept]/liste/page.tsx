@@ -402,7 +402,7 @@ export default async function ConceptDetailPage({ params }: PageProps) {
 
         <p className="text-gray-600 dark:text-slate-400 text-sm leading-relaxed">
           Bu kavram için sözlük veritabanında{' '}
-          <strong className="text-slate-900 dark:text-slate-100">{allItems.length} Çerkesçe madde</strong>
+          <strong className="text-slate-900 dark:text-slate-100">{allItems.length} Çerkesce madde</strong>
           {relatedLexemes.length > 0 && (
             <>
               {' '}
@@ -419,7 +419,7 @@ export default async function ConceptDetailPage({ params }: PageProps) {
         <section className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-gray-100 dark:border-slate-800 p-6 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
-              Bu Kavrama Bağlı Çerkesçe Kelimeler ({allItems.length})
+              Bu Kavrama Bağlı Çerkesce Kelimeler ({allItems.length})
             </h2>
             <span className="text-xs text-slate-500">Detay için kelimeye tıklayın</span>
           </div>

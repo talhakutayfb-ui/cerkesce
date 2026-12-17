@@ -27,7 +27,7 @@ export interface SearchBoxProps {
 
 export function SearchBox({
   onSearch,
-  placeholder = 'Çerkesçe, Türkçe, İngilizce, Rusça veya Arapça ara...',
+  placeholder = 'Çerkesce, Türkçe, İngilizce, Rusça veya Arapça ara...',
   filterSlot,
   inputRef: externalRef,
   klavyeAcik: externalKlavyeAcik,
@@ -183,7 +183,7 @@ export function SearchBox({
             onClick={() => setKlavyeAcik(!klavyeAcik)}
           >
             <Keyboard className="w-4 h-4" aria-hidden="true" />
-            {klavyeAcik ? 'Klavyeyi Kapat' : 'Çerkesçe Klavye'}
+            {klavyeAcik ? 'Klavyeyi Kapat' : 'Çerkesce Klavye'}
           </Button>
         </Flex>
       </Flex>

@@ -126,7 +126,7 @@ export interface Lexeme {
   /** Korpus sıklığı */
   corpusFrequency?: number;
 
-  /** Çerkesçe sözlük tanımı */
+  /** Çerkesce sözlük tanımı */
   circassianDefinition?: string;
 
   /** Serbest notlar */

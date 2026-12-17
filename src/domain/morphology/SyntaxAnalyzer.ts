@@ -1,5 +1,5 @@
 /**
- * SyntaxAnalyzer - Çerkesçe Sentaks ve Cümle Çözümleyici
+ * SyntaxAnalyzer - Çerkesce Sentaks ve Cümle Çözümleyici
  * ADR-0049: Complete Pattern Recognition (Ergative, Nominative, Pronouns & Clauses)
  */
 

@@ -1,4 +1,4 @@
-# Çerkesçe Sözlük Veritabanı — Baş Mimara Detaylı Durum & Denetim Raporu
+# Çerkesce Sözlük Veritabanı — Baş Mimara Detaylı Durum & Denetim Raporu
 
 **Tarih:** 2026-12-04 18:04 (P0–P3, T1, `R-BORROWED-AR/TUR`, `R-LOAN-RUS`, Adım 70–80 & Tek Kelimelik `ADY` (`205 → 0`) Tamamlandı)  
 **Canlı Taban:** `b6488d7` + tek kelimelik `ADY-205` kapanışı + güncel `public/admin-reports/*.json`  

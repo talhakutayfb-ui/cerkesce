@@ -2,7 +2,7 @@
 
 **Versiyon:** 2.0\
 **Tarih:** 13 Eylül 2026\
-**Proje:** Çerkesçe Sözlük Teknik Dokümantasyonu
+**Proje:** Çerkesce Sözlük Teknik Dokümantasyonu
 
 ---
 
@@ -56,7 +56,7 @@
 ```text
 ╔════════════════════════════════════════╗
 ║  DUPLIKAT DOSYA TEMIZLIK SCRIPTI 2.0  ║
-║  Çerkesçe Sözlük Projesi              ║
+║  Çerkesce Sözlük Projesi              ║
 ╚════════════════════════════════════════╝
 
 Tarih: 13.09.2026 15:50:30

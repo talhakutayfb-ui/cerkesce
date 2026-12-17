@@ -1,5 +1,5 @@
 ﻿/**
- * PossessiveParser - Çerkesçe Sahiplik Önekleri ve Çoğul Ek Çözümleyici
+ * PossessiveParser - Çerkesce Sahiplik Önekleri ve Çoğul Ek Çözümleyici
  * ADR-0050: Possessive Prefixes & Plural Suffix Decomposition
  */
 

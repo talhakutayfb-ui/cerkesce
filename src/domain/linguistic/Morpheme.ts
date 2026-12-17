@@ -17,8 +17,8 @@ export type MorphemeType =
   | 'clitic';   // Yarı bağımlı: -щт, -мэ
 
 export type DialectMark =
-  | 'adyghe'      // Batı Çerkesçe
-  | 'kabardian'   // Doğu Çerkesçe
+  | 'adyghe'      // Batı Çerkesce
+  | 'kabardian'   // Doğu Çerkesce
   | 'both';       // Her iki lehçede aynı
 
 export interface Morpheme {

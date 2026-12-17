@@ -166,7 +166,7 @@ TR: ${kelime.anlam}${kelime.cerkesce ? `\nEN: ${kelime.cerkesce}` : ''}`;
   // ═══════════════════════════════════════════════════════════
    const handleMetniKopyala = async () => {
     const metin = [
-      '🎓 Açık Mektep Çerkesçe Sözlük',
+      '🎓 Açık Mektep Çerkesce Sözlük',
       '',
       `📖 ${cleanHtml(kelime.kelime)}`,
       `${/[а-яА-ЯёЁ]/.test(kelime.anlam) ? '🇨🇿' : '🇹🇷'} ${cleanHtml(kelime.anlam).slice(0, 80)}`,

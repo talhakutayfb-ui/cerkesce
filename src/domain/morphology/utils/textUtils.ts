@@ -1,5 +1,5 @@
 ﻿/**
- * TextUtils - Çerkesçe Metin ve Palochka Normalizasyonu
+ * TextUtils - Çerkesce Metin ve Palochka Normalizasyonu
  * ADR-0055: Cyrillic Palochka Standardization
  */
 

@@ -1,7 +1,7 @@
 import './globals.css';
 
 export const metadata = {
-  title: 'Çerkesçe Sözlük',
+  title: 'Çerkesce Sözlük',
   description: 'Адыгэбзэ Псалъалъэ',
 };
 

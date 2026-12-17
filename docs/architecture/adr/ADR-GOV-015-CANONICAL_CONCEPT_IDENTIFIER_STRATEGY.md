@@ -3,7 +3,7 @@
 **Durum:** ACCEPTED
 **Geçersiz Kıldığı Karar (Supersedes):** ADR-0009 (Canonical ADR-0020)
 **Tarih:** 2026-11-12
-**Kapsam:** Çerkesçe Sözlük, Morfoloji, Anlamsal Keşif (Discovery) ve Kürasyon Platformu
+**Kapsam:** Çerkesce Sözlük, Morfoloji, Anlamsal Keşif (Discovery) ve Kürasyon Platformu
 
 ---
 

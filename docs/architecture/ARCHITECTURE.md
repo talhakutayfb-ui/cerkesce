@@ -1,6 +1,6 @@
 # 🏗️ ARCHITECTURE (Mimari)
 
-**Çerkesçe Knowledge Engine - Sistem Mimarisi**
+**Çerkesce Knowledge Engine - Sistem Mimarisi**
 
 **Framework:** Next.js 16 + React 19
 **Versiyon:** v12.0-enterprise-certified

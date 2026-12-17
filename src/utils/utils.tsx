@@ -9,7 +9,7 @@ export function cn(...inputs: ClassValue[]): string {
 }
 
 /**
- * Çerkesçe lehçe kodlarını insan tarafından okunabilir isimlere dönüştürür.
+ * Çerkesce lehçe kodlarını insan tarafından okunabilir isimlere dönüştürür.
  */
 export function lehceAdiniGetir(kod: string): string {
   const lehceler: Record<string, string> = {

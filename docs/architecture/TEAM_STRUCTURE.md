@@ -19,5 +19,5 @@
 - **Support Engineer (2):** Kullanıcı desteği
 
 ## Danışmanlar
-- **Dilbilim Uzmanı:** Çerkesçe dilbilim
+- **Dilbilim Uzmanı:** Çerkesce dilbilim
 - **Security Consultant:** Güvenlik

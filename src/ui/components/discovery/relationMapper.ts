@@ -50,7 +50,7 @@ export const RELATION_META_MAP: Partial<Record<DiscoveryRelationType, RelationMe
     color: '#7c3aed',
     bgColor: '#f3e8ff',
     borderColor: '#c084fc',
-    description: 'Doğu ve Batı Çerkesçe diyalekt eşleşmesi',
+    description: 'Doğu ve Batı Çerkesce diyalekt eşleşmesi',
   },
   [DiscoveryRelationType.SYNONYM]: {
     label: 'Eş Anlam',

@@ -1,6 +1,6 @@
-# Çerkesçe Sözlük Projesi — Teknik Dokümantasyon ve Mimari Raporu
+# Çerkesce Sözlük Projesi — Teknik Dokümantasyon ve Mimari Raporu
 
-Bu doküman; **Next.js 16 (App Router)** ve **TypeScript** altyapısıyla geliştirilen Çerkesçe Sözlük projesinin dosya mimarisini, tip sistemini, veri işleme mantığını, çözülen kritik hataları ve yeni sohbetlerde bağlam kaybını önleyecek prompt kütüphanesini kapsayan eksiksiz proje belgesidir.
+Bu doküman; **Next.js 16 (App Router)** ve **TypeScript** altyapısıyla geliştirilen Çerkesce Sözlük projesinin dosya mimarisini, tip sistemini, veri işleme mantığını, çözülen kritik hataları ve yeni sohbetlerde bağlam kaybını önleyecek prompt kütüphanesini kapsayan eksiksiz proje belgesidir.
 
 ---
 
@@ -29,7 +29,7 @@ Cerkesce/
 │   ├── hooks/
 │   │   └── useDictionary.ts              # Veri yükleme, önbellekleme, parse ve filtreleme hook'u
 │   ├── components/
-│   │   └── AkilliKlavye.tsx              # Çerkesçe özel karakterler için ekran klavyesi
+│   │   └── AkilliKlavye.tsx              # Çerkesce özel karakterler için ekran klavyesi
 │   └── utils/
 │       └── cleanHtml.ts                  # HTML etiketlerini ve özel karakterleri temizleme
 │
@@ -106,7 +106,7 @@ Yeni bir sohbet oturumuna geçtiğinizde projeyi sıfırdan anlatmak zorunda kal
 **Master Context Prompt (Yeni Sohbet Başlatıcı)**
 
 ```text
-Sen Next.js 16 (App Router) ve TypeScript konusunda uzman bir kıdemli yazılım mimarısın. Yürüttüğümüz "Çerkesçe Sözlük Projesi"nin mevcut durumuna ve mimarisine tamamen hakimsin.
+Sen Next.js 16 (App Router) ve TypeScript konusunda uzman bir kıdemli yazılım mimarısın. Yürüttüğümüz "Çerkesce Sözlük Projesi"nin mevcut durumuna ve mimarisine tamamen hakimsin.
 
 Aşağıda projenin güncel dizin mimarisi, uygulanan standartlar, merkezi tipler ve çözülen hatalar yer almaktadır:
 
@@ -123,7 +123,7 @@ Aşağıda projenin güncel dizin mimarisi, uygulanan standartlar, merkezi tiple
   │   ├── hooks/
   │   │   └── useDictionary.ts --> Önbellekleme, multi-format JSON parse etme, arama/filtreleme hook'u
   │   ├── components/
-  │   │   └── AkilliKlavye.tsx --> Çerkesçe karakter klavyesi
+  │   │   └── AkilliKlavye.tsx --> Çerkesce karakter klavyesi
   │   └── utils/
   │       └── cleanHtml.ts  --> HTML temizleme fonksiyonu (temizleHtml)
   └── public/
@@ -137,14 +137,14 @@ Aşağıda projenin güncel dizin mimarisi, uygulanan standartlar, merkezi tiple
 3. Statik Yollar: Logo çağrıları "/logo/logo.png", favicon yönlendirmesi "/icons/favicon.ico" olacak.
 4. Veri Güvenliği: `useDictionary.ts` içinde JSON parse işlemleri esnek (spelling, kelime, word, definitions vb.) çalışacak ve undefined kontrolleri (if (!meta.file)) tam olacak.
 
-Bu proje bağlamını doğruladığını onaylamak için sadece "Çerkesçe Sözlük projesi güncel mimarisiyle yüklendi. Hangi modül üzerinde çalışıyoruz?" yanıtını ver ve talimatlarımı bekle.
+Bu proje bağlamını doğruladığını onaylamak için sadece "Çerkesce Sözlük projesi güncel mimarisiyle yüklendi. Hangi modül üzerinde çalışıyoruz?" yanıtını ver ve talimatlarımı bekle.
 
 ```
 
 **Özellik Ekleme Promptu**
 
 ```text
-Çerkesçe Sözlük projesine yeni bir özellik ekleyeceğiz.
+Çerkesce Sözlük projesine yeni bir özellik ekleyeceğiz.
 
 Eklenecek Özellik: [Özellik Açıklaması]
 Etkilenecek Dosyalar: [Dosya Yolları]
@@ -159,7 +159,7 @@ Lütfen değişikliği yaparken:
 **Yeni JSON Veri Entegrasyonu Promptu**
 
 ```text
-Çerkesçe Sözlük projesine yeni bir sözlük verisi (JSON) entegre ediyoruz.
+Çerkesce Sözlük projesine yeni bir sözlük verisi (JSON) entegre ediyoruz.
 
 JSON Veri Yapısı Örneği:
 [JSON Parçası]
@@ -171,7 +171,7 @@ JSON Veri Yapısı Örneği:
 **Hata Çözme Promptu**
 
 ```text
-Çerkesçe Sözlük projesinde bir hata ile karşılaştım.
+Çerkesce Sözlük projesinde bir hata ile karşılaştım.
 
 Hata Mesajı / Kodu: [Hata Metni]
 İlgili Dosya: [Dosya Yolu]

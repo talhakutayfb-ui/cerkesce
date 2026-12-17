@@ -2,7 +2,7 @@
 
 Tarih: 08.11.2026
 Karar Veren: Sayın Mimar
-Proje: Çerkesçe Sözlük (Adyghabze Psalalhe)
+Proje: Çerkesce Sözlük (Adyghabze Psalalhe)
 
 ## 1. MVP-1 Değerlendirmesi — KAPANDI ✅
 

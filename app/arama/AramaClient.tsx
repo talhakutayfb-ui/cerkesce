@@ -187,7 +187,7 @@ export default function AramaClient() {
               <form className="search-form" role="search" aria-label="Sözlükte kelime ara" onSubmit={(e) => { e.preventDefault(); doSearch(query); }}>
                 <Text as="label" htmlFor="arama-girdisi" size="2" weight="medium" className="search-label">Sözlükte ara</Text>
                 <Flex gap="2" className="search-controls">
-                  <TextField.Root id="arama-girdisi" size="3" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Türkçe veya Çerkesçe ara..." aria-label="Aranacak kelime" autoComplete="off" spellCheck={false} className="search-input">
+                  <TextField.Root id="arama-girdisi" size="3" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Türkçe veya Çerkesce ara..." aria-label="Aranacak kelime" autoComplete="off" spellCheck={false} className="search-input">
                     <TextField.Slot><MagnifyingGlassIcon aria-hidden="true" /></TextField.Slot>
                   </TextField.Root>
                   <Button type="submit" size="3" highContrast disabled={loading} className="search-submit">{loading ? <Spinner size="2" /> : "Ara"}</Button>
@@ -214,7 +214,7 @@ export default function AramaClient() {
 
 
               <Flex justify="between" align="center" gap="2" className="klavye-toggle-row" style={{ marginTop: "16px" }}>
-                <Text size="1" color="gray">Çerkesçe harfler</Text>
+                <Text size="1" color="gray">Çerkesce harfler</Text>
                 <Button variant="soft" size="2" onClick={() => setKlavyeAcik((v: boolean) => !v)} aria-expanded={klavyeAcik} aria-controls="akilli-klavye">
                   {klavyeAcik ? "Klavye ✕" : "⌨ Klavyeyi aç"}
                 </Button>
@@ -345,7 +345,7 @@ export default function AramaClient() {
             <footer className="page-footer">
               <Separator my="5" />
               <Flex justify="between" align="center" gap="3" wrap="wrap">
-                <Text size="2" color="gray">Çerkesçe kelimeleri keşfet, öğren, paylaş.</Text>
+                <Text size="2" color="gray">Çerkesce kelimeleri keşfet, öğren, paylaş.</Text>
                 <Text size="1" color="gray"><span lang="ady-Cyrl">гу • псы • унэ • шы</span></Text>
               </Flex>
             </footer>

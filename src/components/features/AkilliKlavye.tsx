@@ -236,7 +236,7 @@ export const AkilliKlavye: React.FC<AkilliKlavyeProps> = ({
       {currentLang === "circassian" && (
         <div
           role="toolbar"
-          aria-label="Sık kullanılan Çerkesçe özel karakterler"
+          aria-label="Sık kullanılan Çerkesce özel karakterler"
           className="flex flex-wrap items-center gap-1.5 pb-2 border-b border-stone-200/60 dark:border-stone-800/60"
         >
           <span className="mr-1 text-xs font-bold tracking-wider uppercase text-amber-600 dark:text-amber-400 select-none">

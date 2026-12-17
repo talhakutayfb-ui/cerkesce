@@ -1,6 +1,6 @@
 # ADR DASHBOARD
 
-**Proje:** Çerkesçe Knowledge Engine
+**Proje:** Çerkesce Knowledge Engine
 **Tarih:** 2026-09-26
 **Statü:** ✅ Aktif
 **SSOT:** `ADR_INDEX.md`

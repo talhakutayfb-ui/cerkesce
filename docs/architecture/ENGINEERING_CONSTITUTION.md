@@ -1,6 +1,6 @@
 # 🏛️ ENGINEERING CONSTITUTION (Mühendislik Anayasası)
 
-**Çerkesçe Knowledge Engine - GEMŞA Framework v1.0**
+**Çerkesce Knowledge Engine - GEMŞA Framework v1.0**
 
 **Tarih:** 2 Ekim 2026 | **Versiyon:** v13.0 | **Status:** ✅ ACTIVE
 

@@ -1,4 +1,4 @@
-# Çerkesçe Sözlük — Proje Durum ve Veri Temizliği Raporu
+# Çerkesce Sözlük — Proje Durum ve Veri Temizliği Raporu
 
 **Tarih:** 2026-12-01  
 **Durum:** Faz 1–15 `CLOSED / COMPLETED` · MVP-1 / MVP-1.1 / MVP-2 `CLOSED` · ADR-GOV-016 Aktif  
@@ -8,7 +8,7 @@
 
 ## 1. Yönetici Özeti
 
-Çerkesçe Sözlük platformunun çekirdek motorları (Morfoloji, Keşif, API Ağ Geçidi, Analitik/Dışa Aktarım, Yönetişim ve MVP arama akışı) tamamlanmış durumdadır. 26 Kasım – 1 Aralık 2026 dönemindeki çalışmalarla **ADR-GOV-016** Yönetişim Merkezi (`/admin/ceviri-denetimi`), **Çerkes Alfabeleri ve Sesletim Rehberi** (`/sozluk/alfabe`) ve **`41.899` lexeme** üzerinde kapsamlı çok dilli veri/çeviri temizliği tamamlanmıştır.
+Çerkesce Sözlük platformunun çekirdek motorları (Morfoloji, Keşif, API Ağ Geçidi, Analitik/Dışa Aktarım, Yönetişim ve MVP arama akışı) tamamlanmış durumdadır. 26 Kasım – 1 Aralık 2026 dönemindeki çalışmalarla **ADR-GOV-016** Yönetişim Merkezi (`/admin/ceviri-denetimi`), **Çerkes Alfabeleri ve Sesletim Rehberi** (`/sozluk/alfabe`) ve **`41.899` lexeme** üzerinde kapsamlı çok dilli veri/çeviri temizliği tamamlanmıştır.
 
 Güncel doğrulama sonuçları (`HEAD: fe207b5` veri tabanı üzerinde):
 - **`npm test` (Ana Suit):** **195** dosya / **1.102** test **PASS** (`0` hata)

@@ -112,7 +112,7 @@ export default function GununKelimesiKart({
           : '';
 
     const metin = [
-      '🎓 Açık Mektep Çerkesçe Sözlük — Günün Kelimesi',
+      '🎓 Açık Mektep Çerkesce Sözlük — Günün Kelimesi',
       '',
       `📖 Kelime: ${cleanHtml(bugunKelimesi.kelime)}`,
       `🇹🇷 Anlam: ${cleanHtml(bugunKelimesi.anlam || '—')}`,
@@ -125,7 +125,7 @@ export default function GununKelimesiKart({
       // 1. Android/iOS: Capacitor Share
       if (Capacitor.isNativePlatform()) {
         await Share.share({
-          title: 'Açık Mektep Çerkesçe Sözlük',
+          title: 'Açık Mektep Çerkesce Sözlük',
           text: metin,
           url: 'https://acikmektep.com',
           dialogTitle: 'Paylaş',
@@ -135,7 +135,7 @@ export default function GununKelimesiKart({
       // 2. Web: Web Share API
       else if (typeof navigator !== 'undefined' && navigator.share) {
         await navigator.share({
-          title: 'Açık Mektep Çerkesçe Sözlük',
+          title: 'Açık Mektep Çerkesce Sözlük',
           text: metin,
           url: 'https://acikmektep.com',
         });

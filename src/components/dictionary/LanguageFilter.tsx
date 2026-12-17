@@ -27,7 +27,7 @@ export function LanguageFilter({
     label: string;
   }> = [
     { id: 'ALL', label: 'Tümü' },
-    { id: 'CIRC', label: 'Çerkesçe' },
+    { id: 'CIRC', label: 'Çerkesce' },
     { id: 'TR', label: 'Türkçe' },
     { id: 'EN', label: 'English' },
     { id: 'RU', label: 'Русский' },

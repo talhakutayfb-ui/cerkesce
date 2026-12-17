@@ -79,7 +79,7 @@ export class VerbSuffixDecompiler {
       takeEnd(1, 'predicative', 'Bildirme Eki');
     }
 
-    // 4. Mastar Eki (-н): Yalnızca Çerkesçe mastar ünlüleriyle (-эн, -ын, -ун, -он) biten fiillerde
+    // 4. Mastar Eki (-н): Yalnızca Çerkesce mastar ünlüleriyle (-эн, -ын, -ун, -он) biten fiillerde
     if (
       suffixes.length === 0 &&
       stem.endsWith('н') &&

@@ -8,7 +8,7 @@
 
 ## 1. Context & Problem Statement
 
-Çerkesçe lehçe dönüşüm sisteminde (Doğu / KBD ↔ Batı / ADY) kural tabanlı (rule-first) yaklaşım, kelime sonu ek kaymaları (-э, -ы), fonetik harf gölgelemeleri (ш vs шъ, щ vs щӀ) ve istisnai kök yapıları nedeniyle yalın kıyaslamalarda yüksek hata oranlarına yol açmaktaydı.
+Çerkesce lehçe dönüşüm sisteminde (Doğu / KBD ↔ Batı / ADY) kural tabanlı (rule-first) yaklaşım, kelime sonu ek kaymaları (-э, -ы), fonetik harf gölgelemeleri (ш vs шъ, щ vs щӀ) ve istisnai kök yapıları nedeniyle yalın kıyaslamalarda yüksek hata oranlarına yol açmaktaydı.
 
 Huvaj lehçe veri kümesi (5,943 kelime çifti) üzerinde yapılan geniş çaplı doğrulama ve mimari iyileştirme çalışmalarında:
 * Fonetik kural motorunun tek başına **otorite** olarak kullanılması reddedilmiş,

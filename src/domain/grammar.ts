@@ -1,6 +1,6 @@
 /**
  * @file src/domain/grammar.ts
- * @description Çerkesçe (Adıgece / Kabardeyce) sesbilim, biçimbilim, sözcük türü ve dilbilgisi kural tanımları.
+ * @description Çerkesce (Adıgece / Kabardeyce) sesbilim, biçimbilim, sözcük türü ve dilbilgisi kural tanımları.
  */
 
 export type CircassianDialect = 'adyghe' | 'kabardian' | 'common';
@@ -40,7 +40,7 @@ export type EtymologyType =
 export type IntegrationPeriod = 'pre_diaspora' | 'post_diaspora_regional' | 'uncertain';
 
 /**
- * Çerkesçe fiil yapısındaki 5 ardışık biçimbirim bölgesi (slot şablonu).
+ * Çerkesce fiil yapısındaki 5 ardışık biçimbirim bölgesi (slot şablonu).
  */
 export type VerbTemplateZone =
   | 'argument_person'     // 1. Üye / Şahıs ön ekleri (сы-, у-, ды-, фы-, е-, къы-)

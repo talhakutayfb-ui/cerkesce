@@ -39,8 +39,8 @@ export interface Root {
 
   /** Diyalekt varyantları */
   dialectVariants: {
-    adyghe?: string;      // Batı Çerkesçe
-    kabardian?: string;   // Doğu Çerkesçe
+    adyghe?: string;      // Batı Çerkesce
+    kabardian?: string;   // Doğu Çerkesce
   };
 
   /** Üretkenlik metrikleri */

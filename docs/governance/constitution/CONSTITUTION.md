@@ -1,6 +1,6 @@
-# Çerkesçe Knowledge Engine — Anayasa
+# Çerkesce Knowledge Engine — Anayasa
 
-**Proje Adı:** Çerkesçe Sözlük ve Bilgi Motoru
+**Proje Adı:** Çerkesce Sözlük ve Bilgi Motoru
 **Versiyon:** v13.0
 **Tarih:** 2026-10-02
 **Durum:** ACTIVE
@@ -26,7 +26,7 @@ Diğer belgeler bu anayasaya tabidir ve ondan türetilir.
 
 ## 1. PROJE VİZYONU
 
-Çerkesçe dilinin dijital çağda yaşatılması ve modern teknoloji ile entegrasyonu.
+Çerkesce dilinin dijital çağda yaşatılması ve modern teknoloji ile entegrasyonu.
 
 ---
 

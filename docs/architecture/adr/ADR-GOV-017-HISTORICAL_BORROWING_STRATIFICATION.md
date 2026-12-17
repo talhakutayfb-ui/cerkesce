@@ -36,7 +36,7 @@
 |---|---|---|---|
 | **`borrowed`** | Çerkes kültür alanına yüksek entegrasyon göstermiş, coğrafyalar (Batı/Doğu/Diaspora) arası ortak kullanım kazanmış tarihsel ödünçlemeler | `religion`, `ethnonym`, `historical_institutions`, `traditional_culture` | *Kur'an, İmam, Medrese, Müezzin, Sultan, Padişah* |
 | **`loanword`** | Modern, teknik, idari, bölgesel, yakın dönem ödünçlemeler (çoğunlukla diaspora sonrası bölgesel temas katmanı) | `modern_technical`, `administrative`, `media`, `science`, `regional_modern` | *газета, документ, интернет, телевизор, делегат* |
-| **`native` / `derived` / `compound`** | Yerli Çerkesçe kök, türemiş gövde ve bileşikler | Yerli söz varlığı | *гурыӀуэн, кӀуэжын, зэхэхыныгъэ* |
+| **`native` / `derived` / `compound`** | Yerli Çerkesce kök, türemiş gövde ve bileşikler | Yerli söz varlığı | *гурыӀуэн, кӀуэжын, зэхэхыныгъэ* |
 | **`unknown`** | Köken/dönem henüz doğrulanmamış (inceleme bekleyen) | — | Denetim kuyruğu |
 
 ### 2.2 Çapraz-Diyalekt Testi (1864 Sosyodilbilimsel Kırılma İlkesi)

@@ -1,4 +1,4 @@
-# Çerkesçe Dijital Sözlük & Morfolojik Bilgi Grafiği — Mimari Durum, Veri Uzlaştırma ve Güvenlik Raporu (Rev. 2)
+# Çerkesce Dijital Sözlük & Morfolojik Bilgi Grafiği — Mimari Durum, Veri Uzlaştırma ve Güvenlik Raporu (Rev. 2)
 
 **Tarih:** 13 Kasım 2026  
 **Depo / Dal:** `origin/main`  
@@ -8,7 +8,7 @@
 
 ## 1. Yönetici Özeti (Mimari Genel Bakış)
 
-Bu çalışma kapsamında Çerkesçe sözlük platformunun **veri grafiği bütünlüğü**, **hiyerarşik navigasyon mimarisi**, **canlı arama/keşif katmanı** ve **tüm yönetim/kürasyon API uçlarının güvenliği** uçtan uca denetlenmiş, yeniden yapılandırılmış ve üretim ortamına hazır hale getirilmiştir.
+Bu çalışma kapsamında Çerkesce sözlük platformunun **veri grafiği bütünlüğü**, **hiyerarşik navigasyon mimarisi**, **canlı arama/keşif katmanı** ve **tüm yönetim/kürasyon API uçlarının güvenliği** uçtan uca denetlenmiş, yeniden yapılandırılmış ve üretim ortamına hazır hale getirilmiştir.
 
 Analist incelemesiyle tespit edilen ek `/api/admin/*` uçları ve yan veri dosyaları dahil olmak üzere tüm açık kalemler kapatılmıştır:
 1. **Çift Yönlü Kök–Kelime Grafiği (`0` Kırık Referans):** `lexemes.json` (28.414) ve `roots.json` (3.771) arasında **34.429 çift yönlü simetrik bağlantı** kurulmuş; henüz `roots.json` kaydı bulunmayan **7.823** ham kök biçimi (`6.729` kayıt) sıfır veri kaybı ilkesiyle `legacyRootForms` alanında korunmuştur.

@@ -1,6 +1,6 @@
 # 📦 SOFTWARE INVENTORY - YAZILIM ENVANTERİ
 
-**Çerkesçe Knowledge Engine - Yazılım Envanteri**
+**Çerkesce Knowledge Engine - Yazılım Envanteri**
 
 **Versiyon:** v12.0-enterprise-certified | **Tarih:** 13 Eylül 2026
 

@@ -1,6 +1,6 @@
 # Architecture Decision Records (ADR) Index
 
-**Proje:** Çerkesçe Knowledge Engine
+**Proje:** Çerkesce Knowledge Engine
 **Tarih:** 2026-09-25
 **Statü:** ✅ Aktif
 **SSOT:** `ADR_INDEX.md`

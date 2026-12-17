@@ -2,7 +2,7 @@
 
 * **Statü:** Kabul Edildi
 * **Tarih:** Ağustos 2026
-* **Yazar:** Çerkesçe Sözlük Geliştirme Ekibi
+* **Yazar:** Çerkesce Sözlük Geliştirme Ekibi
 
 ## Bağlam (Context)
 Bileşenler (`AkilliKlavye.tsx`), özel hook'lar (`useDictionary.ts`) ve sayfalar (`page.tsx`) arasında veri tiplerinin tekrar tanımlanması tip çatışmalarına ve derleme hatalarına yol açıyordu.

@@ -2,7 +2,7 @@
 
 * **Statü:** Kabul Edildi
 * **Tarih:** Ağustos 2026
-* **Yazar:** Çerkesçe Sözlük Geliştirme Ekibi
+* **Yazar:** Çerkesce Sözlük Geliştirme Ekibi
 
 ## Bağlam (Context)
 Veri kaynağının (JSON, In-Memory veya DB) iş mantığına doğrudan bağlı olması, test yazmayı ve veritabanı değiştirmeyi imkansız hale getiriyordu.

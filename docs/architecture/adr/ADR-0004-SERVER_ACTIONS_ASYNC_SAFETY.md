@@ -5,7 +5,7 @@
 **Sorumlular:** Geliştirme Takımı / Mimari Ekip
 
 ## Bağlam ve Problem Tanımı
-Çerkesçe Sözlük Portal projesinde 34 farklı kaynak sözlükten gelen veriler heterojen yapıdadır:
+Çerkesce Sözlük Portal projesinde 34 farklı kaynak sözlükten gelen veriler heterojen yapıdadır:
 - Bazı kaynaklarda kelime anlamları düz metin (string)
 - Bazılarında nesne dizisi (array of objects)
 - Bazılarında iç içe geçmiş (nested) anahtar-değer çiftleri

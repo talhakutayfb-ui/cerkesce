@@ -1,5 +1,5 @@
 /**
- * MorphologyAnalyzer - Çerkesçe Çekirdek Morfoloji Analiz Motoru
+ * MorphologyAnalyzer - Çerkesce Çekirdek Morfoloji Analiz Motoru
  * ADR-0063: Dynamic Prefix & Suffix Counter Resolution
  * MORPH-02: P4 decompiler baglantisi (ADR-ROOT-001 istisna)
  *  - Pronoun / Numeral: gate'li, type != bare ise DUR

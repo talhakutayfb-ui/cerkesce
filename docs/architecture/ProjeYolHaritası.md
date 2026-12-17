@@ -1,4 +1,4 @@
-# 🛠️ Çerkesçe Sözlük - Teknik Dokümantasyon
+# 🛠️ Çerkesce Sözlük - Teknik Dokümantasyon
 
 **Son Güncelleme:** 13 Eylül 2026\
 **Teknoloji:** Next.js 16 + TypeScript
@@ -177,7 +177,7 @@ if (word) {
 
 ### Master Context
 ```text
-Çerkesçe Sözlük uygulaması Next.js 16 + TypeScript ile geliştirilmektedir.
+Çerkesce Sözlük uygulaması Next.js 16 + TypeScript ile geliştirilmektedir.
 - Veritabanı: PostgreSQL
 - Frontend: React + Tailwind CSS
 - API: REST

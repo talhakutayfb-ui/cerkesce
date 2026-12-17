@@ -1,4 +1,4 @@
-# Çerkesçe Dilbilimsel Platform — Mimari ve Arka Uç Bağlantı Denetim Raporu
+# Çerkesce Dilbilimsel Platform — Mimari ve Arka Uç Bağlantı Denetim Raporu
 **Tarih:** 2026-11-12 23:17:14
 
 ## 1. Veri Katmanı ve Standart ID (`L-<TRANSLITERASYON>`) Bütünlüğü

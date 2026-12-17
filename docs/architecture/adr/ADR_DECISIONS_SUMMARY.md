@@ -1,7 +1,7 @@
 ,
 # ADR DECISIONS SUMMARY
 
-**Proje:** Çerkesçe Knowledge Engine
+**Proje:** Çerkesce Knowledge Engine
 **Son Güncelleme:** 2026-09-26
 **Versiyon:** v3.1 (SSOT Aligned)
 **Strateji:** ADR-GOV-001

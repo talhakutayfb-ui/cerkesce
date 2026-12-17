@@ -488,16 +488,16 @@ export default function KelimeDetayDrawer({
       (seciliKelime as any)?.tr ||
       (seciliKelime as any)?.translations?.tr ||
       (seciliKelime as any)?.literalMeaning;
-    injectDirect('tr', trDirect, 'Çerkesçe–Türkçe Temel Sözlük');
+    injectDirect('tr', trDirect, 'Çerkesce–Türkçe Temel Sözlük');
 
     const enDirect = (seciliKelime as any)?.en || (seciliKelime as any)?.translations?.en;
-    if (!map['en']) injectDirect('en', enDirect, 'Çerkesçe–İngilizce Temel Sözlük');
+    if (!map['en']) injectDirect('en', enDirect, 'Çerkesce–İngilizce Temel Sözlük');
 
     const ruDirect = (seciliKelime as any)?.ru || (seciliKelime as any)?.translations?.ru;
-    if (!map['ru']) injectDirect('ru', ruDirect, 'Çerkesçe–Rusça Temel Sözlük');
+    if (!map['ru']) injectDirect('ru', ruDirect, 'Çerkesce–Rusça Temel Sözlük');
 
     const arDirect = (seciliKelime as any)?.ar || (seciliKelime as any)?.translations?.ar;
-    if (!map['ar']) injectDirect('ar', arDirect, 'Çerkesçe–Arapça Temel Sözlük');
+    if (!map['ar']) injectDirect('ar', arDirect, 'Çerkesce–Arapça Temel Sözlük');
 
     const ORDER = ['tr', 'en', 'ru', 'ar', 'ady', 'kbd'];
     const ordered: Record<string, { meanings: string[]; sources: SourceContent[] }> = {};

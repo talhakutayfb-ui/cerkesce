@@ -1,4 +1,4 @@
-# 📚 Çerkesçe Sözlük Projesi
+# 📚 Çerkesce Sözlük Projesi
 
 Batı (Adıgece) ve Doğu (Kabardeyce) Çerkesçesi lehçelerini kapsayan, 34 farklı sözlük ve 428.679'un üzerinde kelime kaydını tek bir platformda birleştiren yüksek performanslı, çok dilli arama ve sözlük uygulaması.
 
@@ -8,7 +8,7 @@ Batı (Adıgece) ve Doğu (Kabardeyce) Çerkesçesi lehçelerini kapsayan, 34 fa
 
 * **Geniş Veri Deposu:** 34 sözlükten derlenen 428.000+ kelime ve tanım kaydı.
 * **Akıllı Yükleme (Lazy Loading):** İlk 3 sözlük anında yüklenir (ilk etkileşim <2s), kalan 31 sözlük arka planda 4'erli paketler halinde (batch) çekilir.
-* **Dinamik Sanal Klavye:** 6 dilli özel Çerkesçe sanal ekran klavyesi (Adıgece/Kabardeyce karakter desteği).
+* **Dinamik Sanal Klavye:** 6 dilli özel Çerkesce sanal ekran klavyesi (Adıgece/Kabardeyce karakter desteği).
 * **Gelişmiş Filtreleme:** Batı (Adıgece) ve Doğu (Kabardeyce) lehçe ayrımları ile hedef dil filtreleme seçenekleri.
 * **Çok Dilli Kavram Tablosu:** Sözlükler arası paralellikleri ve çevirileri sunan detaylı sonuç ekranları[cite: 5].
 

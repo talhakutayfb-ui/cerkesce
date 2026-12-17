@@ -272,7 +272,7 @@ export default function Kaynaklar({
             style={{ color: aktifTema.yaziAna }}
             className="mb-3 text-2xl font-bold"
           >
-            Çerkesçe Sözlük Projesi
+            Çerkesce Sözlük Projesi
           </h1>
 
           <p
