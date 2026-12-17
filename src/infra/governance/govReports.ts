@@ -142,7 +142,20 @@ export interface ApazhevSample {
 
 export interface MultiDialectSample {
   form: string;
+  conceptId?: string;
   dialects: string[];
+  ids?: string[];
+}
+
+export interface HomonymDialectEntry {
+  id: string;
+  dialect: string;
+  conceptId: string;
+}
+
+export interface HomonymDialectSample {
+  form: string;
+  entries: HomonymDialectEntry[];
 }
 
 export interface DialectAuditReport {
@@ -155,6 +168,8 @@ export interface DialectAuditReport {
   multiDialectForms: number;
   crossDialectPairs: Record<string, number>;
   multiDialectSamples: MultiDialectSample[];
+  homonymCrossDialectForms?: number;
+  homonymSamples?: HomonymDialectSample[];
 }
 
 /** Rapor dosyasını okur; yoksa/hatalıysa null döner. */

@@ -459,9 +459,13 @@ export function computePosAudit(lexemes) {
 // dialect-audit.json — Lehçe Denetimi (v3)
 // ---------------------------------------------------------------------------
 // Metrik sözlüğü (ADR-GOV-016): DIALECT-AUDIT-001'in kalıcılaşmış hali.
+// - COMMON (Ortak) zaten KBD + ADY ortaklığını ifade eder.
 // - Apazhev işareti: id veya notes içinde "apazhev" geçen kayıt.
-// - Çoklu-lehçe form: aynı form değerinin birden fazla dialect kaydında
-//   geçmesi (COMMON birleştirme adayı görünümü — şüpheli, hüküm insan kararı).
+// - Çoklu-lehçe form (aynı kavram): aynı form + aynı conceptId altında birden
+//   fazla dialect kaydı bulunması (ADY+KBD birleştirme adayı veya COMMON ile
+//   tekil lehçe çakışması — şüpheli, hüküm insan kararı).
+// - Farklı anlamlı eşsesliler (homonym): aynı formun farklı conceptId'lerde
+//   farklı lehçe etiketleriyle yer alması (çakışma değildir).
 export function computeDialectAudit(lexemes) {
   const ALLOWED_DIALECTS_SET = new Set(['KBD', 'ADY', 'COMMON']);
   const dialectDistribution = {};
@@ -469,7 +473,8 @@ export function computeDialectAudit(lexemes) {
   let apazhevMarked = 0;
   let apazhevAdy = 0;
 
-  const byForm = new Map();
+  const byFormAndConcept = new Map();
+  const byFormRecords = new Map();
   const apazhevSamples = [];
 
   for (const x of lexemes) {
@@ -488,22 +493,48 @@ export function computeDialectAudit(lexemes) {
 
     const form = x.form || '';
     if (form) {
-      const set = byForm.get(form) ?? new Set();
-      set.add(x.dialect || '(boş)');
-      byForm.set(form, set);
+      const conceptId = x.conceptId || '(kavramsız)';
+      const key = `${form} ${conceptId}`;
+      const bucket = byFormAndConcept.get(key) ?? { form, conceptId, dialects: new Set(), ids: [] };
+      bucket.dialects.add(d);
+      if (x.id) bucket.ids.push(x.id);
+      byFormAndConcept.set(key, bucket);
+
+      const recs = byFormRecords.get(form) ?? [];
+      recs.push({ id: x.id || '', dialect: d, conceptId });
+      byFormRecords.set(form, recs);
     }
   }
 
   let multiDialectForms = 0;
   const crossDialectPairs = {};
   const multiDialectSamples = [];
-  for (const [form, dialects] of byForm) {
-    if (dialects.size > 1) {
+  for (const bucket of byFormAndConcept.values()) {
+    if (bucket.dialects.size > 1) {
       multiDialectForms += 1;
-      const combo = [...dialects].sort().join('+');
+      const sortedDialects = [...bucket.dialects].sort();
+      const combo = sortedDialects.join('+');
       crossDialectPairs[combo] = (crossDialectPairs[combo] || 0) + 1;
       if (multiDialectSamples.length < SAMPLE_LIMIT) {
-        multiDialectSamples.push({ form, dialects: [...dialects].sort() });
+        multiDialectSamples.push({
+          form: bucket.form,
+          conceptId: bucket.conceptId,
+          dialects: sortedDialects,
+          ids: bucket.ids,
+        });
+      }
+    }
+  }
+
+  let homonymCrossDialectForms = 0;
+  const homonymSamples = [];
+  for (const [form, recs] of byFormRecords) {
+    const distinctDialects = new Set(recs.map((r) => r.dialect));
+    const distinctConcepts = new Set(recs.map((r) => r.conceptId));
+    if (distinctDialects.size > 1 && distinctConcepts.size > 1) {
+      homonymCrossDialectForms += 1;
+      if (homonymSamples.length < SAMPLE_LIMIT) {
+        homonymSamples.push({ form, entries: recs });
       }
     }
   }
@@ -517,6 +548,8 @@ export function computeDialectAudit(lexemes) {
     multiDialectForms,
     crossDialectPairs,
     multiDialectSamples,
+    homonymCrossDialectForms,
+    homonymSamples,
   };
 }
 // ---------------------------------------------------------------------------
