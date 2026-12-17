@@ -13,9 +13,9 @@ export interface EtymologyDisplayMeta {
 }
 
 const ETYMOLOGY_META: Record<string, EtymologyDisplayMeta> = {
-  native: { filterCategory: 'native', label: 'Öz Çerkesçe', color: 'jade' },
-  derived: { filterCategory: 'native', label: 'Öz Çerkesçe', color: 'jade' },
-  compound: { filterCategory: 'native', label: 'Öz Çerkesçe', color: 'jade' },
+  native: { filterCategory: 'native', label: 'Öz Çerkesce', color: 'jade' },
+  derived: { filterCategory: 'native', label: 'Öz Çerkesce', color: 'jade' },
+  compound: { filterCategory: 'native', label: 'Öz Çerkesce', color: 'jade' },
   borrowed: { filterCategory: 'borrowed', label: 'Tarihsel Ödünç', color: 'orange' },
   loanword: { filterCategory: 'loanword', label: 'Alıntı', color: 'plum' },
   loan_compound: { filterCategory: 'loanword', label: 'Alıntı', color: 'plum' },
@@ -44,7 +44,7 @@ export interface EtymologyFilterProps {
 export function EtymologyFilter({ value, onChange, counts }: EtymologyFilterProps) {
   const options: Array<{ id: EtymologyFilterValue; label: string }> = [
     { id: 'ALL', label: 'Tümü' },
-    { id: 'native', label: 'Öz Çerkesçe' },
+    { id: 'native', label: 'Öz Çerkesce' },
     { id: 'borrowed', label: 'Tarihsel Ödünç' },
     { id: 'loanword', label: 'Alıntı' },
     { id: 'proper_noun', label: 'Özel İsim' },

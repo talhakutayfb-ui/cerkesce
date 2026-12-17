@@ -7,7 +7,7 @@ describe('ADR-GOV-017: Borrowing Stratification & Etymology Normalization', () =
     const nativeTypes: EtymologyType[] = ['native', 'derived', 'compound'];
     for (const t of nativeTypes) {
       expect(normalizeEtymologyCategory(t)).toBe('native');
-      expect(getEtymologyMeta(t)?.label).toBe('Öz Çerkesçe');
+      expect(getEtymologyMeta(t)?.label).toBe('Öz Çerkesce');
     }
 
     expect(normalizeEtymologyCategory('borrowed')).toBe('borrowed');

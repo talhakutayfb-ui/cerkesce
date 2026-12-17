@@ -6,6 +6,7 @@ import {
   Search, Layers, GitBranch, Sparkles, ArrowLeft, ArrowUpDown, ChevronDown, X, Filter,
 } from 'lucide-react';
 import KelimeDetayDrawer from '@/components/dictionary/KelimeDetayDrawer';
+import { getEtymologyMeta, type EtymologyBadgeColor } from '@/components/dictionary/EtymologyFilter';
 import type { DictionaryEntry } from '@/types/dictionary';
 
 export interface ConceptMemberLexeme {
@@ -43,7 +44,7 @@ interface KavramlarExplorerProps {
   hypernymsByConcept?: Record<string, { id: string; tr: string }[]>;
 }
 
-export type OriginFilter = 'ALL' | 'native' | 'loan' | 'loan_compound' | 'other';
+export type OriginFilter = 'ALL' | 'native' | 'loan' | 'loan_compound' | 'compound' | 'derived' | 'other';
 export type StructureFilter = 'ALL' | 'single' | 'multi';
 type DialectTab = 'ALL' | 'BOTH' | 'ADY' | 'KBD';
 type SortMode = 'RICHEST' | 'TR_ASC' | 'CIRC_ASC';
@@ -53,10 +54,12 @@ const MAX_CHIPS = 6;
 
 const ORIGIN_OPTIONS: Array<{ id: OriginFilter; label: string; hint: string }> = [
   { id: 'ALL', label: 'Tümü', hint: 'Tüm köken türleri' },
-  { id: 'native', label: 'Yerli Çerkesce', hint: 'native' },
+  { id: 'native', label: 'Öz Çerkesce', hint: 'native' },
   { id: 'loan', label: 'Alıntı', hint: 'loanword, borrowed' },
   { id: 'loan_compound', label: 'Karma alıntı', hint: 'loan_compound' },
-  { id: 'other', label: 'Diğer / Belirsiz', hint: 'compound, derived ve belirsiz kayıtlar' },
+  { id: 'compound', label: 'Birleşik', hint: 'compound' },
+  { id: 'derived', label: 'Türetilmiş', hint: 'derived' },
+  { id: 'other', label: 'Ek', hint: 'ek kayıtları (affix)' },
 ];
 
 const STRUCTURE_OPTIONS: Array<{ id: StructureFilter; label: string; hint: string }> = [
@@ -79,7 +82,11 @@ export function matchesOriginFilter(etymologyType: string | undefined, filter: O
   if (filter === 'native') return norm === 'native';
   if (filter === 'loan') return norm === 'loanword' || norm === 'borrowed';
   if (filter === 'loan_compound') return norm === 'loan_compound';
-  return norm !== 'native' && norm !== 'loanword' && norm !== 'borrowed' && norm !== 'loan_compound';
+  if (filter === 'compound') return norm === 'compound';
+  if (filter === 'derived') return norm === 'derived';
+  // 'Ek' (other): mevcut kapsam yalnızca affix; varyant/hibrit/ifade/belirsiz kayıtlar burada —
+  // compound/derived artık kendi filtrelerinde (TASK-KAVRAMLAR-ORIGIN-SPLIT).
+  return norm !== 'native' && norm !== 'loanword' && norm !== 'borrowed' && norm !== 'loan_compound' && norm !== 'compound' && norm !== 'derived';
 }
 
 export function isMultiWordLexeme(lex: Pick<ConceptMemberLexeme, 'form' | 'partOfSpeech'>): boolean {
@@ -96,22 +103,49 @@ export function matchesStructureFilter(
   return filter === 'multi' ? multi : !multi;
 }
 
+/**
+ * TASK-KAVRAMLAR-ORIGIN-SPLIT: kart rozetinde tek "diğer" yerine GERÇEK tür.
+ * Sınıflandırma kanonik etymologyType değerlerine göre; bilinmeyen → "belirsiz".
+ */
 function getShortOriginTag(etymologyType?: string): string | null {
   const norm = (etymologyType || '').trim().toLowerCase();
   if (!norm || norm === 'native') return null;
-  if (norm === 'loanword' || norm === 'borrowed') return 'alıntı';
+  if (norm === 'borrowed') return 'tarihsel ödünç';
+  if (norm === 'loanword') return 'alıntı';
   if (norm === 'loan_compound') return 'karma';
-  return 'diğer';
+  if (norm === 'compound') return 'birleşik';
+  if (norm === 'derived') return 'türetilmiş';
+  if (norm === 'variant') return 'varyant';
+  if (norm === 'affix') return 'ek';
+  if (norm === 'hybrid') return 'hibrit';
+  if (norm === 'proper_noun') return 'özel isim';
+  if (norm === 'phrase') return 'ifade';
+  return 'belirsiz';
 }
 
-function getOriginTagBadgeClass(etymologyType?: string): string {
+/**
+ * TASK-KAVRAMLAR-ORIGIN-SPLIT: sözcük olmayan köken kayıtları (ekler ve
+ * işlenmemiş/belirsiz kök parçaları) normal kelime kartlarından AYRILIR;
+ * kolon altında kompakt "Ek" satırında gösterilir.
+ */
+export function isNonWordOrigin(etymologyType?: string): boolean {
   const norm = (etymologyType || '').trim().toLowerCase();
-  if (norm === 'loan_compound') {
-    return 'rounded bg-rose-100 dark:bg-rose-950/70 px-1 text-[10px] font-medium text-rose-800 dark:text-rose-300';
-  }
-  if (norm === 'loanword' || norm === 'borrowed') {
-    return 'rounded bg-amber-100 dark:bg-amber-950/70 px-1 text-[10px] font-medium text-amber-800 dark:text-amber-300';
-  }
+  return norm === 'affix' || norm === 'unknown';
+}
+
+// Renkler EtymologyFilter.tsx (ADR-GOV-017) paletine hizalanır; derived/compound
+// yapısal etiketlerini korur ve yeşil renk tek başına yerli köken kanıtı sayılmaz.
+const ETYMOLOGY_BADGE_CLASSES: Record<EtymologyBadgeColor, string> = {
+  jade: 'rounded bg-emerald-100 dark:bg-emerald-950/70 px-1 text-[10px] font-medium text-emerald-800 dark:text-emerald-300',
+  orange: 'rounded bg-orange-100 dark:bg-orange-950/70 px-1 text-[10px] font-medium text-orange-800 dark:text-orange-300',
+  plum: 'rounded bg-purple-100 dark:bg-purple-950/70 px-1 text-[10px] font-medium text-purple-800 dark:text-purple-300',
+  sky: 'rounded bg-sky-100 dark:bg-sky-950/70 px-1 text-[10px] font-medium text-sky-800 dark:text-sky-300',
+  amber: 'rounded bg-amber-100 dark:bg-amber-950/70 px-1 text-[10px] font-medium text-amber-800 dark:text-amber-300',
+};
+
+function getOriginTagBadgeClass(etymologyType?: string): string {
+  const meta = getEtymologyMeta(etymologyType);
+  if (meta) return ETYMOLOGY_BADGE_CLASSES[meta.color];
   return 'rounded bg-slate-200/80 dark:bg-slate-700 px-1 text-[10px] font-medium text-slate-700 dark:text-slate-300';
 }
 
@@ -248,6 +282,8 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
       native: 0,
       loan: 0,
       loan_compound: 0,
+      compound: 0,
+      derived: 0,
       other: 0,
     };
     for (const g of groups) {
@@ -255,16 +291,22 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
       let hasNative = false;
       let hasLoan = false;
       let hasLoanCompound = false;
+      let hasCompound = false;
+      let hasDerived = false;
       let hasOther = false;
       for (const l of allLex) {
         if (matchesOriginFilter(l.etymologyType, 'native')) hasNative = true;
         else if (matchesOriginFilter(l.etymologyType, 'loan')) hasLoan = true;
         else if (matchesOriginFilter(l.etymologyType, 'loan_compound')) hasLoanCompound = true;
+        else if (matchesOriginFilter(l.etymologyType, 'compound')) hasCompound = true;
+        else if (matchesOriginFilter(l.etymologyType, 'derived')) hasDerived = true;
         else hasOther = true;
       }
       if (hasNative) counts.native += 1;
       if (hasLoan) counts.loan += 1;
       if (hasLoanCompound) counts.loan_compound += 1;
+      if (hasCompound) counts.compound += 1;
+      if (hasDerived) counts.derived += 1;
       if (hasOther) counts.other += 1;
     }
     return counts;
@@ -618,8 +660,9 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
                         </span>
                       </div>
                       {adyShown.length === 0 ? <p className="text-xs italic text-slate-400">Kayıt bulunmuyor</p> : (
+                        <>
                         <div className="flex flex-wrap gap-1.5">
-                          {adyShown.map((lex) => {
+                          {adyShown.filter((lex) => !isNonWordOrigin(lex.etymologyType)).map((lex) => {
                             const pos = POS_TR[lex.partOfSpeech.toLowerCase()] || lex.partOfSpeech;
                             const originTag = originFilter === 'ALL' ? getShortOriginTag(lex.etymologyType) : null;
                             return (
@@ -643,6 +686,12 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
                             </button>
                           )}
                         </div>
+                        {adyShown.some((lex) => isNonWordOrigin(lex.etymologyType)) && (
+                          <p className="mt-1.5 text-[11px] leading-relaxed text-slate-400 dark:text-slate-500">
+                            Ek: {adyShown.filter((lex) => isNonWordOrigin(lex.etymologyType)).map((lex) => lex.form).join(', ')}
+                          </p>
+                        )}
+                        </>
                       )}
                     </div>
 
@@ -654,8 +703,9 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
                         </span>
                       </div>
                       {kbdShown.length === 0 ? <p className="text-xs italic text-slate-400">Kayıt bulunmuyor</p> : (
+                        <>
                         <div className="flex flex-wrap gap-1.5">
-                          {kbdShown.map((lex) => {
+                          {kbdShown.filter((lex) => !isNonWordOrigin(lex.etymologyType)).map((lex) => {
                             const pos = POS_TR[lex.partOfSpeech.toLowerCase()] || lex.partOfSpeech;
                             const originTag = originFilter === 'ALL' ? getShortOriginTag(lex.etymologyType) : null;
                             return (
@@ -679,6 +729,12 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
                             </button>
                           )}
                         </div>
+                        {kbdShown.some((lex) => isNonWordOrigin(lex.etymologyType)) && (
+                          <p className="mt-1.5 text-[11px] leading-relaxed text-slate-400 dark:text-slate-500">
+                            Ek: {kbdShown.filter((lex) => isNonWordOrigin(lex.etymologyType)).map((lex) => lex.form).join(', ')}
+                          </p>
+                        )}
+                        </>
                       )}
                     </div>
 
@@ -690,8 +746,9 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
                         </span>
                       </div>
                       {commonShown.length === 0 ? <p className="text-xs italic text-slate-400">Kayıt bulunmuyor</p> : (
+                        <>
                         <div className="flex flex-wrap gap-1.5">
-                          {commonShown.map((lex) => {
+                          {commonShown.filter((lex) => !isNonWordOrigin(lex.etymologyType)).map((lex) => {
                             const pos = POS_TR[lex.partOfSpeech.toLowerCase()] || lex.partOfSpeech;
                             const originTag = originFilter === 'ALL' ? getShortOriginTag(lex.etymologyType) : null;
                             return (
@@ -715,6 +772,12 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
                             </button>
                           )}
                         </div>
+                        {commonShown.some((lex) => isNonWordOrigin(lex.etymologyType)) && (
+                          <p className="mt-1.5 text-[11px] leading-relaxed text-slate-400 dark:text-slate-500">
+                            Ek: {commonShown.filter((lex) => isNonWordOrigin(lex.etymologyType)).map((lex) => lex.form).join(', ')}
+                          </p>
+                        )}
+                        </>
                       )}
                     </div>
 
