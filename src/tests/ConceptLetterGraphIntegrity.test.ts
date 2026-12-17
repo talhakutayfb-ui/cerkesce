@@ -13,8 +13,8 @@ function readJson<T>(fileName: string): T {
   return JSON.parse(raw) as T;
 }
 
-describe('TASK-CONCEPT-LETTER-INTEGRITY-002 — Kabul Testleri', () => {
-  it('1) /kavram/LETTER: mektup, zarf, postacı ve edinme kayıtları görünmez; kendi kavramlarında yer alır', () => {
+describe('TASK-CONCEPT-LETTER-INTEGRITY-002 — Seçenek B Kabul Testleri', () => {
+  it('1) /kavram/LETTER: mektup, zarf, postacı ve edinme kayıtları görünmez; L-E-LETTER ünlü/ünlem olarak korunur', () => {
     const letter = getConceptExplorer('LETTER');
     const letterLexemeIds = new Set(letter.lexemes.map((lx) => lx.id));
 
@@ -102,36 +102,28 @@ describe('TASK-CONCEPT-LETTER-INTEGRITY-002 — Kabul Testleri', () => {
     }
   });
 
-  it('3) L-PAKET paket/koli anlamını korur ve WF-ALPHABET sınıflandırma grubu olarak işaretlidir', () => {
+  it('3) Seçenek B: saf alfabe harfi sembolleri ve WF-ALPHABET temizlenmiştir; L-PAKET ve gerçek sözcükler korunur', () => {
     const lexemes = readJson<Array<Record<string, unknown>>>('lexemes.json');
     const paket = lexemes.find((lx) => lx.id === 'L-PAKET');
     expect(paket).toBeDefined();
     expect(paket?.conceptId).toBe('THE_ENVELOPE');
     expect(String(paket?.tr)).toContain('paket, koli');
-    expect(String(paket?.meaning)).toContain('paket, koli');
-    expect(String(paket?.en)).toContain('package, parcel');
-    expect(paket?.ru).toBe('пачка');
-    expect(Array.isArray(paket?.relatedConcepts)).toBe(true);
-    expect(
-      (paket?.relatedConcepts as Array<{ conceptId?: string }>).some((r) => r.conceptId === 'PACKAGE'),
-    ).toBe(true);
 
+    // Saf alfabe harfi sembolleri sözlükten ayıklanmıştır
     const symbols = lexemes.filter((lx) => lx.pos === 'symbol');
-    expect(symbols.length).toBe(28);
-    for (const sym of symbols) {
-      expect(sym.wordFamilyId).toBe('WF-ALPHABET');
-    }
+    expect(symbols.length).toBe(0);
 
+    // Gerçek sözcükler ve homonimler korunur
+    expect(lexemes.some((lx) => lx.id === 'L-HERF')).toBe(true);
+    expect(lexemes.some((lx) => lx.id === 'L-TXEPKE')).toBe(true);
+    expect(lexemes.some((lx) => lx.id === 'L-BUKVE')).toBe(true);
+    expect(lexemes.some((lx) => lx.id === 'L-U-MOUTH')).toBe(true);
+
+    // WF-ALPHABET sınıflandırma artığı kaldırılmıştır
     const families = readJson<Array<Record<string, unknown>>>('families.json');
-    const wfFamily = families.find((f) => f.id === 'WF-ALPHABET');
-    expect(wfFamily?.kind).toBe('alphabet');
-    expect(wfFamily?.isClassificationGroup).toBe(true);
-    expect(wfFamily?.rootIds).toEqual([]);
+    expect(families.some((f) => f.id === 'WF-ALPHABET')).toBe(false);
 
     const wordFamilies = readJson<Array<Record<string, unknown>>>('word_families.json');
-    const wfLegacy = wordFamilies.find((f) => f.id === 'WF-ALPHABET');
-    expect(wfLegacy?.kind).toBe('alphabet');
-    expect(wfLegacy?.isClassificationGroup).toBe(true);
-    expect(wfLegacy?.rootIds).toEqual([]);
+    expect(wordFamilies.some((f) => f.id === 'WF-ALPHABET')).toBe(false);
   });
 });

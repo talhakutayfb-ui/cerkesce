@@ -494,12 +494,6 @@ export const EASTERN_ALPHABET: AlphabetLetter[] = [
     "dialectNote": "",
     "examples": [
       {
-        "id": "L-KUE-2",
-        "form": "къу",
-        "meaning": "sap 1",
-        "audioUrl": null
-      },
-      {
         "id": "L-VERIFIED-02235",
         "form": "къуэдз",
         "meaning": "ileride",
