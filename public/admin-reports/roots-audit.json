@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T11:47:46.767Z",
+  "generatedAt": "2026-12-17T18:07:02.507Z",
   "rootIdMissing": 0,
   "rootIdsMissing": 0,
   "rootIdMissingWhenRootIdsPresent": 0,
@@ -8,12 +8,17 @@
   "unusedRoots": 1,
   "orphanRoots": [
     {
-      "id": "R-GHU",
-      "form": "гъу",
-      "primaryMeaning": "Kabardey-Çerkes alfabesinin 8. harfi (ğu); saban topuğu"
+      "id": "R-BYULLYETYEN",
+      "form": "бюллетен",
+      "primaryMeaning": "BELLETEN"
     }
   ],
-  "unusedWordFamilies": 0,
-  "orphanWordFamilies": [],
+  "unusedWordFamilies": 1,
+  "orphanWordFamilies": [
+    {
+      "id": "WF-BYULLYETYEN",
+      "rootForm": "бюллетен"
+    }
+  ],
   "rootIdMissingSamples": []
 }

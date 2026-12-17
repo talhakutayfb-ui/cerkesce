@@ -1,26 +1,25 @@
 {
-  "generatedAt": "2026-12-16T11:47:46.768Z",
+  "generatedAt": "2026-12-17T18:07:02.508Z",
   "posDistribution": {
-    "noun": 18942,
+    "noun": 18939,
     "verb": 15913,
-    "adj": 3348,
-    "part": 91,
+    "adj": 3353,
+    "part": 90,
     "num": 124,
-    "propn": 198,
-    "adv": 1785,
+    "propn": 197,
+    "adv": 1787,
     "interj": 245,
     "conj": 32,
-    "pron": 80,
+    "pron": 81,
     "prefix": 41,
     "adp": 40,
-    "symbol": 28,
     "phrase": 880
   },
   "posEmpty": 0,
   "invalidPos": 0,
   "posMismatch": 0,
-  "formDuplicateGroups": 42,
-  "formDuplicateRecords": 90,
+  "formDuplicateGroups": 45,
+  "formDuplicateRecords": 96,
   "duplicateGroups": [
     {
       "form": "фэ",
@@ -49,13 +48,6 @@
       "ids": [
         "L-UE",
         "L-UE-YOU"
-      ]
-    },
-    {
-      "form": "гу",
-      "ids": [
-        "L-GU",
-        "L-GU-LETTER"
       ]
     },
     {
@@ -274,6 +266,13 @@
       ]
     },
     {
+      "form": "плъа",
+      "ids": [
+        "L-PLHA",
+        "L-PLHA-LOOK"
+      ]
+    },
+    {
       "form": "фӀэхъус",
       "ids": [
         "L-F-EKHUS",
@@ -302,10 +301,31 @@
       ]
     },
     {
+      "form": "щхыу",
+      "ids": [
+        "L-VERIFIED-02670",
+        "L-GISHEV-451"
+      ]
+    },
+    {
       "form": "хьэӀу",
       "ids": [
         "L-PLANT-014",
         "L-AUTO-00249"
+      ]
+    },
+    {
+      "form": "дудакъ",
+      "ids": [
+        "L-KBD-00966",
+        "L-BRATOV-025"
+      ]
+    },
+    {
+      "form": "зэтегъэхуэн",
+      "ids": [
+        "L-KBD-01998",
+        "L-WIKT-KBD-34621"
       ]
     },
     {

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-16T11:47:46.769Z",
+  "generatedAt": "2026-12-17T18:07:02.508Z",
   "dialectDistribution": {
-    "KBD": 31811,
-    "COMMON": 7542,
-    "ADY": 2394
+    "KBD": 31813,
+    "COMMON": 7518,
+    "ADY": 2391
   },
   "invalidDialect": 0,
   "apazhevMarked": 518,
@@ -12,7 +12,7 @@
   "multiDialectForms": 0,
   "crossDialectPairs": {},
   "multiDialectSamples": [],
-  "homonymCrossDialectForms": 15,
+  "homonymCrossDialectForms": 16,
   "homonymSamples": [
     {
       "form": "уэ",
@@ -216,6 +216,21 @@
           "id": "L-TYGHE-SUN-ADY",
           "dialect": "ADY",
           "conceptId": "SUN"
+        }
+      ]
+    },
+    {
+      "form": "щхыу",
+      "entries": [
+        {
+          "id": "L-VERIFIED-02670",
+          "dialect": "KBD",
+          "conceptId": "YOGURT"
+        },
+        {
+          "id": "L-GISHEV-451",
+          "dialect": "ADY",
+          "conceptId": "SOUR_MILK"
         }
       ]
     },

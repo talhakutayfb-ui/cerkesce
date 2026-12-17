@@ -1,13 +1,20 @@
 {
-  "generatedAt": "2026-12-16T11:47:46.768Z",
+  "generatedAt": "2026-12-17T18:07:02.507Z",
   "emptyConceptIds": 0,
   "legacyConceptIdRecords": 0,
   "legacyConceptIdValues": 0,
   "conceptIdMismatch": 0,
-  "conceptFieldMismatch": 0,
-  "wfDanglingConceptRefs": 0,
-  "wfDanglingConceptValues": 0,
+  "conceptFieldMismatch": 54,
+  "wfDanglingConceptRefs": 1,
+  "wfDanglingConceptValues": 1,
   "emptyConceptSamples": [],
   "legacyRecordSamples": [],
-  "wfDanglingSamples": []
+  "wfDanglingSamples": [
+    {
+      "wfId": "WF-BYULLYETYEN",
+      "dangling": [
+        "NEWSLETTER"
+      ]
+    }
+  ]
 }
