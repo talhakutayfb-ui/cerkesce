@@ -4,11 +4,14 @@ import path from "node:path";
 import {
   convertAdyToKbd,
   convertAdyToKbdDetailed,
+  convertDialectTextDetailed,
   convertKbdToAdy,
   convertKbdToAdyDetailed,
   getDialectConverterStats,
   VERIFIED_PAIRS,
+  VERIFIED_PAIR_EVIDENCE,
 } from "@/lib/dialectConverter";
+import { VERIFIED_PAIRS as DOMAIN_VERIFIED_PAIRS } from "@/domain/linguistic/DialectConverter";
 import { resolveDialectVariantDisplay } from "@/lib/linguistic/dialectVariantsHelper";
 
 describe("TASK-DIALECT-CONVERTER-FIX-001 — ADR-GOV-014 Yetki Sırası ve Kayıtlı Varyant Önceliği", () => {
@@ -168,5 +171,54 @@ describe("TASK-DIALECT-CONVERTER-FIX-001 — ADR-GOV-014 Yetki Sırası ve Kayı
       const hasKbd = Array.isArray(item.crossDialectEquivalents?.kabardian) && item.crossDialectEquivalents!.kabardian!.length > 0;
       expect(hasAdy || hasKbd).toBe(true);
     }
+  });
+
+  it("9) Domain VERIFIED_PAIRS tek kaynaktan re-export edilir ve VERIFIED_PAIR_EVIDENCE tüm çiftleri kapsar", () => {
+    expect(DOMAIN_VERIFIED_PAIRS).toBe(VERIFIED_PAIRS);
+    expect(VERIFIED_PAIR_EVIDENCE).toHaveLength(VERIFIED_PAIRS.length);
+    for (let i = 0; i < VERIFIED_PAIRS.length; i++) {
+      expect(VERIFIED_PAIR_EVIDENCE[i].adyghe).toBe(VERIFIED_PAIRS[i][0]);
+      expect(VERIFIED_PAIR_EVIDENCE[i].kabardian).toBe(VERIFIED_PAIRS[i][1]);
+      expect(VERIFIED_PAIR_EVIDENCE[i].source.trim().length).toBeGreaterThan(0);
+    }
+  });
+
+  it("10) convertDialectTextDetailed noktalama, büyük harf, çok kelimeli REV öbeği ve reliabilityCounts tutarlılığını korur", () => {
+    const sentence = convertDialectTextDetailed("Тэ тыкӏуэщт мафэм.", "W2E");
+    expect(sentence.output).toBe("Дэ дыкӀуэнщ махуэм.");
+    expect(sentence.isSentence).toBe(true);
+    expect(sentence.hasRuleFallback).toBe(true);
+    expect(sentence.usedPhraseMatch).toBe(false);
+    expect(sentence.tokens).toHaveLength(3);
+    expect(sentence.tokens[0]).toMatchObject({ token: "Тэ", output: "Дэ", layer: "EXACT", reliability: "verified" });
+    expect(sentence.reliabilityCounts).toEqual({
+      verified: 1,
+      lexicon: 0,
+      rule: 2,
+      passthrough: 0,
+    });
+
+    const phrase = convertDialectTextDetailed("адэ къуэш", "E2W");
+    expect(phrase.output).toBe("ятэш");
+    expect(phrase.usedPhraseMatch).toBe(true);
+    expect(phrase.isSentence).toBe(false);
+    expect(phrase.tokens).toHaveLength(1);
+    expect(phrase.tokens[0]).toMatchObject({ layer: "REV", reliability: "verified" });
+    expect(phrase.reliabilityCounts).toEqual({
+      verified: 1,
+      lexicon: 0,
+      rule: 0,
+      passthrough: 0,
+    });
+  });
+
+  it("11) convertDialectTextDetailed cümle içi eşsesli birimleri algılar; tek kelimede cümle uyarısı vermez", () => {
+    const single = convertDialectTextDetailed("къо", "W2E");
+    expect(single.isSentence).toBe(false);
+    expect(single.detectedHomonyms).toEqual([]);
+
+    const multi = convertDialectTextDetailed("упщӀэ шэ къо", "E2W");
+    expect(multi.isSentence).toBe(true);
+    expect(multi.detectedHomonyms.map((h) => h.form)).toEqual(["упщӀэ", "шэ", "къо"]);
   });
 });

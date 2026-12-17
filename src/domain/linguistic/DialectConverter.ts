@@ -2,28 +2,21 @@
   convertAdyToKbd,
   convertKbdToAdy,
   PAIR_SOURCES,
+  VERIFIED_PAIRS,
   VERIFIED_PAIR_EVIDENCE,
   type VerifiedPairEvidence,
 } from "@/lib/dialectConverter";
 
-export { PAIR_SOURCES, VERIFIED_PAIR_EVIDENCE, type VerifiedPairEvidence };
+export { PAIR_SOURCES, VERIFIED_PAIRS, VERIFIED_PAIR_EVIDENCE, type VerifiedPairEvidence };
 
 export type DialectPair = readonly [adyghe: string, kabardian: string];
 
 const PALOCHKA = "\u04C0"; // Ӏ
 
-
-
-
-
 /**
- * Doğrulanmış Adıgece–Kabardeyce çiftleri.
- * Veri: public/data/linguistic/dialect_pairs.json (koda gömülü değil).
- * Dosya geçersizse sessizce boş listeyle devam etmez, hata fırlatır.
+ * Doğrulanmış Adıgece–Kabardeyce çekirdek çiftleri tek kanonik kaynaktan
+ * (`@/lib/dialectConverter`) yeniden dışa aktarılır.
  */
-// loadPairs kaldirildi - JSON'suz, VERIFIED_PAIRS kod icinde
-
-export const VERIFIED_PAIRS: readonly DialectPair[] = [["о", "уэ"], ["тэ", "дэ"], ["шъо", "фэ"], ["цу", "вы"], ["шӀуэ", "фӀы"], ["машӀуэ", "мафӀэ"], ["фабэ", "хуабэ"], ["мафэ", "махуэ"], ["Ӏуфын", "Ӏухун"]] as const;
 
 /**
  * Palochka varyantlarını tek biçime getirir:

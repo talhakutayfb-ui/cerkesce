@@ -2,22 +2,42 @@ import { describe, it, expect } from "vitest";
 import { convertAdyToKbd, convertKbdToAdy } from "@/lib/dialectConverter";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-const lexemes = JSON.parse(readFileSync(fileURLToPath(new URL("../../public/data/linguistic/lexemes.json", import.meta.url)), "utf-8"));
+
+const lexemes = JSON.parse(
+  readFileSync(fileURLToPath(new URL("../../public/data/linguistic/lexemes.json", import.meta.url)), "utf-8")
+);
+
+function normPalochka(s: string): string {
+  return s.normalize("NFC").replace(/[\u0406\u04CF]/g, "\u04C0");
+}
+
 describe("Toplu Test - Gercek Motor", () => {
-  it("68 farkli cifti olcer", () => {
-    const ciftler = (lexemes as any[]).filter(l => l.dialectVariants?.adyghe && l.dialectVariants?.kabardian && l.dialectVariants.adyghe !== l.dialectVariants.kabardian);
-    let dogru1 = 0, dogru2 = 0;
+  it("lexemes.json cross-dialect ciftlerinde alt esikleri saglar", () => {
+    const ciftler = (lexemes as any[]).filter(
+      (l) =>
+        l.dialectVariants?.adyghe &&
+        l.dialectVariants?.kabardian &&
+        l.dialectVariants.adyghe !== l.dialectVariants.kabardian
+    );
+    let dogru1 = 0;
+    let dogru2 = 0;
     const yanlis: string[] = [];
     for (const l of ciftler) {
       const ady = l.dialectVariants.adyghe;
       const kbd = l.dialectVariants.kabardian;
-      if (convertAdyToKbd(ady) === kbd) dogru1++; else yanlis.push(`ADY->KBD: ${ady} -> ${convertAdyToKbd(ady)} (beklenen ${kbd})`);
-      if (convertKbdToAdy(kbd) === ady) dogru2++; else yanlis.push(`KBD->ADY: ${kbd} -> ${convertKbdToAdy(kbd)} (beklenen ${ady})`);
+      const gotKbd = convertAdyToKbd(ady);
+      const gotAdy = convertKbdToAdy(kbd);
+      if (normPalochka(gotKbd) === normPalochka(kbd)) dogru1++;
+      else if (yanlis.length < 15) yanlis.push(`ADY->KBD: ${ady} -> ${gotKbd} (beklenen ${kbd})`);
+      if (normPalochka(gotAdy) === normPalochka(ady)) dogru2++;
+      else if (yanlis.length < 15) yanlis.push(`KBD->ADY: ${kbd} -> ${gotAdy} (beklenen ${ady})`);
     }
-    console.log(`TOPLAM: ${ciftler.length}`);
-    console.log(`ADY->KBD: ${dogru1}/${ciftler.length} %${(dogru1/ciftler.length*100).toFixed(1)}`);
-    console.log(`KBD->ADY: ${dogru2}/${ciftler.length} %${(dogru2/ciftler.length*100).toFixed(1)}`);
-    console.log("YANLISLAR:\n" + yanlis.join("\n"));
-    expect(true).toBe(true);
+    if (yanlis.length > 0 && process.env.DEBUG_DIALECT_BULK === "1") {
+      console.log(`TOPLAM: ${ciftler.length} | ADY->KBD: ${dogru1} | KBD->ADY: ${dogru2}`);
+      console.log("ORNEK FARKLAR (ilk 15):\n" + yanlis.join("\n"));
+    }
+    expect(ciftler.length).toBeGreaterThanOrEqual(10000);
+    expect(dogru1 / ciftler.length).toBeGreaterThanOrEqual(0.85);
+    expect(dogru2 / ciftler.length).toBeGreaterThanOrEqual(0.88);
   });
 });

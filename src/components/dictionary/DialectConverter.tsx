@@ -3,15 +3,12 @@
 import { useState, useMemo, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import {
-  convertAdyToKbd,
-  convertAdyToKbdDetailed,
-  convertKbdToAdy,
-  convertKbdToAdyDetailed,
+  convertDialectTextDetailed,
   getDialectConverterStats,
-  type DialectConversionResult,
+  VERIFIED_PAIRS,
+  VERIFIED_PAIR_EVIDENCE,
   type DialectConversionReliability,
 } from '@/lib/dialectConverter';
-import { VERIFIED_PAIRS } from '@/domain/linguistic/DialectConverter';
 import { resolveDialectVariantDisplay } from '@/lib/linguistic/dialectVariantsHelper';
 import { MorphologyAnalyzer } from '@/domain/morphology/MorphologyAnalyzer';
 import { AkilliKlavye } from '@/components/features/AkilliKlavye';
@@ -79,73 +76,6 @@ function normalizePalochka(text: string): string {
     .replace(/(?<=[а-яёА-ЯЁӏ])[1Il|]|[1Il|](?=[а-яёА-ЯЁӏ])/g, 'ӏ');
 }
 
-function safeConvertDetailed(
-  token: string,
-  direction: 'W2E' | 'E2W'
-): DialectConversionResult {
-  try {
-    return direction === 'W2E'
-      ? convertAdyToKbdDetailed(token)
-      : convertKbdToAdyDetailed(token);
-  } catch {
-    return {
-      output: token,
-      layer: 'PASSTHROUGH',
-      reliability: 'passthrough',
-      sourceLabel: 'Ortak / Değişmedi',
-    };
-  }
-}
-
-function safeConvert(token: string, direction: 'W2E' | 'E2W'): string {
-  return safeConvertDetailed(token, direction).output;
-}
-
-function applyCasePattern(sourceToken: string, converted: string): string {
-  if (!converted) return converted;
-  const isAllUpper =
-    sourceToken.length > 1 &&
-    sourceToken === sourceToken.toUpperCase() &&
-    sourceToken !== sourceToken.toLowerCase();
-  if (isAllUpper) return converted.toUpperCase();
-
-  const isCapitalized =
-    sourceToken[0] === sourceToken[0].toUpperCase() &&
-    sourceToken[0] !== sourceToken[0].toLowerCase();
-  if (isCapitalized) {
-    return converted[0].toUpperCase() + converted.slice(1);
-  }
-  return converted;
-}
-
-function convertTextWithPreservedPunctuation(
-  rawText: string,
-  direction: 'W2E' | 'E2W'
-): string {
-  const text = normalizePalochka(rawText);
-  const leading = text.match(/^\s*/)?.[0] ?? '';
-  const trailing = text.match(/\s*$/)?.[0] ?? '';
-  const trimmed = text.trim();
-  if (!trimmed) return text;
-
-  const hasPunctuation = /[.,!?;:"()«»—–-]/.test(trimmed);
-  if (!hasPunctuation && !trimmed.includes('\n') && trimmed.split(/\s+/).length <= 2) {
-    const direct = safeConvert(trimmed, direction);
-    if (direct.toLowerCase() !== trimmed.toLowerCase()) {
-      return leading + applyCasePattern(trimmed, direct) + trailing;
-    }
-  }
-
-  return text
-    .split(/(\s+|[.,!?;:"()«»—–-]+)/)
-    .map((token) => {
-      if (!token || /^(\s+|[.,!?;:"()«»—–-]+)$/.test(token)) return token;
-      const converted = safeConvert(token, direction);
-      return applyCasePattern(token, converted);
-    })
-    .join('');
-}
-
 export function DialectConverterComponent() {
   const morphologyAnalyzer = useMemo(() => new MorphologyAnalyzer(), []);
   const [input, setInput] = useState('Тэ тыкӏуэщт мафэм');
@@ -158,20 +88,27 @@ export function DialectConverterComponent() {
 
   const normalizedInput = useMemo(() => normalizePalochka(input), [input]);
 
-  const output = useMemo(() => {
-    return convertTextWithPreservedPunctuation(normalizedInput, direction);
-  }, [normalizedInput, direction]);
+  const textResult = useMemo(
+    () => convertDialectTextDetailed(normalizedInput, direction),
+    [normalizedInput, direction]
+  );
+  const output = textResult.output;
+  const reliabilityCounts = textResult.reliabilityCounts;
 
   const converterStats = useMemo(() => getDialectConverterStats(), []);
 
   const tokenBreakdown = useMemo(() => {
-    const words = normalizedInput
-      .split(/[\s.,!?;:"()«»—–-]+/)
-      .map((w) => w.trim())
-      .filter(Boolean);
-    const uniqueWords = Array.from(new Set(words)).slice(0, 12);
-    return uniqueWords.map((w) => {
-      const conversion = safeConvertDetailed(w, direction);
+    const seen = new Set<string>();
+    const uniqueTokens = [];
+    for (const conversion of textResult.tokens) {
+      const key = conversion.token.toLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      uniqueTokens.push(conversion);
+      if (uniqueTokens.length >= 12) break;
+    }
+    return uniqueTokens.map((conversion) => {
+      const w = conversion.token;
       const display = resolveDialectVariantDisplay({
         form: w,
         dialect: direction === 'W2E' ? 'western' : 'eastern',
@@ -186,20 +123,7 @@ export function DialectConverterComponent() {
 
       return { token: w, conversion, display, morphology };
     });
-  }, [normalizedInput, direction, morphologyAnalyzer]);
-
-  const reliabilityCounts = useMemo(() => {
-    const counts: Record<DialectConversionReliability, number> = {
-      verified: 0,
-      lexicon: 0,
-      rule: 0,
-      passthrough: 0,
-    };
-    for (const item of tokenBreakdown) {
-      counts[item.conversion.reliability] += 1;
-    }
-    return counts;
-  }, [tokenBreakdown]);
+  }, [textResult.tokens, direction, morphologyAnalyzer]);
 
   useEffect(() => {
     const entriesToFetch = tokenBreakdown.filter((item) => !(item.token in lexemeMatches));
@@ -209,8 +133,8 @@ export function DialectConverterComponent() {
     const timer = setTimeout(async () => {
       const resolved: Record<string, LexemeMatchInfo | null> = {};
       await Promise.all(
-        entriesToFetch.map(async ({ token, morphology }) => {
-          const kbdForm = direction === 'W2E' ? safeConvert(token, 'W2E') : token;
+        entriesToFetch.map(async ({ token, conversion, morphology }) => {
+          const kbdForm = direction === 'W2E' ? conversion.output : token;
           const candidates = Array.from(
             new Set(
               [morphology.root, token, kbdForm]
@@ -256,11 +180,12 @@ export function DialectConverterComponent() {
 
   const filteredPairs = useMemo(() => {
     const q = normalizePalochka(pairSearch.trim().toLowerCase());
-    if (!q) return VERIFIED_PAIRS;
-    return VERIFIED_PAIRS.filter(
-      ([ady, kbd]) =>
-        normalizePalochka(ady.toLowerCase()).includes(q) ||
-        normalizePalochka(kbd.toLowerCase()).includes(q)
+    if (!q) return VERIFIED_PAIR_EVIDENCE;
+    return VERIFIED_PAIR_EVIDENCE.filter(
+      (item) =>
+        normalizePalochka(item.adyghe.toLowerCase()).includes(q) ||
+        normalizePalochka(item.kabardian.toLowerCase()).includes(q) ||
+        item.source.toLowerCase().includes(q)
     );
   }, [pairSearch]);
 
@@ -393,11 +318,19 @@ export function DialectConverterComponent() {
           </div>
         </div>
 
-        {tokenBreakdown.length >= 2 && (
-          <div className="rounded-xl border border-amber-200 dark:border-amber-800/70 bg-amber-50/80 dark:bg-amber-950/30 px-4 py-2.5 text-xs text-amber-900 dark:text-amber-200">
-            <span className="font-semibold">Cümle Dönüşüm Notu:</span> Dönüşüm kelime bazlı uygulanır (
-            <code>EXACT → REV → Huvaj → Kural Motoru</code>). Eşsesli sözcüklerde (ör. <code>къо</code>, <code>упщӀэ</code>, <code>шэ</code>) ve ergatif/fiil uyumunda bağlam çözümü yapılmaz;{' '}
-            <span className="font-semibold">Kural Motoru (Tahmin)</span> etiketli birimler fonetik tahmindir.
+        {textResult.isSentence && (
+          <div className="rounded-xl border border-amber-200 dark:border-amber-800/70 bg-amber-50/80 dark:bg-amber-950/30 px-4 py-2.5 text-xs text-amber-900 dark:text-amber-200 space-y-1">
+            <div>
+              <span className="font-semibold">Cümle Dönüşüm Notu:</span> Dönüşüm kelime bazlı uygulanır (
+              <code>EXACT → REV → Huvaj → Kural Motoru</code>). Ergatif/fiil uyumunda ve eşsesli sözcüklerde otomatik bağlam çözümü yapılmaz;{' '}
+              <span className="font-semibold">Kural Motoru (Tahmin)</span> etiketli birimler fonetik tahmindir.
+            </div>
+            {textResult.detectedHomonyms.length > 0 && (
+              <div>
+                <span className="font-semibold">Algılanan eşsesli birim:</span>{' '}
+                {textResult.detectedHomonyms.map((h) => `${h.form} (${h.note})`).join(' · ')}
+              </div>
+            )}
           </div>
         )}
 
@@ -459,13 +392,37 @@ export function DialectConverterComponent() {
                       )}
 
                       {display && (
-                        <div className="flex flex-wrap gap-1.5">
-                          <span className="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300 font-mono">
-                            ADY: {display.adyghePrimary}
-                          </span>
-                          <span className="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-300 font-mono">
-                            KBD: {display.kabardianPrimary}
-                          </span>
+                        <div className="space-y-1">
+                          <div className="flex flex-wrap gap-1.5">
+                            <span
+                              className={`px-1.5 py-0.5 rounded font-mono ${
+                                display.adygheSourceLayer === 'RULE'
+                                  ? 'bg-amber-50 border border-amber-300 text-amber-800 dark:bg-amber-950/50 dark:border-amber-700 dark:text-amber-300'
+                                  : 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300'
+                              }`}
+                            >
+                              ADY: {display.adyghePrimary}
+                              {display.adygheSourceLayer === 'RULE' ? ' (Tahmin)' : ''}
+                            </span>
+                            <span
+                              className={`px-1.5 py-0.5 rounded font-mono ${
+                                display.kabardianSourceLayer === 'RULE'
+                                  ? 'bg-amber-50 border border-amber-300 text-amber-800 dark:bg-amber-950/50 dark:border-amber-700 dark:text-amber-300'
+                                  : 'bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-300'
+                              }`}
+                            >
+                              KBD: {display.kabardianPrimary}
+                              {display.kabardianSourceLayer === 'RULE' ? ' (Tahmin)' : ''}
+                            </span>
+                          </div>
+                          {(display.adygheAlternatives.length > 0 || display.kabardianAlternatives.length > 0) && (
+                            <p className="text-[10px] text-slate-500 dark:text-slate-400">
+                              Alternatif:{' '}
+                              {[...display.adygheAlternatives, ...display.kabardianAlternatives]
+                                .map((a) => `${a.form} [${a.sourceLabel}]`)
+                                .join(' · ')}
+                            </p>
+                          )}
                         </div>
                       )}
 
@@ -546,20 +503,27 @@ export function DialectConverterComponent() {
                 <tr>
                   <th className="text-left px-4 py-2 font-medium text-xs uppercase text-slate-500">Adıgece</th>
                   <th className="text-left px-4 py-2 font-medium text-xs uppercase text-slate-500">Kabardeyce</th>
+                  <th className="text-left px-4 py-2 font-medium text-xs uppercase text-slate-500">Kaynak / Doğrulama</th>
                   <th className="text-left px-4 py-2 font-medium text-xs uppercase text-slate-500">İşlem</th>
                 </tr>
               </thead>
               <tbody>
-                {filteredPairs.map(([ady, kbd]) => (
-                  <tr key={ady + kbd} className="border-b border-slate-100 dark:border-slate-700 last:border-0 hover:bg-slate-50 dark:hover:bg-slate-700/50">
-                    <td className="px-4 py-2 font-mono">{ady}</td>
-                    <td className="px-4 py-2 font-mono text-emerald-600 dark:text-emerald-400">{kbd}</td>
+                {filteredPairs.map((pair) => (
+                  <tr key={pair.adyghe + pair.kabardian} className="border-b border-slate-100 dark:border-slate-700 last:border-0 hover:bg-slate-50 dark:hover:bg-slate-700/50">
+                    <td className="px-4 py-2 font-mono">{pair.adyghe}</td>
+                    <td className="px-4 py-2 font-mono text-emerald-600 dark:text-emerald-400">{pair.kabardian}</td>
+                    <td className="px-4 py-2 text-xs text-slate-600 dark:text-slate-300">
+                      <span>{pair.source}</span>
+                      {pair.standardAdygheNote && (
+                        <span className="block text-[11px] text-slate-400 dark:text-slate-500">{pair.standardAdygheNote}</span>
+                      )}
+                    </td>
                     <td className="px-4 py-2 flex gap-2">
                       <button
                         type="button"
                         onClick={() => {
                           setDirection('W2E');
-                          setInput(ady);
+                          setInput(pair.adyghe);
                         }}
                         className="text-xs text-amber-600 dark:text-amber-400 hover:underline"
                       >
@@ -570,7 +534,7 @@ export function DialectConverterComponent() {
                         type="button"
                         onClick={() => {
                           setDirection('E2W');
-                          setInput(kbd);
+                          setInput(pair.kabardian);
                         }}
                         className="text-xs text-sky-600 dark:text-sky-400 hover:underline"
                       >

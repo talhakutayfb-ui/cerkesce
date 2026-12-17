@@ -480,6 +480,184 @@ export function convertKbdToAdy(word: string): string {
   return convertKbdToAdyDetailed(word).output;
 }
 
+export interface DialectTextTokenResult {
+  token: string;
+  output: string;
+  layer: DialectConversionLayer;
+  reliability: DialectConversionReliability;
+  sourceLabel: string;
+}
+
+export interface DetectedSentenceHomonym {
+  form: string;
+  note: string;
+}
+
+export interface DialectTextConversionResult {
+  output: string;
+  tokens: DialectTextTokenResult[];
+  reliabilityCounts: Record<DialectConversionReliability, number>;
+  isSentence: boolean;
+  hasRuleFallback: boolean;
+  usedPhraseMatch: boolean;
+  detectedHomonyms: DetectedSentenceHomonym[];
+}
+
+export const AMBIGUOUS_SENTENCE_HOMONYMS: Readonly<Record<string, string>> = {
+  "къо": "oğul (ADY) / domuz (KBD)",
+  "упщӀэ": "soru / keçe",
+  "шэ": "süt / kurşun / götür (emir)",
+  "фэ": "siz (KBD) / deri / renk",
+  "нэф": "kör (KBD) / ışık (ADY)",
+  "псы": "su / akarsu",
+};
+
+const AMBIGUOUS_HOMONYM_LOOKUP = new Map<string, { form: string; note: string }>(
+  Object.entries(AMBIGUOUS_SENTENCE_HOMONYMS).map(([form, note]) => [
+    normalizeKey(form),
+    { form, note },
+  ])
+);
+
+function normalizeSentencePalochka(text: string): string {
+  return text
+    .normalize("NFC")
+    .replace(/[\u0406\u0456]/g, PALOCHKA)
+    .replace(/(?<=[\u0400-\u04FF])[1Il|]|[1Il|](?=[\u0400-\u04FF])/g, PALOCHKA);
+}
+
+function applyTokenCasePattern(sourceToken: string, converted: string): string {
+  if (!converted) return converted;
+  const isAllUpper =
+    sourceToken.length > 1 &&
+    sourceToken === sourceToken.toUpperCase() &&
+    sourceToken !== sourceToken.toLowerCase();
+  if (isAllUpper) return converted.toUpperCase();
+
+  const first = sourceToken[0];
+  const isCapitalized =
+    first !== PALOCHKA &&
+    first !== "\u04CF" &&
+    first === first.toUpperCase() &&
+    first !== first.toLowerCase();
+  if (isCapitalized) {
+    return converted[0].toUpperCase() + converted.slice(1);
+  }
+  return converted;
+}
+
+/**
+ * Tek kelime veya çok kelimeli metni noktalama ve büyük/küçük harf biçimini
+ * koruyarak dönüştürür; her birim için katman ve güvenilirlik dökümü üretir.
+ * 2 kelimelik noktalama içermeyen girdilerde yalnızca doğrulanmış sözlük/harita
+ * (EXACT/REV/LEXICON) eşleşmeleri tam öbek olarak önceliklendirilir.
+ */
+export function convertDialectTextDetailed(
+  rawText: string,
+  direction: "W2E" | "E2W"
+): DialectTextConversionResult {
+  const text = normalizeSentencePalochka(rawText);
+  const leading = text.match(/^\s*/)?.[0] ?? "";
+  const trailing = text.match(/\s*$/)?.[0] ?? "";
+  const trimmed = text.trim();
+
+  const emptyCounts = (): Record<DialectConversionReliability, number> => ({
+    verified: 0,
+    lexicon: 0,
+    rule: 0,
+    passthrough: 0,
+  });
+
+  if (!trimmed) {
+    return {
+      output: text,
+      tokens: [],
+      reliabilityCounts: emptyCounts(),
+      isSentence: false,
+      hasRuleFallback: false,
+      usedPhraseMatch: false,
+      detectedHomonyms: [],
+    };
+  }
+
+  const convertSingle = (token: string): DialectConversionResult =>
+    direction === "W2E" ? convertAdyToKbdDetailed(token) : convertKbdToAdyDetailed(token);
+
+  const hasPunctuation = /[.,!?;:"()«»—–-]/.test(trimmed);
+  const words = trimmed.split(/\s+/).filter(Boolean);
+  if (!hasPunctuation && !trimmed.includes("\n") && words.length === 2) {
+    const direct = convertSingle(trimmed);
+    const isLexicalPhrase =
+      direct.layer === "EXACT" || direct.layer === "REV" || direct.layer === "LEXICON";
+    if (isLexicalPhrase && direct.output.toLowerCase() !== trimmed.toLowerCase()) {
+      const cased = applyTokenCasePattern(trimmed, direct.output);
+      const counts = emptyCounts();
+      counts[direct.reliability] = 1;
+      return {
+        output: leading + cased + trailing,
+        tokens: [
+          {
+            token: trimmed,
+            output: cased,
+            layer: direct.layer,
+            reliability: direct.reliability,
+            sourceLabel: direct.sourceLabel,
+          },
+        ],
+        reliabilityCounts: counts,
+        isSentence: false,
+        hasRuleFallback: false,
+        usedPhraseMatch: true,
+        detectedHomonyms: [],
+      };
+    }
+  }
+
+  const tokens: DialectTextTokenResult[] = [];
+  const counts = emptyCounts();
+  const output = text
+    .split(/(\s+|[.,!?;:"()«»—–-]+)/)
+    .map((part) => {
+      if (!part || /^(\s+|[.,!?;:"()«»—–-]+)$/.test(part)) return part;
+      const res = convertSingle(part);
+      const cased = applyTokenCasePattern(part, res.output);
+      counts[res.reliability] += 1;
+      tokens.push({
+        token: part,
+        output: cased,
+        layer: res.layer,
+        reliability: res.reliability,
+        sourceLabel: res.sourceLabel,
+      });
+      return cased;
+    })
+    .join("");
+
+  const isSentence = tokens.length >= 2;
+  const detectedHomonyms: DetectedSentenceHomonym[] = [];
+  if (isSentence) {
+    const seenHomonyms = new Set<string>();
+    for (const item of tokens) {
+      const key = normalizeKey(item.token);
+      const hit = AMBIGUOUS_HOMONYM_LOOKUP.get(key);
+      if (hit && !seenHomonyms.has(key)) {
+        seenHomonyms.add(key);
+        detectedHomonyms.push({ form: item.token, note: hit.note });
+      }
+    }
+  }
+
+  return {
+    output,
+    tokens,
+    reliabilityCounts: counts,
+    isSentence,
+    hasRuleFallback: counts.rule > 0,
+    usedPhraseMatch: false,
+    detectedHomonyms,
+  };
+}
+
 export function getDialectConverterStats(): DialectConverterStats {
   return {
     exactCount: Object.keys(EXACT).length,
