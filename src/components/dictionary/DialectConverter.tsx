@@ -2,7 +2,15 @@
 
 import { useState, useMemo, useRef, useEffect } from 'react';
 import Link from 'next/link';
-import { convertAdyToKbd, convertKbdToAdy } from '@/lib/dialectConverter';
+import {
+  convertAdyToKbd,
+  convertAdyToKbdDetailed,
+  convertKbdToAdy,
+  convertKbdToAdyDetailed,
+  getDialectConverterStats,
+  type DialectConversionResult,
+  type DialectConversionReliability,
+} from '@/lib/dialectConverter';
 import { VERIFIED_PAIRS } from '@/domain/linguistic/DialectConverter';
 import { resolveDialectVariantDisplay } from '@/lib/linguistic/dialectVariantsHelper';
 import { MorphologyAnalyzer } from '@/domain/morphology/MorphologyAnalyzer';
@@ -18,11 +26,33 @@ const SAMPLE_PHRASES: ReadonlyArray<{ label: string; ady: string; kbd: string }>
   { label: 'Cümle (Gitmek)', ady: 'Тэ тыкӏуэщт мафэм', kbd: 'Дэ дыкӏуэнщ махуэм' },
   { label: 'Özgürlük', ady: 'шъхьэхуитыныгъэ', kbd: 'щхьэхуитыныгъэ' },
   { label: 'Gözyaşı', ady: 'нэпсы', kbd: 'нэпс' },
-  { label: 'Tren', ady: 'машӏокушъо', kbd: 'мафӏэгу' },
+  { label: 'Tren', ady: 'мэшӏоку', kbd: 'мафӏэгу' },
   { label: 'Uçak', ady: 'къухьэлъат', kbd: 'кхъухьлъатэ' },
   { label: 'Sıcak gün', ady: 'мафэ фабэ', kbd: 'махуэ хуабэ' },
   { label: 'At yarışı', ady: 'шыгъажэ', kbd: 'шыгъажэ' },
 ];
+
+const RELIABILITY_BADGES: Record<
+  DialectConversionReliability,
+  { label: string; badgeClass: string }
+> = {
+  verified: {
+    label: 'Doğrulanmış Harita',
+    badgeClass: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300',
+  },
+  lexicon: {
+    label: 'Huvaj Sözlük',
+    badgeClass: 'bg-sky-100 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300',
+  },
+  rule: {
+    label: 'Kural Motoru (Tahmin)',
+    badgeClass: 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300',
+  },
+  passthrough: {
+    label: 'Ortak / Değişmedi',
+    badgeClass: 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-300',
+  },
+};
 
 const SOURCE_LABELS: Record<string, { label: string; badgeClass: string }> = {
   verb: {
@@ -49,12 +79,26 @@ function normalizePalochka(text: string): string {
     .replace(/(?<=[а-яёА-ЯЁӏ])[1Il|]|[1Il|](?=[а-яёА-ЯЁӏ])/g, 'ӏ');
 }
 
-function safeConvert(token: string, direction: 'W2E' | 'E2W'): string {
+function safeConvertDetailed(
+  token: string,
+  direction: 'W2E' | 'E2W'
+): DialectConversionResult {
   try {
-    return direction === 'W2E' ? convertAdyToKbd(token) : convertKbdToAdy(token);
+    return direction === 'W2E'
+      ? convertAdyToKbdDetailed(token)
+      : convertKbdToAdyDetailed(token);
   } catch {
-    return token;
+    return {
+      output: token,
+      layer: 'PASSTHROUGH',
+      reliability: 'passthrough',
+      sourceLabel: 'Ortak / Değişmedi',
+    };
   }
+}
+
+function safeConvert(token: string, direction: 'W2E' | 'E2W'): string {
+  return safeConvertDetailed(token, direction).output;
 }
 
 function applyCasePattern(sourceToken: string, converted: string): string {
@@ -118,6 +162,8 @@ export function DialectConverterComponent() {
     return convertTextWithPreservedPunctuation(normalizedInput, direction);
   }, [normalizedInput, direction]);
 
+  const converterStats = useMemo(() => getDialectConverterStats(), []);
+
   const tokenBreakdown = useMemo(() => {
     const words = normalizedInput
       .split(/[\s.,!?;:"()«»—–-]+/)
@@ -125,11 +171,12 @@ export function DialectConverterComponent() {
       .filter(Boolean);
     const uniqueWords = Array.from(new Set(words)).slice(0, 12);
     return uniqueWords.map((w) => {
+      const conversion = safeConvertDetailed(w, direction);
       const display = resolveDialectVariantDisplay({
         form: w,
         dialect: direction === 'W2E' ? 'western' : 'eastern',
       });
-      const kbdCandidate = direction === 'W2E' ? safeConvert(w, 'W2E') : w;
+      const kbdCandidate = direction === 'W2E' ? conversion.output : w;
       const rawAnalysis = morphologyAnalyzer.analyze(w);
       const kbdAnalysis = morphologyAnalyzer.analyze(kbdCandidate);
       const morphology =
@@ -137,9 +184,22 @@ export function DialectConverterComponent() {
           ? rawAnalysis
           : kbdAnalysis;
 
-      return { token: w, display, morphology };
+      return { token: w, conversion, display, morphology };
     });
   }, [normalizedInput, direction, morphologyAnalyzer]);
+
+  const reliabilityCounts = useMemo(() => {
+    const counts: Record<DialectConversionReliability, number> = {
+      verified: 0,
+      lexicon: 0,
+      rule: 0,
+      passthrough: 0,
+    };
+    for (const item of tokenBreakdown) {
+      counts[item.conversion.reliability] += 1;
+    }
+    return counts;
+  }, [tokenBreakdown]);
 
   useEffect(() => {
     const entriesToFetch = tokenBreakdown.filter((item) => !(item.token in lexemeMatches));
@@ -226,7 +286,7 @@ export function DialectConverterComponent() {
           <div>
             <h1 className="text-lg font-bold">Lehçe Dönüştürücü</h1>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Adıgece ↔ Kabardeyce • Huvaj &amp; 16 Akademik Sözlük + Morfolojik Çözümleme Motoru
+              Adıgece ↔ Kabardeyce • ADR-GOV-014 Yetki Sırası: Doğrulanmış Harita ({converterStats.exactCount} EXACT / {converterStats.revCount} REV) → Huvaj Sözlüğü ({converterStats.huvajAdyToKbdCount} / {converterStats.huvajKbdToAdyCount}) → Kural Motoru (Fallback)
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -298,24 +358,48 @@ export function DialectConverterComponent() {
             <div className="mt-2 w-full h-40 bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 rounded-lg p-3 text-xl font-mono text-emerald-700 dark:text-emerald-300 overflow-auto whitespace-pre-wrap">
               {output || <span className="text-slate-400 text-base">Çeviri burada belirecek...</span>}
             </div>
-            <div className="mt-2 flex gap-2">
-              <button
-                type="button"
-                onClick={handleCopy}
-                className="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-sm hover:bg-slate-200 dark:hover:bg-slate-600"
-              >
-                {copied ? '✓ Kopyalandı' : 'Kopyala'}
-              </button>
-              <button
-                type="button"
-                onClick={() => setInput('')}
-                className="px-3 py-1.5 rounded-lg text-sm text-slate-500 hover:text-slate-700 dark:hover:text-slate-300"
-              >
-                Temizle
-              </button>
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  className="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-sm hover:bg-slate-200 dark:hover:bg-slate-600"
+                >
+                  {copied ? '✓ Kopyalandı' : 'Kopyala'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setInput('')}
+                  className="px-3 py-1.5 rounded-lg text-sm text-slate-500 hover:text-slate-700 dark:hover:text-slate-300"
+                >
+                  Temizle
+                </button>
+              </div>
+              {tokenBreakdown.length > 0 && (
+                <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                  {(['verified', 'lexicon', 'rule', 'passthrough'] as const)
+                    .filter((key) => reliabilityCounts[key] > 0)
+                    .map((key) => (
+                      <span
+                        key={key}
+                        className={`px-2 py-0.5 rounded-full font-medium ${RELIABILITY_BADGES[key].badgeClass}`}
+                      >
+                        {RELIABILITY_BADGES[key].label}: {reliabilityCounts[key]}
+                      </span>
+                    ))}
+                </div>
+              )}
             </div>
           </div>
         </div>
+
+        {tokenBreakdown.length >= 2 && (
+          <div className="rounded-xl border border-amber-200 dark:border-amber-800/70 bg-amber-50/80 dark:bg-amber-950/30 px-4 py-2.5 text-xs text-amber-900 dark:text-amber-200">
+            <span className="font-semibold">Cümle Dönüşüm Notu:</span> Dönüşüm kelime bazlı uygulanır (
+            <code>EXACT → REV → Huvaj → Kural Motoru</code>). Eşsesli sözcüklerde (ör. <code>къо</code>, <code>упщӀэ</code>, <code>шэ</code>) ve ergatif/fiil uyumunda bağlam çözümü yapılmaz;{' '}
+            <span className="font-semibold">Kural Motoru (Tahmin)</span> etiketli birimler fonetik tahmindir.
+          </div>
+        )}
 
         {klavyeAcik && (
           <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-3">
@@ -336,8 +420,9 @@ export function DialectConverterComponent() {
               <span className="text-xs text-slate-500 dark:text-slate-400">{tokenBreakdown.length} birim çözümlendi</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              {tokenBreakdown.map(({ token, display, morphology }) => {
+              {tokenBreakdown.map(({ token, conversion, display, morphology }) => {
                 const posMeta = SOURCE_LABELS[morphology.source] || SOURCE_LABELS.unknown;
+                const reliabilityMeta = RELIABILITY_BADGES[conversion.reliability];
                 const morphemes = morphology.morphemes || [];
                 const effectiveRoot = morphology.root || token;
                 const matchedLexeme = lexemeMatches[token] ?? undefined;
@@ -353,9 +438,17 @@ export function DialectConverterComponent() {
                         <span className="font-mono text-sm font-bold text-slate-800 dark:text-slate-100">
                           {token}
                         </span>
-                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${posMeta.badgeClass}`}>
-                          {posMeta.label}
-                        </span>
+                        <div className="flex flex-wrap items-center justify-end gap-1">
+                          <span
+                            title={`Katman: ${conversion.layer}`}
+                            className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${reliabilityMeta.badgeClass}`}
+                          >
+                            {conversion.sourceLabel}
+                          </span>
+                          <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${posMeta.badgeClass}`}>
+                            {posMeta.label}
+                          </span>
+                        </div>
                       </div>
 
                       {matchedLexeme?.meaningTr && (
@@ -436,7 +529,7 @@ export function DialectConverterComponent() {
             <div>
               <h3 className="text-sm font-semibold">Temel Referans Çiftleri ({filteredPairs.length} / {VERIFIED_PAIRS.length})</h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Huvaj 4.865 kayıtlık paralel sözlük + 16 akademik sözlük kural motoru ile desteklenmektedir
+                Çözümleme sırası: Doğrulanmış EXACT ({converterStats.exactCount}) / REV ({converterStats.revCount}) → Huvaj Paralel Sözlük ({converterStats.huvajAdyToKbdCount} ADY→KBD, {converterStats.huvajKbdToAdyCount} KBD→ADY) → Fonetik Kural Motoru (yalnızca fallback).
               </p>
             </div>
             <input

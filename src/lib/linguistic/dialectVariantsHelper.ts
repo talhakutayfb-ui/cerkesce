@@ -1,11 +1,25 @@
-import { convertAdyToKbd, convertKbdToAdy } from '@/lib/dialectConverter';
+import {
+  convertAdyToKbdDetailed,
+  convertKbdToAdyDetailed,
+  type DialectConversionLayer,
+  type DialectConversionReliability,
+} from '@/lib/dialectConverter';
 import { normalizePalochka } from '@/domain/utils/normalizePalochka';
+
+export interface DialectAlternativeDisplay {
+  form: string;
+  sourceLabel: string;
+  layer?: DialectConversionLayer;
+  reliability?: DialectConversionReliability;
+}
 
 export interface DialectVariantDisplay {
   adyghePrimary: string;
-  adygheAlternatives: { form: string; sourceLabel: string }[];
+  adygheAlternatives: DialectAlternativeDisplay[];
+  adygheSourceLayer?: DialectConversionLayer;
   kabardianPrimary: string;
-  kabardianAlternatives: { form: string; sourceLabel: string }[];
+  kabardianAlternatives: DialectAlternativeDisplay[];
+  kabardianSourceLayer?: DialectConversionLayer;
   hasDifference: boolean;
 }
 
@@ -28,49 +42,68 @@ export function resolveDialectVariantDisplay(input: {
 
   let kbdBase = storedKbd || (isEastern ? form : '');
   let adyBase = storedAdy || (isWestern ? form : '');
+  let adygheSourceLayer: DialectConversionLayer | undefined;
+  let kabardianSourceLayer: DialectConversionLayer | undefined;
 
   if (!kbdBase && adyBase) {
-    kbdBase = norm(convertAdyToKbd(adyBase));
+    const conv = convertAdyToKbdDetailed(adyBase);
+    kbdBase = norm(conv.output);
+    kabardianSourceLayer = conv.layer;
   }
   if (!adyBase && kbdBase) {
-    adyBase = norm(convertKbdToAdy(kbdBase));
+    const conv = convertKbdToAdyDetailed(kbdBase);
+    adyBase = norm(conv.output);
+    adygheSourceLayer = conv.layer;
   }
   if (!kbdBase && !adyBase && form) {
     kbdBase = form;
-    adyBase = norm(convertKbdToAdy(form));
+    const conv = convertKbdToAdyDetailed(form);
+    adyBase = norm(conv.output);
+    adygheSourceLayer = conv.layer;
   }
 
   if (!adyBase && !kbdBase) return null;
 
-  // Motorun Huvaj/akademik birincil ciktisi ile stored varyant farkliysa ikisini de goster
-  const engineAdy = kbdBase ? norm(convertKbdToAdy(kbdBase)) : '';
-  const engineKbd = adyBase ? norm(convertAdyToKbd(adyBase)) : '';
+  // Kayitli dialectVariants (sozluk verisi) motordan once gelir; motor ciktisi farkliysa alternatif olarak korunur
+  const engineAdyDetail = kbdBase ? convertKbdToAdyDetailed(kbdBase) : null;
+  const engineKbdDetail = adyBase ? convertAdyToKbdDetailed(adyBase) : null;
+  const engineAdy = engineAdyDetail ? norm(engineAdyDetail.output) : '';
+  const engineKbd = engineKbdDetail ? norm(engineKbdDetail.output) : '';
 
-  let adyghePrimary = engineAdy || adyBase;
-  const adygheAlternatives: { form: string; sourceLabel: string }[] = [];
+  const adyghePrimary = adyBase || engineAdy;
+  const adygheAlternatives: DialectAlternativeDisplay[] = [];
 
-  if (adyBase && adyghePrimary && adyBase !== adyghePrimary) {
+  if (engineAdy && engineAdyDetail && adyghePrimary && engineAdy !== adyghePrimary) {
     adygheAlternatives.push({
-      form: adyBase,
-      sourceLabel: 'Sözlük Varyantı (AIG / Tharkaho)',
+      form: engineAdy,
+      sourceLabel: 'Dönüştürücü Karşılığı',
+      layer: engineAdyDetail.layer,
+      reliability: engineAdyDetail.reliability,
     });
   }
 
-  let kabardianPrimary = kbdBase || engineKbd;
-  const kabardianAlternatives: { form: string; sourceLabel: string }[] = [];
+  const kabardianPrimary = kbdBase || engineKbd;
+  const kabardianAlternatives: DialectAlternativeDisplay[] = [];
 
-  if (engineKbd && kabardianPrimary && engineKbd !== kabardianPrimary) {
+  if (engineKbd && engineKbdDetail && kabardianPrimary && engineKbd !== kabardianPrimary) {
     kabardianAlternatives.push({
       form: engineKbd,
       sourceLabel: 'Dönüştürücü Karşılığı',
+      layer: engineKbdDetail.layer,
+      reliability: engineKbdDetail.reliability,
     });
   }
 
   return {
     adyghePrimary,
     adygheAlternatives,
+    adygheSourceLayer,
     kabardianPrimary,
     kabardianAlternatives,
-    hasDifference: adyghePrimary !== kabardianPrimary || adygheAlternatives.length > 0,
+    kabardianSourceLayer,
+    hasDifference:
+      adyghePrimary !== kabardianPrimary ||
+      adygheAlternatives.length > 0 ||
+      kabardianAlternatives.length > 0,
   };
 }

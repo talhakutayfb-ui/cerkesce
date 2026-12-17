@@ -4,12 +4,47 @@
 
 export type DialectPair = readonly [adyghe: string, kabardian: string];
 
+export type DialectConversionLayer =
+  | "EXACT"
+  | "REV"
+  | "LEXICON"
+  | "RULE"
+  | "PASSTHROUGH";
+
+export type DialectConversionReliability =
+  | "verified"
+  | "lexicon"
+  | "rule"
+  | "passthrough";
+
+export interface DialectConversionResult {
+  output: string;
+  layer: DialectConversionLayer;
+  reliability: DialectConversionReliability;
+  sourceLabel: string;
+}
+
+export interface DialectConverterStats {
+  exactCount: number;
+  revCount: number;
+  huvajAdyToKbdCount: number;
+  huvajKbdToAdyCount: number;
+  verifiedPairsCount: number;
+}
+
+export interface VerifiedPairEvidence {
+  adyghe: string;
+  kabardian: string;
+  source: string;
+  standardAdygheNote?: string;
+}
+
 import { HUVAJ_ADY_TO_KBD, HUVAJ_KBD_TO_ADY } from "./huvajLexicon";
 
 const PALOCHKA = "\u04C0"; // Ӏ
 
 /**
- * Doğrulanmış Adıgece–Kabardeyce çiftleri.
+ * Doğrulanmış Adıgece–Kabardeyce çekirdek çiftleri.
  */
 export const VERIFIED_PAIRS: readonly DialectPair[] = [
   ["о", "уэ"], ["тэ", "дэ"], ["шъо", "фэ"], ["цу", "вы"], 
@@ -17,7 +52,54 @@ export const VERIFIED_PAIRS: readonly DialectPair[] = [
   ["мафэ", "махуэ"], ["Ӏуфын", "Ӏухун"]
 ] as const;
 
-export const PAIR_SOURCES: readonly string[] = ["Kod ici saf kural motoru"];
+export const PAIR_SOURCES: readonly string[] = [
+  "ADR-GOV-014 Doğrulanmış Çekirdek Çiftler (EXACT/REV)",
+  "Huvaj Paralel Sözlük (huvajLexicon.ts)",
+  "Fonetik Kural Motoru (Fallback)",
+];
+
+export const VERIFIED_PAIR_EVIDENCE: readonly VerifiedPairEvidence[] = [
+  { adyghe: "о", kabardian: "уэ", source: "Huvaj Paralel Sözlük + EXACT/REV" },
+  { adyghe: "тэ", kabardian: "дэ", source: "ADR-GOV-014 Çekirdek Çiftler (EXACT/REV)" },
+  { adyghe: "шъо", kabardian: "фэ", source: "Huvaj Paralel Sözlük + EXACT/REV" },
+  { adyghe: "цу", kabardian: "вы", source: "Huvaj Paralel Sözlük + EXACT/REV" },
+  {
+    adyghe: "шӀуэ",
+    kabardian: "фӀы",
+    source: "ADR-GOV-014 Çekirdek Çiftler (EXACT/REV)",
+    standardAdygheNote: "Standart ADY biçimi шӀу (L-SH1U-ADY); geriye dönük test uyumluluğu için korunuyor.",
+  },
+  {
+    adyghe: "машӀуэ",
+    kabardian: "мафӀэ",
+    source: "ADR-GOV-014 Çekirdek Çiftler (EXACT/REV)",
+    standardAdygheNote: "Standart ADY biçimi машӀо (L-MAF1E dv.adyghe); geriye dönük test uyumluluğu için korunuyor.",
+  },
+  { adyghe: "фабэ", kabardian: "хуабэ", source: "Huvaj Paralel Sözlük" },
+  { adyghe: "мафэ", kabardian: "махуэ", source: "Huvaj Paralel Sözlük" },
+  { adyghe: "Ӏуфын", kabardian: "Ӏухун", source: "ADR-GOV-014 Çekirdek Çiftler / Kural Motoru" },
+] as const;
+
+const LAYER_META: Record<
+  DialectConversionLayer,
+  { reliability: DialectConversionReliability; sourceLabel: string }
+> = {
+  EXACT: { reliability: "verified", sourceLabel: "Doğrulanmış Harita (EXACT)" },
+  REV: { reliability: "verified", sourceLabel: "Doğrulanmış Harita (REV)" },
+  LEXICON: { reliability: "lexicon", sourceLabel: "Huvaj Paralel Sözlük" },
+  RULE: { reliability: "rule", sourceLabel: "Fonetik Kural Motoru (Tahmin)" },
+  PASSTHROUGH: { reliability: "passthrough", sourceLabel: "Ortak / Değişmedi" },
+};
+
+function makeResult(output: string, layer: DialectConversionLayer): DialectConversionResult {
+  const meta = LAYER_META[layer];
+  return {
+    output,
+    layer,
+    reliability: meta.reliability,
+    sourceLabel: meta.sourceLabel,
+  };
+}
 
 /**
  * Kiril bağlamında Palochka varyantlarını (ӏ U+04CF, Ukraynaca І U+0406,
@@ -55,23 +137,33 @@ function buildNormalizedMap(source: Record<string, string>): Map<string, string>
   return map;
 }
 
-function lookupLexicon(
+interface LexiconLookupHit {
+  output: string;
+  layer: DialectConversionLayer;
+}
+
+function lookupLexiconWithLayer(
   w: string,
+  primaryLayer: "EXACT" | "REV",
   rawPrimary: Record<string, string>,
   normPrimary: Map<string, string>,
   rawSecondary: Record<string, string>,
   normSecondary: Map<string, string>
-): string | null {
-  if (rawPrimary[w]) return rawPrimary[w];
-  if (!/[\u0400-\u04FF]/.test(w)) return w;
+): LexiconLookupHit | null {
+  if (rawPrimary[w]) return { output: rawPrimary[w], layer: primaryLayer };
+  if (!/[\u0400-\u04FF]/.test(w)) return { output: w, layer: "PASSTHROUGH" };
 
   const key = normalizeKey(w);
   const primaryHit = normPrimary.get(key);
-  if (primaryHit) return matchPalochkaAndCase(w, primaryHit);
+  if (primaryHit) {
+    return { output: matchPalochkaAndCase(w, primaryHit), layer: primaryLayer };
+  }
 
-  if (rawSecondary[w]) return rawSecondary[w];
+  if (rawSecondary[w]) return { output: rawSecondary[w], layer: "LEXICON" };
   const secondaryHit = normSecondary.get(key);
-  if (secondaryHit) return matchPalochkaAndCase(w, secondaryHit);
+  if (secondaryHit) {
+    return { output: matchPalochkaAndCase(w, secondaryHit), layer: "LEXICON" };
+  }
 
   return null;
 }
@@ -170,7 +262,9 @@ const EXACT_NORM = buildNormalizedMap(EXACT);
 
 function matchPalochkaAndCase(original: string, target: string): string {
   if (!original || !target) return target;
-  let out = original.includes("\u04CF") ? target : target.replace(/\u04CF/g, PALOCHKA);
+  let out = original.includes("\u04CF")
+    ? target.replace(/\u04C0/g, "\u04CF")
+    : target.replace(/\u04CF/g, PALOCHKA);
   const first = original[0];
   if (first !== PALOCHKA && first === first.toUpperCase() && first !== first.toLowerCase()) {
     out = out[0].toUpperCase() + out.slice(1);
@@ -178,16 +272,24 @@ function matchPalochkaAndCase(original: string, target: string): string {
   return out;
 }
 
-export function convertAdyToKbd(word: string): string {
+export function convertAdyToKbdDetailed(word: string): DialectConversionResult {
   const w = word.trim();
-  if (!w) return w;
+  if (!w) return makeResult(w, "PASSTHROUGH");
 
-  // HIBRIT: once birebir + normalize Huvaj lexicon, sonra EXACT
-  const hit = lookupLexicon(w, HUVAJ_ADY_TO_KBD, HUVAJ_ADY_TO_KBD_NORM, EXACT, EXACT_NORM);
-  if (hit !== null) return hit;
+  // ADR-GOV-014: once EXACT, sonra Huvaj LEXICON, sonra kural motoru
+  const hit = lookupLexiconWithLayer(
+    w,
+    "EXACT",
+    EXACT,
+    EXACT_NORM,
+    HUVAJ_ADY_TO_KBD,
+    HUVAJ_ADY_TO_KBD_NORM
+  );
+  if (hit !== null) return makeResult(hit.output, hit.layer);
 
   // Palochka birlestirme (ӏ U+04CF / І U+0406 / Kiril ici Latin I -> Ӏ U+04C0)
-  let c = normalizeCyrillicPalochka(w);
+  const normalizedInput = normalizeCyrillicPalochka(w);
+  let c = normalizedInput;
   
   // 1. KORUMALI MASKELER (Spesifik olanlar önce çalışmalı)
   c = c.replace(/ч[Ӏӏ]/g, "щӀ"); // чӏ -> щӏ (genel kural, kelime basi + ortasi)
@@ -274,11 +376,15 @@ export function convertAdyToKbd(word: string): string {
   c = c.replace(/хуы(?=[нмзстдкпбг]|$)/g, "ху");
    c = c.replace(/уы/g, "у");
 
-  return c;
+  return makeResult(c, c === normalizedInput ? "PASSTHROUGH" : "RULE");
+}
+
+export function convertAdyToKbd(word: string): string {
+  return convertAdyToKbdDetailed(word).output;
 }
 
 const REV: Record<string, string> = {
-  "зэхэщэн": "зэхэшъэн", "уэ": "о", "дэ": "тэ", "фэ": "шъо", "вы": "цу", "фӀы": "шӀуэ", "мафӀэ": "машӀо", "фы": "шы",
+  "зэхэщэн": "зэхэшъэн", "уэ": "о", "дэ": "тэ", "фэ": "шъо", "вы": "цу", "мафӀэ": "машӀо", "фы": "шы",
   "андез": "амдэз", "абэдзэхэ": "абдзах",
   "хьэулей": "хьаолый", "тепщхьэн": "тецохъон", "егъэлей": "егъэлые",
   "егъэлеин": "егъэлыен", "къэуфэрэзыхь": "къэушъорэзыхь",
@@ -304,23 +410,31 @@ const REV: Record<string, string> = {
   "лӏыкӏуэ": "лӏыкӏо", "тӏасхъэщӏэх": "тӏэсхъэчӏэх",
   "теухуа": "теуфагъ", "теухуауэ": "теуфагъэу",
   "къысхуэвгъэгъу": "къысфэжъугъэгъу",
-  "нэпс": "нэпсы", "щхьэхуитыныгъэ": "шъхьэхуитыныгъэ", "щӀэфыкӀын": "щӀэшъукӀын", "ӀуфыкӀын": "ӀушъукӀын", "щӀэ": "кӀэ", "хыкхъуэ": "хыкъо", "мафӀэгу": "мэшӀоку", "къуэшыгъэ": "къошыгъэ", "адэ къуэш": "ятэш", "дэӀэпыкъуныгъэ": "ӀэпыӀэгъу", "лъэмыж": "лъэмыдж", "лъэныкъуэ": "лъэныкъо", "къуапэзадэ": "къопэзад", "цыгъуэ": "цыгъо", "унэщӀэлъ": "унэкӀуэцӀ",
+  "нэпс": "нэпсы", "щхьэхуитыныгъэ": "шъхьэхуитыныгъэ", "ӀуфыкӀын": "ӀушъукӀын", "хыкхъуэ": "хыкъо", "мафӀэгу": "мэшӀоку", "къуэшыгъэ": "къошыгъэ", "адэ къуэш": "ятэш", "дэӀэпыкъуныгъэ": "ӀэпыӀэгъу", "лъэмыж": "лъэмыдж", "лъэныкъуэ": "лъэныкъо", "къуапэзадэ": "къопэзад", "цыгъуэ": "цыгъо", "унэщӀэлъ": "унэкӀуэцӀ",
   "хьэкъ": "хьакъ", "нэхъ": "нахь", "хьэл": "шэн", "гуӀу": "гоӀун", "псыжь": "псынжъ", "хэлъхьауэ": "хэлъхьагъэу", "хэпсэлъыхьын": "хэгущыӀыхьан", "псалъэмакъ": "гущыӀэгъу", "адыгэбзэ": "адыгабзэ", "аслъэн": "аслъан", "тхьэкӀумэ": "тхьакӀумэ", "хьэрф": "хьарыф", "унэбжэ": "унэпчъэ", "бжэ": "пчъэ", "къэлабжэ": "къэлэпчъэ", "вынд": "цуынды", "гъубжэ": "гъупчъэ", "хьэвэ": "хьандзу"
 };
 
 const HUVAJ_KBD_TO_ADY_NORM = buildNormalizedMap(HUVAJ_KBD_TO_ADY);
 const REV_NORM = buildNormalizedMap(REV);
 
-export function convertKbdToAdy(word: string): string {
+export function convertKbdToAdyDetailed(word: string): DialectConversionResult {
   const w = word.trim();
-  if (!w) return w;
+  if (!w) return makeResult(w, "PASSTHROUGH");
 
-  // HIBRIT: once birebir + normalize Huvaj lexicon (ters yon), sonra REV
-  const hit = lookupLexicon(w, HUVAJ_KBD_TO_ADY, HUVAJ_KBD_TO_ADY_NORM, REV, REV_NORM);
-  if (hit !== null) return hit;
+  // ADR-GOV-014: once REV, sonra Huvaj LEXICON (ters yon), sonra kural motoru
+  const hit = lookupLexiconWithLayer(
+    w,
+    "REV",
+    REV,
+    REV_NORM,
+    HUVAJ_KBD_TO_ADY,
+    HUVAJ_KBD_TO_ADY_NORM
+  );
+  if (hit !== null) return makeResult(hit.output, hit.layer);
 
   // Palochka birlestirme (ӏ U+04CF / І U+0406 / Kiril ici Latin I -> Ӏ U+04C0)
-  let c = normalizeCyrillicPalochka(w);
+  const normalizedInput = normalizeCyrillicPalochka(w);
+  let c = normalizedInput;
   c = c.replace(/нэужь/g, "___MASK_NEUZH_SOFT___"); // нэужь istisna, эу->ао bozmasin
   c = c.replace(/нэуж/g, "___MASK_NEUZH___"); // нэуж istisna, эу->ао bozmasin
   c = c.replace(/къэу/g, "___MASK_QEU___"); // къэу iki lehcede ayni, эу->ао bozmasin
@@ -359,5 +473,19 @@ export function convertKbdToAdy(word: string): string {
   c = c.replace(/___MASK_NEUZH___/g, "нэуж"); // maskeyi ac // maskeyi ac
   c = c.replace(/^фэ/g, "шъо");
   
-  return c;
+  return makeResult(c, c === normalizedInput ? "PASSTHROUGH" : "RULE");
+}
+
+export function convertKbdToAdy(word: string): string {
+  return convertKbdToAdyDetailed(word).output;
+}
+
+export function getDialectConverterStats(): DialectConverterStats {
+  return {
+    exactCount: Object.keys(EXACT).length,
+    revCount: Object.keys(REV).length,
+    huvajAdyToKbdCount: Object.keys(HUVAJ_ADY_TO_KBD).length,
+    huvajKbdToAdyCount: Object.keys(HUVAJ_KBD_TO_ADY).length,
+    verifiedPairsCount: VERIFIED_PAIRS.length,
+  };
 }

@@ -20,7 +20,8 @@ describe("Huvaj Toplu Test - Gercek Motor", () => {
     console.log(`TOPLAM: ${test.length}`);
     console.log(`ADY->KBD: ${d1}/${test.length} %${(d1/test.length*100).toFixed(1)}`);
     console.log(`KBD->ADY: ${d2}/${test.length} %${(d2/test.length*100).toFixed(1)}`);
-    console.log("YANLISLAR:\n" + yanlis.join("\n"));
-    expect(true).toBe(true);
+    if (yanlis.length > 0) console.log("YANLISLAR:\n" + yanlis.join("\n"));
+    expect(d1 / test.length).toBeGreaterThanOrEqual(0.95);
+    expect(d2 / test.length).toBeGreaterThanOrEqual(0.90);
   });
 });

@@ -1,4 +1,12 @@
-﻿import { convertAdyToKbd, convertKbdToAdy } from "@/lib/dialectConverter";
+﻿import {
+  convertAdyToKbd,
+  convertKbdToAdy,
+  PAIR_SOURCES,
+  VERIFIED_PAIR_EVIDENCE,
+  type VerifiedPairEvidence,
+} from "@/lib/dialectConverter";
+
+export { PAIR_SOURCES, VERIFIED_PAIR_EVIDENCE, type VerifiedPairEvidence };
 
 export type DialectPair = readonly [adyghe: string, kabardian: string];
 
@@ -16,7 +24,6 @@ const PALOCHKA = "\u04C0"; // Ӏ
 // loadPairs kaldirildi - JSON'suz, VERIFIED_PAIRS kod icinde
 
 export const VERIFIED_PAIRS: readonly DialectPair[] = [["о", "уэ"], ["тэ", "дэ"], ["шъо", "фэ"], ["цу", "вы"], ["шӀуэ", "фӀы"], ["машӀуэ", "мафӀэ"], ["фабэ", "хуабэ"], ["мафэ", "махуэ"], ["Ӏуфын", "Ӏухун"]] as const;
-export const PAIR_SOURCES: readonly string[] = ["Kod ici saf kural motoru"];
 
 /**
  * Palochka varyantlarını tek biçime getirir:
