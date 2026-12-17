@@ -17,15 +17,23 @@ import { DiscoveryFacade } from '@/domain/discovery/services/DiscoveryFacade';
 import { FileBasedConceptGraphRepository } from '@/repository/FileBasedConceptGraphRepository';
 import { NetworkAnalyticsService } from '@/domain/analytics/services/NetworkAnalyticsService';
 import { toExportNetwork, optimizeGraphDataForViewport } from '@/ui/components/discovery/graphExportUtils';
+import { getHierarchyForConcept } from '@/domain/concept/ConceptExplorerService';
+import { getConceptDisplayNameTr } from '@/domain/concept/ConceptRegistry';
 
 interface PageProps {
   params: Promise<{ concept: string }>; // veya Next 13/14'e göre senkron alıyorsan düzeltilebilir
 }
 
-export const metadata: Metadata = {
-  title: 'Concept Relation Network | Adyghe & Kabardian Lexicon',
-  description: 'Interactive Circassian concept network, cognates, and lexical families.',
-};
+/** TASK-TAXO-UI-002 P0: sayfa başlığı da TR etiket + kavram kimliğini gösterir (PINE → çam [PINE]). */
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { concept } = await params;
+  const key = decodeURIComponent(concept).trim().toUpperCase();
+  const tr = getConceptDisplayNameTr(key);
+  return {
+    title: `${tr ? `${tr} [${key}]` : key} — Kavram İlişki Ağı | Çerkesce Sözlük`,
+    description: 'Interactive Circassian concept network, cognates, and lexical families.',
+  };
+}
 
 function readJsonSafe<T>(filePath: string, fallback: T): T {
   try {
@@ -68,6 +76,10 @@ export default async function ConceptGraphPage({ params }: PageProps) {
 
   const inferredEn = formatTranslation(matchedLexemes.find((l) => formatTranslation(l.translations?.en))?.translations?.en);
   const enLabel = String(meta?.en || inferredEn || decodedConcept).trim();
+  // TASK-TAXO-UI-002 P0: merkez düğüm/yan panel/başlık aynı kavram kimliğini TR etiketle
+  // gösterir (PINE → çam). enLabel yalnızca TR kaydı yoksa fallback olarak kalır ve
+  // RELATED keşif ipuçlarında kullanılmaya devam eder.
+  const trLabel = getConceptDisplayNameTr(conceptKey) || String(meta?.tr || '').trim() || '';
 
   // --- Görev 1: Kavram keşif zinciri (DiscoveryFacade) ---
   // Not: FileBasedConceptGraphRepository komşuları kürasyon katmanı (~57 tohum kavram) +
@@ -109,6 +121,25 @@ export default async function ConceptGraphPage({ params }: PageProps) {
 
   const graphRelated: any[] = [];
   const seenIds = new Set<string>([conceptKey]);
+
+  // Taksonomi V2 (TASK-TAXO-V2): üst/alt kavram düğümleri — kanıtlı is_a hattı.
+  try {
+    const hierarchy = getHierarchyForConcept(conceptKey);
+    for (const h of [...hierarchy.hypernyms, ...hierarchy.hyponyms]) {
+      const nodeId = String(h.conceptId || '').trim().toUpperCase();
+      if (!nodeId || seenIds.has(nodeId)) continue;
+      seenIds.add(nodeId);
+      const tr = getConceptDisplayNameTr(nodeId) || '';
+      graphRelated.push({
+        conceptId: nodeId,
+        label: tr ? `${tr} [${nodeId}]` : nodeId,
+        parentConceptId: conceptKey,
+        relationType: 'HIERARCHY',
+        score: 1,
+        evidence: h.source || undefined,
+      });
+    }
+  } catch { /* V2 katmanı opsiyonel: hata durumunda graf eski davranışla devam eder */ }
 
   allItems.slice(0, 22).forEach((item) => {
     const nodeId = String(item.form || '').trim();
@@ -201,7 +232,7 @@ const federatedGraphRelated = graphRelated.filter((n) => {
   return mergedIds.has(String(n.conceptId));
 });
 
-const rootNodeTitle = `${enLabel} [${conceptKey}]`;
+const rootNodeTitle = `${trLabel || enLabel} [${conceptKey}]`;
 
   const canonicalNetwork = ConceptGraphAdapter.toCanonicalNetwork({
     rootConceptId: conceptKey,
@@ -264,7 +295,7 @@ const rootNodeTitle = `${enLabel} [${conceptKey}]`;
         )}
       </div>
 
-      <ConceptGraphCanvas data={graphData} rootLabel={rootNodeTitle} />
+      <ConceptGraphCanvas data={graphData} rootLabel={rootNodeTitle} defaultRelation="HIERARCHY" />
     </div>
   </main>
 );

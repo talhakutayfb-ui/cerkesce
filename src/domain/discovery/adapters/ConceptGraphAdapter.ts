@@ -54,6 +54,7 @@ export class ConceptGraphAdapter {
         depth: r.depth ?? 1,
         ...(typeof r.score === 'number' ? { score: r.score } : {}),
         ...(clusterByConceptId.has(r.conceptId) ? { cluster: clusterByConceptId.get(r.conceptId) } : {}),
+        ...(typeof r.evidence === 'string' && r.evidence.trim() ? { evidence: r.evidence.trim() } : {}),
       }))
     ];
 
