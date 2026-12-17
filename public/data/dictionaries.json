@@ -425,5 +425,22 @@
     "shortLabel": "Sukunov (1998)",
     "shortLabelKiril": "Сукунов (1998)",
     "note": "4 dilli, resimli, konsept bazlı, array format"
+  },
+  {
+    "title": "Alim Keşokov Dili Sözlüğü (Kabardeyce açıklamalı)",
+    "dialect": "KBD",
+    "originalTitle": "Алим Къэщокъ и бзэр",
+    "author": "Alim Keşokov (eserlerinden derleme)",
+    "editor": "amaltus.com",
+    "publisher": "amaltus.com (çevrimiçi)",
+    "year": "—",
+    "total_words": 11823,
+    "sourceLanguage": "kbd",
+    "targetLanguage": "kbd",
+    "confidence": "source",
+    "shortLabel": "Keşokov",
+    "shortLabelKiril": "Къэщокъ",
+    "sourceId": "ALMATUS_KESHOKOV",
+    "access": "Harici kaynak — Almatus_Sozlukleri.py, sözlük 7 = keshokov (amaltus.com admin-ajax)"
   }
 ]
