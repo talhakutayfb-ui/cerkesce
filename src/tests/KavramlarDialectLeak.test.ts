@@ -72,4 +72,11 @@ describe('TASK-DIALECT-UI-LEAK-001 — /kavramlar ADY/KBD Karşı-Sütun Sızın
       }
     }
   });
+
+  it('6) crossDialectEquivalents (L-WIKT-KBD-29303: уэсчэсей ↔ фыжьыбз) /kavramlar sütunlarına sızıntısız yansır', () => {
+    const whiteAsSnow = groupsByConcept.get('WHITE_AS_SNOW');
+    expect(whiteAsSnow).toBeDefined();
+    expect(whiteAsSnow?.kbdLexemes.some((l) => l.id === 'L-WIKT-KBD-29303' && l.form === 'уэсчэсей')).toBe(true);
+    expect(whiteAsSnow?.adyLexemes.some((l) => l.form === 'фыжьыбз')).toBe(true);
+  });
 });

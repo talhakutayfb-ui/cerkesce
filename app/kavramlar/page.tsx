@@ -34,6 +34,7 @@ interface RawLexeme {
   etymologyType?: string;
   translations?: { tr?: string | string[]; en?: string | string[]; ru?: string | string[]; ar?: string | string[] };
   dialectVariants?: { adyghe?: string; kabardian?: string };
+  crossDialectEquivalents?: { adyghe?: string[]; kabardian?: string[] };
 }
 
 function toStringArray(val?: string | string[]): string[] {
@@ -151,8 +152,12 @@ export default function KavramlarPage() {
     const rawDialect = String(item.dialect || 'COMMON').toUpperCase();
     const baseDialect: 'ADY' | 'KBD' | 'COMMON' = rawDialect === 'ADY' ? 'ADY' : rawDialect === 'KBD' ? 'KBD' : 'COMMON';
 
-    const dbAdy = normalizePalochka(String(item.dialectVariants?.adyghe || '').trim());
-    const dbKbd = normalizePalochka(String(item.dialectVariants?.kabardian || '').trim());
+    const dbAdy = normalizePalochka(
+      String(item.dialectVariants?.adyghe || item.crossDialectEquivalents?.adyghe?.[0] || '').trim(),
+    );
+    const dbKbd = normalizePalochka(
+      String(item.dialectVariants?.kabardian || item.crossDialectEquivalents?.kabardian?.[0] || '').trim(),
+    );
 
     const adyForm = baseDialect === 'COMMON'
       ? (dbAdy || form)

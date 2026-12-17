@@ -18,6 +18,7 @@ export interface Lexeme {
     components?: string[];
   } | null;
   dialectVariants?: { adyghe?: string; kabardian?: string } | null;
+  crossDialectEquivalents?: { adyghe?: string[]; kabardian?: string[] } | null;
 }
 
 /** ADR-0026 K3 â€” tek normalizasyon noktasÄ± */

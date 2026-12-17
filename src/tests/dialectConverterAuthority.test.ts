@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
 import {
   convertAdyToKbd,
   convertAdyToKbdDetailed,
@@ -117,5 +119,54 @@ describe("TASK-DIALECT-CONVERTER-FIX-001 — ADR-GOV-014 Yetki Sırası ve Kayı
     expect(stats.revCount).toBeGreaterThan(80);
     expect(stats.huvajAdyToKbdCount).toBeGreaterThan(4500);
     expect(stats.huvajKbdToAdyCount).toBeGreaterThan(4500);
+  });
+
+  it("7) resolveDialectVariantDisplay crossDialectEquivalents verisini fonetik dönüştürücü tahmininin önünde korur", () => {
+    const res = resolveDialectVariantDisplay({
+      form: "уэсчэсей",
+      dialect: "KBD",
+      crossDialectEquivalents: { adyghe: ["фыжьыбз"] },
+    });
+
+    expect(res).not.toBeNull();
+    expect(res?.adyghePrimary).toBe("фыжьыбз");
+    expect(res?.kabardianPrimary).toBe("уэсчэсей");
+    expect(res?.adygheAlternatives.some((a) => a.sourceLabel === "Dönüştürücü Karşılığı")).toBe(true);
+
+    const oar = resolveDialectVariantDisplay({
+      form: "кхъухьбэлагъ",
+      dialect: "KBD",
+      crossDialectEquivalents: { adyghe: ["къошъобэщ"] },
+    });
+    expect(oar?.adyghePrimary).toBe("къошъобэщ");
+    expect(oar?.kabardianPrimary).toBe("кхъухьбэлагъ");
+
+    const glazierSymmetric = resolveDialectVariantDisplay({
+      form: "пынджырхалъхь",
+      dialect: "ADY",
+      dialectVariants: { adyghe: "пынджырхалъхь", kabardian: "абджхэлъхьэ" },
+      crossDialectEquivalents: { kabardian: ["абджхэлъхьэ"] },
+    });
+    expect(glazierSymmetric?.adyghePrimary).toBe("пынджырхалъхь");
+    expect(glazierSymmetric?.kabardianPrimary).toBe("абджхэлъхьэ");
+    expect(glazierSymmetric?.kabardianAlternatives).toEqual([]);
+  });
+
+  it("8) Kanonik lexemes.json içindeki 16 crossDialectEquivalents kaydı eksiksiz korunur", () => {
+    const raw = fs.readFileSync(
+      path.join(process.cwd(), "public/data/linguistic/lexemes.json"),
+      "utf-8",
+    );
+    const lexemes = JSON.parse(raw) as Array<{
+      id: string;
+      crossDialectEquivalents?: { adyghe?: string[]; kabardian?: string[] };
+    }>;
+    const withEquiv = lexemes.filter((l) => Boolean(l.crossDialectEquivalents));
+    expect(withEquiv).toHaveLength(16);
+    for (const item of withEquiv) {
+      const hasAdy = Array.isArray(item.crossDialectEquivalents?.adyghe) && item.crossDialectEquivalents!.adyghe!.length > 0;
+      const hasKbd = Array.isArray(item.crossDialectEquivalents?.kabardian) && item.crossDialectEquivalents!.kabardian!.length > 0;
+      expect(hasAdy || hasKbd).toBe(true);
+    }
   });
 });
