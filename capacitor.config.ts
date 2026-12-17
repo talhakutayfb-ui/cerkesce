@@ -2,10 +2,10 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.adigece.sozluk',
-  appName: 'Adigece Sozluk',
+  appName: 'Çerkesce Sözlük',
   webDir: 'out',
   server: {
-    url: 'https://cerkescesozluk.vercel.app',
+    url: 'https://cerkesce.org',
     cleartext: false,
     androidScheme: 'https',
   },
