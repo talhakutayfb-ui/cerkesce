@@ -62,7 +62,7 @@ Amaç: depodaki tüm faz tanımlarına tek bakışta ulaşmak.
 | Faz 16A/16B/16C | 2026-11-05 | Concept envanteri ve temizliği; 255 bitki `translations.tr` doldurma; aile-kök türetme | Onaylandı (commit 62b3a45) | governance/decisions/DECISIONS_FAZ16_17.md, docs/reports/faz16a, faz16c |
 | Faz 17A/17B | 2026-11-05 | 17A: salt okunur envanter; 17B: backup/.gitignore düzeni | TAMAMLANDI (commit 80be4f4) | governance/decisions/DECISIONS_FAZ16_17.md |
 | MVP Dönemi | 2026-11-08/11 | MVP-1 / MVP-1.1 / MVP-2 (yukarıdaki tablo) | CLOSED | KARAR-13/14/15 |
-| Kürasyon dönemi | 2026-11-14 → | lexemes.json'a doğrudan yazım (KARAR-16), navigasyon/curation iyileştirmeleri | AKTİF | KARAR-16, governance/reports/CURATION_AND_NAVIGATION_UPDATE_2026-11-15.md |
+| Kürasyon dönemi | 2026-11-14 → | lexemes.json'a doğrudan yazım (KARAR-16), `/kavramlar` lehçe/köken ayrımı (`TASK-DIALECT-UI-LEAK-001`, `TASK-KAVRAMLAR-ORIGIN-SPLIT`, `TASK-ETYMOLOGY-UI-ALIGN-001`), `/admin/curation/*` UI & `lexemesFileFormat` (`d78401f6`), `TASK-TAXO-UI-002` (`0d485151`), lehçe dönüştürücü güvenilirlik katmanı + `crossDialectEquivalents` (`f0ea033e`, `808fe098`), ADY `201/106/69/60` & korpus sızıntı kapanışları (`c3d76bc2`, `d490d5a4`, `2001e5d9`, `52a887bc`) | AKTİF | KARAR-16, `governance/reports/KAVRAMLAR_VE_KURASYON_UI_GUNCELLEME_RAPORU_2026-12-17.md`, `governance/reports/TASK_ADY_CONFLICT_201_RESOLUTION_2026-12-17.md`, `governance/reports/TASK_CORPUS_LEAK_AUDIT_001_2026-12-17.md`, `governance/reports/TASK_ADY_LEMMA_106_RESOLUTION_2026-12-17.md`, `governance/reports/TASK_ADY_POLYSEMY_69_AND_UNCERTAIN_60_2026-12-17.md` |
 | Semantic Graph MVP | 2026-12-11 → | `TASK-GRAPH-001` / `001C` semantik ve morfolojik ayrım (`e6cd706e`) | IMPLEMENTED / ACCEPTANCE PENDING | `docs/governance/reports/SEMANTIC_GRAPH_MVP_DOGRULAMA_RAPORU_2026-12-12.md` |
 
 ---
@@ -86,4 +86,4 @@ Bundan sonraki tüm geliştirmeler Capability Track modeliyle yürütülür.
 
 ---
 
-**Son Güncelleme:** 2026-12-12
+**Son Güncelleme:** 2026-12-17

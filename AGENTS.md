@@ -6,8 +6,8 @@
 
 ## FAZ DURUMU
 
-**Tarih:** 2026-12-12
-**Durum:** Faz 1-15 CLOSED · MVP-1 / MVP-1.1 / MVP-2 CLOSED · Semantic Graph MVP IMPLEMENTED / ACCEPTANCE PENDING · Veri Kalitesi, ADR-GOV-016 / 017 / 018 & ADR-ROOTS-007 Aktif
+**Tarih:** 2026-12-17
+**Durum:** Faz 1-15 CLOSED · MVP-1 / MVP-1.1 / MVP-2 CLOSED · Semantic Graph MVP IMPLEMENTED / ACCEPTANCE PENDING · Veri Kalitesi, Taksonomi V2, ADR-GOV-016 / 017 / 018 & ADR-ROOTS-007 Aktif
 
 | Dönem | Durum |
 |---|---|
@@ -16,10 +16,10 @@
 | MVP-1.1 — Öneriler | CLOSED (KARAR-14, 2026-11-08) |
 | MVP-2 — Latin Arama | CLOSED (KARAR-15, 2026-11-11) |
 | Semantic Graph MVP (`TASK-GRAPH-001C`) | **IMPLEMENTED / ACCEPTANCE PENDING** (`e6cd706e`, 2026-12-12 · mekanik kapılar PASS · `dialect_variant` 104 homonim kenarı `eb298eb2` ile temizlendi · kalan engel: `same_concept_group` %40-60 semantik gürültü — `TASK-GRAPH-001D` hükmü NEGATİF) |
-| Kürasyon | lexemes.json'a doğrudan yazım (KARAR-16, 2026-11-14) |
-| Veri & Yönetişim (ADR-GOV-016/017/018, ROOTS-007) | **41.753 lexeme** (`KBD: 31.814 · COMMON: 7.542 · ADY: 2.397`) · **4.674 kök** · **7.948 WF/family** · **17.991 kavram** (`17.988` aktif + `3` whitelist) · **18.922 `concept-tr`** · **223 morfem** · `validate:data` **29/29 PASS** (`0` senkron sapması · `0` üyesiz kök/WF · Dalga 1–7 / Batch 56–63 + 4 akademik PDF Batch 64–71 + **TASK-ZL-04/05/05B + P2/P3/P4_EXEC + Wave 2 36 Echo Merge + Gişev 143 Kapanışı + Urusov P0 B72–B73 + Gişev ADY B74 (`+361`) + Şagirov KAT/IRN B75 + Gişev Wave 3 B76 (`+8`) + Semantic Granularity B77** tamamlandı) |
+| Kürasyon | `lexemes.json`'a doğrudan yazım (KARAR-16, 2026-11-14) · **2026-12-17 UI & Format Güncellemesi:** `/admin/curation/single` tam alan denkliği (`EditForm` + `FamilyList`), `/admin/curation/concepts` sayfalı liste & çakışmasız `ConceptGraph`, yalnızca `☰ Menü` duyarlı kabuk (`CurationShell`) ve `serializeLexemesPreservingFormat` kaydetme onarımı (`docs/governance/reports/KAVRAMLAR_VE_KURASYON_UI_GUNCELLEME_RAPORU_2026-12-17.md`) |
+| Veri & Yönetişim (ADR-GOV-016/017/018, ROOTS-007) | **41.722 lexeme** (`KBD: 31.813 · COMMON: 7.518 · ADY: 2.391`) · **4.674 kök** · **7.952 WF/family** · **17.987 aktif kavram** · **18.913 `concept-tr`** · **371 morfem** · **1.535 Taksonomi V2 kenarı** · `validate:data` **36/36 PASS** (`0` senkron sapması · `0` üyesiz kök/WF · `0` yetim kavram · `/kavramlar` lehçe/köken uyumu `TASK-ETYMOLOGY-UI-ALIGN-001`, `L-FY`/`L-FE` & `L-P1E` homonim/IPA onarımları, lehçe dönüştürücü güvenilirlik katmanı + `crossDialectEquivalents` entegrasyonu, ADY `201`/`106`/`69`/`60` kürasyon çözümlemeleri, korpus sızıntı temizliği ve `TASK-TAXO-UI-002` tamamlandı) |
 
-**Test:** Ana 1126/1126 (200 dosya) + Cert 92/92 (22 dosya) = **1218/1218 PASS** (2026-12-11)
+**Test:** Ana 1203/1203 (210 dosya) + Cert 103/103 (23 dosya) = **1306/1306 PASS** · `npx tsc --noEmit`: **0 hata** · `npm run build`: **63/63 PASS** (2026-12-17)
 
 > Kanonik kaynak: docs/governance/status/CURRENT_TEST_BASELINE.md
 **Kritik Teknik Borc:** 0 (P0–P3, T1, Adım 70–80, tek kelimelik `ADY` (`205 → 0`), Öncelik 1 tek kelimelik `KBD + COMMON` (`361 → 0`), P4–P7 kapanışı, **Dalga 1–7 kirli kavram kümeleri (Batch 56–63)** ve **4 akademik PDF OCR kürasyonu (Batch 64–71)** kapandı: `docs/governance/reports/MIMAR_DURUM_RAPORU_2026-12-11_DALGA_1_7_VE_4_KAYNAK_KAPANIS.md`)

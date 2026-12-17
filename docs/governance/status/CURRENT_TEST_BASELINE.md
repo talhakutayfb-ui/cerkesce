@@ -1,6 +1,6 @@
 # Guncel Test Baseline
 
-**Tarih:** 2026-12-11
+**Tarih:** 2026-12-17
 **Durum:** KANONIK (SSOT)
 
 ---
@@ -9,17 +9,17 @@
 
 | Olcut | Deger |
 |---|---|
-| Ana Test Files | 200 (200 PASS) |
-| Ana Tests | 1126 |
-| Ana PASS | 1126 |
-| Cert Test Files | 22 (22 PASS) |
-| Cert Tests | 92 |
-| Cert PASS | 92 |
-| Toplam PASS | 1218 / 1218 |
+| Ana Test Files | 210 (210 PASS) |
+| Ana Tests | 1203 |
+| Ana PASS | 1203 |
+| Cert Test Files | 23 (23 PASS) |
+| Cert Tests | 103 |
+| Cert PASS | 103 |
+| Toplam PASS | 1306 / 1306 |
 | FAIL | 0 |
 
-**Komutlar:** `npx vitest run` (**1126/1126 PASS**) + `npm run test:cert` (**92/92 PASS**) + `npm run validate:data` (**29/29 PASS**) + `npm run report:governance` (**0 hata**)
-**Tarih:** 2026-12-11 04:50 (`41.384` lexeme [`KBD: 31.814 · COMMON: 7.542 · ADY: 2.028`], `4.670` root, `7.941` WF/family, `18.028` concept [`18.025` aktif + `3` whitelist], `19.071` `concept-tr`, `223` morfem; `Bos rootId/WF: 0` · `Üyesiz root/WF: 0` · `TR/EN Kiril: 0` · `RU Latin: 0` · `AR/TR/EN/RU boş: 0`)
+**Komutlar:** `npx tsc --noEmit` (**0 hata**) + `npx vitest run --maxWorkers=2` (**1203/1203 PASS**) + `npm run test:cert` (**103/103 PASS**) + `npm run validate:data` (**36/36 PASS**) + `npm run build` (**63/63 statik sayfa PASS**)
+**Tarih:** 2026-12-17 (`41.722` lexeme [`KBD: 31.813 · COMMON: 7.518 · ADY: 2.391`], `4.674` root, `7.952` WF/family, `17.987` aktif concept, `18.913` `concept-tr`, `371` morfem, `1.535` Taksonomi V2 kenarı; `Bos rootId/WF: 0` · `Üyesiz root/WF: 0` · `Yetim concept: 0` · `Taksonomi V2 / CEFR sapma: 0`)
 
 > **Not (2026-12-11 Dalga 1–7 & 4 Akademik Kaynak Kapanışı):** **Batch 56–63** (7 dalga kök-yayılımlı kirli kavram kümeleri temizliği: `7.858` kavram, `1.417` TR, `1.234` EN düzeltmesi) ve **Batch 64–71** (Bratov, Gişev, Şagirov, Urusov 4 PDF OCR & karşılaştırmalı kürasyonu: `+108` ADY + `+28` KBD kuş türü, `45` yanlış köklü alıntı temizliği, `32` homonim kök ayrımı + `R-NUM-9`, `56` kavram/ADY↔KBD birleştirmesi, `+8` morfem) ile tüm kontroller tam geçiştir (`29/29 validate:data`, `1218/1218 PASS`; detay: `docs/governance/reports/MIMAR_DURUM_RAPORU_2026-12-11_DALGA_1_7_VE_4_KAYNAK_KAPANIS.md`).
 
@@ -70,8 +70,10 @@
 | **2026-12-06 (Mikro Temizlik + Paket 7: KARAR-17 `26` Homonim Kapanışı)** | **1120 (+92 cert)** | **0 FAIL (kök +25, WF +25)** | **Mikro Temizlik** (`WF-ENEB → WF-YENEB` ile `Üyesiz WF: 1 → 0`, `15` TR/EN/RU sızıntı onarımı) + **Paket 7** (`L-BE-1 → R-BE-2/WF-BE-2` + `25` bağımsız homonim kökü/WF + `EN/RU boş: 26 → 0` + `TR Kiril: 10 → 0` + `L-SHYR-2` `бабыщ` *"ördek"* düzeltmesi); **`22/22 validate:data`**, `41.821` lexeme · `4.683` kök (`%94,35`) · `8.089` WF/family (`%100,00`) · **`Boş rootId native: 0` · `Boş WF: 0` · `Üyesiz root/WF: 0`** |
 | **2026-12-06 (Apashev Batch 36–41 + KARAR-16 Concept Kuyruğu + тэрэз/къеджэн Homonim Düzeltmeleri)** | **1120 (+92 cert)** | **0 FAIL** | **Batch 36–41** (`120` tek-tanımlı kayıt, Amaltus KR-40k **on-teyitli** — şüpheli concept'ler yazım öncesi sorgulanır) + **тэрэз düzeltmesi** (homonim II pergel tanımı `L-TEREZ-2`'ye taşındı, `CORRECT` doğru çıktı; terazi = ayrı kelime `тэрэзэ` → `L-TEREZE` açıklamalandı) + **къеджэн ayrımı** (`L-KEEDZHEN-2` `READ` — parent `CALL` doğru) + **KARAR-16 concept kuyruğu**: `79` düzeltme + `17` yeni kavram (`HOW`, `MOURNING`, `AT_LEAST`, `ACCORDING_TO`, `CLEARING`, `AND_OTHERS`, `THIRD`, `SEVERAL`, `HOMESTEAD`, `ADVICE`, `DISCUSS`, `UNTIL`, `TRADE`, `RELATIVELY`, `EXCESSIVE`, `I_WONDER`, `KABARDIAN`; concept-tr `10.215+`) — hepsi Amaltus KR-40k + kullanıcı (native speaker) teyitli; teyit aracı `_scripts/Almatus_Sozlukleri.py`; `explanations` `734 → 905`; `22/22 validate:data` (`41.642` lexeme · `4.689` kök [`%97,13`] · `8.091` WF/family · `0` senkron sapması) |
 | **2026-12-08 .. 2026-12-11 (Dalga 1–7 Batch 56–63 + 4 Akademik PDF OCR Kürasyonu Batch 64–71)** | **1126 (+92 cert)** | **+6 ana (200 dosya, 0 FAIL)** | `conceptRegistryCoverage.test.ts` (+3) ve yeni doğrulama testleriyle `1120 → 1126` (+`92` cert = **`1218/1218 PASS`**); **Batch 56–63** (7 dalga kök-yayılımlı kirli kavram temizliği: `7.858` kavram, `1.417` TR, `1.234` EN) + **Batch 64–71** (Bratov, Gişev, Şagirov, Urusov 4 PDF OCR kürasyonu: `+108` ADY + `+28` KBD kuş, `45` alıntı kök temizliği, `32` homonim kök ayrımı + `R-NUM-9`, `56` kavram/ADY↔KBD birleştirmesi, `+8` morfem); **`29/29 validate:data`**, `41.384` lexeme · `4.670` kök · `7.941` WF/family · `18.028` kavram · `223` morfem |
+| **2026-12-12 .. 2026-12-17 (`/kavramlar`, Taksonomi V2 / CEFR, Kürasyon UI & Format Onarımı)** | **1194 (+103 cert)** | **+68 ana / +11 cert (232 dosya, 0 FAIL)** | Yeni doğrulama paketleri (`KavramlarDialectLeak.test.ts`, `KavramlarExplorer.originFilter.test.ts`, `lexemesFileFormat.test.ts`, `AdezhynBirdFamilyIntegrity.test.ts`, `ConceptLetterGraphIntegrity.test.ts`, `ConceptExplorerService` Taksonomi V2/CEFR, `root-api-404.test.ts` +11 cert) ile `1218 → 1297/1297 PASS`; `/kavramlar` lehçe sızıntı/köken ayrımı + 40 alıntı düzeltmesi, `/admin/curation/single` tam alan denkliği, `☰ Menü` duyarlı kabuk, `/admin/curation/concepts` grafik/sayfalama yenilemesi ve `serializeLexemesPreservingFormat` yazım onarımı (`36/36 validate:data`, `tsc` 0 hata; rapor: `docs/governance/reports/KAVRAMLAR_VE_KURASYON_UI_GUNCELLEME_RAPORU_2026-12-17.md`) |
+| **2026-12-17 (P0–P3 Teslimatı: Dönüştürücü Güvenilirliği, ADY 201/106/69/60, Korpus Sızıntısı, Kürasyon & Keşif UI)** | **1203 (+103 cert)** | **+9 ana (233 dosya, 0 FAIL)** | P0: `TASK-ETYMOLOGY-UI-ALIGN-001` (`231f03a6`), `L-FY`/`L-FE` homonim (`961199ee`), `L-P1E` (`97fe3d2e`); P1: lehçe dönüştürücü güvenilirlik katmanı & bozuk Huvaj temizliği (`f0ea033e` · `dialectConverterAuthority.test.ts`), ADY `201` çözümlemesi (`c3d76bc2`), korpus sızıntı temizliği (`d490d5a4`); P2: `crossDialectEquivalents` entegrasyonu (`808fe098`), ADY `106` lemma/`24` Gishev OCR (`2001e5d9`), `69` çok anlamlılık + `60` kaynak belirsizliği (`52a887bc`); P3: kürasyon UI/testler (`d78401f6`, `0871b924`) + `TASK-TAXO-UI-002` (`0d485151`) — **`36/36 validate:data`**, `tsc` `0` hata, `npm run build` `63/63` statik sayfa PASS |
 
-> **Not (2026-12-11):** Ana suit `npx vitest run` (`200` dosya, `1126` test), sertifika suiti `npm run test:cert` (`22` dosya, `92` test) ayrı çalışır. Toplam = `1126 + 92 = 1218/1218 PASS`.
+> **Not (2026-12-17):** Ana suit `npx vitest run --maxWorkers=2` (`210` dosya, `1203` test), sertifika suiti `npm run test:cert` (`23` dosya, `103` test) ayrı çalışır. Toplam = `1203 + 103 = 1306/1306 PASS`.
 
 ---
 

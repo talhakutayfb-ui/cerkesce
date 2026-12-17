@@ -3,7 +3,7 @@
 ## Faz Özeti (Tek Gerçek)
 
 > Bu tablo, PHASES.md ve ROADMAP.md ile birebir uyumludur.
-> Son güncelleme: 2026-12-08
+> Son güncelleme: 2026-12-17
 
 | Faz | Ad | Durum |
 |-----|-----|-------|
@@ -201,3 +201,18 @@ analytics/services/* grubu arşiv adayı (KARAR-14).
 | **Semantik Kalite (`dialect_variant`)** | **BLOKLAYICI BULGU:** 104 bağlantıda homonim çarpışma gürültüsü tespit edildi (`TURK → TUMOR`, `WIDE → NINE_TIMES/RAM`, `HEART → LETTER`, `EAT → PLASTER/SCRATCH`) | ❌ FAIL (Kapanış engeli) |
 
 > **Tarihsel Not:** İlk Level 1 üretimindeki `342.819` ve ara üretimdeki `159.755` (`157.196 same_word_family`) bağlantı sayıları semantik gürültü nedeniyle geçersiz kılınmıştır (`TASK-GRAPH-001C`, commit `4bda75bc`). `same_root` ve `same_word_family` morfolojik katmanda kalır; semantik `relatedConcepts` içinde yer almaz.
+
+---
+
+## Kavramlar UI, Kürasyon Paneli ve Canlı Doğrulama (2026-12-17)
+
+> Doğrulama düzeyi: **Depodan ve canlı doğrulama kapılarından doğrudan ölçüldü (2026-12-17)** · Detay rapor: `docs/governance/reports/KAVRAMLAR_VE_KURASYON_UI_GUNCELLEME_RAPORU_2026-12-17.md`
+
+| Ölçüt / Teslimat | Güncel Sonuç (2026-12-17) | Durum |
+|---|---|---|
+| **Veri Büyüklüğü (`validate:data`)** | `41.722` lexeme (`KBD: 31.813 · COMMON: 7.518 · ADY: 2.391`) · `4.674` kök · `7.952` WF · `17.987` aktif concept · `18.913` `concept-tr` · `371` morfem · `1.535` Taksonomi V2 kenarı | ✅ **36/36 PASS** |
+| **`npx tsc --noEmit` & `npm run build`** | TypeScript `0` hata · Next.js 16.4.6 (Turbopack) `63/63` statik sayfa | ✅ PASS |
+| **Test Tabanı (`vitest` + `test:cert`)** | Ana `1203/1203` (`210` dosya) + Cert `103/103` (`23` dosya) = **1306/1306 PASS** | ✅ PASS |
+| **P0–P1 (UI, Homonim, Dönüştürücü & Korpus)** | `TASK-ETYMOLOGY-UI-ALIGN-001` (`231f03a6`), `L-FY`/`L-FE` (`961199ee`), `L-P1E` (`97fe3d2e`), lehçe dönüştürücü güvenilirlik katmanı & Huvaj temizliği (`f0ea033e`), ADY `201` çözümlemesi / `33` düzeltme (`c3d76bc2`), korpus sızıntı temizliği / `78` kayıt (`d490d5a4`) | ✅ Teslim Edildi |
+| **P2 (Çapraz Lehçe & ADY Kuyrukları)** | `crossDialectEquivalents` entegrasyonu (`808fe098`), ADY `106` lemma / `24` sözlük-kanıtlı Gishev OCR + `5` semantik (`2001e5d9`), `69` çok anlamlılık + `60` kaynak belirsizliği + devirler / `26` düzeltme (`52a887bc`) | ✅ Teslim Edildi |
+| **P3 (Kürasyon, Test & Keşif UI)** | `/admin/curation/*` + `ConceptGraph` + `lexemesFileFormat` (`d78401f6`), alfabe/Adezhyn kuş bütünlük testleri (`0871b924`), `TASK-TAXO-UI-002` Türkçe etiket & Anlam/Biçim filtresi (`0d485151`) | ✅ Teslim Edildi |
