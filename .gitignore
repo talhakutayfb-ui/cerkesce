@@ -160,6 +160,8 @@ _yedekler/
 
 # yedek ve cop dosyalari
 *.yedek-*
+*.yedek_*
+*.bak_*
 *.bozuk*
 toplu-kurasyon*.csv
 
@@ -176,7 +178,7 @@ _ocr/
 _yedek_neuzh/
 _patch_inflection.ps1
 arsiv/
-curation/
+/curation/
 graphify-out/
 quarantine/
 scratch/

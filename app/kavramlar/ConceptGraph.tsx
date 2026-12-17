@@ -1,22 +1,40 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
-type Lex = { id: string; form: string; rootIds?: string[]; conceptId?: string; translations?: Record<string, string> };
+type Lex = {
+  id: string;
+  form: string;
+  rootIds?: string[];
+  conceptId?: string;
+  translations?: Record<string, string>;
+};
 
 function polar(cx: number, cy: number, r: number, angle: number) {
   return { x: cx + r * Math.cos(angle), y: cy + r * Math.sin(angle) };
+}
+
+function clamp(val: number, min: number, max: number) {
+  return Math.max(min, Math.min(max, val));
 }
 
 export default function ConceptGraph({
   conceptId,
   lemma,
   lexemes,
+  selectedLexemeId,
+  onSelectLexeme,
 }: {
   conceptId: string;
   lemma: string;
   lexemes: Lex[];
+  selectedLexemeId?: string;
+  onSelectLexeme?: (lexemeId: string) => void;
 }) {
   const [selectedRoot, setSelectedRoot] = useState<string | null>(null);
+
+  useEffect(() => {
+    setSelectedRoot(null);
+  }, [conceptId]);
 
   const roots = useMemo(() => {
     const map = new Map<string, Lex[]>();
@@ -30,110 +48,191 @@ export default function ConceptGraph({
       .sort((a, b) => b.items.length - a.items.length);
   }, [lexemes]);
 
-  const CX = 400, CY = 300, R_ROOT = 170;
+  const CX = 450;
+  const CY = 310;
+  const R_ROOT = 155;
+  const R_WORD = 105;
+
+  const visibleRoots = roots.slice(0, 10);
   const selected = roots.find((r) => r.root === selectedRoot) ?? null;
-  // Secili kok yoksa ilk koku secili goster ki grafik bos kalmasin
-  const active = selected ?? roots[0] ?? null;
+  // Seçili kök yoksa ilk kökü seçili göster ki grafik boş kalmasın
+  const active = selected ?? visibleRoots[0] ?? roots[0] ?? null;
   const activeItems = (active?.items ?? []).slice(0, 12);
 
-  // Kok dugum konumlari — daire uzerinde
-  const rootPos = roots.slice(0, 10).map((_, i) => {
-    const angle = (i / Math.max(roots.slice(0, 10).length, 1)) * Math.PI * 2 - Math.PI / 2;
+  // Kök düğüm konumları — merkez çevresinde daire üzerinde
+  const rootPos = visibleRoots.map((_, i) => {
+    const angle = (i / Math.max(visibleRoots.length, 1)) * Math.PI * 2 - Math.PI / 2;
     return polar(CX, CY, R_ROOT, angle);
   });
 
-  // Secili kokun kelimeleri — o kokun etrafinda kucuk daire
+  // Seçili kökün kelimeleri — merkezden dışarı doğru yelpaze yayı (merkezle çakışmaz)
+  const activeRootIdx = active ? visibleRoots.findIndex((r) => r.root === active.root) : -1;
+  const activeRootCenter = activeRootIdx >= 0 ? rootPos[activeRootIdx] : { x: CX, y: CY };
+  const outwardAngle =
+    activeRootIdx >= 0
+      ? Math.atan2(activeRootCenter.y - CY, activeRootCenter.x - CX)
+      : -Math.PI / 2;
+
   const activePos = active
-    ? (() => {
-        const idx = roots.slice(0, 10).findIndex((r) => r.root === active.root);
-        const c = idx >= 0 ? rootPos[idx] : { x: CX, y: CY };
-        return activeItems.map((_, i) => {
-          const angle = (i / Math.max(activeItems.length, 1)) * Math.PI * 2;
-          return polar(c.x, c.y, 85, angle);
-        });
-      })()
+    ? activeItems.map((_, i) => {
+        const count = activeItems.length;
+        let angle = outwardAngle;
+        if (count > 1) {
+          const halfSpan = (105 * Math.PI) / 180;
+          const t = i / (count - 1); // 0 .. 1
+          angle = outwardAngle - halfSpan + t * (2 * halfSpan);
+        }
+        const pt = polar(activeRootCenter.x, activeRootCenter.y, R_WORD, angle);
+        return {
+          x: clamp(pt.x, 40, 860),
+          y: clamp(pt.y, 40, 580),
+        };
+      })
     : [];
+
+  const conceptFontSize =
+    conceptId.length > 14 ? 10 : conceptId.length > 10 ? 12 : 14;
+  const conceptLabel =
+    conceptId.length > 16 ? conceptId.slice(0, 16) + "…" : conceptId;
 
   return (
     <div>
-      <svg viewBox="0 0 800 600" className="h-auto w-full rounded-2xl border bg-white">
-        {/* Kenarlar: merkez -> kok */}
-        {roots.slice(0, 10).map((r, i) => (
+      <svg
+        viewBox="0 0 900 620"
+        className="h-auto max-h-[520px] w-full rounded-2xl border border-slate-200 bg-white"
+      >
+        {/* Kenarlar: merkez -> kök */}
+        {visibleRoots.map((r, i) => (
           <line
             key={"e-" + r.root}
-            x1={CX} y1={CY} x2={rootPos[i].x} y2={rootPos[i].y}
+            x1={CX}
+            y1={CY}
+            x2={rootPos[i].x}
+            y2={rootPos[i].y}
             stroke={active?.root === r.root ? "#7c3aed" : "#cbd5e1"}
             strokeWidth={active?.root === r.root ? 3 : 1.5}
           />
         ))}
-        {/* Kenarlar: kok -> kelime (sadece secili kok) */}
-        {active && activeItems.map((l, i) => {
-          const idx = roots.slice(0, 10).findIndex((r) => r.root === active.root);
-          const c = idx >= 0 ? rootPos[idx] : { x: CX, y: CY };
-          return (
+
+        {/* Kenarlar: kök -> kelime (sadece seçili kök) */}
+        {active &&
+          activeItems.map((l, i) => (
             <line
               key={"el-" + l.id}
-              x1={c.x} y1={c.y} x2={activePos[i].x} y2={activePos[i].y}
-              stroke="#ddd6fe" strokeWidth={1.5}
+              x1={activeRootCenter.x}
+              y1={activeRootCenter.y}
+              x2={activePos[i].x}
+              y2={activePos[i].y}
+              stroke={selectedLexemeId === l.id ? "#0284c7" : "#ddd6fe"}
+              strokeWidth={selectedLexemeId === l.id ? 2.5 : 1.5}
             />
+          ))}
+
+        {/* Kök düğümleri */}
+        {visibleRoots.map((r, i) => {
+          const shortRoot = r.root.length > 10 ? r.root.slice(0, 10) + "…" : r.root;
+          const isRootActive = active?.root === r.root;
+          return (
+            <g
+              key={r.root}
+              onClick={() => setSelectedRoot(r.root)}
+              style={{ cursor: "pointer" }}
+            >
+              <circle
+                cx={rootPos[i].x}
+                cy={rootPos[i].y}
+                r={30}
+                fill={isRootActive ? "#7c3aed" : "#fff"}
+                stroke="#7c3aed"
+                strokeWidth={2}
+              />
+              <text
+                x={rootPos[i].x}
+                y={rootPos[i].y - 2}
+                textAnchor="middle"
+                fontSize={10.5}
+                fontWeight={700}
+                fill={isRootActive ? "#fff" : "#1e293b"}
+              >
+                {shortRoot}
+              </text>
+              <text
+                x={rootPos[i].x}
+                y={rootPos[i].y + 13}
+                textAnchor="middle"
+                fontSize={10}
+                fill={isRootActive ? "#fff" : "#64748b"}
+              >
+                {r.items.length}
+              </text>
+              <title>
+                {r.root} ({r.items.length} form)
+              </title>
+            </g>
           );
         })}
 
-        {/* Kok dugumleri */}
-        {roots.slice(0, 10).map((r, i) => (
-          <g
-            key={r.root}
-            onClick={() => setSelectedRoot(r.root)}
-            style={{ cursor: "pointer" }}
+        {/* Kelime düğümleri (seçili kök) */}
+        {active &&
+          activeItems.map((l, i) => {
+            const isSelectedWord = selectedLexemeId === l.id;
+            return (
+              <g
+                key={l.id}
+                onClick={onSelectLexeme ? () => onSelectLexeme(l.id) : undefined}
+                style={{ cursor: onSelectLexeme ? "pointer" : "default" }}
+              >
+                <circle
+                  cx={activePos[i].x}
+                  cy={activePos[i].y}
+                  r={24}
+                  fill={isSelectedWord ? "#e0f2fe" : "#ecfeff"}
+                  stroke={isSelectedWord ? "#0284c7" : "#0e7490"}
+                  strokeWidth={isSelectedWord ? 2.5 : 1.5}
+                />
+                <text
+                  x={activePos[i].x}
+                  y={activePos[i].y + 4}
+                  textAnchor="middle"
+                  fontSize={10}
+                  fontWeight={isSelectedWord ? 800 : 600}
+                  fill={isSelectedWord ? "#0c4a6e" : "#164e63"}
+                >
+                  {l.form.length > 8 ? l.form.slice(0, 8) + "…" : l.form}
+                </text>
+                <title>
+                  {l.form} — {l.translations?.tr ?? l.conceptId ?? l.id}
+                </title>
+              </g>
+            );
+          })}
+
+        {/* Merkez düğüm */}
+        <g>
+          <circle cx={CX} cy={CY} r={58} fill="#7c3aed" stroke="#fff" strokeWidth={3} />
+          <text
+            x={CX}
+            y={CY - 8}
+            textAnchor="middle"
+            fontSize={conceptFontSize}
+            fontWeight={900}
+            fill="#fff"
           >
-            <circle
-              cx={rootPos[i].x} cy={rootPos[i].y} r={30}
-              fill={active?.root === r.root ? "#7c3aed" : "#fff"}
-              stroke="#7c3aed" strokeWidth={2}
-            />
-            <text
-              x={rootPos[i].x} y={rootPos[i].y - 2}
-              textAnchor="middle" fontSize={11} fontWeight={700}
-              fill={active?.root === r.root ? "#fff" : "#1e293b"}
-            >
-              {r.root}
-            </text>
-            <text
-              x={rootPos[i].x} y={rootPos[i].y + 13}
-              textAnchor="middle" fontSize={10}
-              fill={active?.root === r.root ? "#fff" : "#64748b"}
-            >
-              {r.items.length}
-            </text>
-          </g>
-        ))}
-
-        {/* Kelime dugumleri (secili kok) */}
-        {active && activeItems.map((l, i) => (
-          <g key={l.id}>
-            <circle cx={activePos[i].x} cy={activePos[i].y} r={22} fill="#ecfeff" stroke="#0e7490" strokeWidth={1.5} />
-            <text x={activePos[i].x} y={activePos[i].y + 4} textAnchor="middle" fontSize={10} fontWeight={600} fill="#164e63">
-              {l.form.length > 8 ? l.form.slice(0, 8) + "…" : l.form}
-            </text>
-            <title>{l.form} — {l.translations?.tr ?? l.conceptId ?? l.id}</title>
-          </g>
-        ))}
-
-        {/* Merkez dugum */}
-        <circle cx={CX} cy={CY} r={52} fill="#7c3aed" stroke="#fff" strokeWidth={3} />
-        <text x={CX} y={CY - 6} textAnchor="middle" fontSize={16} fontWeight={900} fill="#fff">
-          {conceptId}
-        </text>
-        <text x={CX} y={CY + 14} textAnchor="middle" fontSize={12} fill="#fff" opacity={0.9}>
-          {lemma.length > 12 ? lemma.slice(0, 12) + "…" : lemma}
-        </text>
-        <text x={CX} y={CY + 30} textAnchor="middle" fontSize={10} fill="#fff" opacity={0.8}>
-          {lexemes.length} form • {roots.length} kök
-        </text>
+            {conceptLabel}
+          </text>
+          <text x={CX} y={CY + 13} textAnchor="middle" fontSize={12} fill="#fff" opacity={0.9}>
+            {lemma.length > 12 ? lemma.slice(0, 12) + "…" : lemma}
+          </text>
+          <text x={CX} y={CY + 29} textAnchor="middle" fontSize={10} fill="#fff" opacity={0.8}>
+            {lexemes.length} form • {roots.length} kök
+          </text>
+          <title>{conceptId}</title>
+        </g>
       </svg>
 
       <p className="mt-2 text-xs text-slate-500">
-        Bir kök düğümüne tıkla — o kökten gelen kelimeler grafikte açılır. Kelimenin üzerine gelince Türkçe karşılığını görürsün.
+        Bir kök düğümüne tıkla — o kökten gelen kelimeler dışa doğru açılır.
+        {onSelectLexeme && " Kelime düğümüne tıklayarak doğrudan seçebilirsin."}
         {roots.length > 10 && ` İlk 10 kök gösteriliyor, toplam ${roots.length} kök.`}
       </p>
       {active && (

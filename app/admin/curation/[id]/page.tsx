@@ -4,15 +4,11 @@ import path from "path";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLexemeById, getRawLexeme, getAllLexemes } from "@/lib/curation/lexemeStore";
+import { buildLexemeEditInitial } from "@/lib/curation/buildLexemeEditInitial";
 import EditForm, { type LexemeEditInitial } from "./EditForm";
 import FamilyList from "./FamilyList";
 
 export const dynamic = "force-dynamic";
-
-function toStr(val: unknown): string {
-  if (Array.isArray(val)) return val.map((v) => String(v ?? "").trim()).filter(Boolean).join(", ");
-  return typeof val === "string" ? val : val != null ? String(val) : "";
-}
 
 function resolveRootFormFromRoots(rootId: string): string {
   if (!rootId) return "";
@@ -69,65 +65,25 @@ export default async function LexemeDetailPage({
         .sort((a, b) => a.form.localeCompare(b.form, "tr"))
     : [];
 
-  const translationsObj = raw.translations && typeof raw.translations === "object" ? raw.translations : {};
-  const dialectVariantsObj = raw.dialectVariants && typeof raw.dialectVariants === "object" ? raw.dialectVariants : {};
-  const derivationObj = raw.derivation && typeof raw.derivation === "object" ? raw.derivation : {};
-
-  const initial: LexemeEditInitial = {
-    form: toStr(raw.form ?? lexeme.form),
-    ipa: toStr(raw.ipa ?? lexeme.ipa),
-    dialect: toStr(raw.dialect ?? lexeme.dialect),
-    partOfSpeech: toStr(raw.partOfSpeech ?? lexeme.partOfSpeech ?? raw.pos),
-    status: toStr(raw.status),
-    etymologyType: toStr(raw.etymologyType),
-    isLemma: Boolean(raw.isLemma),
-    corpusFrequency: raw.corpusFrequency != null ? String(raw.corpusFrequency) : "",
-    meaning: toStr(raw.meaning),
-    literalMeaning: toStr(raw.literalMeaning),
-    circassianDefinition: toStr(raw.circassianDefinition),
-    translations: {
-      tr: toStr(translationsObj.tr ?? raw.tr),
-      en: toStr(translationsObj.en ?? raw.en),
-      ru: toStr(translationsObj.ru),
-      ar: toStr(translationsObj.ar),
+  const rootIdForLookup =
+    (typeof raw.rootId === "string" ? raw.rootId : "") ||
+    (Array.isArray(raw.rootIds) ? String(raw.rootIds[0] ?? "") : lexeme.rootIds?.[0] ?? "");
+  const initial: LexemeEditInitial = buildLexemeEditInitial(
+    {
+      ...raw,
+      form: raw.form ?? lexeme.form,
+      ipa: raw.ipa ?? lexeme.ipa,
+      dialect: raw.dialect ?? lexeme.dialect,
+      partOfSpeech: raw.partOfSpeech ?? lexeme.partOfSpeech ?? raw.pos,
+      wordFamilyId: raw.wordFamilyId ?? lexeme.wordFamilyId,
+      conceptId: raw.conceptId ?? lexeme.conceptId,
+      rootIds: Array.isArray(raw.rootIds) ? raw.rootIds : lexeme.rootIds,
     },
-    senses: Array.isArray(raw.senses) ? raw.senses : [],
-    examples: Array.isArray(raw.examples) ? raw.examples : [],
-    wordFamilyId: toStr(raw.wordFamilyId ?? lexeme.wordFamilyId),
-    resolvedFamily: resolveFamilyFromWordFamilies(toStr(raw.wordFamilyId ?? lexeme.wordFamilyId)),
-    conceptId: toStr(raw.conceptId ?? lexeme.conceptId),
-    rootIds: Array.isArray(raw.rootIds)
-      ? raw.rootIds.join(", ")
-      : Array.isArray(lexeme.rootIds)
-        ? lexeme.rootIds.join(", ")
-        : toStr(raw.rootId),
-    root: toStr(raw.root ?? raw.rootForm),
-    resolvedRootForm: resolveRootFormFromRoots(
-      toStr(raw.rootId) || (Array.isArray(raw.rootIds) ? toStr(raw.rootIds[0]) : lexeme.rootIds?.[0] ?? "")
-    ),
-    dialectVariants: {
-      ...dialectVariantsObj,
-      adyghe: toStr(dialectVariantsObj.adyghe),
-      kabardian: toStr(dialectVariantsObj.kabardian),
-    },
-    derivation: {
-      ...derivationObj,
-      rule: toStr(derivationObj.rule),
-      rootIds: Array.isArray(derivationObj.rootIds) ? derivationObj.rootIds.join(", ") : toStr(derivationObj.rootIds),
-      morphemeIds: Array.isArray(derivationObj.morphemeIds)
-        ? derivationObj.morphemeIds.join(", ")
-        : toStr(derivationObj.morphemeIds),
-    },
-    notes: toStr(raw.notes ?? raw.note),
-    dialectNote: toStr(raw.dialectNote),
-    etymology: toStr(raw.etymology),
-    source: toStr(raw.source),
-    sources: Array.isArray(raw.sources) ? raw.sources.map((s: any) => String(s)) : [],
-    audioUrl: toStr(raw.audioUrl),
-    scientificName: toStr(raw.scientificName),
-    tags: Array.isArray(raw.tags) ? raw.tags.join(", ") : toStr(raw.tags),
-    rawRecord: raw,
-  };
+    {
+      resolvedFamily: resolveFamilyFromWordFamilies(String(raw.wordFamilyId ?? lexeme.wordFamilyId ?? "")),
+      resolvedRootForm: resolveRootFormFromRoots(rootIdForLookup),
+    }
+  );
 
   return (
     <main className="mx-auto max-w-5xl p-6">

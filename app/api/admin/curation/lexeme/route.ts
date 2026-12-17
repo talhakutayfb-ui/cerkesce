@@ -68,7 +68,7 @@ export async function GET(req: Request) {
       return NextResponse.json({ error: 'lexemes.json dosyası bulunamadı.' }, { status: 404 });
     }
     const rawData = fs.readFileSync(filePath, 'utf-8');
-    const parsed = JSON.parse(rawData);
+    const parsed = JSON.parse(rawData.replace(/^\uFEFF/, ''));
     const lexemes = Array.isArray(parsed) ? parsed : parsed.lexemes ?? [];
 
     const roots = readJsonList(getRootsPath(), ['roots'])
@@ -112,7 +112,7 @@ export async function POST(req: Request) {
     }
 
     const rawData = fs.readFileSync(filePath, 'utf-8');
-    const lexemes = JSON.parse(rawData);
+    const lexemes = JSON.parse(rawData.replace(/^\uFEFF/, ''));
     const isArray = Array.isArray(lexemes);
     const list = isArray ? lexemes : lexemes.lexemes ?? [];
 
@@ -153,7 +153,8 @@ export async function POST(req: Request) {
     ] as const;
 
     for (const field of scalarFields) {
-      checkScalar(field, currentItem[field], changes[field]);
+      const oldVal = field === 'partOfSpeech' ? (currentItem.partOfSpeech ?? currentItem.pos) : currentItem[field];
+      checkScalar(field, oldVal, changes[field]);
     }
     checkScalar('wordFamilyId', currentItem.wordFamilyId, normalizedWordFamilyId);
 

@@ -9,7 +9,7 @@ export default function CurationSidebar() {
   return (
     <div
       style={{
-        width: '260px',
+        width: '100%',
         background: 'white',
         borderRight: '1px solid #e5e7eb',
         display: 'flex',

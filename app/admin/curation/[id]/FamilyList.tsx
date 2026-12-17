@@ -8,10 +8,12 @@ export default function FamilyList({
   members,
   currentId,
   familyId,
+  onSelectMember,
 }: {
   members: Member[];
   currentId: string;
   familyId: string;
+  onSelectMember?: (id: string) => void;
 }) {
   const [q, setQ] = useState("");
   const [showAll, setShowAll] = useState(false);
@@ -50,16 +52,30 @@ export default function FamilyList({
                 : "rounded border px-3 py-1.5 hover:bg-gray-50"
             }
           >
-            <Link
-              href={`/admin/curation/${encodeURIComponent(m.id)}`}
-              className="flex items-baseline justify-between gap-2"
-            >
-              <span className="font-medium" dir="auto">{m.form}</span>
-              <span className="truncate text-xs text-gray-500">
-                {m.conceptId ?? m.id}
-                {m.id === currentId && " • (bu kayıt)"}
-              </span>
-            </Link>
+            {onSelectMember ? (
+              <button
+                type="button"
+                onClick={() => onSelectMember(m.id)}
+                className="flex w-full items-baseline justify-between gap-2 text-left cursor-pointer"
+              >
+                <span className="font-medium" dir="auto">{m.form}</span>
+                <span className="truncate text-xs text-gray-500">
+                  {m.conceptId ?? m.id}
+                  {m.id === currentId && " • (bu kayıt)"}
+                </span>
+              </button>
+            ) : (
+              <Link
+                href={`/admin/curation/${encodeURIComponent(m.id)}`}
+                className="flex items-baseline justify-between gap-2"
+              >
+                <span className="font-medium" dir="auto">{m.form}</span>
+                <span className="truncate text-xs text-gray-500">
+                  {m.conceptId ?? m.id}
+                  {m.id === currentId && " • (bu kayıt)"}
+                </span>
+              </Link>
+            )}
           </li>
         ))}
       </ul>

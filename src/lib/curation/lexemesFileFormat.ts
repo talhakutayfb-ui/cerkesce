@@ -1,36 +1,36 @@
 /**
- * lexemes.json bicim korumasi — KLOS round-trip kurali
+ * lexemes.json biçim koruması — KLOS round-trip kuralı
  * (bkz. memory: cerkesce-lexemes-format-ve-paralel-yazici).
  *
- * Dosya COMPACT | indent2 (+son satir NL / CRLF varyantlari) bicimlerinde
- * yasar; paralel yazicilar (Python kürasyon betikleri dahil) farkli bicim
- * yazabildigi icin kürasyon API'leri okudugu bicimi BOZMAMALIDIR.
- *
- * Serilestirme, kaynak metinle birebir round-trip dogrulamasi yapar;
- * hicbir bicimle eslesmezse hata firlatir (sessiz bicim degisimi yasak —
- * KLOS betikleriyle ayni disiplin).
+ * Dosya COMPACT | indent2 | indent4 | tab (+BOM / son satır NL / CRLF varyantları)
+ * biçimlerinde yaşar; paralel yazıcılar farklı biçim yazabildiği için kürasyon API'leri
+ * okuduğu dosya biçimini tespit edip değiştirilmiş `data` nesnesini aynı biçimde serileştirir.
  */
 export function serializeLexemesPreservingFormat(data: unknown, rawText: string): string {
-  const crlf = rawText.includes("\r\n");
-  const norm = crlf ? rawText.replace(/\r\n/g, "\n") : rawText;
+  const hasBom = rawText.startsWith("\uFEFF");
+  const noBom = hasBom ? rawText.slice(1) : rawText;
+  const crlf = noBom.includes("\r\n");
+  const norm = crlf ? noBom.replace(/\r\n/g, "\n") : noBom;
   const trailingNl = norm.endsWith("\n");
   const body = trailingNl ? norm.slice(0, -1) : norm;
 
-  const compact = JSON.stringify(data);
-  const indent2 = JSON.stringify(data, null, 2);
-
   let out: string;
-  if (body === compact) {
-    out = compact;
-  } else if (body === indent2) {
-    out = indent2;
+  if (!body.includes("\n")) {
+    out = JSON.stringify(data);
+  } else if (/^[\[{]\n  (?=\S)/.test(body)) {
+    out = JSON.stringify(data, null, 2);
+  } else if (/^[\[{]\n    (?=\S)/.test(body)) {
+    out = JSON.stringify(data, null, 4);
+  } else if (/^[\[{]\n\t(?=\S)/.test(body)) {
+    out = JSON.stringify(data, null, "\t");
   } else {
     throw new Error(
-      "lexemes.json round-trip basarisiz (compact/indent2/sonNL/CRLF varyantlari denendi) — yazma iptal edildi, dosya degismedi."
+      "lexemes.json bicimi taninamadi (compact/indent2/indent4/tab disinda) — yazma iptal edildi, dosya degismedi."
     );
   }
 
   if (trailingNl) out += "\n";
   if (crlf) out = out.replace(/\n/g, "\r\n");
+  if (hasBom) out = "\uFEFF" + out;
   return out;
 }

@@ -1,6 +1,7 @@
 ﻿"use client";
 // Sprint 2A.3 - Tam Alan Lexeme Düzenleme Formu (controlled state + dry-run/apply)
-import { useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { convertAdyToKbd, convertKbdToAdy } from "@/lib/dialectConverter";
 
 export interface SenseExampleItem {
   kbd?: string;
@@ -79,7 +80,7 @@ export interface LexemeEditInitial {
 const DIALECT_OPTIONS = ["", "COMMON", "KBD", "ADY", "BES", "SHP", "BZJ", "ABZ"];
 const POS_OPTIONS = ["", "noun", "verb", "adjective", "adverb", "pronoun", "numeral", "postposition", "conjunction", "interjection", "particle", "prefix", "suffix", "phrase", "idiom"];
 const STATUS_OPTIONS = ["", "VERIFIED", "DRAFT", "REVIEW", "NEEDS_REVIEW"];
-const ETYM_OPTIONS = ["", "native", "borrowed", "compound", "derived", "loanword", "unknown"];
+const ETYM_OPTIONS = ["", "native", "borrowed", "compound", "derived", "loanword", "loan_compound", "unknown"];
 
 function formatDiffValue(val: any): string {
   if (val === null || val === undefined || val === "") return "—";
@@ -110,9 +111,15 @@ function textLineToExampleItem(line: string): any {
 export default function EditForm({
   lexemeId,
   initial,
+  onSaved,
+  onDirtyChange,
+  showDraftDownload = false,
 }: {
   lexemeId: string;
   initial: LexemeEditInitial;
+  onSaved?: (updatedLexeme: Record<string, any>, appliedFields: string[]) => void;
+  onDirtyChange?: (dirty: boolean) => void;
+  showDraftDownload?: boolean;
 }) {
   // 1 — Temel Kimlik & Dilbilgisi
   const [form, setForm] = useState(initial.form);
@@ -170,8 +177,28 @@ export default function EditForm({
   const [message, setMessage] = useState("");
   const [saving, setSaving] = useState(false);
   const [familyStatus, setFamilyStatus] = useState("");
+  const [playingAudio, setPlayingAudio] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const feedbackRef = useRef<HTMLDivElement | null>(null);
   // Anlam #1 (index 0) açık, Anlam #2+ varsayılan kapalı (açılan kutu)
   const [openSenses, setOpenSenses] = useState<Record<number, boolean>>({ 0: true });
+
+  useEffect(() => {
+    return () => {
+      audioRef.current?.pause();
+      audioRef.current = null;
+    };
+  }, []);
+
+  const liveAdySuggestion = useMemo(() => {
+    const src = (kabardianVariant || form).trim();
+    return src ? convertKbdToAdy(src).trim() : "";
+  }, [kabardianVariant, form]);
+
+  const liveKbdSuggestion = useMemo(() => {
+    const src = (adygheVariant || form).trim();
+    return src ? convertAdyToKbd(src).trim() : "";
+  }, [adygheVariant, form]);
 
   function toggleSenseOpen(index: number) {
     setOpenSenses((prev) => ({ ...prev, [index]: !prev[index] }));
@@ -342,6 +369,68 @@ export default function EditForm({
     return changes;
   }
 
+  const currentChangesSerialized = JSON.stringify(buildChanges());
+  const initialChangesRef = useRef<string | null>(null);
+  if (initialChangesRef.current === null) {
+    initialChangesRef.current = currentChangesSerialized;
+  }
+  const isDirty = currentChangesSerialized !== initialChangesRef.current;
+
+  useEffect(() => {
+    onDirtyChange?.(isDirty);
+  }, [isDirty, onDirtyChange]);
+
+  async function toggleAudio() {
+    if (playingAudio && audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current = null;
+      setPlayingAudio(false);
+      return;
+    }
+    const src = audioUrl.trim();
+    if (!src) return;
+    try {
+      audioRef.current?.pause();
+      const audio = new Audio(src);
+      audioRef.current = audio;
+      audio.onended = () => {
+        if (audioRef.current === audio) setPlayingAudio(false);
+      };
+      audio.onerror = () => {
+        if (audioRef.current === audio) {
+          setPlayingAudio(false);
+          setMessage("Ses kaydı oynatılamadı.");
+        }
+      };
+      await audio.play();
+      if (audioRef.current === audio) setPlayingAudio(true);
+    } catch {
+      setPlayingAudio(false);
+      setMessage("Ses kaydı oynatılamadı.");
+    }
+  }
+
+  function handleDownloadDraft() {
+    const content = {
+      kind: "lexeme-review-draft",
+      serverWrite: false,
+      exportedAt: new Date().toISOString(),
+      lexemeId,
+      changes: buildChanges(),
+    };
+    const url = URL.createObjectURL(
+      new Blob([JSON.stringify(content, null, 2) + "\n"], { type: "application/json;charset=utf-8" })
+    );
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `lexeme-taslak-${lexemeId.replace(/[^a-zA-Z0-9_-]/g, "_")}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setMessage("Taslak indirme başlatıldı. Sunucu verisi değiştirilmedi.");
+  }
+
   async function post(confirm: boolean) {
     setSaving(true);
     try {
@@ -375,20 +464,32 @@ export default function EditForm({
     } else {
       setMessage(json.error ?? "Beklenmeyen yanıt.");
     }
+    setTimeout(() => feedbackRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }), 50);
   }
 
   async function handleConfirm() {
     const json = await post(true);
     setDiff(null);
-    setMessage(
-      json.applied
-        ? `Uygulandı: ${json.appliedFields.join(", ")} — sayfayı yenileyin.`
-        : json.message ?? json.error ?? ""
-    );
+    if (json.applied) {
+      const appliedFields = Array.isArray(json.appliedFields) ? json.appliedFields : [];
+      if (onSaved && json.lexeme) {
+        onSaved(json.lexeme, appliedFields);
+      }
+      const fieldsLabel = appliedFields.join(", ");
+      setMessage(
+        onSaved
+          ? `Uygulandı: ${fieldsLabel} — liste güncellendi.`
+          : `Uygulandı: ${fieldsLabel} — sayfayı yenileyin.`
+      );
+    } else {
+      setMessage(json.message ?? json.error ?? "");
+    }
+    setTimeout(() => feedbackRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }), 50);
   }
 
   const fieldStyle: React.CSSProperties = {
     width: "100%",
+    boxSizing: "border-box",
     padding: "9px 11px",
     borderRadius: 9,
     border: "1px solid #cbd5e1",
@@ -457,7 +558,7 @@ export default function EditForm({
         {/* 1. TEMEL KİMLİK & DİLBİLGİSİ */}
         <div style={sectionStyle}>
           <div style={sectionTitleStyle}>1. Temel Kimlik & Dilbilgisi</div>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 12 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: 12 }}>
             <div>
               <label style={labelStyle}>FORM (Başlık Kelime)</label>
               <input value={form} onChange={(e) => setForm(e.target.value)} style={fieldStyle} dir="auto" />
@@ -477,7 +578,7 @@ export default function EditForm({
             </div>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr 1fr", gap: 12, alignItems: "end" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: 12, alignItems: "end" }}>
             <div>
               <label style={labelStyle}>SÖZCÜK TÜRÜ (Part of Speech)</label>
               <select value={partOfSpeech} onChange={(e) => setPartOfSpeech(e.target.value)} style={fieldStyle}>
@@ -527,7 +628,7 @@ export default function EditForm({
         {/* 2. ANA ANLAMLAR & ÇEVİRİLER */}
         <div style={sectionStyle}>
           <div style={sectionTitleStyle}>2. Ana Anlamlar & Çok Dilli Çeviriler (`meaning`, `literalMeaning`, `translations`)</div>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: 12 }}>
             <div>
               <label style={labelStyle}>ANA ANLAM (`meaning` — Türkçe özet)</label>
               <textarea rows={2} value={meaning} onChange={(e) => setMeaning(e.target.value)} style={{ ...fieldStyle, resize: "vertical" }} />
@@ -543,7 +644,7 @@ export default function EditForm({
             <textarea rows={2} value={circassianDefinition} onChange={(e) => setCircassianDefinition(e.target.value)} placeholder="Çerkesçe sözlük açıklaması (АдыгэбзэкӀэ къызэрыкӀыр)..." style={{ ...fieldStyle, resize: "vertical" }} />
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: 12 }}>
             <div>
               <label style={labelStyle}>🇹🇷 TÜRKÇE (`translations.tr`)</label>
               <textarea rows={2} value={tr} onChange={(e) => setTr(e.target.value)} style={{ ...fieldStyle, resize: "vertical" }} />
@@ -667,7 +768,7 @@ export default function EditForm({
                         />
                       </div>
 
-                      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+                      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 8 }}>
                         <div>
                           <label style={labelStyle}>TR</label>
                           <input value={s.tr ?? ""} onChange={(e) => updateSenseField(idx, "tr", e.target.value)} style={fieldStyle} />
@@ -703,24 +804,26 @@ export default function EditForm({
                           </button>
                         </div>
                         {(s.examples || []).map((ex, exIdx) => (
-                          <div key={exIdx} style={{ display: "grid", gridTemplateColumns: "1fr 1fr auto", gap: 6, marginBottom: 6 }}>
-                            <input
-                              placeholder="Çerkesçe (kbd)"
-                              value={ex.kbd ?? ex.ady ?? ""}
-                              onChange={(e) => updateSenseExample(idx, exIdx, "kbd", e.target.value)}
-                              style={fieldStyle}
-                              dir="auto"
-                            />
-                            <input
-                              placeholder="Türkçe çeviri (tr)"
-                              value={ex.tr ?? ""}
-                              onChange={(e) => updateSenseExample(idx, exIdx, "tr", e.target.value)}
-                              style={fieldStyle}
-                            />
+                          <div key={exIdx} style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 6, alignItems: "stretch" }}>
+                            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: 6, flex: "1 1 260px", minWidth: 0 }}>
+                              <input
+                                placeholder="Çerkesçe (kbd)"
+                                value={ex.kbd ?? ex.ady ?? ""}
+                                onChange={(e) => updateSenseExample(idx, exIdx, "kbd", e.target.value)}
+                                style={fieldStyle}
+                                dir="auto"
+                              />
+                              <input
+                                placeholder="Türkçe çeviri (tr)"
+                                value={ex.tr ?? ""}
+                                onChange={(e) => updateSenseExample(idx, exIdx, "tr", e.target.value)}
+                                style={fieldStyle}
+                              />
+                            </div>
                             <button
                               type="button"
                               onClick={() => removeSenseExample(idx, exIdx)}
-                              style={{ background: "#fef2f2", color: "#b91c1c", border: "1px solid #fecaca", borderRadius: 7, padding: "0 9px", fontSize: 12, cursor: "pointer" }}
+                              style={{ background: "#fef2f2", color: "#b91c1c", border: "1px solid #fecaca", borderRadius: 7, padding: "6px 10px", fontSize: 12, cursor: "pointer", flexShrink: 0 }}
                             >
                               ✕
                             </button>
@@ -754,7 +857,7 @@ export default function EditForm({
         {/* 5. KÖK, AİLE, KAVRAM & TÜRETİM */}
         <div style={sectionStyle}>
           <div style={sectionTitleStyle}>5. Kök, Aile, Kavram, Lehçe Varyantları & Türetim</div>
-          <div style={{ background: "#f5f3ff", border: "1px solid #ddd6fe", borderRadius: 10, padding: 12, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+          <div style={{ background: "#f5f3ff", border: "1px solid #ddd6fe", borderRadius: 10, padding: 12, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: 12 }}>
             <div>
               <label style={labelStyle}>🏠 WORD FAMILY ID <span style={{ color: "#7c3aed" }}>• Aile ID</span></label>
               <input
@@ -799,7 +902,7 @@ export default function EditForm({
             </div>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 12 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: 12 }}>
             <div>
               <label style={labelStyle}>💡 CONCEPT ID</label>
               <input
@@ -832,18 +935,36 @@ export default function EditForm({
             </div>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: 12 }}>
             <div>
               <label style={labelStyle}>BATI VARYANTI (`dialectVariants.adyghe`)</label>
               <input value={adygheVariant} onChange={(e) => setAdygheVariant(e.target.value)} style={fieldStyle} dir="auto" />
+              {liveAdySuggestion && liveAdySuggestion !== adygheVariant.trim() && (
+                <button
+                  type="button"
+                  onClick={() => setAdygheVariant(liveAdySuggestion)}
+                  style={{ marginTop: 6, background: "#0f766e", color: "#fff", border: "none", borderRadius: 6, padding: "3px 9px", fontSize: 11, fontWeight: 700, cursor: "pointer" }}
+                >
+                  Converter: {liveAdySuggestion}
+                </button>
+              )}
             </div>
             <div>
               <label style={labelStyle}>DOĞU VARYANTI (`dialectVariants.kabardian`)</label>
               <input value={kabardianVariant} onChange={(e) => setKabardianVariant(e.target.value)} style={fieldStyle} dir="auto" />
+              {liveKbdSuggestion && liveKbdSuggestion !== kabardianVariant.trim() && (
+                <button
+                  type="button"
+                  onClick={() => setKabardianVariant(liveKbdSuggestion)}
+                  style={{ marginTop: 6, background: "#4338ca", color: "#fff", border: "none", borderRadius: 6, padding: "3px 9px", fontSize: 11, fontWeight: 700, cursor: "pointer" }}
+                >
+                  Converter: {liveKbdSuggestion}
+                </button>
+              )}
             </div>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 12 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: 12 }}>
             <div>
               <label style={labelStyle}>TÜRETİM KURALI (`derivation.rule`)</label>
               <input value={derivRule} onChange={(e) => setDerivRule(e.target.value)} placeholder="compound / derived" style={fieldStyle} />
@@ -862,7 +983,7 @@ export default function EditForm({
         {/* 6. AÇIKLAMALAR, NOTLAR & KAYNAKLAR */}
         <div style={sectionStyle}>
           <div style={sectionTitleStyle}>6. Açıklamalar, Etimoloji Notları & Kaynaklar</div>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: 12 }}>
             <div>
               <label style={labelStyle}>🗒️ AÇIKLAMA / NOTLAR (`notes`)</label>
               <textarea rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Kullanım, dilbilgisi ve etimoloji notları..." style={{ ...fieldStyle, resize: "vertical" }} />
@@ -873,7 +994,7 @@ export default function EditForm({
             </div>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: 12 }}>
             <div>
               <label style={labelStyle}>ETİMOLOJİ AÇIKLAMASI (`etymology`)</label>
               <input value={etymology} onChange={(e) => setEtymology(e.target.value)} style={fieldStyle} />
@@ -884,20 +1005,41 @@ export default function EditForm({
             </div>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: 12 }}>
             <div>
               <label style={labelStyle}>KAYNAK LİSTESİ (`sources[]` — satır başına 1)</label>
               <textarea rows={2} value={sourcesText} onChange={(e) => setSourcesText(e.target.value)} style={{ ...fieldStyle, resize: "vertical" }} />
             </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 8, minWidth: 0 }}>
               <div>
                 <label style={labelStyle}>ETİKETLER (`tags`, virgülle)</label>
                 <input value={tags} onChange={(e) => setTags(e.target.value)} style={fieldStyle} />
               </div>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: 8 }}>
                 <div>
                   <label style={labelStyle}>SES URL (`audioUrl`)</label>
-                  <input value={audioUrl} onChange={(e) => setAudioUrl(e.target.value)} style={fieldStyle} />
+                  <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
+                    <input value={audioUrl} onChange={(e) => setAudioUrl(e.target.value)} style={{ ...fieldStyle, flex: 1, minWidth: 0 }} />
+                    <button
+                      type="button"
+                      onClick={() => void toggleAudio()}
+                      disabled={!audioUrl.trim()}
+                      style={{
+                        background: playingAudio ? "#4c1d95" : "#6d28d9",
+                        color: "#fff",
+                        border: "none",
+                        borderRadius: 9,
+                        padding: "9px 11px",
+                        fontSize: 12,
+                        fontWeight: 700,
+                        whiteSpace: "nowrap",
+                        cursor: audioUrl.trim() ? "pointer" : "not-allowed",
+                        opacity: audioUrl.trim() ? 1 : 0.45,
+                      }}
+                    >
+                      {playingAudio ? "⏹ Durdur" : "🔊 Dinle"}
+                    </button>
+                  </div>
                 </div>
                 <div>
                   <label style={labelStyle}>BİLİMSEL AD (`scientificName`)</label>
@@ -918,100 +1060,123 @@ export default function EditForm({
           </pre>
         </details>
 
-        <button
-          type="submit"
-          disabled={saving}
-          style={{
-            background: saving ? "#94a3b8" : "#2563eb",
-            color: "#fff",
-            border: "none",
-            borderRadius: 10,
-            padding: "13px",
-            fontWeight: 800,
-            cursor: saving ? "not-allowed" : "pointer",
-            fontSize: 14,
-          }}
-        >
-          {saving ? "⏳ Kontrol ediliyor..." : "🔍 Değişiklikleri Kontrol Et (dry-run)"}
-        </button>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+          {showDraftDownload && (
+            <button
+              type="button"
+              disabled={!isDirty || saving}
+              onClick={handleDownloadDraft}
+              style={{
+                background: !isDirty || saving ? "#cbd5e1" : "#6d28d9",
+                color: "#fff",
+                border: "none",
+                borderRadius: 10,
+                padding: "13px 18px",
+                fontWeight: 800,
+                cursor: !isDirty || saving ? "not-allowed" : "pointer",
+                fontSize: 13.5,
+              }}
+            >
+              📥 Taslağı indir
+            </button>
+          )}
+          <button
+            type="submit"
+            disabled={saving}
+            style={{
+              flex: 1,
+              background: saving ? "#94a3b8" : "#2563eb",
+              color: "#fff",
+              border: "none",
+              borderRadius: 10,
+              padding: "13px",
+              fontWeight: 800,
+              cursor: saving ? "not-allowed" : "pointer",
+              fontSize: 14,
+            }}
+          >
+            {saving ? "⏳ Kontrol ediliyor..." : "🔍 Değişiklikleri Kontrol Et (dry-run)"}
+          </button>
+        </div>
         <div style={{ fontSize: 11, color: "#64748b", textAlign: "center" }}>
           Önce dry-run yapılır, hiçbir şey yazılmaz. Onaylarsan yazılır + yedek/audit oluşturulur.
         </div>
       </form>
 
-      {diff && diff.length > 0 && (
-        <div style={{ marginTop: 16, borderRadius: 14, border: "1px solid #fbbf24", background: "#fffbeb", padding: 16 }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <h3 style={{ fontWeight: 900, fontSize: 15 }}>⚠️ Değişiklik Raporu — {diff.length} alan değişecek</h3>
-            <span style={{ background: "#f59e0b", color: "#fff", fontSize: 11, fontWeight: 800, padding: "4px 8px", borderRadius: 999 }}>
-              DRY-RUN
-            </span>
-          </div>
-          <ul style={{ marginTop: 12, display: "flex", flexDirection: "column", gap: 8 }}>
-            {diff.map((d) => (
-              <li
-                key={d.field}
-                style={{
-                  background: "#fff",
-                  border: "1px solid #fde68a",
-                  borderRadius: 10,
-                  padding: "10px 12px",
-                  fontSize: 12.5,
-                  display: "grid",
-                  gridTemplateColumns: "150px 1fr 20px 1fr",
-                  alignItems: "start",
-                  gap: 10,
-                }}
+      <div ref={feedbackRef}>
+        {diff && diff.length > 0 && (
+          <div style={{ marginTop: 16, borderRadius: 14, border: "1px solid #fbbf24", background: "#fffbeb", padding: 16 }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+              <h3 style={{ fontWeight: 900, fontSize: 15 }}>⚠️ Değişiklik Raporu — {diff.length} alan değişecek</h3>
+              <span style={{ background: "#f59e0b", color: "#fff", fontSize: 11, fontWeight: 800, padding: "4px 8px", borderRadius: 999 }}>
+                DRY-RUN
+              </span>
+            </div>
+            <ul style={{ marginTop: 12, display: "flex", flexDirection: "column", gap: 8 }}>
+              {diff.map((d) => (
+                <li
+                  key={d.field}
+                  style={{
+                    background: "#fff",
+                    border: "1px solid #fde68a",
+                    borderRadius: 10,
+                    padding: "10px 12px",
+                    fontSize: 12.5,
+                    display: "grid",
+                    gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))",
+                    alignItems: "start",
+                    gap: 10,
+                  }}
+                >
+                  <b style={{ fontFamily: "monospace", wordBreak: "break-word" }}>{d.field}</b>
+                  <pre style={{ margin: 0, whiteSpace: "pre-wrap", wordBreak: "break-word", color: "#991b1b", fontFamily: "inherit" }}>
+                    {formatDiffValue(d.oldValue)}
+                  </pre>
+                  <pre style={{ margin: 0, whiteSpace: "pre-wrap", wordBreak: "break-word", color: "#166534", fontWeight: 700, fontFamily: "inherit" }}>
+                    → {formatDiffValue(d.newValue)}
+                  </pre>
+                </li>
+              ))}
+            </ul>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 14 }}>
+              <button
+                type="button"
+                onClick={handleConfirm}
+                disabled={saving}
+                style={{ background: "#16a34a", color: "#fff", border: "none", borderRadius: 10, padding: "10px 16px", fontWeight: 800, cursor: "pointer", flex: "1 1 200px" }}
               >
-                <b style={{ fontFamily: "monospace" }}>{d.field}</b>
-                <pre style={{ margin: 0, whiteSpace: "pre-wrap", wordBreak: "break-word", color: "#991b1b", fontFamily: "inherit" }}>
-                  {formatDiffValue(d.oldValue)}
-                </pre>
-                <span>→</span>
-                <pre style={{ margin: 0, whiteSpace: "pre-wrap", wordBreak: "break-word", color: "#166534", fontWeight: 700, fontFamily: "inherit" }}>
-                  {formatDiffValue(d.newValue)}
-                </pre>
-              </li>
-            ))}
-          </ul>
-          <div style={{ display: "flex", gap: 8, marginTop: 14 }}>
-            <button
-              type="button"
-              onClick={handleConfirm}
-              disabled={saving}
-              style={{ background: "#16a34a", color: "#fff", border: "none", borderRadius: 10, padding: "10px 16px", fontWeight: 800, cursor: "pointer", flex: 1 }}
-            >
-              ✅ Onayla ve Uygula
-            </button>
-            <button
-              type="button"
-              onClick={() => setDiff(null)}
-              style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 10, padding: "10px 16px", cursor: "pointer" }}
-            >
-              Vazgeç
-            </button>
+                ✅ Onayla ve Uygula
+              </button>
+              <button
+                type="button"
+                onClick={() => setDiff(null)}
+                style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 10, padding: "10px 16px", cursor: "pointer" }}
+              >
+                Vazgeç
+              </button>
+            </div>
           </div>
-        </div>
-      )}
+        )}
 
-      {message && (
-        <div
-          style={{
-            marginTop: 12,
-            borderRadius: 10,
-            padding: "10px 12px",
-            fontSize: 13,
-            background: message.includes("Uygulandı")
-              ? "#dcfce7"
-              : message.includes("Değişiklik yok")
-                ? "#f1f5f9"
-                : "#fef2f2",
-            border: "1px solid #e2e8f0",
-          }}
-        >
-          {message}
-        </div>
-      )}
+        {message && (
+          <div
+            style={{
+              marginTop: 12,
+              borderRadius: 10,
+              padding: "10px 12px",
+              fontSize: 13,
+              background: message.includes("Uygulandı")
+                ? "#dcfce7"
+                : message.includes("Değişiklik yok")
+                  ? "#f1f5f9"
+                  : "#fef2f2",
+              border: "1px solid #e2e8f0",
+            }}
+          >
+            {message}
+          </div>
+        )}
+      </div>
     </div>
   );
 }
