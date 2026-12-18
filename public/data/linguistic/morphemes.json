@@ -13,7 +13,6 @@
     "exampleLexemeIds": [
       "L-GUF1E",
       "L-WIKT-KBD-28394",
-      "L-PREFIKS",
       "L-SH1U-ADY"
     ],
     "notes": "Bagimsiz kullanilabilir (ШӀу! = Iyi!). Diyalekt donusumu: шӀо -> фӀэ"
@@ -1405,7 +1404,8 @@
     "gloss": "PL.ABS",
     "meaning": "cogul mutlak",
     "category": "plural",
-    "ipa": "/xar/"
+    "ipa": "/xar/",
+    "type": "grammatical"
   },
   {
     "id": "M-KHEM",
@@ -1413,7 +1413,8 @@
     "gloss": "PL.OBL",
     "meaning": "cogul egik",
     "category": "plural",
-    "ipa": "/xam/"
+    "ipa": "/xam/",
+    "type": "grammatical"
   },
   {
     "id": "M-RE",
@@ -1421,7 +1422,8 @@
     "gloss": "COORD",
     "meaning": "baglama eki",
     "category": "conjunction",
-    "ipa": "/ra/"
+    "ipa": "/ra/",
+    "type": "grammatical"
   },
   {
     "id": "M-QE",
@@ -1435,7 +1437,8 @@
       "L-KEEHYN",
       "L-KESHCHTEN",
       "L-KEYXEXYN"
-    ]
+    ],
+    "type": "grammatical"
   },
   {
     "id": "M-KHE",
@@ -1449,7 +1452,8 @@
       "L-XESYN",
       "L-XELHYN",
       "L-XETYN"
-    ]
+    ],
+    "type": "grammatical"
   },
   {
     "id": "M-TE",
@@ -1463,7 +1467,8 @@
       "L-TELHYN",
       "L-TESYN",
       "L-VERIFIED-01830"
-    ]
+    ],
+    "type": "grammatical"
   },
   {
     "id": "M-K1ERY",
@@ -1476,7 +1481,8 @@
       "L-K-ERYPSHCH-EN",
       "L-KBD-02263",
       "L-KBD-02258"
-    ]
+    ],
+    "type": "grammatical"
   },
   {
     "id": "M-BGHEDE",
@@ -1489,7 +1495,8 @@
       "L-BGHEDESYN",
       "L-BGHEDEK-YN",
       "L-BGHEDETYN"
-    ]
+    ],
+    "type": "grammatical"
   },
   {
     "id": "M-1U",
@@ -1503,7 +1510,8 @@
       "L-UK-YN",
       "L-KBD-00092",
       "L-UHEN"
-    ]
+    ],
+    "type": "grammatical"
   },
   {
     "id": "M-ZHEDE",
@@ -1516,7 +1524,8 @@
       "L-ZHEDEUEN",
       "L-ZHEDEK-YN",
       "L-WIKT-KBD-31629"
-    ]
+    ],
+    "type": "grammatical"
   },
   {
     "id": "M-SY",
@@ -1529,7 +1538,8 @@
       "L-SYT",
       "L-SYTU",
       "L-SYTMI"
-    ]
+    ],
+    "type": "grammatical"
   },
   {
     "id": "M-U",
@@ -1542,7 +1552,8 @@
       "L-UK1YN",
       "L-USHCH-YN-KBD",
       "L-UXUEN"
-    ]
+    ],
+    "type": "grammatical"
   },
   {
     "id": "M-I",
@@ -1557,7 +1568,8 @@
       "L-ISYN",
       "L-ILHYN",
       "L-ITXEN"
-    ]
+    ],
+    "type": "grammatical"
   },
   {
     "id": "M-DY",
@@ -1572,7 +1584,8 @@
       "L-KBD-00974",
       "L-VERIFIED-01301",
       "L-DYGHUE"
-    ]
+    ],
+    "type": "grammatical"
   },
   {
     "id": "M-FY",
@@ -1587,7 +1600,8 @@
       "L-KBD-04623",
       "L-KBD-04624",
       "L-FYZHY"
-    ]
+    ],
+    "type": "grammatical"
   },
   {
     "id": "M-YA",
@@ -1600,7 +1614,8 @@
       "L-YATXYN",
       "L-YAPE",
       "L-YAPEREY"
-    ]
+    ],
+    "type": "grammatical"
   },
   {
     "id": "M-K1YM",
@@ -1608,7 +1623,8 @@
     "gloss": "NEG",
     "meaning": "olumsuzluk",
     "category": "negation",
-    "ipa": "/qəm/"
+    "ipa": "/qəm/",
+    "type": "grammatical"
   },
   {
     "id": "M-NUSHCH",
@@ -1616,7 +1632,8 @@
     "gloss": "FUT",
     "meaning": "gelecek zaman",
     "category": "tense",
-    "ipa": "/nwəɕ/"
+    "ipa": "/nwəɕ/",
+    "type": "grammatical"
   },
   {
     "id": "M-ASHCH",
@@ -1624,7 +1641,8 @@
     "gloss": "PST",
     "meaning": "gecmis zaman",
     "category": "tense",
-    "ipa": "/aːɕ/"
+    "ipa": "/aːɕ/",
+    "type": "grammatical"
   },
   {
     "id": "M-ZH",
@@ -1638,7 +1656,8 @@
       "L-WIKT-KBD-32044",
       "L-VERIFIED-01586",
       "L-SHCH-YZHYN"
-    ]
+    ],
+    "type": "grammatical"
   },
   {
     "id": "M-ZHYY",
@@ -1675,7 +1694,8 @@
       "L-KASHCHXHUE"
     ],
     "notes": "derivation.components taramasindan uretildi; ANLAM KANITI YOK (gloss bos); 248 lexeme'de bilesen",
-    "ipa": "/qaː/"
+    "ipa": "/qaː/",
+    "type": "grammatical"
   },
   {
     "id": "M-PSY",
@@ -2075,7 +2095,8 @@
       "L-KEEPSELHEN"
     ],
     "notes": "derivation.components taramasindan uretildi; ANLAM KANITI YOK (gloss bos); 36 lexeme'de bilesen",
-    "ipa": "/psaɬ/"
+    "ipa": "/psaɬ/",
+    "type": "lexical"
   },
   {
     "id": "M-IN",
@@ -2529,7 +2550,8 @@
       "L-ABAZE-P7-014"
     ],
     "notes": "derivation.components taramasindan uretildi; ANLAM KANITI YOK (gloss bos); 8 lexeme'de bilesen",
-    "ipa": "/ɣʷaɬ/"
+    "ipa": "/ɣʷaɬ/",
+    "type": "lexical"
   },
   {
     "id": "M-SAB",
@@ -2576,7 +2598,8 @@
       "L-VERIFIED-01652"
     ],
     "notes": "derivation.components taramasindan uretildi; ANLAM KANITI YOK (gloss bos); 6 lexeme'de bilesen",
-    "ipa": "/tat/"
+    "ipa": "/tat/",
+    "type": "lexical"
   },
   {
     "id": "M-LIY",
@@ -2877,7 +2900,8 @@
       "L-L1YGHE"
     ],
     "notes": "derivation.components taramasindan uretildi; ANLAM KANITI YOK (gloss bos); 2 lexeme'de bilesen",
-    "ipa": "/ʔəɣ/"
+    "ipa": "/ʔəɣ/",
+    "type": "lexical"
   },
   {
     "id": "M-ANA2",
@@ -2928,7 +2952,8 @@
       "L-T-YSYP-E"
     ],
     "notes": "derivation.components taramasindan uretildi; ANLAM KANITI YOK (gloss bos); 1 lexeme'de bilesen",
-    "ipa": "/tʼəs/"
+    "ipa": "/tʼəs/",
+    "type": "lexical"
   },
   {
     "id": "M-LHE1U",
@@ -5316,16 +5341,16 @@
     "attachment": "suffix",
     "equivalent": {
       "kabardian": "ри",
-      "adyghe": ""
+      "adyghe": "-и"
     },
     "exampleLexemeIds": [
-      "L-PSHCHYHESHCHHESHXE",
-      "L-UESHX",
-      "L-SHCH-Y-ETY-E",
-      "L-KHUASHCH",
-      "L-SUFFIKS"
+      "L-DZHYRI",
+      "L-IDZHYRI",
+      "L-ZYGORI",
+      "L-DETXENERI",
+      "L-ZEK-ERI"
     ],
-    "notes": "-ри Сочинительный союзный суффикс, по значению соответствующий общеадыгскому союзному суффиксу -и . Суффикс используется для соединения двух однородных глагольных сказуемых простого предложения: зихуапэ - ри щӀэкӀащ \"оделся и вышел\", пщыхьэщхьэшхэ шхэ-ри гъуэлъыжащ \"поужинал и лег спать\". Сказуемое с суффиксом -ри может стоять после другого сказуемого, не имеющего союзного суффикса -ри : пщыхьэщхьэшхэ шхэ-ри гъуэлъыжащ , \"лег спать, поужинав\". Морф -ри употребляется также для соединения двух предложений в сложносочиненном предложении: Уэшх къешх-ри щӀыӀэтыӀэ хъуащ \"Дождь прошел, и стало прохладно\". Союзный суффикс -ри не следует смешивать с сочетанием падежного форманта -р и союзного суффикса -и : къуажэ-р-и \"и село\", унэ-р-и \"и дом\", а также с сочетанием суффикса динамичности -р с союзным суффиксом -и : мэлажьэ-р-и мэкӀуэж \"работает и уходит\", къокӀуэ-р-и щос \"приходит и просиживает\"."
+    "notes": "-ри Сочинительный союзный суффикс, по значению соответствующий общеадыгскому союзному суффиксу -и . Суффикс используется для соединения двух однородных глагольных сказуемых простого предложения: зихуапэ - ри щӀэкӀащ \"оделся и вышел\", пщыхьэщхьэшхэ шхэ-ри гъуэлъыжащ \"поужинал и лег спать\". Сказуемое с суффиксом -ри может стоять после другого сказуемого, не имеющего союзного суффикса -ри : пщыхьэщхьэшхэ шхэ-ри гъуэлъыжащ , \"лег спать, поужинав\". Морф -ри употребляется также для соединения двух предложений в сложносочиненном предложении: Уэшх къешх-ри щӀыӀэтыӀэ хъуащ \"Дождь прошел, и стало прохладно\". Союзный суффикс -ри не следует смешивать с сочетанием падежного форманта -р и союзного суффикса -и : къуажэ-р-и \"и село\", унэ-р-и \"и дом\", а также с сочетанием суффикса динамичности -р с союзным суффиксом -и : мэлажьэ-р-и мэкӀуэж \"работает и уходит\", къокӀуэ-р-и щос \"приходит и просиживает\". | GÖREV-015: üyelikler gerçek -ри çekimleriyle yeniden kuruldu (MORFEM: \"соответствующий общеадыгскому -и\")."
   },
   {
     "id": "M-REY",
@@ -6482,5 +6507,38 @@
     "notes": "Çekimde къыре- allomorfuyla da görülür.",
     "source": "amaltus-morf",
     "productivity": "high"
+  },
+  {
+    "id": "M-F1E-PREV",
+    "form": "фӀэ-",
+    "ipa": "/fʔa/",
+    "gloss": "üstünde/ucunda olma (lokativ); irade dışı/karşı (versiyon öneki)",
+    "type": "grammatical",
+    "dialect": "kabardian",
+    "attachment": "prefix",
+    "equivalent": {
+      "kabardian": "фӀэ-",
+      "adyghe": ""
+    },
+    "exampleLexemeIds": [
+      "L-F-E-KBD"
+    ],
+    "notes": "GÖREV-015: M-F1E (lexical, фӀы 'iyi') ile homograf ayrımı. Kaynak: Amaltus MORFEM Sözlüğü — bl.5 'Локативные превербы: на острие предмета', bl.6 'Версионные префиксы: вопреки, против чьей-либо воли'. ADY karşılığı kanıtsız, bilinçli boş."
+  },
+  {
+    "id": "M-TEME",
+    "form": "-тэмэ",
+    "gloss": "gerçek dışı şart eki (-seydi/-saydı)",
+    "type": "grammatical",
+    "dialect": "kabardian",
+    "attachment": "suffix",
+    "equivalent": {
+      "kabardian": "-тэмэ",
+      "adyghe": ""
+    },
+    "exampleLexemeIds": [
+      "L-TEME"
+    ],
+    "notes": "GÖREV-015. Kaynak: Amaltus MORFEM Sözlüğü — 'Суффикс условно-сослагательного наклонения; -т(э) + -мэ'. ADY karşılığı kanıtsız, bilinçli boş."
   }
 ]

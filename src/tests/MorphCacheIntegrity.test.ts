@@ -410,4 +410,19 @@ describe('TASK-MORPH-CACHE-INTEGRITY-002 — Morfolojik Önbellek Bütünlüğü
     expect(kere?.dialectVariants?.adyghe).toBeUndefined();
     expect(kere?.dialectVariants?.kabardian).toBe('къэгъэсэбэпкӀэрэ');
   });
+
+  it('11) TASK-IPA-CURATION-016: tum lexeme kayitlarinda bos IPA yoktur ve yeni IPA alanlari Kiril icermez', () => {
+    const emptyIpa = lexemes.filter((lx) => !(lx.ipa ?? '').trim());
+    expect(emptyIpa).toHaveLength(0);
+
+    const byId = new Map(lexemes.map((lx) => [String(lx.id), lx]));
+    const cyrillicRe = /[А-Яа-яЁёӀӏІі]/;
+
+    for (const id of ['L-ADY-COV-001', 'L-ADY-COV-364', 'L-KBD-COV-001', 'L-KBD-COV-083', 'L-GISHEV-349']) {
+      const lx = byId.get(id);
+      expect(lx, `${id} lexeme bulunamadi`).toBeDefined();
+      expect(lx?.ipa?.trim().length ?? 0).toBeGreaterThan(2);
+      expect(lx?.ipa).not.toMatch(cyrillicRe);
+    }
+  });
 });
