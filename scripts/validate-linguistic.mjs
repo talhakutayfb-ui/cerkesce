@@ -57,12 +57,42 @@ let rootEmptyNative = 0;
 
 const lexemeIdsByRoot = new Map();
 const lexemeIdsByWf = new Map();
+const conceptsByRoot = new Map();
+const conceptsByWf = new Map();
+const rootIdsByWf = new Map();
+const dialectsByWf = new Map();
+const lemmaCountByWf = new Map();
+
+function isPlainObject(v) {
+  return v !== null && typeof v === 'object' && !Array.isArray(v);
+}
 
 function setsEqual(aSet, arr) {
   const bSet = new Set(Array.isArray(arr) ? arr : []);
   if (aSet.size !== bSet.size) return false;
   for (const item of aSet) {
     if (!bSet.has(item)) return false;
+  }
+  return true;
+}
+
+function arrayMatchesSet(aSet, arr) {
+  if (!Array.isArray(arr)) return false;
+  if (arr.length !== aSet.size) return false;
+  const seen = new Set();
+  for (const item of arr) {
+    if (typeof item !== 'string' || !aSet.has(item) || seen.has(item)) return false;
+    seen.add(item);
+  }
+  return seen.size === aSet.size;
+}
+
+function dialectsEqual(expectedMap, actualObj) {
+  if (!isPlainObject(actualObj)) return false;
+  const keys = Object.keys(actualObj);
+  if (keys.length !== expectedMap.size) return false;
+  for (const [k, v] of expectedMap.entries()) {
+    if (actualObj[k] !== v) return false;
   }
   return true;
 }
@@ -116,6 +146,10 @@ for (const x of lexemes) {
   if (rid) {
     if (!lexemeIdsByRoot.has(rid)) lexemeIdsByRoot.set(rid, new Set());
     lexemeIdsByRoot.get(rid).add(id);
+    if (typeof x.conceptId === 'string' && x.conceptId.trim()) {
+      if (!conceptsByRoot.has(rid)) conceptsByRoot.set(rid, new Set());
+      conceptsByRoot.get(rid).add(x.conceptId.trim());
+    }
   }
 
   if (!rid && rids.length === 0) {
@@ -129,17 +163,53 @@ for (const x of lexemes) {
   if (!x.wordFamilyId) {
     wfEmpty += 1;
   } else {
-    if (!lexemeIdsByWf.has(x.wordFamilyId)) lexemeIdsByWf.set(x.wordFamilyId, new Set());
-    lexemeIdsByWf.get(x.wordFamilyId).add(id);
+    const wfid = x.wordFamilyId;
+    if (!lexemeIdsByWf.has(wfid)) lexemeIdsByWf.set(wfid, new Set());
+    lexemeIdsByWf.get(wfid).add(id);
+
+    if (typeof x.conceptId === 'string' && x.conceptId.trim()) {
+      if (!conceptsByWf.has(wfid)) conceptsByWf.set(wfid, new Set());
+      conceptsByWf.get(wfid).add(x.conceptId.trim());
+    }
+    if (x.dialect) {
+      if (!dialectsByWf.has(wfid)) dialectsByWf.set(wfid, new Map());
+      const dMap = dialectsByWf.get(wfid);
+      dMap.set(x.dialect, (dMap.get(x.dialect) || 0) + 1);
+    }
+    if (x.isLemma === true) {
+      lemmaCountByWf.set(wfid, (lemmaCountByWf.get(wfid) || 0) + 1);
+    }
+    if (!rootIdsByWf.has(wfid)) rootIdsByWf.set(wfid, new Set());
+    const wfRootSet = rootIdsByWf.get(wfid);
+    if (rids.length > 0) {
+      for (const r of rids) {
+        if (rootIdSet.has(r)) wfRootSet.add(r);
+      }
+    } else if (rid && rootIdSet.has(rid)) {
+      wfRootSet.add(rid);
+    }
   }
 }
 
 let rootMemberDrift = 0;
 let rootWfMemberDrift = 0;
+let rootWfConceptDrift = 0;
+let rootWfTotalDrift = 0;
 for (const r of roots) {
   const expected = lexemeIdsByRoot.get(r.id) || new Set();
+  const expectedConcepts = conceptsByRoot.get(r.id) || new Set();
   if (!setsEqual(expected, r.lexemeIds)) rootMemberDrift += 1;
-  if (r.wordFamily && !setsEqual(expected, r.wordFamily.lexemeIds)) rootWfMemberDrift += 1;
+  if (isPlainObject(r.wordFamily)) {
+    if (!setsEqual(expected, r.wordFamily.lexemeIds)) rootWfMemberDrift += 1;
+    if (!arrayMatchesSet(expectedConcepts, r.wordFamily.conceptIds)) rootWfConceptDrift += 1;
+    if (
+      isPlainObject(r.wordFamily.productivity) &&
+      'totalLexemes' in r.wordFamily.productivity &&
+      r.wordFamily.productivity.totalLexemes !== expected.size
+    ) {
+      rootWfTotalDrift += 1;
+    }
+  }
 }
 
 const checks = [
@@ -155,14 +225,18 @@ const checks = [
   ['Kirik rootId/rootIds referansi', brokenRootRef, 0],
   ['roots.lexemeIds <-> lexemes.rootId sapmasi', rootMemberDrift, 0],
   ['roots.wordFamily.lexemeIds sapmasi', rootWfMemberDrift, 0],
+  ['roots.wordFamily.conceptIds sapmasi', rootWfConceptDrift, 0],
+  ['roots.wordFamily.productivity.totalLexemes', rootWfTotalDrift, 0],
   [`Bos POS (baseline <= ${MAX_POS_EMPTY})`, posEmpty, MAX_POS_EMPTY],
   [`Bos wordFamilyId (baseline <= ${MAX_WF_EMPTY})`, wfEmpty, MAX_WF_EMPTY],
   [`Bos rootId ham (baseline <= ${MAX_ROOT_EMPTY})`, rootEmpty, MAX_ROOT_EMPTY],
   [`Bos rootId native (baseline <= ${MAX_ROOT_EMPTY_NATIVE})`, rootEmptyNative, MAX_ROOT_EMPTY_NATIVE],
 ];
 
+let familiesList = null;
 if (fs.existsSync(FAMILIES_PATH)) {
   const families = readJson(FAMILIES_PATH);
+  familiesList = families;
   const famIds = new Set(families.map((f) => f.id));
   const famOwnedIds = new Set(
     families
@@ -172,6 +246,11 @@ if (fs.existsSync(FAMILIES_PATH)) {
   let brokenWfRef = 0;
   let wfOwnedRootless = 0;
   let famMemberDrift = 0;
+  let famLexemeCountDrift = 0;
+  let famDialectsDrift = 0;
+  let famConceptIdsDrift = 0;
+  let famRootIdsDrift = 0;
+  let famRootCountDrift = 0;
   for (const x of lexemes) {
     if (x.wordFamilyId && !famIds.has(x.wordFamilyId)) brokenWfRef += 1;
     if (x.wordFamilyId && famOwnedIds.has(x.wordFamilyId) && !x.rootId && !(Array.isArray(x.rootIds) && x.rootIds.length > 0)) {
@@ -180,28 +259,90 @@ if (fs.existsSync(FAMILIES_PATH)) {
   }
   for (const f of families) {
     const expected = lexemeIdsByWf.get(f.id) || new Set();
+    const expectedDialects = dialectsByWf.get(f.id) || new Map();
+    const expectedConcepts = conceptsByWf.get(f.id) || new Set();
+    const expectedRoots = rootIdsByWf.get(f.id) || new Set();
     if (!setsEqual(expected, f.lexemeIds)) famMemberDrift += 1;
+    if (f.lexemeCount !== expected.size) famLexemeCountDrift += 1;
+    if (!dialectsEqual(expectedDialects, f.dialects)) famDialectsDrift += 1;
+    if (!arrayMatchesSet(expectedConcepts, f.conceptIds)) famConceptIdsDrift += 1;
+    if (!arrayMatchesSet(expectedRoots, f.rootIds)) famRootIdsDrift += 1;
+    if (typeof f.rootCount !== 'number' || f.rootCount !== expectedRoots.size) famRootCountDrift += 1;
   }
   checks.push(['Kirik wordFamilyId (families.json)', brokenWfRef, 0]);
   checks.push(['Sahipli WF bagli ama lexeme koksuz', wfOwnedRootless, 0]);
   checks.push(['families.lexemeIds <-> wordFamilyId sapmasi', famMemberDrift, 0]);
+  checks.push(['families.lexemeCount sapmasi', famLexemeCountDrift, 0]);
+  checks.push(['families.dialects sapmasi', famDialectsDrift, 0]);
+  checks.push(['families.conceptIds sapmasi', famConceptIdsDrift, 0]);
+  checks.push(['families.rootIds sapmasi', famRootIdsDrift, 0]);
+  checks.push(['families.rootCount sapmasi', famRootCountDrift, 0]);
 }
 
 if (fs.existsSync(WORD_FAMILIES_PATH)) {
   const wfRaw = readJson(WORD_FAMILIES_PATH);
   const wfList = Array.isArray(wfRaw) ? wfRaw : (wfRaw.families || []);
   const wfIds = new Set(wfList.map((f) => f.id));
+  const FAMILIES_ONLY_KEYS = ['kind', 'rootCount', 'lexemeCount', 'corpusFrequency', 'dialects'];
   let brokenLegacyWf = 0;
   let wfMemberDrift = 0;
+  let wfTotalLexemesDrift = 0;
+  let wfLemmaCountDrift = 0;
+  let wfConceptIdsDrift = 0;
+  let wfSchemaViolation = 0;
   for (const x of lexemes) {
     if (x.wordFamilyId && !wfIds.has(x.wordFamilyId)) brokenLegacyWf += 1;
   }
   for (const f of wfList) {
     const expected = lexemeIdsByWf.get(f.id) || new Set();
+    const expectedConcepts = conceptsByWf.get(f.id) || new Set();
+    const expectedLemmas = lemmaCountByWf.get(f.id) || 0;
     if (!setsEqual(expected, f.lexemeIds)) wfMemberDrift += 1;
+    if (
+      isPlainObject(f.productivity) &&
+      'totalLexemes' in f.productivity &&
+      f.productivity.totalLexemes !== expected.size
+    ) {
+      wfTotalLexemesDrift += 1;
+    }
+    if (
+      isPlainObject(f.productivity) &&
+      'lemmaCount' in f.productivity &&
+      f.productivity.lemmaCount !== expectedLemmas
+    ) {
+      wfLemmaCountDrift += 1;
+    }
+    if (!arrayMatchesSet(expectedConcepts, f.conceptIds)) wfConceptIdsDrift += 1;
+    const badSchema =
+      typeof f?.id !== 'string' ||
+      !f.id.trim() ||
+      !Array.isArray(f.lexemeIds) ||
+      !Array.isArray(f.conceptIds) ||
+      FAMILIES_ONLY_KEYS.some((k) => k in f);
+    if (badSchema) wfSchemaViolation += 1;
+  }
+  let famWfCrossDrift = 0;
+  if (familiesList) {
+    const famById = new Map(familiesList.map((f) => [f.id, f]));
+    const wfById = new Map(wfList.map((f) => [f.id, f]));
+    if (famById.size !== wfById.size) famWfCrossDrift += Math.abs(famById.size - wfById.size);
+    for (const [id, famObj] of famById.entries()) {
+      const wfObj = wfById.get(id);
+      if (!wfObj) { famWfCrossDrift += 1; continue; }
+      const famLexSet = new Set(Array.isArray(famObj.lexemeIds) ? famObj.lexemeIds : []);
+      const famConSet = new Set(Array.isArray(famObj.conceptIds) ? famObj.conceptIds : []);
+      if (!setsEqual(famLexSet, wfObj.lexemeIds) || !setsEqual(famConSet, wfObj.conceptIds)) {
+        famWfCrossDrift += 1;
+      }
+    }
   }
   checks.push(['Kirik wordFamilyId (word_families.json)', brokenLegacyWf, 0]);
   checks.push(['word_families.lexemeIds sapmasi', wfMemberDrift, 0]);
+  checks.push(['word_families.productivity.totalLexemes', wfTotalLexemesDrift, 0]);
+  checks.push(['word_families.productivity.lemmaCount', wfLemmaCountDrift, 0]);
+  checks.push(['word_families.conceptIds sapmasi', wfConceptIdsDrift, 0]);
+  checks.push(['families <-> word_families capraz esitlik', famWfCrossDrift, 0]);
+  checks.push(['word_families sema butunlugu ihlali', wfSchemaViolation, 0]);
 }
 
 // === P0: Concept Registry (concepts.json) kontrolleri ===

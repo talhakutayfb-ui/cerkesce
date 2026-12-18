@@ -134,14 +134,25 @@ function ensureFamilyLabels(): Map<string, string> {
   return map;
 }
 
-/** families.json üzerinden aile → kök ID'leri (FAMILY_HAS_ROOT kenarları için). */
+/**
+ * Aile → kök ID'leri (FAMILY_HAS_ROOT kenarları için).
+ * Önce word_families.json içindeki kanonik birincil rootId okunur (bileşiklerin sahte ikincil kök
+ * düğümlerinin Concept Explorer grafını kirletmesini önler; örn. WF-HHERF → yalnızca R-HHERF);
+ * birincil rootId yoksa families.json rootIds kümesine düşülür.
+ */
 function ensureFamilyRootIds(): Map<string, string[]> {
   if (familyRootIds) return familyRootIds;
   const map = new Map<string, string[]>();
+  for (const raw of readJsonArray('word_families.json')) {
+    const wf = raw as RawFamily & { rootId?: unknown };
+    const id = asString(wf.id);
+    const rootId = asString(wf.rootId);
+    if (id && rootId) map.set(id, [rootId]);
+  }
   for (const raw of readJsonArray('families.json')) {
     const f = raw as RawFamily & { rootIds?: unknown };
     const id = asString(f.id);
-    if (!id) continue;
+    if (!id || map.has(id)) continue;
     const rootIds = Array.isArray(f.rootIds)
       ? f.rootIds.filter((r): r is string => typeof r === 'string' && r.trim().length > 0)
       : [];
