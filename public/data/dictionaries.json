@@ -17,16 +17,16 @@
   },
   {
     "file": "1.Ady-Ady_AP.json",
-    "title": "Adıgece-Rusça Sözlük",
-    "dialect": "western",
+    "title": "Kabardeyce-Rusça Sözlük",
+    "dialect": "DOGU",
     "originalTitle": "Адыгэ-урыс псалъалъэ",
     "author": "Prof. Dr. Mirabil L. Apaşev",
     "year": "2008",
     "total_words": 27268,
-    "sourceLanguage": "ady",
+    "sourceLanguage": "kbd",
     "targetLanguage": "ru",
     "confidence": "VERIFIED",
-    "publisher": "Maykop",
+    "publisher": "Nalçik (Elbrus)",
     "shortLabel": "Apashev (2008)",
     "shortLabelKiril": "Апашэу (2008)"
   },
@@ -425,6 +425,22 @@
     "shortLabel": "Sukunov (1998)",
     "shortLabelKiril": "Сукунов (1998)",
     "note": "4 dilli, resimli, konsept bazlı, array format"
+  },
+  {
+    "file": "36.Kbd-Rus-Aciklamali-LSD.json",
+    "title": "Кабардинско-русский толковый словарь (Kabardeyce-Rusça Açıklamalı Sözlük — LSD)",
+    "originalTitle": "Адыгэ-урыс псалъалъэ (Lingvo LSD)",
+    "dialect": "DOGU",
+    "author": "M. L. Apazhev, Dzh. N. Kokov",
+    "publisher": "Nalçik (Elbrus / Lingvo LSD)",
+    "year": "2008",
+    "total_words": 27363,
+    "sourceLanguage": "kbd",
+    "targetLanguage": "ru",
+    "confidence": "VERIFIED",
+    "shortLabel": "Apazhev-Kokov LSD (2008)",
+    "shortLabelKiril": "Апажэ-КӀуэкӀуэ (2008)",
+    "note": "Lingvo LSD kaynaklı KBD-RU açıklamalı sözlük, array format ({kbd, rus})"
   },
   {
     "title": "Alim Keşokov Dili Sözlüğü (Kabardeyce açıklamalı)",
