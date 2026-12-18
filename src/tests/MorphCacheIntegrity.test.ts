@@ -98,7 +98,10 @@ describe('TASK-MORPH-CACHE-INTEGRITY-002 — Morfolojik Önbellek Bütünlüğü
       );
       expect(sameSet(wf.conceptIds, expectedConcepts)).toBe(true);
 
-      if (wf.productivity && typeof wf.productivity === 'object' && !Array.isArray(wf.productivity)) {
+      if ('productivity' in wf) {
+        expect(wf.productivity && typeof wf.productivity === 'object' && !Array.isArray(wf.productivity)).toBe(true);
+        expect('lexemeCount' in wf.productivity).toBe(false);
+        expect('conceptCount' in wf.productivity).toBe(false);
         if ('totalLexemes' in wf.productivity) {
           expect(wf.productivity.totalLexemes).toBe(members.length);
         }
@@ -132,6 +135,14 @@ describe('TASK-MORPH-CACHE-INTEGRITY-002 — Morfolojik Önbellek Bütünlüğü
         'totalLexemes' in r.wordFamily.productivity
       ) {
         expect(r.wordFamily.productivity.totalLexemes).toBe(primaryMembers.length);
+      }
+      if (
+        r.wordFamily.productivity &&
+        typeof r.wordFamily.productivity === 'object' &&
+        'lemmaCount' in r.wordFamily.productivity
+      ) {
+        const expectedRootLemmas = primaryMembers.filter((m) => m.isLemma === true).length;
+        expect(r.wordFamily.productivity.lemmaCount).toBe(expectedRootLemmas);
       }
     }
   });

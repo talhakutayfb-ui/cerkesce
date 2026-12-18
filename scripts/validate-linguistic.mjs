@@ -342,7 +342,9 @@ if (fs.existsSync(WORD_FAMILIES_PATH)) {
       !f.id.trim() ||
       !Array.isArray(f.lexemeIds) ||
       !Array.isArray(f.conceptIds) ||
-      FAMILIES_ONLY_KEYS.some((k) => k in f);
+      FAMILIES_ONLY_KEYS.some((k) => k in f) ||
+      ('productivity' in f && !isPlainObject(f.productivity)) ||
+      (isPlainObject(f.productivity) && ('lexemeCount' in f.productivity || 'conceptCount' in f.productivity));
     if (badSchema) wfSchemaViolation += 1;
   }
   let famWfCrossDrift = 0;

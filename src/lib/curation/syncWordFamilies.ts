@@ -6,6 +6,7 @@ export interface SyncWordFamiliesOptions {
   normalizeSchema?: boolean;
   cacheSyncOnly?: boolean;
   stripFrequencies?: boolean;
+  fixProductivityExceptions?: boolean;
   dryRun?: boolean;
   backupDir?: string | null;
 }
@@ -19,6 +20,7 @@ export interface SyncWordFamiliesSummary {
   lemmaCountFixed: number;
   lexemeIdsFixed: number;
   frequenciesStripped: number;
+  productivityExceptionsFixed: number;
 }
 
 const FAMILIES_ONLY_KEYS = ["kind", "rootCount", "lexemeCount", "corpusFrequency", "dialects"] as const;
@@ -58,6 +60,7 @@ export function syncWordFamiliesFromLexemes(
     lemmaCountFixed: 0,
     lexemeIdsFixed: 0,
     frequenciesStripped: 0,
+    productivityExceptionsFixed: 0,
   };
   try {
     const lingDir = path.join(process.cwd(), "public", "data", "linguistic");
@@ -200,7 +203,11 @@ export function syncWordFamiliesFromLexemes(
         familyChanged = true;
       }
 
-      if (isPlainObject(f.productivity)) {
+      if (options?.fixProductivityExceptions && "productivity" in f && !isPlainObject(f.productivity)) {
+        f.productivity = { totalLexemes: members.length };
+        summary.productivityExceptionsFixed += 1;
+        familyChanged = true;
+      } else if (isPlainObject(f.productivity)) {
         if ("totalLexemes" in f.productivity && f.productivity.totalLexemes !== members.length) {
           f.productivity.totalLexemes = members.length;
           summary.totalLexemesFixed += 1;
@@ -210,6 +217,18 @@ export function syncWordFamiliesFromLexemes(
           f.productivity.lemmaCount = realLemmaCount;
           summary.lemmaCountFixed += 1;
           familyChanged = true;
+        }
+        if (options?.fixProductivityExceptions) {
+          if ("lexemeCount" in f.productivity) {
+            delete f.productivity.lexemeCount;
+            summary.productivityExceptionsFixed += 1;
+            familyChanged = true;
+          }
+          if ("conceptCount" in f.productivity) {
+            delete f.productivity.conceptCount;
+            summary.productivityExceptionsFixed += 1;
+            familyChanged = true;
+          }
         }
         if (options?.stripFrequencies) {
           if ("corpusFrequency" in f.productivity) {
