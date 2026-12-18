@@ -17,6 +17,7 @@ export interface ConceptMemberLexeme {
 
 export interface ConceptTranslationGroup {
   conceptId: string;
+  canonicalTr?: string;
   titleCircassian: string;
   titleTr: string;
   subtitleEn: string;
@@ -134,6 +135,84 @@ export function matchesDialectTab(group: ConceptTranslationGroup, tab: DialectTa
   return group.commonLexemes.length > 0;
 }
 
+const PARSER_ARTIFACT_RE =
+  /(?:имасд\.|лъым\.|каузатив\s+к|прич\.\s*>|зап\.-адыг\.|conjunction\s+definitions:|:\s*см\.?$|^\d+\.\s+[а-яё]+$)/i;
+const DIALECT_NOISE_TAG_RE =
+  /\s*\((?:Batı\s+(?:Adıgece|Çerkesçesi)|Doğu\s+Çerkesçesi|Adı?gece|West\s+Circassian|East\s+Circassian)\)/gi;
+
+function hasUnbalancedDelimiter(text: string): boolean {
+  let parens = 0;
+  for (const ch of text) {
+    if (ch === '(') parens += 1;
+    else if (ch === ')') parens -= 1;
+    if (parens < 0) return true;
+  }
+  if (parens !== 0) return true;
+  const openGuillemet = (text.match(/«/g) || []).length;
+  const closeGuillemet = (text.match(/»/g) || []).length;
+  return openGuillemet !== closeGuillemet;
+}
+
+export function sanitizeConceptGlosses(values: readonly string[]): string[] {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const raw of values) {
+    const cleaned = String(raw || '').replace(DIALECT_NOISE_TAG_RE, '').trim();
+    if (!cleaned) continue;
+    if (PARSER_ARTIFACT_RE.test(cleaned)) continue;
+    if (hasUnbalancedDelimiter(cleaned)) continue;
+    const key = cleaned.toLocaleLowerCase('tr');
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(cleaned);
+  }
+  return out;
+}
+
+export function scoreConceptSearchMatch(group: ConceptTranslationGroup, rawQuery: string): number {
+  const q = rawQuery.trim().toLocaleLowerCase('tr');
+  if (!q) return 1;
+  if (!group.searchBlob.includes(q)) return 0;
+
+  if (group.conceptId.toLocaleLowerCase('tr') === q) return 1000;
+  if (group.canonicalTr && group.canonicalTr.trim().toLocaleLowerCase('tr') === q) return 960;
+  if (group.titleTr.trim().toLocaleLowerCase('tr') === q) return 940;
+
+  const titleTrParts = group.titleTr.split(/[,;]/).map((s) => s.trim().toLocaleLowerCase('tr'));
+  if (titleTrParts[0] === q) return 900;
+  if (titleTrParts.includes(q)) return 850;
+
+  const allLexemes = [...group.adyLexemes, ...group.kbdLexemes, ...group.commonLexemes];
+  const qRu = rawQuery.trim().toLocaleLowerCase('ru');
+  if (allLexemes.some((l) => l.form.toLocaleLowerCase('ru') === qRu)) return 800;
+
+  const enParts = group.subtitleEn.split(/[,;]/).map((s) => s.trim().toLocaleLowerCase('tr'));
+  const ruParts = group.subtitleRu.split(/[,;]/).map((s) => s.trim().toLocaleLowerCase('ru'));
+  if (enParts.includes(q) || ruParts.includes(qRu)) return 750;
+
+  const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const wordRe = new RegExp(`(?:^|[\\s,;()«»"'])${escaped}(?:$|[\\s,;()«»"'])`, 'i');
+
+  if (wordRe.test(group.titleTr) || wordRe.test(group.subtitleEn) || wordRe.test(group.subtitleRu)) {
+    return 500;
+  }
+
+  for (const lex of allLexemes) {
+    for (const arr of [lex.translations.tr, lex.translations.en, lex.translations.ru]) {
+      for (const item of arr) {
+        const lower = item.trim().toLocaleLowerCase('tr');
+        if (lower === q) return 400;
+        if (wordRe.test(lower)) return 250;
+      }
+    }
+  }
+
+  if (group.conceptId.toLocaleLowerCase('tr').includes(q)) return 150;
+  if (allLexemes.some((l) => l.form.toLocaleLowerCase('ru').includes(qRu))) return 120;
+
+  return 20;
+}
+
 function rebuildProjectedGroup(
   group: ConceptTranslationGroup,
   adyLexemes: ConceptMemberLexeme[],
@@ -159,12 +238,20 @@ function rebuildProjectedGroup(
   const titleCircassian = (existingTitleForms.length > 0 ? existingTitleForms : fallbackForms).slice(0, 3).join(' • ')
     || group.titleCircassian;
 
-  const filteredTr = Array.from(new Set(allLexemes.flatMap((l) => l.translations.tr)));
-  const filteredEn = Array.from(new Set(allLexemes.flatMap((l) => l.translations.en)));
-  const filteredRu = Array.from(new Set(allLexemes.flatMap((l) => l.translations.ru)));
+  const filteredTr = sanitizeConceptGlosses(allLexemes.flatMap((l) => l.translations.tr));
+  const filteredEn = sanitizeConceptGlosses(allLexemes.flatMap((l) => l.translations.en));
+  const filteredRu = sanitizeConceptGlosses(allLexemes.flatMap((l) => l.translations.ru));
 
   const cleanTr = filteredTr.filter((t) => !/\d/.test(t));
-  const titleTr = (cleanTr.length > 0 ? cleanTr : filteredTr).slice(0, 3).join(', ')
+  const rawList = cleanTr.length > 0 ? cleanTr : filteredTr;
+  const trCandidates =
+    group.canonicalTr && group.canonicalTr !== group.conceptId
+      ? [
+          group.canonicalTr,
+          ...rawList.filter((t) => t.toLocaleLowerCase('tr') !== group.canonicalTr!.toLocaleLowerCase('tr')),
+        ]
+      : rawList;
+  const titleTr = trCandidates.slice(0, 3).join(', ')
     || filteredEn.slice(0, 2).join(', ')
     || group.titleTr;
   const subtitleEn = filteredEn.slice(0, 3).join(', ');
@@ -172,9 +259,9 @@ function rebuildProjectedGroup(
 
   const searchBlob = [
     group.conceptId,
-    ...filteredTr,
-    ...filteredEn,
-    ...filteredRu,
+    ...allLexemes.flatMap((l) => l.translations.tr),
+    ...allLexemes.flatMap((l) => l.translations.en),
+    ...allLexemes.flatMap((l) => l.translations.ru),
     ...allForms,
   ].join(' ').toLowerCase();
 

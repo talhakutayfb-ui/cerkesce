@@ -6,6 +6,7 @@ import KavramlarExplorer from '@/components/dictionary/KavramlarExplorer';
 import {
   computeHasBothDialects,
   computeUniqueLexemeCount,
+  sanitizeConceptGlosses,
   type ConceptMemberLexeme,
   type ConceptTranslationGroup,
 } from '@/lib/concept/kavramlarModel';
@@ -306,12 +307,21 @@ export default function KavramlarPage() {
 
   const groups: ConceptTranslationGroup[] = [];
   for (const bucket of groupMap.values()) {
-    const cleanTr = Array.from(bucket.trSet).filter((t) => !/\d/.test(t));
-    const fallbackTr = Array.from(bucket.trSet);
-    const enList = Array.from(bucket.enSet);
-    const ruList = Array.from(bucket.ruSet);
-    const titleTr = (cleanTr.length > 0 ? cleanTr : fallbackTr).slice(0, 3).join(', ')
-      || enList.slice(0, 2).join(', ')
+    const rawTr = Array.from(bucket.trSet);
+    const sanitizedTr = sanitizeConceptGlosses(rawTr);
+    const cleanTr = (sanitizedTr.length > 0 ? sanitizedTr : rawTr).filter((t) => !/\d/.test(t));
+    const fallbackTr = sanitizedTr.length > 0 ? sanitizedTr : rawTr;
+    const canonicalTr = getConceptDisplayNameTr(bucket.conceptId);
+    const trCandidates = canonicalTr && canonicalTr !== bucket.conceptId
+      ? [canonicalTr, ...(cleanTr.length > 0 ? cleanTr : fallbackTr).filter((t) => t.toLocaleLowerCase('tr') !== canonicalTr.toLocaleLowerCase('tr'))]
+      : (cleanTr.length > 0 ? cleanTr : fallbackTr);
+
+    const rawEn = Array.from(bucket.enSet);
+    const rawRu = Array.from(bucket.ruSet);
+    const enList = sanitizeConceptGlosses(rawEn);
+    const ruList = sanitizeConceptGlosses(rawRu);
+    const titleTr = trCandidates.slice(0, 3).join(', ')
+      || (enList.length > 0 ? enList : rawEn).slice(0, 2).join(', ')
       || humanizeConceptId(bucket.conceptId);
     const totalCount = bucket.adyLexemes.length + bucket.kbdLexemes.length + bucket.commonLexemes.length;
     const uniqueLexemeCount = computeUniqueLexemeCount(
@@ -331,10 +341,11 @@ export default function KavramlarPage() {
 
     groups.push({
       conceptId: bucket.conceptId,
+      canonicalTr: canonicalTr && canonicalTr !== bucket.conceptId ? canonicalTr : undefined,
       titleTr,
       titleCircassian,
-      subtitleEn: enList.slice(0, 3).join(', '),
-      subtitleRu: ruList.slice(0, 3).join(', '),
+      subtitleEn: (enList.length > 0 ? enList : rawEn).slice(0, 3).join(', '),
+      subtitleRu: (ruList.length > 0 ? ruList : rawRu).slice(0, 3).join(', '),
       adyLexemes: bucket.adyLexemes,
       kbdLexemes: bucket.kbdLexemes,
       commonLexemes: bucket.commonLexemes,
@@ -342,7 +353,7 @@ export default function KavramlarPage() {
       uniqueLexemeCount,
       hasBothDialects,
       isBroadBucket: uniqueLexemeCount > 50,
-      searchBlob: [bucket.conceptId, ...fallbackTr, ...enList, ...ruList, ...allForms].join(' ').toLowerCase(),
+      searchBlob: [bucket.conceptId, canonicalTr, ...rawTr, ...rawEn, ...rawRu, ...allForms].filter(Boolean).join(' ').toLowerCase(),
     });
   }
 

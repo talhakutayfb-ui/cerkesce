@@ -625,13 +625,23 @@ const variantDisplay = resolveDialectVariantDisplay({
           </IconButton>
         </Flex>
 
-        {corpusData && corpusData.totalDictionaries > 0 && (
-          <Flex align="center" gap="4" px="4" py="2" className="border-b border-[var(--amber-6)] shrink-0" style={{ backgroundColor: 'var(--amber-2)' }}>
-            <Text size="1" weight="medium">{corpusData.meaningCount} anlam</Text>
-            <Text size="1" weight="medium">{corpusData.languages.length} dil</Text>
-            <Text size="1" weight="medium">{corpusData.totalDictionaries} sözlük</Text>
-          </Flex>
-        )}
+        {(corpusData && corpusData.totalDictionaries > 0 || Object.keys(cokDilliKarsiliklar).length > 0) && (() => {
+          const renderedLangCount = Object.keys(cokDilliKarsiliklar).length;
+          const displayLangCount = renderedLangCount > 0 ? renderedLangCount : (corpusData?.languages.length ?? 0);
+          const fallbackMeaningCount = Object.values(cokDilliKarsiliklar).reduce(
+            (sum, item) => sum + (item.meanings?.length ?? 0),
+            0,
+          );
+          const displayMeaningCount = Math.max(corpusData?.meaningCount ?? 0, fallbackMeaningCount);
+          const displayDictCount = Math.max(corpusData?.totalDictionaries ?? 0, sourceContents.length);
+          return (
+            <Flex align="center" gap="4" px="4" py="2" className="border-b border-[var(--amber-6)] shrink-0" style={{ backgroundColor: 'var(--amber-2)' }}>
+              <Text size="1" weight="medium">{displayMeaningCount} anlam</Text>
+              <Text size="1" weight="medium">{displayLangCount} dil</Text>
+              <Text size="1" weight="medium">{displayDictCount} sözlük</Text>
+            </Flex>
+          );
+        })()}
 
         <Box className="flex-1 overflow-y-auto p-4 sm:p-5 pb-28 space-y-5">
           <Flex wrap="wrap" gap="2">

@@ -8,6 +8,8 @@ import {
   matchesOriginFilter,
   projectConceptGroupByOrigin,
   projectConceptGroupByStructure,
+  sanitizeConceptGlosses,
+  scoreConceptSearchMatch,
   type ConceptTranslationGroup,
 } from '@/lib/concept/kavramlarModel';
 
@@ -338,5 +340,45 @@ describe('TASK-CONCEPT-ORIGIN-FILTER-001 & TASK-DIALECT-VARIANT-UI-SAFETY-001', 
     const projectedLoan = projectConceptGroupByOrigin(group, 'loan');
     expect(projectedLoan?.uniqueLexemeCount).toBe(1);
     expect(projectedLoan?.totalCount).toBe(1);
+  });
+
+  it('sanitizeConceptGlosses: sözlük parser artıkları, kesik parantezler ve lehçe gürültü etiketlerini temizler', () => {
+    const cleaned = sanitizeConceptGlosses([
+      'имасд. п, положить внутрь',
+      'каузатив к дэуеин / Дэуеин псалъэм и каузатив',
+      'kırpmak (saç',
+      'yiyecek (Batı Adıgece)',
+      'su',
+      'Su',
+    ]);
+    expect(cleaned).toEqual(['yiyecek', 'su']);
+  });
+
+  it('scoreConceptSearchMatch: "su" aramasında WATER kavramı alt-dize eşleşen büyük kümelerden yüksek puan alır', () => {
+    const waterGroup = makeGroup({
+      conceptId: 'WATER',
+      titleCircassian: 'псы',
+      titleTr: 'su',
+      subtitleEn: 'water',
+      subtitleRu: 'вода',
+      totalCount: 1,
+      uniqueLexemeCount: 1,
+      searchBlob: 'water su water вода псы',
+    });
+    const calmPolluted = makeGroup({
+      conceptId: 'CALM',
+      titleCircassian: 'сабыр',
+      titleTr: 'sakin, suskun',
+      subtitleEn: 'calm',
+      subtitleRu: 'спокойный',
+      totalCount: 48,
+      uniqueLexemeCount: 48,
+      searchBlob: 'calm sakin suskun sükûnet сабыр',
+    });
+
+    expect(scoreConceptSearchMatch(waterGroup, 'su')).toBeGreaterThan(
+      scoreConceptSearchMatch(calmPolluted, 'su'),
+    );
+    expect(scoreConceptSearchMatch(waterGroup, 'WATER')).toBe(1000);
   });
 });

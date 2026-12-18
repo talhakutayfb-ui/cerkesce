@@ -21,6 +21,8 @@ import {
   matchesDialectTab,
   projectConceptGroupByOrigin,
   projectConceptGroupByStructure,
+  sanitizeConceptGlosses,
+  scoreConceptSearchMatch,
   type ConceptMemberProvenance,
   type ConceptMemberLexeme,
   type ConceptTranslationGroup,
@@ -42,6 +44,8 @@ export {
   matchesDialectTab,
   projectConceptGroupByOrigin,
   projectConceptGroupByStructure,
+  sanitizeConceptGlosses,
+  scoreConceptSearchMatch,
   type ConceptMemberProvenance,
   type ConceptMemberLexeme,
   type ConceptTranslationGroup,
@@ -174,26 +178,37 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
 
   const filteredGroups = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const filtered = originFilteredGroups.filter((g) => {
-      if (!matchesDialectTab(g, dialectTab)) return false;
-      return !q || g.searchBlob.includes(q);
-    });
+    const scored = originFilteredGroups
+      .filter((g) => matchesDialectTab(g, dialectTab))
+      .map((g) => ({ group: g, score: q ? scoreConceptSearchMatch(g, q) : 1 }))
+      .filter((item) => item.score > 0);
 
-    return [...filtered].sort((a, b) => {
-      if (sortMode === 'RICHEST') {
-        if (a.isBroadBucket !== b.isBroadBucket) return Number(a.isBroadBucket) - Number(b.isBroadBucket);
-        if (b.hasBothDialects !== a.hasBothDialects) return Number(b.hasBothDialects) - Number(a.hasBothDialects);
-        const aUnique = a.uniqueLexemeCount ?? computeUniqueLexemeCount(a.adyLexemes, a.kbdLexemes, a.commonLexemes);
-        const bUnique = b.uniqueLexemeCount ?? computeUniqueLexemeCount(b.adyLexemes, b.kbdLexemes, b.commonLexemes);
-        if (bUnique !== aUnique) return bUnique - aUnique;
-        if (b.totalCount !== a.totalCount) return b.totalCount - a.totalCount;
-        return a.titleTr.localeCompare(b.titleTr, 'tr');
-      }
-      if (sortMode === 'TR_ASC') return a.titleTr.localeCompare(b.titleTr, 'tr');
-      const aFirst = a.adyLexemes[0]?.form || a.kbdLexemes[0]?.form || a.commonLexemes[0]?.form || '';
-      const bFirst = b.adyLexemes[0]?.form || b.kbdLexemes[0]?.form || b.commonLexemes[0]?.form || '';
-      return aFirst.localeCompare(bFirst, 'ru');
-    });
+    return scored
+      .sort((a, b) => {
+        if (sortMode === 'RICHEST') {
+          if (q && b.score !== a.score) return b.score - a.score;
+          if (a.group.isBroadBucket !== b.group.isBroadBucket) {
+            return Number(a.group.isBroadBucket) - Number(b.group.isBroadBucket);
+          }
+          if (b.group.hasBothDialects !== a.group.hasBothDialects) {
+            return Number(b.group.hasBothDialects) - Number(a.group.hasBothDialects);
+          }
+          const aUnique =
+            a.group.uniqueLexemeCount ??
+            computeUniqueLexemeCount(a.group.adyLexemes, a.group.kbdLexemes, a.group.commonLexemes);
+          const bUnique =
+            b.group.uniqueLexemeCount ??
+            computeUniqueLexemeCount(b.group.adyLexemes, b.group.kbdLexemes, b.group.commonLexemes);
+          if (bUnique !== aUnique) return bUnique - aUnique;
+          if (b.group.totalCount !== a.group.totalCount) return b.group.totalCount - a.group.totalCount;
+          return a.group.titleTr.localeCompare(b.group.titleTr, 'tr');
+        }
+        if (sortMode === 'TR_ASC') return a.group.titleTr.localeCompare(b.group.titleTr, 'tr');
+        const aFirst = a.group.adyLexemes[0]?.form || a.group.kbdLexemes[0]?.form || a.group.commonLexemes[0]?.form || '';
+        const bFirst = b.group.adyLexemes[0]?.form || b.group.kbdLexemes[0]?.form || b.group.commonLexemes[0]?.form || '';
+        return aFirst.localeCompare(bFirst, 'ru');
+      })
+      .map((item) => item.group);
   }, [originFilteredGroups, query, dialectTab, sortMode]);
 
   const visibleGroups = useMemo(() => filteredGroups.slice(0, visibleCount), [filteredGroups, visibleCount]);
@@ -394,24 +409,24 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 dark:border-slate-800 pt-3">
           <div className="flex flex-wrap items-center gap-2">
             <button type="button" onClick={() => { setDialectTab('ALL'); setVisibleCount(PAGE_SIZE); }}
-              className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${dialectTab === 'ALL' ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'}`}>
+              className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${dialectTab === 'ALL' ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'}`}>
               Tümü ({originFilteredGroups.length.toLocaleString('tr-TR')})
             </button>
             <button type="button" onClick={() => { setDialectTab('BOTH'); setVisibleCount(PAGE_SIZE); }}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${dialectTab === 'BOTH' ? 'bg-emerald-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'}`}>
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${dialectTab === 'BOTH' ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'}`}>
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               ADY ↔ KBD Çift Lehçeli ({dialectTabCounts.BOTH.toLocaleString('tr-TR')})
             </button>
             <button type="button" onClick={() => { setDialectTab('ADY'); setVisibleCount(PAGE_SIZE); }}
-              className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${dialectTab === 'ADY' ? 'bg-sky-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'}`}>
+              className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${dialectTab === 'ADY' ? 'border-sky-600 bg-sky-600 text-white' : 'border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'}`}>
               Adıgece (Batı) ({dialectTabCounts.ADY.toLocaleString('tr-TR')})
             </button>
             <button type="button" onClick={() => { setDialectTab('KBD'); setVisibleCount(PAGE_SIZE); }}
-              className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${dialectTab === 'KBD' ? 'bg-purple-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'}`}>
+              className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${dialectTab === 'KBD' ? 'border-purple-600 bg-purple-600 text-white' : 'border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'}`}>
               Kabardeyce (Doğu) ({dialectTabCounts.KBD.toLocaleString('tr-TR')})
             </button>
             <button type="button" onClick={() => { setDialectTab('COMMON'); setVisibleCount(PAGE_SIZE); }}
-              className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${dialectTab === 'COMMON' ? 'bg-teal-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'}`}>
+              className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${dialectTab === 'COMMON' ? 'border-teal-600 bg-teal-600 text-white' : 'border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'}`}>
               Ortak (Common) ({dialectTabCounts.COMMON.toLocaleString('tr-TR')})
             </button>
           </div>
@@ -536,8 +551,8 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
                             return (
                               <button key={lex.id} type="button" onClick={() => handleOpenLexeme(lex, group)}
                                 title={titleParts.join(' · ') || undefined}
-                                className="inline-flex max-w-full flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-left rounded-lg border border-sky-200 dark:border-sky-800 bg-white dark:bg-slate-900 px-2.5 py-1 text-sm font-semibold text-sky-950 dark:text-sky-100 shadow-2xs hover:bg-sky-600 hover:text-white hover:border-sky-600 transition-colors cursor-pointer">
-                                <span className="break-words min-w-0">{lex.form}</span>
+                                className="inline-flex max-w-full flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-left rounded-lg border border-sky-200 dark:border-sky-800 bg-white dark:bg-slate-900 px-2 py-1 text-[13px] font-semibold text-sky-950 dark:text-sky-100 shadow-2xs hover:bg-sky-600 hover:text-white hover:border-sky-600 transition-colors cursor-pointer">
+                                <span className="break-normal min-w-0">{lex.form}</span>
                                 {pos && <span className="text-[11px] font-normal opacity-70">{pos}</span>}
                                 {isCrossEq && (
                                   <span className="rounded bg-emerald-100 dark:bg-emerald-950/70 px-1 text-[10px] font-medium text-emerald-700 dark:text-emerald-300">
@@ -589,8 +604,8 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
                             return (
                               <button key={lex.id} type="button" onClick={() => handleOpenLexeme(lex, group)}
                                 title={titleParts.join(' · ') || undefined}
-                                className="inline-flex max-w-full flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-left rounded-lg border border-indigo-200 dark:border-indigo-800 bg-white dark:bg-slate-900 px-2.5 py-1 text-sm font-semibold text-indigo-950 dark:text-indigo-100 shadow-2xs hover:bg-indigo-600 hover:text-white hover:border-indigo-600 transition-colors cursor-pointer">
-                                <span className="break-words min-w-0">{lex.form}</span>
+                                className="inline-flex max-w-full flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-left rounded-lg border border-indigo-200 dark:border-indigo-800 bg-white dark:bg-slate-900 px-2 py-1 text-[13px] font-semibold text-indigo-950 dark:text-indigo-100 shadow-2xs hover:bg-indigo-600 hover:text-white hover:border-indigo-600 transition-colors cursor-pointer">
+                                <span className="break-normal min-w-0">{lex.form}</span>
                                 {pos && <span className="text-[11px] font-normal opacity-70">{pos}</span>}
                                 {isCrossEq && (
                                   <span className="rounded bg-emerald-100 dark:bg-emerald-950/70 px-1 text-[10px] font-medium text-emerald-700 dark:text-emerald-300">
@@ -637,8 +652,8 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
                             return (
                               <button key={lex.id} type="button" onClick={() => handleOpenLexeme(lex, group)}
                                 title={lex.etymologyType ? `Köken: ${lex.etymologyType}` : undefined}
-                                className="inline-flex max-w-full flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-left rounded-lg border border-emerald-200 dark:border-emerald-800 bg-white dark:bg-slate-900 px-2.5 py-1 text-sm font-semibold text-emerald-950 dark:text-emerald-100 shadow-2xs hover:bg-emerald-600 hover:text-white hover:border-emerald-600 transition-colors cursor-pointer">
-                                <span className="break-words min-w-0">{lex.form}</span>
+                                className="inline-flex max-w-full flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-left rounded-lg border border-emerald-200 dark:border-emerald-800 bg-white dark:bg-slate-900 px-2 py-1 text-[13px] font-semibold text-emerald-950 dark:text-emerald-100 shadow-2xs hover:bg-emerald-600 hover:text-white hover:border-emerald-600 transition-colors cursor-pointer">
+                                <span className="break-normal min-w-0">{lex.form}</span>
                                 {pos && <span className="text-[11px] font-normal opacity-70">{pos}</span>}
                                 {originTag && (
                                   <span className={getOriginTagBadgeClass(lex.etymologyType)}>
