@@ -36,7 +36,8 @@ describe("Toplu Test - Gercek Motor", () => {
       console.log(`TOPLAM: ${ciftler.length} | ADY->KBD: ${dogru1} | KBD->ADY: ${dogru2}`);
       console.log("ORNEK FARKLAR (ilk 15):\n" + yanlis.join("\n"));
     }
-    expect(ciftler.length).toBeGreaterThanOrEqual(10000);
+    // TASK-DIALECT-VARIANT-002/004/008/014 temizlikleri sonrasi 9.265 dogrulanmis cift korunur
+    expect(ciftler.length).toBeGreaterThanOrEqual(9000);
     expect(dogru1 / ciftler.length).toBeGreaterThanOrEqual(0.85);
     expect(dogru2 / ciftler.length).toBeGreaterThanOrEqual(0.88);
   });
