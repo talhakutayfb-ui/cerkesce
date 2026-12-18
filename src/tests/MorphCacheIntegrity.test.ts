@@ -221,4 +221,42 @@ describe('TASK-MORPH-CACHE-INTEGRITY-002 — Morfolojik Önbellek Bütünlüğü
     expect(plhaEntry?.value).toBe(8);
     expect(plhaLookEntry?.value).toBe(8);
   });
+
+  it('6) TASK-MORPH-CURATION-BZ-SEB-010 Faz A: R-SEB/R-SEB_2 ayrımı ve бзитӀ ailesi R-BZE altında tutarlıdır', () => {
+    const byId = new Map(lexemes.map((lx) => [String(lx.id), lx]));
+
+    const sebRootIds = new Set((primaryByRoot.get('R-SEB') ?? []).map((x) => String(x.id)));
+    for (const lid of ['L-SEBEP', 'L-XUEMYSEBEP', 'L-XUEMYSEBEPYZH', 'L-KEEGHESEBYN']) {
+      expect(sebRootIds.has(lid)).toBe(true);
+      expect(byId.get(lid)?.wordFamilyId).toBe('WF-SEB');
+    }
+    expect(byId.get('L-KEEGHESEBYN')?.etymologyType).toBe('derived');
+    expect(byId.get('L-KEEGHESEBYNYGHE')?.etymologyType).toBe('derived');
+    expect(byId.get('L-AUTO-01432')?.etymologyType).toBe('derived');
+
+    const seb2Ids = new Set((primaryByRoot.get('R-SEB_2') ?? []).map((x) => String(x.id)));
+    for (const lid of ['L-KBD-04185', 'L-ZESEBEUEN', 'L-ESEBEUEN', 'L-WIKT-KBD-28832']) {
+      expect(sebRootIds.has(lid)).toBe(false);
+      expect(seb2Ids.has(lid)).toBe(true);
+      expect(byId.get(lid)?.wordFamilyId).toBe('WF-SEB_2');
+    }
+
+    const pske = byId.get('L-GISHEV-310');
+    expect(pske?.rootId).toBeUndefined();
+    expect(pske?.wordFamilyId).toBeUndefined();
+    expect(sebRootIds.has('L-GISHEV-310')).toBe(false);
+
+    const bzeIds = new Set((primaryByRoot.get('R-BZE') ?? []).map((x) => String(x.id)));
+    for (const lid of [
+      'L-BZIT-SHCHHIT-YGHE',
+      'L-BZIT-SHCHHIT',
+      'L-UIT-BZIT',
+      'L-WIKT-KBD-28226',
+      'L-WIKT-KBD-30921',
+    ]) {
+      expect(bzeIds.has(lid)).toBe(true);
+      expect(byId.get(lid)?.wordFamilyId).toBe('WF-BZE');
+    }
+    expect(byId.get('L-UIT-BZIT')?.conceptId).toBe('TWO_FACED');
+  });
 });
