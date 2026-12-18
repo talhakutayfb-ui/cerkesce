@@ -16,9 +16,9 @@
 
 > [!NOTE]
 > **P0–P3 Onarım & Stratifikasyon Özeti:**
-> - **P0–P1 ([apply_p0_p1_drift_fix.py](file:///d:/projeler/Cerkesce/scratch/apply_p0_p1_drift_fix.py)):** `roots.lexemeIds` (`1.617`), `roots.wordFamily.lexemeIds` (`1.230`), `word_families`/`families` (`124`/`279`), paylaşımlı `WF` sahipliği (`16`), `4` boş `conceptId` ve `R-TSYKHU.form` (`"цӀых"` → `"цӀыху"`) sıfırlandı ([faz2_p0_p1_drift_onizleme.md](file:///d:/projeler/Cerkesce/quarantine/faz2_p0_p1_drift_onizleme.md)).
-> - **P2 ([apply_p2_borrowed.py](file:///d:/projeler/Cerkesce/scratch/apply_p2_borrowed.py)):** `+23` `R-LOAN-*` kökü ile `32` mevcut köksüz `borrowed` + `8` yeni tarihî/Hristiyanlık ödünçlemesi bağlandı; köksüz `borrowed` **`0`** oldu ([faz2_p2_borrowed_onizleme.md](file:///d:/projeler/Cerkesce/quarantine/faz2_p2_borrowed_onizleme.md)).
-> - **P3 ([apply_p3_gray_zone.py](file:///d:/projeler/Cerkesce/scratch/apply_p3_gray_zone.py)):** `164 gray_zone` ayrıştırıldı (`+49` `R-LOAN-*` kökü, `80` `pre_diaspora` bağlama, `77` modern `ru`/`post_diaspora_regional` etiketleme, `3` yerli/form P4'e ayrıldı; [faz2_p3_gray_zone_onizleme.md](file:///d:/projeler/Cerkesce/quarantine/faz2_p3_gray_zone_onizleme.md)).
+> - **P0–P1 ([apply_p0_p1_drift_fix.py](file:///d:/projeler/Cerkesce/scratch/apply_p0_p1_drift_fix.py)):** `roots.lexemeIds` (`1.617`), `roots.wordFamily.lexemeIds` (`1.230`), `word_families`/`families` (`124`/`279`), paylaşımlı `WF` sahipliği (`16`), `4` boş `conceptId` ve `R-TSYKHU.form` (`"цӀых"` → `"цӀыху"`) sıfırlandı *(tarihsel yerel önizleme: `quarantine/faz2_p0_p1_drift_onizleme.md` · kalıcı kapanış: [MIMAR_DURUM_RAPORU_2026-12-05_P4_P6_KAPANIS.md](./MIMAR_DURUM_RAPORU_2026-12-05_P4_P6_KAPANIS.md))*.
+> - **P2 ([apply_p2_borrowed.py](file:///d:/projeler/Cerkesce/scratch/apply_p2_borrowed.py)):** `+23` `R-LOAN-*` kökü ile `32` mevcut köksüz `borrowed` + `8` yeni tarihî/Hristiyanlık ödünçlemesi bağlandı; köksüz `borrowed` **`0`** oldu *(tarihsel yerel önizleme: `quarantine/faz2_p2_borrowed_onizleme.md` · kalıcı kapanış: [MIMAR_DURUM_RAPORU_2026-12-05_P4_P6_KAPANIS.md](./MIMAR_DURUM_RAPORU_2026-12-05_P4_P6_KAPANIS.md))*.
+> - **P3 ([apply_p3_gray_zone.py](file:///d:/projeler/Cerkesce/scratch/apply_p3_gray_zone.py)):** `164 gray_zone` ayrıştırıldı (`+49` `R-LOAN-*` kökü, `80` `pre_diaspora` bağlama, `77` modern `ru`/`post_diaspora_regional` etiketleme, `3` yerli/form P4'e ayrıldı; tarihsel yerel önizleme: `quarantine/faz2_p3_gray_zone_onizleme.md` · kalıcı kapanış: [MIMAR_DURUM_RAPORU_2026-12-05_P4_P6_KAPANIS.md](./MIMAR_DURUM_RAPORU_2026-12-05_P4_P6_KAPANIS.md)).
 
 ---
 
@@ -91,9 +91,9 @@ Canlı veri tabanı çapraz tutarlılık taraması (`scratch/mimar_denetim_live.
 4. **Adım 67 (`Grup 1–4 İlk Toplu Grup B`):** `+45` yeni yerli kök/WF/family (`R-AZHMYZH_2` .. `R-TXYTXYTX`), `49` `rootId` bağı (`+48 WF`).
 5. **Adım 68 (`Grup 3–4`):** `+9 Grup A` bağı + `+25 Grup B` yeni yerli kök + `6 Grup C` alıntı işareti = `40` boş `rootId` temizliği.
 6. **Adım 69 (`Grup 3–5`):** `+5 Grup A` bağı + `+38 Grup B` yeni yerli kök (`R-SYPEN` 4'lü fiil ailesi, `R-TXYTX` 2'li, `R-UDEFE` 2'li dâhil) = `48` boş `rootId` temizliği.
-7. **Adım 70 (`Grup 4–6`, Onay Bekliyor):** [faz2_adim70_grup4_6_onizleme.md](file:///d:/projeler/Cerkesce/quarantine/faz2_adim70_grup4_6_onizleme.md) (`3 Grup A` + `25 Grup B` [`3` yetim WF bağlama] + `7 Grup C` = `36` kayıt; onaylanırsa kök sayısı `4.023`, kalan native boş `967`).
+7. **Adım 70 (`Grup 4–6`, Onay Bekliyor):** tarihsel yerel önizleme `quarantine/faz2_adim70_grup4_6_onizleme.md` (`3 Grup A` + `25 Grup B` [`3` yetim WF bağlama] + `7 Grup C` = `36` kayıt; onaylanırsa kök sayısı `4.023`, kalan native boş `967`; kalıcı kapanış: [MIMAR_DURUM_RAPORU_2026-12-05_P4_P6_KAPANIS.md](./MIMAR_DURUM_RAPORU_2026-12-05_P4_P6_KAPANIS.md)).
 
-*Not (Kaynak sözlük envanteri):* `1.Ady-Ady_AP.json` dosyası `dictionaries.json`'da `western` etiketli görünse de gerçekte **Kabardeyce** (Apaşev–Kardanov) sözlüğüdür; ADY kanıtı olarak kullanılmamaktadır.
+*Not (Kaynak sözlük envanteri):* `1.Ady-Ady_AP.json` dosyası tarihsel adlandırmasına karşın gerçekte **Kabardeyce–Rusça** (`DOGU / KBD`, Apaşev 2008) sözlüğüdür; ADY kanıtı olarak kullanılmaz. Metadata kayıtları (`public/data/dictionaries.json`, `src/data/dictionaries.json`, `src/constants/dictionarySources.ts`) `DOGU/KBD (kbd → ru)` olarak hizalanmıştır.
 
 ---
 

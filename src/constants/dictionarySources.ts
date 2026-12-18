@@ -15,7 +15,7 @@ export const MANIFEST_FILE = '/data/dictionaries.json';
 // Varsayılan/Fallback sözlük kaynakları listesi (34 Sözlük)
 export const DICTIONARY_SOURCES: DictionarySource[] = [
   { file: "0.Ady-Ady_AIG.json", title: "Adıgece Açıklamalı Sözlük", dialect: "western", sourceLanguage: "ady", targetLanguage: "ady" },
-  { file: "1.Ady-Ady_AP.json", title: "Adıgece-Rusça Sözlük", dialect: "western", sourceLanguage: "ady", targetLanguage: "ru" },
+  { file: "1.Ady-Ady_AP.json", title: "Kabardeyce-Rusça Sözlük (Apaşev, 2008)", dialect: "KBD", sourceLanguage: "kbd", targetLanguage: "ru" },
   { file: "10.En-Ady_Adam.json", title: "English-Adyghe Dictionary", dialect: "western", sourceLanguage: "en", targetLanguage: "ady" },
   { file: "11.En-Kbd-Jonty.json", title: "English-Kabardian Dictionary", dialect: "KBD", sourceLanguage: "en", targetLanguage: "kbd" },
   { file: "12.En-Kbd-Ziwar.json", title: "English-Kabardian Circassian Dictionary", dialect: "KBD", sourceLanguage: "en", targetLanguage: "kbd" },
@@ -35,7 +35,7 @@ export const DICTIONARY_SOURCES: DictionarySource[] = [
   { file: "25.Rus-Ady_UASP.json", title: "Rusça-Adıgece Okul Sözlüğü", dialect: "western", sourceLanguage: "ru", targetLanguage: "ady" },
   { file: "26.Tu-Kbd-Jonty.json", title: "Türkçe-Kabardeyce Sözlük", dialect: "KBD", sourceLanguage: "tr", targetLanguage: "kbd" },
   { file: "27.Tur-Ady_Abaze.json", title: "Türkçe-Adıgece (Kabardeyce) Sözlük", dialect: "KBD", sourceLanguage: "tr", targetLanguage: "ady" },
-  { file: "28.Tur-Ady_Huvaj.json", title: "Türkçe-Çerkesçe Sözlük", dialect: "KBD", sourceLanguage: "tr", targetLanguage: "ady" },
+  { file: "28.Tur-Ady_Huvaj.json", title: "Türkçe-Çerkesce Sözlük", dialect: "KBD", sourceLanguage: "tr", targetLanguage: "ady" },
   { file: "29.Tur-Ady_Teshu.json", title: "Türkçe-Adıgece Sözlük", dialect: "western", sourceLanguage: "tr", targetLanguage: "ady" },
   { file: "3.Ady-En.json", title: "Adıgece-İngilizce Sözlük", dialect: "western", sourceLanguage: "ady", targetLanguage: "en" },
   { file: "30.Ady-Rus_ThreeVolumes.json", title: "3 Ciltlik Adıgece Açıklamalı Sözlük", dialect: "western", sourceLanguage: "ady", targetLanguage: "ru" },

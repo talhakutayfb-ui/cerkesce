@@ -30,7 +30,8 @@
     "confidence": "VERIFIED",
     "publisher": "Nalçik (Elbrus)",
     "shortLabel": "Apaşev (2008)",
-    "shortLabelKiril": "Apaşev (2008)"
+    "shortLabelKiril": "Apaşev (2008)",
+    "note": "Dosya adı tarihsel olarak '1.Ady-Ady_AP.json' olsa da içerik Kabardeyce-Rusça (DOGU / kbd -> ru) Apaşev (2008) sözlüğüdür; ADY (Batı) tanıklığı için kullanılmaz."
   },
   {
     "file": "10.En-Ady_Adam.json",
@@ -348,8 +349,8 @@
     "targetLanguage": "ru",
     "publisher": "Maykop",
     "total_words": 33491,
-    "shortLabel": "Tharkaho, (2011)",
-    "shortLabelKiril": "Tharkaho, (2011)"
+    "shortLabel": "Tharkaho (2011)",
+    "shortLabelKiril": "Tharkaho (2011)"
   },
   {
     "file": "31.Tu-Ady_Hilmi.json",

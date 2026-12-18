@@ -12,8 +12,8 @@
     "sourceLanguage": "ady",
     "targetLanguage": "ady",
     "confidence": "VERIFIED",
-    "shortLabel": "(AIG) (2006)",
-    "shortLabelKiril": "(AIG) (2006)"
+    "shortLabel": "AIG (2006)",
+    "shortLabelKiril": "AIG (2006)"
   },
   {
     "file": "1.Ady-Ady_AP.json",
@@ -28,7 +28,8 @@
     "confidence": "VERIFIED",
     "publisher": "Nalçik (Elbrus)",
     "shortLabel": "Apashev (2008)",
-    "shortLabelKiril": "Апашэу (2008)"
+    "shortLabelKiril": "Апашэу (2008)",
+    "note": "Dosya adı tarihsel olarak '1.Ady-Ady_AP.json' olsa da içerik Kabardeyce-Rusça (DOGU / kbd -> ru) Apaşev (2008) sözlüğüdür; ADY (Batı) tanıklığı için kullanılmaz."
   },
   {
     "file": "10.En-Ady_Adam.json",
@@ -111,8 +112,8 @@
     "confidence": "VERIFIED",
     "publisher": "San Marcos",
     "total_words": 17127,
-    "shortLabel": "Camuha) (1997)",
-    "shortLabelKiril": "Camuha) (1997)"
+    "shortLabel": "Amcad Camuha (1997)",
+    "shortLabelKiril": "Jaimoukha (1997)"
   },
   {
     "file": "18.Kbd-Ru&En.json",
@@ -329,8 +330,8 @@
     "author": "J. A. Şıgaje (Baş Editör)",
     "publisher": "Moskova / Maykop",
     "total_words": 15360,
-    "shortLabel": "Editör) (1960)",
-    "shortLabelKiril": "Editör) (1960)"
+    "shortLabel": "Şıgaje (1960)",
+    "shortLabelKiril": "Şıgaje (1960)"
   },
   {
     "file": "4.Ady-En_Adam.json",
@@ -343,8 +344,8 @@
     "targetLanguage": "en",
     "confidence": "HIGH",
     "publisher": "Dijital Yayın",
-    "shortLabel": "Adam) (2020)",
-    "shortLabelKiril": "Adam) (2020)"
+    "shortLabel": "Shagash (2020)",
+    "shortLabelKiril": "Shagash (2020)"
   },
   {
     "file": "5.Ady-Rus_Qarden.json",
@@ -371,8 +372,8 @@
     "targetLanguage": "ru",
     "confidence": "VERIFIED",
     "publisher": "Nalçik",
-    "shortLabel": "Aliy) (1994)",
-    "shortLabelKiril": "Aliy) (1994)"
+    "shortLabel": "Çerkes (1994)",
+    "shortLabelKiril": "Çerkes (1994)"
   },
   {
     "file": "7.Ady-Rus_Tharkaho.json",
@@ -385,8 +386,8 @@
     "confidence": "VERIFIED",
     "publisher": "Maykop",
     "year": "1991",
-    "shortLabel": "Yoxıyt) (1991)",
-    "shortLabelKiril": "Yoxıyt) (1991)"
+    "shortLabel": "Tharkaho (1991)",
+    "shortLabelKiril": "Tharkaho (1991)"
   },
   {
     "file": "8.Ady-Tur_Huvaj.json",

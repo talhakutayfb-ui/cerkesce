@@ -62,7 +62,7 @@ Bu katman yalnızca sözlüğün kendisine değil, Çerkesçenin tarihsel katman
 > [!WARNING]
 > *bayrak, araba, semaver, zakon* gibi gri bölge sözcükleri hiçbir koşulda doğrudan `borrowed` listesine aktarılmaz. Önce salt okunur denetim CSV'si üretilir ve her kayıt kanıtla sınıflandırılır.
 
-Bu kural uyarınca `public/data/linguistic/lexemes.json` (`398c2cb`) içindeki **`2.515`** köksüz `loanword` kaydı için [integration-period-audit.csv](file:///d:/projeler/Cerkesce/quarantine/integration-period-audit.csv) ve [integration_period_audit_summary.md](file:///d:/projeler/Cerkesce/quarantine/integration_period_audit_summary.md) üretilmiştir:
+Bu kural uyarınca `public/data/linguistic/lexemes.json` (`398c2cb`) içindeki **`2.515`** köksüz `loanword` kaydı için tarihsel yerel ön-denetim artefaktları (`quarantine/integration-period-audit.csv` ve `quarantine/integration_period_audit_summary.md` — Git dışı yerel artefaktlar; kalıcı sayısal özet aşağıdaki tabloda ve [MIMAR_DURUM_RAPORU_2026-12-04.md](../../governance/reports/MIMAR_DURUM_RAPORU_2026-12-04.md) içinde korunmaktadır) üretilmiştir:
 
 | Ön-Denetim Kümesi (`auditBucket`) | Kayıt Sayısı | Aksiyon Notu |
 |---|---|---|
