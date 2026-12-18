@@ -376,4 +376,38 @@ describe('TASK-MORPH-CACHE-INTEGRITY-002 — Morfolojik Önbellek Bütünlüğü
     expect(byId.get('L-ADY-COV-354')?.etymologyType).toBe('borrowed');
     expect(byId.get('L-ADY-COV-354')?.donorLanguage).toBe('ar');
   });
+
+  it('10) TASK-SEBEP-CURATION-015: сэбэп ailesi kaynakları, Sense 2 ve L-KEEGHESEBEPK-ERE POS doğrulanır', () => {
+    const byId = new Map(lexemes.map((lx) => [String(lx.id), lx]));
+
+    const seb = byId.get('L-SEBEP');
+    expect(seb?.dialect).toBe('COMMON');
+    expect(seb?.senses?.length).toBeGreaterThanOrEqual(2);
+    expect(seb?.senses?.[1]?.en).toContain('attributive');
+    expect(seb?.sources).toContain('Apaşev (2008)');
+    expect(seb?.sources).toContain('Kardanov (1957)');
+
+    const ghe = byId.get('L-WIKT-KBD-31079');
+    expect(ghe?.sources).toContain('Apaşev (2008)');
+    expect(ghe?.senses?.[0]?.tr).toBe('faydalı işle uğraştırmak');
+    expect((ghe?.examples ?? []).length).toBeGreaterThanOrEqual(1);
+
+    for (const lid of ['L-WIKT-KBD-28173', 'L-WIKT-KBD-28174']) {
+      const lx = byId.get(lid);
+      expect(lx?.sources).toContain('Apaşev (2008)');
+      expect(lx?.sources).toContain('Kardanov (1957)');
+    }
+
+    const kee = byId.get('L-KEEGHESEBEPYN');
+    expect(kee?.dialect).toBe('COMMON');
+    expect(kee?.tr).toBe('kullanmak, yararlanmak');
+    expect(kee?.senses?.[0]?.tr).toBe('kullanmak, yararlanmak');
+
+    const kere = byId.get('L-KEEGHESEBEPK-ERE');
+    expect(kere?.pos).toBe('adj');
+    expect(kere?.partOfSpeech).toBe('adj');
+    expect(kere?.senses?.[0]?.tr).toBe('baştan başa, doğrudan, aracılığıyla');
+    expect(kere?.dialectVariants?.adyghe).toBeUndefined();
+    expect(kere?.dialectVariants?.kabardian).toBe('къэгъэсэбэпкӀэрэ');
+  });
 });
