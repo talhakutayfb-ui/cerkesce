@@ -314,4 +314,35 @@ describe('TASK-MORPH-CACHE-INTEGRITY-002 — Morfolojik Önbellek Bütünlüğü
     // L-SHE karantinası korunur
     expect(byId.get('L-SHE')).toBeDefined();
   });
+
+  it('8) TASK-MORPHEME-ATTESTATION-011: L-PYRY, L-IRE, L-IRI kaynak tanıklığı ve alan temizliği doğrulanır', () => {
+    const byId = new Map(lexemes.map((lx) => [String(lx.id), lx]));
+
+    const pyry = byId.get('L-PYRY');
+    expect(pyry?.pos).toBe('prefix');
+    expect(pyry?.rootId).toBe('R-PYRY');
+    expect(pyry?.wordFamilyId).toBe('WF-PYRY');
+    expect(pyry?.posConflict).toBeUndefined();
+    expect(pyry?.sources).toEqual(['Kardanov (1957)', '17.Kbd-En_Amjad.json']);
+    expect(pyry?.dialectVariants).toEqual({ kabardian: 'пыры-' });
+
+    const ire = byId.get('L-IRE');
+    expect(ire?.pos).toBe('prefix');
+    expect(ire?.rootId).toBe('R-IRE');
+    expect(ire?.wordFamilyId).toBe('WF-IRE');
+    expect(ire?.posConflict).toBeUndefined();
+    expect(ire?.sources).toEqual(['Jonty Yamisha', '19.Kbd-Ru-2-Jonty.json', '14.Kbd-En-2-Jonty.json']);
+    expect(ire?.senses?.[0]?.tr).toBe('bırak, varsın, olsun (emir/istek öneki)');
+    expect(ire?.dialectVariants).toEqual({ kabardian: 'ире-' });
+
+    const iri = byId.get('L-IRI');
+    expect(iri?.pos).toBe('prefix');
+    expect(iri?.rootId).toBe('R-IRI');
+    expect(iri?.wordFamilyId).toBe('WF-IRI');
+    expect(iri?.posConflict).toBeUndefined();
+    expect(iri?.sources).toEqual(['Kardanov (1957)', '17.Kbd-En_Amjad.json', '20.Kbd-Ru-Jonty.json']);
+    expect(String(iri?.translations?.en)).not.toContain('Definitions:');
+    expect(String(iri?.senses?.[0]?.en)).not.toContain('Definitions:');
+    expect(iri?.dialectVariants).toEqual({ kabardian: 'ири-' });
+  });
 });
