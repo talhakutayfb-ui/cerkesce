@@ -259,4 +259,59 @@ describe('TASK-MORPH-CACHE-INTEGRITY-002 — Morfolojik Önbellek Bütünlüğü
     }
     expect(byId.get('L-UIT-BZIT')?.conceptId).toBe('TWO_FACED');
   });
+
+  it('7) TASK-MORPH-CURATION-BZ-SEB-010 Faz B: R-BZ/R-BZE ayrımı, homonimler ve sıfır-бз kirlilik temizliği korunur', () => {
+    const byId = new Map(lexemes.map((lx) => [String(lx.id), lx]));
+
+    // R-BZ (kesmek/biçmek = 36) ve R-BZE (dil/konuşma = 138) ayrı kökler olarak korunur
+    const bzIds = new Set((primaryByRoot.get('R-BZ') ?? []).map((x) => String(x.id)));
+    const bzeIds = new Set((primaryByRoot.get('R-BZE') ?? []).map((x) => String(x.id)));
+    expect(bzIds.size).toBe(36);
+    expect(bzeIds.size).toBe(138);
+
+    // Paket B1: R-BZ -> R-BZE dil/konuşma örnekleri ve boş olmayan WF-BZAGUE
+    expect(bzeIds.has('L-BZAGUE')).toBe(true);
+    expect(byId.get('L-BZAGUE')?.wordFamilyId).toBe('WF-BZAGUE');
+    expect((membersByWf.get('WF-BZAGUE') ?? []).length).toBeGreaterThanOrEqual(1);
+    for (const lid of ['L-VERIFIED-02121', 'L-KBD-03705', 'L-ZEBZEGHU', 'L-BZAGUEBZE']) {
+      expect(bzeIds.has(lid)).toBe(true);
+      expect(bzIds.has(lid)).toBe(false);
+    }
+
+    // Paket B2: homonimlerin kanonik köklere aktarımı ve singleton WF koruması
+    expect(byId.get('L-BZEXYN')?.rootId).toBe('R-BZEX');
+    expect(byId.get('L-BZEXYN')?.wordFamilyId).toBe('WF-BZE-VANISH');
+    expect((membersByWf.get('WF-BZE-VANISH') ?? []).length).toBe(1);
+
+    expect(byId.get('L-KBD-00407')?.rootId).toBe('R-BZAJ');
+    expect(byId.get('L-KBD-00407')?.wordFamilyId).toBe('WF-BZE-MISCHIEF');
+    expect((membersByWf.get('WF-BZE-MISCHIEF') ?? []).length).toBe(1);
+
+    expect(byId.get('L-KEEBZE')?.rootId).toBe('R-QHEBZ');
+    expect(byId.get('L-TEBZE')?.rootId).toBe('R-BZ');
+    expect(byId.get('L-YABZYN')?.rootId).toBe('R-BZ');
+    expect(byId.get('L-YABZYN')?.wordFamilyId).toBe('WF-BZE-BLADE');
+    expect(byId.get('L-XEBZENCHE')?.rootId).toBe('R-KHABZA');
+
+    // Paket B3: hedef kök atamaları, WF onarımı ve köksüz ayırmalar
+    expect(byId.get('L-ADYGE')?.rootId).toBe('R-ADYG');
+    expect(byId.get('L-FOCHZEGUET')?.rootId).toBe('R-FOCH');
+    expect(byId.get('L-AFEDZHANE')?.rootId).toBe('R-AFE');
+    expect(byId.get('L-PSHYNE-EPEPS')?.rootId).toBe('R-PSHYN');
+    expect(byId.get('L-IK-E')?.rootId).toBe('R-IK');
+    expect(byId.get('L-URYSHCH-E')?.rootId).toBe('R-URYSHCH');
+    expect(byId.get('L-WIKT-KBD-29081')?.rootId).toBe('R-BZE');
+    expect(byId.get('L-WIKT-KBD-29081')?.wordFamilyId).toBe('WF-BZE');
+
+    for (const lid of ['L-URYS', 'L-ASHCHE']) {
+      const lx = byId.get(lid);
+      expect(lx?.rootId).toBeUndefined();
+      expect(lx?.rootIds).toBeUndefined();
+      expect(lx?.wordFamilyId).toBeUndefined();
+      expect(bzeIds.has(lid)).toBe(false);
+    }
+
+    // L-SHE karantinası korunur
+    expect(byId.get('L-SHE')).toBeDefined();
+  });
 });
