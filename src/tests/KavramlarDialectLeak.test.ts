@@ -162,4 +162,31 @@ describe('TASK-DIALECT-UI-LEAK-001 & TASK-DIALECT-VARIANT-UI-SAFETY-001 — /kav
     const whiteAsSnow = byId.get('L-WIKT-KBD-29303');
     expect(whiteAsSnow?.crossDialectEquivalents?.adyghe).toEqual(['фыжьыбз']);
   });
+
+  it('9) TASK-DIALECT-VARIANT-CONFLICT-RESOLUTION-004: 98 kaynaklı düzeltme uygulanmış ve homonim adayı L-KEYDESHCH-YN REVIEW olarak korunmuştur', () => {
+    const lexPath = path.join(process.cwd(), 'public', 'data', 'linguistic', 'lexemes.json');
+    const lexemes = JSON.parse(fs.readFileSync(lexPath, 'utf-8')) as Array<{
+      id: string;
+      form: string;
+      dialectVariants?: { adyghe?: string; kabardian?: string };
+    }>;
+    const byId = new Map(lexemes.map((l) => [l.id, l]));
+
+    const expected: Array<[string, string]> = [
+      ['L-KBD-05040', 'шхыухадзэ'],
+      ['L-KHUPKHAPSHCH1E', 'хъупхъапкӀэ'],
+      ['L-SHCH-Y-UBNEF', 'чӀыхъумбыйнэшъу'],
+      ['L-KBD-00014', 'ӀугъэкӀыжьын'],
+      ['L-KBD-00057', 'ӀункӀэн'],
+      ['L-KBD-02193', 'кӀыщ'],
+    ];
+    for (const [lid, ady] of expected) {
+      const lx = byId.get(lid);
+      expect(lx?.dialectVariants?.adyghe).toBe(ady);
+      expect(lx?.dialectVariants?.kabardian).toBe(lx?.form);
+    }
+
+    const homonymReview = byId.get('L-KEYDESHCH-YN');
+    expect(homonymReview?.dialectVariants?.adyghe).toBe('къыдэчӀын');
+  });
 });
