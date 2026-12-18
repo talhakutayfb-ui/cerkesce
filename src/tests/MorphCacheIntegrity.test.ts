@@ -43,8 +43,8 @@ describe('TASK-MORPH-CACHE-INTEGRITY-002 — Morfolojik Önbellek Bütünlüğü
     }
   }
 
-  it('1) kanonik kayıt sayıları korunur (42.157 lexeme, 4.674 root, 7.952 family/WF)', () => {
-    expect(lexemes).toHaveLength(42157);
+  it('1) kanonik kayıt sayıları korunur (42.169 lexeme, 4.674 root, 7.952 family/WF)', () => {
+    expect(lexemes).toHaveLength(42169);
     expect(roots).toHaveLength(4674);
     expect(families).toHaveLength(7952);
     expect(wordFamilies).toHaveLength(7952);
@@ -344,5 +344,36 @@ describe('TASK-MORPH-CACHE-INTEGRITY-002 — Morfolojik Önbellek Bütünlüğü
     expect(String(iri?.translations?.en)).not.toContain('Definitions:');
     expect(String(iri?.senses?.[0]?.en)).not.toContain('Definitions:');
     expect(iri?.dialectVariants).toEqual({ kabardian: 'ири-' });
+  });
+
+  it('9) TASK-ADY-SOURCE-COVERAGE-013: 12 yeni ADY çekirdek maddesi (L-ADY-COV-353..364) uyumludur', () => {
+    const byId = new Map(lexemes.map((lx) => [String(lx.id), lx]));
+    const expected: Array<[string, string, string]> = [
+      ['L-ADY-COV-353', 'хьалы', 'HALAL'],
+      ['L-ADY-COV-354', 'бэрэчэт', 'ABUNDANCE'],
+      ['L-ADY-COV-355', 'лъыкӀотэн', 'ADVANCE'],
+      ['L-ADY-COV-356', 'къонцӀэу', 'CROOKED'],
+      ['L-ADY-COV-357', 'ерагъ', 'HARDLY'],
+      ['L-ADY-COV-358', 'итхъыгъ', 'LINE'],
+      ['L-ADY-COV-359', 'кӀэлъэныкъу', 'HALF'],
+      ['L-ADY-COV-360', 'кӀэщакӀо', 'INITIATOR'],
+      ['L-ADY-COV-361', 'щэбзащ', 'ARROW'],
+      ['L-ADY-COV-362', 'къэпы', 'ROTTEN'],
+      ['L-ADY-COV-363', 'чъыеуз', 'LETHARGY'],
+      ['L-ADY-COV-364', 'гъэшъокӀын', 'DRINK'],
+    ];
+
+    for (const [id, form, conceptId] of expected) {
+      const lx = byId.get(id);
+      expect(lx, id).toBeDefined();
+      expect(lx?.form).toBe(form);
+      expect(lx?.dialect).toBe('ADY');
+      expect(lx?.isLemma).toBe(true);
+      expect(lx?.conceptId).toBe(conceptId);
+      expect(lx?.rootId).toBeUndefined();
+      expect(String(lx?.form)).not.toContain('\u04cf');
+    }
+    expect(byId.get('L-ADY-COV-354')?.etymologyType).toBe('borrowed');
+    expect(byId.get('L-ADY-COV-354')?.donorLanguage).toBe('ar');
   });
 });
