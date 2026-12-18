@@ -189,4 +189,56 @@ describe('TASK-DIALECT-UI-LEAK-001 & TASK-DIALECT-VARIANT-UI-SAFETY-001 — /kav
     const homonymReview = byId.get('L-KEYDESHCH-YN');
     expect(homonymReview?.dialectVariants?.adyghe).toBe('къыдэчӀын');
   });
+
+  it('10) TASK-DIALECT-VARIANT-RISK-CURATION-008: 440 kanıtlı düzeltme uygulanmış, korunan kök/homonim/T1 kayıtları değişmemiştir', () => {
+    const raw = fs.readFileSync(
+      path.join(process.cwd(), 'public/data/linguistic/lexemes.json'),
+      'utf8',
+    );
+    const lexemes = JSON.parse(raw) as Array<{
+      id: string;
+      form: string;
+      dialectVariants?: { adyghe?: string; kabardian?: string };
+    }>;
+    expect(lexemes.length).toBe(42157);
+    const byId = new Map(lexemes.map((l) => [l.id, l]));
+
+    const removedIds = [
+      'L-XUZEBLESHYN',
+      'L-XUTEKUETEN',
+      'L-FETERYPSHCH-E',
+      'L-VAGONZEXUE',
+      'L-ZEGHEZEXUEZHYN',
+      'L-KBD-00745',
+    ];
+    for (const lid of removedIds) {
+      const lx = byId.get(lid);
+      expect(lx?.dialectVariants?.adyghe).toBeUndefined();
+      expect(lx?.dialectVariants?.kabardian).toBe(lx?.form);
+    }
+
+    const replaced: Array<[string, string]> = [
+      ['L-GURYSHCH-E', 'гурышӀэ'],
+      ['L-KBD-00818', 'гъэшӀожьын'],
+      ['L-KBD-00780', 'гъэпщылӀын'],
+      ['L-VARETE', 'варьете'],
+    ];
+    for (const [lid, ady] of replaced) {
+      const lx = byId.get(lid);
+      expect(lx?.dialectVariants?.adyghe).toBe(ady);
+      expect(lx?.dialectVariants?.kabardian).toBe(lx?.form);
+    }
+
+    const preserved: Array<[string, string]> = [
+      ['L-KUEXU', 'къуф'],
+      ['L-HAKUNOV-PLANT-139', 'къэмзакъ'],
+      ['L-BRATOV-025', 'кӀупхъ'],
+      ['L-KBD-00079', 'Ӏурычъын'],
+      ['L-VERIFIED-00122', 'шъхьа'],
+    ];
+    for (const [lid, ady] of preserved) {
+      const lx = byId.get(lid);
+      expect(lx?.dialectVariants?.adyghe).toBe(ady);
+    }
+  });
 });
