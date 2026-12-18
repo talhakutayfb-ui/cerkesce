@@ -24,7 +24,6 @@ export function buildLexemeEditInitial(
     status: toEditStr(raw.status),
     etymologyType: toEditStr(raw.etymologyType),
     isLemma: Boolean(raw.isLemma),
-    corpusFrequency: raw.corpusFrequency != null ? String(raw.corpusFrequency) : "",
     meaning: toEditStr(raw.meaning),
     literalMeaning: toEditStr(raw.literalMeaning),
     circassianDefinition: toEditStr(raw.circassianDefinition),

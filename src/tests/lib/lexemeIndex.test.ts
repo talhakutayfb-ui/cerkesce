@@ -28,39 +28,40 @@ describe('ADR-0026 K3 · normKey', () => {
 describe('ADR-0026 K2 · determinizm', () => {
   it('yükleme sırasından bağımsız (ADR-0015)', () => {
     const lexemes: Lexeme[] = [
-      { id: 'L-200', form: 'псы',  literalMeaning: 'su', corpusFrequency: 5 },
-      { id: 'L-100', form: 'псыхъо', literalMeaning: 'su', corpusFrequency: 5 },
+      { id: 'L-200', form: 'псы',  literalMeaning: 'su' },
+      { id: 'L-100', form: 'псыхъо', literalMeaning: 'su' },
     ];
 
     const forward  = buildLexemeIndex(lexemes).get('su')?.id;
     const backward = buildLexemeIndex([...lexemes].reverse()).get('su')?.id;
 
     expect(forward).toBe(backward);
-    expect(forward).toBe('L-100');        // eşit freq → id ASC
+    expect(forward).toBe('L-100');        // eşit eşleşme → id ASC
   });
 
-  it('exact form match frekansa rağmen kazanır', () => {
+  it('exact form match literalMeaning eşleşmesine karşı kazanır', () => {
     const idx = buildLexemeIndex([
-      { id: 'L-A', form: 'xyz', literalMeaning: 'su', corpusFrequency: 9999 },
-      { id: 'L-B', form: 'su',  literalMeaning: 'qqq', corpusFrequency: 1 },
+      { id: 'L-A', form: 'xyz', literalMeaning: 'su' },
+      { id: 'L-B', form: 'su',  literalMeaning: 'qqq' },
     ]);
     expect(idx.get('su')?.id).toBe('L-B');
   });
 
-  it('corpusFrequency DESC sıralar', () => {
+  it('eşit anlam eşleşmelerinde id ASC deterministik sıralar', () => {
     const idx = buildLexemeIndex([
-      { id: 'L-A', form: 'a', literalMeaning: 'keder', corpusFrequency: 3 },
-      { id: 'L-B', form: 'b', literalMeaning: 'keder', corpusFrequency: 9 },
+      { id: 'L-B', form: 'b', literalMeaning: 'keder' },
+      { id: 'L-A', form: 'a', literalMeaning: 'keder' },
     ]);
-    expect(idx.get('keder')?.id).toBe('L-B');
+    expect(idx.get('keder')?.id).toBe('L-A');
   });
 
-  it('frekans yoksa (-1) frekansı olan kazanır', () => {
+  it('üçüncü aday eklense bile en küçük id deterministik olarak korunur', () => {
     const idx = buildLexemeIndex([
-      { id: 'L-A', form: 'a', literalMeaning: 'su' },                        // yok
-      { id: 'L-B', form: 'b', literalMeaning: 'su', corpusFrequency: 1 },    // var
+      { id: 'L-C', form: 'c', literalMeaning: 'su' },
+      { id: 'L-B', form: 'b', literalMeaning: 'su' },
+      { id: 'L-A', form: 'a', literalMeaning: 'su' },
     ]);
-    expect(idx.get('su')?.id).toBe('L-B');
+    expect(idx.get('su')?.id).toBe('L-A');
   });
 });
 
@@ -135,8 +136,8 @@ describe('ADR-0026 K2 · pickLexeme', () => {
 
   it('girdi dizisini mutasyona uğratmaz', () => {
     const arr: Lexeme[] = [
-      { id: 'L-B', form: 'b', corpusFrequency: 1 },
-      { id: 'L-A', form: 'a', corpusFrequency: 9 },
+      { id: 'L-B', form: 'b' },
+      { id: 'L-A', form: 'a' },
     ];
     const before = arr.map(l => l.id).join(',');
     pickLexeme(arr, 'x');

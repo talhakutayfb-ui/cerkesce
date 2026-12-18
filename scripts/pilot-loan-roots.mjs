@@ -70,7 +70,7 @@ for (const gs of groupSpecs) {
       source: gs.source,
       wordFamily: null,
       lexemeIds: [],
-      productivity: { lemmaCount: 0, corpusFrequency: 0 },
+      productivity: { lemmaCount: 0 },
     };
     roots.push(r);
     rootOps.push({ id: gs.id, action: 'YENI_OLUSTURULACAK', form: '""', ety: gs.etymologyType, donor: gs.donorLanguage });
@@ -98,7 +98,7 @@ if (!rYaper) {
     source: 'karar18-layer-curation-2026',
     wordFamily: { id: 'WF-YAPER', lexemeIds: [] },
     lexemeIds: [],
-    productivity: { lemmaCount: 0, corpusFrequency: 0 },
+    productivity: { lemmaCount: 0 },
   };
   roots.push(rYaper);
   rootOps.push({ id: 'R-YAPER', action: 'YENI_OLUSTURULACAK', form: 'япэ', ety: 'native', donor: '-' });

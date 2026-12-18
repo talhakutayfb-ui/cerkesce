@@ -70,7 +70,7 @@ for (const gs of groupSpecs) {
       source: 'karar18-layer-curation-2026',
       wordFamily: null,
       lexemeIds: [],
-      productivity: { lemmaCount: 0, corpusFrequency: 0 },
+      productivity: { lemmaCount: 0 },
     });
     rootOps.push({ id: gs.id, durum: 'YENI_OLUSTURULACAK', donor: gs.donorLanguage });
   } else {

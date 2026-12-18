@@ -30,9 +30,6 @@ type Lexeme = {
   conceptId?: string;
   literalMeaning?: string;
   isLemma?: boolean;
-  corpusFrequency?: number;
-  corpusFrequencyAdy?: number;
-  corpusFrequencyKbd?: number;
   translations?: { tr?: string | string[]; en?: string | string[]; ru?: string | string[] };
 };
 
@@ -90,15 +87,9 @@ function lexemeTrOf(l?: Lexeme | null): string {
 }
 
 function lexemePriority(l: Lexeme): number {
-  const freq = Math.min(
-    Number(l.corpusFrequency || 0) +
-      Number(l.corpusFrequencyAdy || 0) +
-      Number(l.corpusFrequencyKbd || 0),
-    20000
-  );
   const lemmaScore = l.isLemma ? 50000 : 0;
   const lenPenalty = Math.min(String(l.form || "").trim().length, 40) * 400;
-  return lemmaScore + freq - lenPenalty;
+  return lemmaScore - lenPenalty;
 }
 
 function conceptMatchScore(l: Lexeme, conceptId: string): number {

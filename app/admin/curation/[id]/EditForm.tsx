@@ -31,7 +31,6 @@ export interface LexemeEditInitial {
   status: string;
   etymologyType: string;
   isLemma: boolean;
-  corpusFrequency: string;
   meaning: string;
   literalMeaning: string;
   circassianDefinition: string;
@@ -129,7 +128,6 @@ export default function EditForm({
   const [status, setStatus] = useState(initial.status);
   const [etymologyType, setEtymologyType] = useState(initial.etymologyType);
   const [isLemma, setIsLemma] = useState(initial.isLemma);
-  const [corpusFrequency, setCorpusFrequency] = useState(initial.corpusFrequency);
 
   // 2 — Ana Anlamlar & Çeviriler
   const [meaning, setMeaning] = useState(initial.meaning);
@@ -333,7 +331,6 @@ export default function EditForm({
       status,
       etymologyType,
       isLemma,
-      corpusFrequency: corpusFrequency.trim() === "" ? null : Number(corpusFrequency),
       meaning,
       literalMeaning,
       circassianDefinition,
@@ -607,16 +604,6 @@ export default function EditForm({
               </select>
             </div>
             <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
-              <div style={{ flex: 1 }}>
-                <label style={labelStyle}>KORPUS FREKANS</label>
-                <input
-                  type="number"
-                  value={corpusFrequency}
-                  onChange={(e) => setCorpusFrequency(e.target.value)}
-                  placeholder="—"
-                  style={fieldStyle}
-                />
-              </div>
               <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, fontWeight: 700, color: "#334155", paddingTop: 16, whiteSpace: "nowrap" }}>
                 <input type="checkbox" checked={isLemma} onChange={(e) => setIsLemma(e.target.checked)} />
                 isLemma

@@ -5,6 +5,7 @@ export interface SyncWordFamiliesOptions {
   createMissing?: boolean;
   normalizeSchema?: boolean;
   cacheSyncOnly?: boolean;
+  stripFrequencies?: boolean;
   dryRun?: boolean;
   backupDir?: string | null;
 }
@@ -17,6 +18,7 @@ export interface SyncWordFamiliesSummary {
   totalLexemesFixed: number;
   lemmaCountFixed: number;
   lexemeIdsFixed: number;
+  frequenciesStripped: number;
 }
 
 const FAMILIES_ONLY_KEYS = ["kind", "rootCount", "lexemeCount", "corpusFrequency", "dialects"] as const;
@@ -55,6 +57,7 @@ export function syncWordFamiliesFromLexemes(
     totalLexemesFixed: 0,
     lemmaCountFixed: 0,
     lexemeIdsFixed: 0,
+    frequenciesStripped: 0,
   };
   try {
     const lingDir = path.join(process.cwd(), "public", "data", "linguistic");
@@ -143,7 +146,7 @@ export function syncWordFamiliesFromLexemes(
           lexemeIds: nextLexIds,
           productivity: {
             totalLexemes: members.length,
-            corpusFrequency: preservedCorpusFreq,
+            ...(options?.stripFrequencies ? {} : { corpusFrequency: preservedCorpusFreq }),
           },
         };
         families[idx] = normalizedEntry;
@@ -207,6 +210,18 @@ export function syncWordFamiliesFromLexemes(
           f.productivity.lemmaCount = realLemmaCount;
           summary.lemmaCountFixed += 1;
           familyChanged = true;
+        }
+        if (options?.stripFrequencies) {
+          if ("corpusFrequency" in f.productivity) {
+            delete f.productivity.corpusFrequency;
+            summary.frequenciesStripped += 1;
+            familyChanged = true;
+          }
+          if ("mostFrequentLexemeId" in f.productivity) {
+            delete f.productivity.mostFrequentLexemeId;
+            summary.frequenciesStripped += 1;
+            familyChanged = true;
+          }
         }
       }
 

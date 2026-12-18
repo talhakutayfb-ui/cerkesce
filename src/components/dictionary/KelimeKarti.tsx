@@ -71,7 +71,6 @@ export interface KelimeItem {
   conceptId?: string | null;
   ipa?: string | null;
   partOfSpeech?: string | null;
-  corpusFrequency?: number;
   dialectVariants?: { adyghe?: string; kabardian?: string } | null;
 }
 
@@ -147,13 +146,6 @@ const formatKaynakDetayi = (kaynakItem: unknown): string => {
   return 'Bilinmeyen Kaynak';
 };
 
-const getFrekansRozeti = (freq?: number): { label: string; color: 'amber' | 'orange' | 'indigo' } | null => {
-  if (!freq || freq < 50) return null;
-  if (freq >= 1000) return { label: 'Çekirdek Kelime', color: 'amber' };
-  if (freq >= 250) return { label: 'Çok Sık', color: 'orange' };
-  return { label: 'Yaygın', color: 'indigo' };
-};
-
 export const KelimeKarti: React.FC<KelimeKartiProps> = ({
   data,
   onClick,
@@ -165,7 +157,6 @@ export const KelimeKarti: React.FC<KelimeKartiProps> = ({
   const ilkAnlamMetin = getAnlamMetin(data);
   const kaynaklar = data.kaynaklar || [];
   const ilkKaynak = kaynaklar[0];
-  const frekansRozeti = getFrekansRozeti(data.corpusFrequency);
   const etimolojiRozeti = getEtymologyMeta(data.etymologyType);
   const dialectDisplay = resolveDialectVariantDisplay({
     form: data.kelime || data.form,
@@ -244,12 +235,6 @@ export const KelimeKarti: React.FC<KelimeKartiProps> = ({
               <Badge size="1" color="jade" variant="soft" highContrast>
                 <BookOpen className="w-3 h-3" aria-hidden="true" />
                 {kaynaklar.length} sözlükte kayıtlı
-              </Badge>
-            )}
-
-              {frekansRozeti && (
-              <Badge size="1" color={frekansRozeti.color} variant="soft" highContrast>
-                {frekansRozeti.label}
               </Badge>
             )}
 

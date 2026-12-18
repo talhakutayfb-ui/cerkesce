@@ -62,7 +62,6 @@ interface LexemeSummary {
   rootIds?: string[];
   wordFamilyId?: string | null;
   conceptId?: string | null;
-  corpusFrequency?: number;
   notes?: string;
 }
 

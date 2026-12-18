@@ -62,6 +62,11 @@ const conceptsByWf = new Map();
 const rootIdsByWf = new Map();
 const dialectsByWf = new Map();
 const lemmaCountByWf = new Map();
+let forbiddenFreqFieldCount = 0;
+
+function hasOwn(obj, key) {
+  return Object.prototype.hasOwnProperty.call(obj, key);
+}
 
 function isPlainObject(v) {
   return v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -102,6 +107,9 @@ for (const x of lexemes) {
   if (!id) {
     missingCore += 1;
     continue;
+  }
+  for (const fk of ['corpusFrequency', 'frequency', 'freq', 'corpusFrequencyKbd', 'corpusFrequencyAdy']) {
+    if (hasOwn(x, fk)) forbiddenFreqFieldCount += 1;
   }
   if (seenIds.has(id)) dupIds += 1;
   seenIds.add(id);
@@ -196,10 +204,19 @@ let rootWfMemberDrift = 0;
 let rootWfConceptDrift = 0;
 let rootWfTotalDrift = 0;
 for (const r of roots) {
+  if (hasOwn(r, 'corpusFrequency')) forbiddenFreqFieldCount += 1;
+  if (isPlainObject(r.productivity)) {
+    for (const fk of ['corpusFrequency', 'adyFreq', 'kbdFreq']) {
+      if (hasOwn(r.productivity, fk)) forbiddenFreqFieldCount += 1;
+    }
+  }
   const expected = lexemeIdsByRoot.get(r.id) || new Set();
   const expectedConcepts = conceptsByRoot.get(r.id) || new Set();
   if (!setsEqual(expected, r.lexemeIds)) rootMemberDrift += 1;
   if (isPlainObject(r.wordFamily)) {
+    if (isPlainObject(r.wordFamily.productivity) && hasOwn(r.wordFamily.productivity, 'corpusFrequency')) {
+      forbiddenFreqFieldCount += 1;
+    }
     if (!setsEqual(expected, r.wordFamily.lexemeIds)) rootWfMemberDrift += 1;
     if (!arrayMatchesSet(expectedConcepts, r.wordFamily.conceptIds)) rootWfConceptDrift += 1;
     if (
@@ -258,6 +275,8 @@ if (fs.existsSync(FAMILIES_PATH)) {
     }
   }
   for (const f of families) {
+    if (hasOwn(f, 'corpusFrequency')) forbiddenFreqFieldCount += 1;
+    if (isPlainObject(f.productivity) && hasOwn(f.productivity, 'corpusFrequency')) forbiddenFreqFieldCount += 1;
     const expected = lexemeIdsByWf.get(f.id) || new Set();
     const expectedDialects = dialectsByWf.get(f.id) || new Map();
     const expectedConcepts = conceptsByWf.get(f.id) || new Set();
@@ -294,6 +313,11 @@ if (fs.existsSync(WORD_FAMILIES_PATH)) {
     if (x.wordFamilyId && !wfIds.has(x.wordFamilyId)) brokenLegacyWf += 1;
   }
   for (const f of wfList) {
+    if (hasOwn(f, 'corpusFrequency')) forbiddenFreqFieldCount += 1;
+    if (isPlainObject(f.productivity)) {
+      if (hasOwn(f.productivity, 'corpusFrequency')) forbiddenFreqFieldCount += 1;
+      if (hasOwn(f.productivity, 'mostFrequentLexemeId')) forbiddenFreqFieldCount += 1;
+    }
     const expected = lexemeIdsByWf.get(f.id) || new Set();
     const expectedConcepts = conceptsByWf.get(f.id) || new Set();
     const expectedLemmas = lemmaCountByWf.get(f.id) || 0;
@@ -344,6 +368,7 @@ if (fs.existsSync(WORD_FAMILIES_PATH)) {
   checks.push(['families <-> word_families capraz esitlik', famWfCrossDrift, 0]);
   checks.push(['word_families sema butunlugu ihlali', wfSchemaViolation, 0]);
 }
+checks.push(['Kanonik JSON yasakli frekans alani', forbiddenFreqFieldCount, 0]);
 
 // === P0: Concept Registry (concepts.json) kontrolleri ===
 {

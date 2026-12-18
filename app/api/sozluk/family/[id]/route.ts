@@ -41,7 +41,6 @@ export async function GET(
         ipa: l.ipa || null,
         conceptId: l.conceptId || null,
         rootIds: Array.isArray(l.rootIds) ? l.rootIds : [],
-        corpusFrequency: l.corpusFrequency ?? 0,
       }));
 
     if (!familyMeta && members.length === 0) {

@@ -166,21 +166,6 @@ export async function POST(req: Request) {
       }
     }
 
-    let parsedFreq: number | null | undefined = undefined;
-    if (changes.corpusFrequency !== undefined) {
-      const rawFreq = changes.corpusFrequency;
-      parsedFreq =
-        rawFreq === '' || rawFreq === null
-          ? null
-          : Number.isFinite(Number(rawFreq))
-            ? Number(rawFreq)
-            : (currentItem.corpusFrequency ?? null);
-      const oldFreq = currentItem.corpusFrequency ?? null;
-      if (oldFreq !== parsedFreq) {
-        diff.push({ field: 'corpusFrequency', oldValue: oldFreq ?? '', newValue: parsedFreq ?? '' });
-      }
-    }
-
     const oldTr = Array.isArray(currentItem.translations?.tr)
       ? currentItem.translations.tr.join(', ')
       : currentItem.translations?.tr ?? '';
@@ -330,7 +315,6 @@ export async function POST(req: Request) {
       ...(changes.audioUrl !== undefined ? { audioUrl: changes.audioUrl || null } : {}),
       ...(changes.scientificName !== undefined ? { scientificName: changes.scientificName || null } : {}),
       ...(changes.isLemma !== undefined ? { isLemma: Boolean(changes.isLemma) } : {}),
-      ...(parsedFreq !== undefined ? { corpusFrequency: parsedFreq } : {}),
       ...(changes.rootIds !== undefined ? { rootIds: newRootsArray, rootId: newRootsArray[0] ?? null } : {}),
       ...(changes.senses !== undefined ? { senses: changes.senses } : {}),
       ...(changes.examples !== undefined ? { examples: changes.examples } : {}),

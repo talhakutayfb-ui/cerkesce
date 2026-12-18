@@ -46,7 +46,6 @@ export interface Root {
   /** Üretkenlik metrikleri */
   productivity?: {
     lemmaCount?: number;         // Kaç sözlükbirim türetiyor
-    corpusFrequency?: number;    // Korpus sıklığı
     compoundCount?: number;      // Kaç bileşik üretiyor
   };
 

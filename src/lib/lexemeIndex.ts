@@ -9,7 +9,6 @@ export interface Lexeme {
   pos?: string;
   partOfSpeech?: string;
   ipa?: string;
-  corpusFrequency?: number;
   wordFamilyId?: string;
   rootIds?: string[];
   derivation?: {
@@ -44,10 +43,6 @@ export function pickLexeme(candidates: Lexeme[], key: string): Lexeme | undefine
     const af = normKey(a.form) === key ? 1 : 0;
     const bf = normKey(b.form) === key ? 1 : 0;
     if (af !== bf) return bf - af;
-
-    const afr = a.corpusFrequency ?? -1;
-    const bfr = b.corpusFrequency ?? -1;
-    if (afr !== bfr) return bfr - afr;
 
     return (a.id || "").localeCompare(b.id || "");
   })[0];

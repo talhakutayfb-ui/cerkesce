@@ -266,19 +266,35 @@ if (STEP === 'roots' || STEP === 'all') {
   };
 }
 
-// Homonim frekans guvenlik ozeti (degistirilmedi)
-const plha = lexemes.find((x) => x.id === 'L-PLHA');
-const plhaLook = lexemes.find((x) => x.id === 'L-PLHA-LOOK');
-const famFreqNaiveDiffs = families.filter((f) => {
-  const members = membersByWf.get(String(f.id)) ?? [];
-  const sum = members.reduce((acc, m) => acc + (typeof m.corpusFrequency === 'number' ? m.corpusFrequency : 0), 0);
-  return f.corpusFrequency !== sum;
-}).length;
+const FORBIDDEN_FREQ_KEYS = new Set([
+  'corpusFrequency',
+  'frequency',
+  'freq',
+  'corpusFrequencyKbd',
+  'corpusFrequencyAdy',
+  'adyFreq',
+  'kbdFreq',
+  'mostFrequentLexemeId',
+]);
+let remainingFreqFields = 0;
+const countFreqKeys = (node: unknown) => {
+  if (!node || typeof node !== 'object') return;
+  if (Array.isArray(node)) {
+    for (const item of node) countFreqKeys(item);
+    return;
+  }
+  for (const [k, v] of Object.entries(node)) {
+    if (FORBIDDEN_FREQ_KEYS.has(k)) remainingFreqFields += 1;
+    else if (v && typeof v === 'object') countFreqKeys(v);
+  }
+};
+countFreqKeys(lexemes);
+countFreqKeys(families);
+countFreqKeys(wordFamilies);
+countFreqKeys(roots);
 
-report.homonymFrequencyAudit = {
-  L_PLHA: plha?.corpusFrequency ?? null,
-  L_PLHA_LOOK: plhaLook?.corpusFrequency ?? null,
-  familiesCorpusFreqDiffVsNaiveSum: famFreqNaiveDiffs,
+report.frequencyPolicyAudit = {
+  forbiddenFrequencyFieldsRemaining: remainingFreqFields,
   frequenciesModified: false,
 };
 

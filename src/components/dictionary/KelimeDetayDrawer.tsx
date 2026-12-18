@@ -180,7 +180,6 @@ interface FamilyLexemeMember {
   literalMeaning?: string;
   partOfSpeech?: string;
   etymologyType?: string;
-  corpusFrequency?: number;
 }
 
 interface WordFamilyInfo {
@@ -213,7 +212,6 @@ function loadWordFamilyMap(): Promise<WordFamilyRecord> {
         literalMeaning: lx.literalMeaning || lx.dictionaryEvidence?.meanings?.tr || '',
         partOfSpeech: lx.partOfSpeech,
         etymologyType: lx.etymologyType,
-        corpusFrequency: lx.corpusFrequency || 0,
       });
     }
 
@@ -225,7 +223,9 @@ function loadWordFamilyMap(): Promise<WordFamilyRecord> {
         const aIsRoot = a.form.toLowerCase() === rf ? 1 : 0;
         const bIsRoot = b.form.toLowerCase() === rf ? 1 : 0;
         if (aIsRoot !== bIsRoot) return bIsRoot - aIsRoot;
-        return (b.corpusFrequency || 0) - (a.corpusFrequency || 0);
+        if (a.form.length !== b.form.length) return a.form.length - b.form.length;
+        const cmp = a.form.localeCompare(b.form, 'ru');
+        return cmp !== 0 ? cmp : a.id.localeCompare(b.id);
       });
       result[fam.id] = {
         id: fam.id,
@@ -652,9 +652,6 @@ const variantDisplay = resolveDialectVariantDisplay({
                 </Badge>
               ) : null;
             })()}
-            {seciliKelime.corpusFrequency ? (
-              <Badge size="1" color="amber" variant="soft" highContrast>{seciliKelime.corpusFrequency} kullanım</Badge>
-            ) : null}
           </Flex>
 
           {variantDisplay && variantDisplay.hasDifference && (

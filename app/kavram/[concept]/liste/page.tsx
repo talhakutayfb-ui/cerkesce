@@ -162,18 +162,17 @@ export default async function ConceptDetailPage({ params }: PageProps) {
           .slice(0, 12)
       : [];
 
-  // Temel lemma, yüksek frekans ve kısa kök önceliği ile ana temsilci maddeyi başa al
+  // Temel lemma, ortak lehçe, kısa biçim ve kimlik önceliği ile ana temsilci maddeyi başa al
   allItems.sort((a: any, b: any) => {
     const aCommon = String(a.dialect || '').toUpperCase() === 'COMMON' ? 1 : 0;
     const bCommon = String(b.dialect || '').toUpperCase() === 'COMMON' ? 1 : 0;
     const aLemma = a.isLemma ? 1 : 0;
     const bLemma = b.isLemma ? 1 : 0;
     if (bLemma !== aLemma) return bLemma - aLemma;
-    const aFreq = Number(a.corpusFrequency || 0);
-    const bFreq = Number(b.corpusFrequency || 0);
-    if (bFreq !== aFreq) return bFreq - aFreq;
     if (bCommon !== aCommon) return bCommon - aCommon;
-    return String(a.form || '').length - String(b.form || '').length;
+    const lenDiff = String(a.form || '').length - String(b.form || '').length;
+    if (lenDiff !== 0) return lenDiff;
+    return String(a.id || '').localeCompare(String(b.id || ''));
   });
 
   const converter = new DialectConverter();

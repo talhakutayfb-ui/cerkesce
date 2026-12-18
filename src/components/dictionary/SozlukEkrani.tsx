@@ -190,7 +190,6 @@ export default function SozlukEkrani() {
                 conceptId: entry.conceptId || null,
                 ipa: entry.ipa || null,
                 partOfSpeech: entry.partOfSpeech || null,
-                corpusFrequency: entry.corpusFrequency || 0,
                 dialectVariants: entry.dialectVariants || null,
               };
             }
@@ -231,7 +230,6 @@ export default function SozlukEkrani() {
       conceptId: kelime.conceptId || null,
       ipa: kelime.ipa || null,
       partOfSpeech: kelime.partOfSpeech || null,
-      corpusFrequency: kelime.corpusFrequency || 0,
       dialectVariants: kelime.dialectVariants || null,
     };
 

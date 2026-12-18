@@ -89,7 +89,6 @@ export interface TranslationEntry {
   conceptId?: string | null;
   rootIds?: string[];
   wordFamilyId?: string | null;
-  corpusFrequency?: number;
   dialectVariants?: { adyghe?: string; kabardian?: string } | null;
   idioms?: string[];
   [key: string]: any;

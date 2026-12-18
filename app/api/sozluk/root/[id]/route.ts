@@ -48,7 +48,6 @@ export async function GET(
         ipa: l.ipa || null,
         wordFamilyId: l.wordFamilyId || null,
         conceptId: l.conceptId || null,
-        corpusFrequency: l.corpusFrequency ?? 0,
       }));
 
     if (!rootMeta && members.length === 0) {

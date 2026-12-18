@@ -323,10 +323,9 @@ export async function GET(request: NextRequest) {
       const aLemma = a.isLemma ? 1 : 0;
       const bLemma = b.isLemma ? 1 : 0;
       if (bLemma !== aLemma) return bLemma - aLemma;
-      const aFreq = Number(a.corpusFrequency || 0);
-      const bFreq = Number(b.corpusFrequency || 0);
-      if (bFreq !== aFreq) return bFreq - aFreq;
-      return String(a.form || '').length - String(b.form || '').length;
+      const lenDiff = String(a.form || '').length - String(b.form || '').length;
+      if (lenDiff !== 0) return lenDiff;
+      return String(a.id || '').localeCompare(String(b.id || ''));
     };
 
     translationExact.sort(rankTranslationMatch);

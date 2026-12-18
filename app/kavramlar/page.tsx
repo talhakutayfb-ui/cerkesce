@@ -23,7 +23,6 @@ interface RawLexeme {
   form: string;
   status?: string;
   isLemma?: boolean;
-  corpusFrequency?: number;
   dialect?: string;
   pos?: string;
   partOfSpeech?: string;
@@ -82,7 +81,6 @@ function getLexemePriority(item: RawLexeme): number {
   if (item.isLemma === true) score += 100;
   if (item.id.startsWith('L-VERIFIED-')) score += 50;
   else if (!item.id.startsWith('L-KBDNEW-') && !item.id.startsWith('L-AUTO-')) score += 20;
-  score += Math.min(Number(item.corpusFrequency || 0), 30);
   return score;
 }
 

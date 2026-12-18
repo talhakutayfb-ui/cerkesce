@@ -49,7 +49,6 @@ export async function POST(req: NextRequest) {
           notes: l.notes,
           rootIds: l.rootIds ?? l.derivation?.rootIds ?? [],
           conceptId: l.conceptId ?? null,
-          corpusFrequency: l.corpusFrequency ?? 0,
           derivation: l.derivation ?? null,
           examples: l.examples ?? [],
         },

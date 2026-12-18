@@ -123,9 +123,6 @@ export interface Lexeme {
   /** Dilbilgisel üst veriler (ettirgenlik, geçişlilik, taban fiil bağı) */
   grammarMeta?: LexemeGrammarMetadata;
 
-  /** Korpus sıklığı */
-  corpusFrequency?: number;
-
   /** Çerkesce sözlük tanımı */
   circassianDefinition?: string;
 
