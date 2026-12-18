@@ -8,35 +8,47 @@ import {
 import KelimeDetayDrawer from '@/components/dictionary/KelimeDetayDrawer';
 import { getEtymologyMeta, type EtymologyBadgeColor } from '@/components/dictionary/EtymologyFilter';
 import type { DictionaryEntry } from '@/types/dictionary';
+import {
+  ORIGIN_OPTIONS,
+  getVisibleOriginOptions,
+  matchesOriginFilter,
+  isMultiWordLexeme,
+  matchesStructureFilter,
+  isNonWordOrigin,
+  isVerifiedDialectMember,
+  computeUniqueLexemeCount,
+  computeHasBothDialects,
+  matchesDialectTab,
+  projectConceptGroupByOrigin,
+  projectConceptGroupByStructure,
+  type ConceptMemberProvenance,
+  type ConceptMemberLexeme,
+  type ConceptTranslationGroup,
+  type OriginFilter,
+  type StructureFilter,
+  type DialectTab,
+} from '@/lib/concept/kavramlarModel';
 
-export interface ConceptMemberLexeme {
-  id: string;
-  form: string;
-  dialect: 'ADY' | 'KBD' | 'COMMON';
-  partOfSpeech: string;
-  ipa?: string;
-  wordFamilyId?: string;
-  rootIds?: string[];
-  etymologyType?: string;
-  translations: { tr: string[]; en: string[]; ru: string[]; ar: string[] };
-  dialectVariants?: { adyghe?: string; kabardian?: string };
-}
-
-export interface ConceptTranslationGroup {
-  conceptId: string;
-  titleCircassian: string;
-  titleTr: string;
-  subtitleEn: string;
-  subtitleRu: string;
-  adyLexemes: ConceptMemberLexeme[];
-  kbdLexemes: ConceptMemberLexeme[];
-  commonLexemes: ConceptMemberLexeme[];
-  totalCount: number;
-  uniqueLexemeCount?: number;
-  hasBothDialects: boolean;
-  isBroadBucket: boolean;
-  searchBlob: string;
-}
+export {
+  ORIGIN_OPTIONS,
+  getVisibleOriginOptions,
+  matchesOriginFilter,
+  isMultiWordLexeme,
+  matchesStructureFilter,
+  isNonWordOrigin,
+  isVerifiedDialectMember,
+  computeUniqueLexemeCount,
+  computeHasBothDialects,
+  matchesDialectTab,
+  projectConceptGroupByOrigin,
+  projectConceptGroupByStructure,
+  type ConceptMemberProvenance,
+  type ConceptMemberLexeme,
+  type ConceptTranslationGroup,
+  type OriginFilter,
+  type StructureFilter,
+  type DialectTab,
+};
 
 interface KavramlarExplorerProps {
   groups: ConceptTranslationGroup[];
@@ -45,23 +57,10 @@ interface KavramlarExplorerProps {
   hypernymsByConcept?: Record<string, { id: string; tr: string }[]>;
 }
 
-export type OriginFilter = 'ALL' | 'native' | 'loan' | 'loan_compound' | 'compound' | 'derived' | 'other';
-export type StructureFilter = 'ALL' | 'single' | 'multi';
-type DialectTab = 'ALL' | 'BOTH' | 'ADY' | 'KBD';
 type SortMode = 'RICHEST' | 'TR_ASC' | 'CIRC_ASC';
 
 const PAGE_SIZE = 20;
 const MAX_CHIPS = 6;
-
-const ORIGIN_OPTIONS: Array<{ id: OriginFilter; label: string; hint: string }> = [
-  { id: 'ALL', label: 'Tümü', hint: 'Tüm köken türleri' },
-  { id: 'native', label: 'Öz Çerkesce', hint: 'native' },
-  { id: 'loan', label: 'Alıntı', hint: 'loanword, borrowed' },
-  { id: 'loan_compound', label: 'Karma alıntı', hint: 'loan_compound' },
-  { id: 'compound', label: 'Birleşik', hint: 'compound' },
-  { id: 'derived', label: 'Türetilmiş', hint: 'derived' },
-  { id: 'other', label: 'Ek', hint: 'ek kayıtları (affix)' },
-];
 
 const STRUCTURE_OPTIONS: Array<{ id: StructureFilter; label: string; hint: string }> = [
   { id: 'ALL', label: 'Tüm Yapılar', hint: 'Tekil sözcükler ve çok sözcüklü ifadeler' },
@@ -76,33 +75,6 @@ const POS_TR: Record<string, string> = {
   particle: 'edat', part: 'edat', interjection: 'ünlem', interj: 'ünlem',
   conjunction: 'bağlaç', conj: 'bağlaç', adposition: 'ilgeç', adp: 'ilgeç', propn: 'özel isim',
 };
-
-export function matchesOriginFilter(etymologyType: string | undefined, filter: OriginFilter): boolean {
-  if (filter === 'ALL') return true;
-  const norm = (etymologyType || '').trim().toLowerCase();
-  if (filter === 'native') return norm === 'native';
-  if (filter === 'loan') return norm === 'loanword' || norm === 'borrowed';
-  if (filter === 'loan_compound') return norm === 'loan_compound';
-  if (filter === 'compound') return norm === 'compound';
-  if (filter === 'derived') return norm === 'derived';
-  // 'Ek' (other): mevcut kapsam yalnızca affix; varyant/hibrit/ifade/belirsiz kayıtlar burada —
-  // compound/derived artık kendi filtrelerinde (TASK-KAVRAMLAR-ORIGIN-SPLIT).
-  return norm !== 'native' && norm !== 'loanword' && norm !== 'borrowed' && norm !== 'loan_compound' && norm !== 'compound' && norm !== 'derived';
-}
-
-export function isMultiWordLexeme(lex: Pick<ConceptMemberLexeme, 'form' | 'partOfSpeech'>): boolean {
-  if ((lex.partOfSpeech || '').trim().toLowerCase() === 'phrase') return true;
-  return /\s+/.test((lex.form || '').trim());
-}
-
-export function matchesStructureFilter(
-  lex: Pick<ConceptMemberLexeme, 'form' | 'partOfSpeech'>,
-  filter: StructureFilter,
-): boolean {
-  if (filter === 'ALL') return true;
-  const multi = isMultiWordLexeme(lex);
-  return filter === 'multi' ? multi : !multi;
-}
 
 /**
  * TASK-KAVRAMLAR-ORIGIN-SPLIT: kart rozetinde tek "diğer" yerine GERÇEK tür.
@@ -124,16 +96,6 @@ function getShortOriginTag(etymologyType?: string): string | null {
   return 'belirsiz';
 }
 
-/**
- * TASK-KAVRAMLAR-ORIGIN-SPLIT: sözcük olmayan köken kayıtları (ekler ve
- * işlenmemiş/belirsiz kök parçaları) normal kelime kartlarından AYRILIR;
- * kolon altında kompakt "Ek" satırında gösterilir.
- */
-export function isNonWordOrigin(etymologyType?: string): boolean {
-  const norm = (etymologyType || '').trim().toLowerCase();
-  return norm === 'affix' || norm === 'unknown';
-}
-
 // Renkler EtymologyFilter.tsx (ADR-GOV-017) paletine hizalanır; derived/compound
 // yapısal etiketlerini korur ve yeşil renk tek başına yerli köken kanıtı sayılmaz.
 const ETYMOLOGY_BADGE_CLASSES: Record<EtymologyBadgeColor, string> = {
@@ -148,146 +110,6 @@ function getOriginTagBadgeClass(etymologyType?: string): string {
   const meta = getEtymologyMeta(etymologyType);
   if (meta) return ETYMOLOGY_BADGE_CLASSES[meta.color];
   return 'rounded bg-slate-200/80 dark:bg-slate-700 px-1 text-[10px] font-medium text-slate-700 dark:text-slate-300';
-}
-
-const LOAN_ETYMOLOGY_SET = new Set(['loanword', 'borrowed', 'loan_compound']);
-
-export function computeUniqueLexemeCount(
-  adyLexemes: readonly ConceptMemberLexeme[],
-  kbdLexemes: readonly ConceptMemberLexeme[],
-  commonLexemes: readonly ConceptMemberLexeme[],
-): number {
-  const uniqueIds = new Set<string>();
-  for (const lex of adyLexemes) {
-    uniqueIds.add(lex.id.replace(/-(?:ady|kbd)$/, ''));
-  }
-  for (const lex of kbdLexemes) {
-    uniqueIds.add(lex.id.replace(/-(?:ady|kbd)$/, ''));
-  }
-  for (const lex of commonLexemes) {
-    uniqueIds.add(lex.id.replace(/-(?:ady|kbd)$/, ''));
-  }
-  return uniqueIds.size;
-}
-
-export function computeHasBothDialects(
-  adyLexemes: readonly ConceptMemberLexeme[],
-  kbdLexemes: readonly ConceptMemberLexeme[],
-  commonLexemes: readonly ConceptMemberLexeme[],
-): boolean {
-  const commonBaseIds = new Set(commonLexemes.map((l) => l.id));
-
-  const hasIndependentAdy = adyLexemes.some((l) => {
-    if (!l.id.endsWith('-ady')) return true;
-    const baseId = l.id.slice(0, -4);
-    if (commonBaseIds.has(baseId)) return false;
-    const etym = (l.etymologyType || '').trim().toLowerCase();
-    return !LOAN_ETYMOLOGY_SET.has(etym);
-  });
-
-  if (!hasIndependentAdy) return false;
-
-  return kbdLexemes.some((l) => {
-    if (!l.id.endsWith('-kbd')) return true;
-    const baseId = l.id.slice(0, -4);
-    if (commonBaseIds.has(baseId)) return false;
-    const etym = (l.etymologyType || '').trim().toLowerCase();
-    return !LOAN_ETYMOLOGY_SET.has(etym);
-  });
-}
-
-function rebuildProjectedGroup(
-  group: ConceptTranslationGroup,
-  adyLexemes: ConceptMemberLexeme[],
-  kbdLexemes: ConceptMemberLexeme[],
-  commonLexemes: ConceptMemberLexeme[],
-): ConceptTranslationGroup | null {
-  if (adyLexemes.length === 0 && kbdLexemes.length === 0 && commonLexemes.length === 0) {
-    return null;
-  }
-
-  const totalCount = adyLexemes.length + kbdLexemes.length;
-  const uniqueLexemeCount = computeUniqueLexemeCount(adyLexemes, kbdLexemes, commonLexemes);
-  const hasBothDialects = computeHasBothDialects(adyLexemes, kbdLexemes, commonLexemes);
-  const allLexemes = [...adyLexemes, ...kbdLexemes, ...commonLexemes];
-  const allForms = allLexemes.map((l) => l.form);
-  const matchingFormSet = new Set(allForms);
-
-  const existingTitleForms = group.titleCircassian
-    .split(' • ')
-    .map((s) => s.trim())
-    .filter((s) => matchingFormSet.has(s));
-  const fallbackForms = Array.from(new Set(allForms)).slice(0, 3);
-  const titleCircassian = (existingTitleForms.length > 0 ? existingTitleForms : fallbackForms).slice(0, 3).join(' • ')
-    || group.titleCircassian;
-
-  const filteredTr = Array.from(new Set(allLexemes.flatMap((l) => l.translations.tr)));
-  const filteredEn = Array.from(new Set(allLexemes.flatMap((l) => l.translations.en)));
-  const filteredRu = Array.from(new Set(allLexemes.flatMap((l) => l.translations.ru)));
-
-  const cleanTr = filteredTr.filter((t) => !/\d/.test(t));
-  const titleTr = (cleanTr.length > 0 ? cleanTr : filteredTr).slice(0, 3).join(', ')
-    || filteredEn.slice(0, 2).join(', ')
-    || group.titleTr;
-  const subtitleEn = filteredEn.slice(0, 3).join(', ');
-  const subtitleRu = filteredRu.slice(0, 3).join(', ');
-
-  const searchBlob = [
-    group.conceptId,
-    ...filteredTr,
-    ...filteredEn,
-    ...filteredRu,
-    ...allForms,
-  ].join(' ').toLowerCase();
-
-  return {
-    ...group,
-    titleCircassian,
-    titleTr,
-    subtitleEn,
-    subtitleRu,
-    adyLexemes,
-    kbdLexemes,
-    commonLexemes,
-    totalCount,
-    uniqueLexemeCount,
-    hasBothDialects,
-    isBroadBucket: uniqueLexemeCount > 50,
-    searchBlob,
-  };
-}
-
-export function projectConceptGroupByOrigin(
-  group: ConceptTranslationGroup,
-  originFilter: OriginFilter,
-): ConceptTranslationGroup | null {
-  if (originFilter === 'ALL') {
-    const hasBothDialects = computeHasBothDialects(group.adyLexemes, group.kbdLexemes, group.commonLexemes);
-    const uniqueLexemeCount = group.uniqueLexemeCount ?? computeUniqueLexemeCount(group.adyLexemes, group.kbdLexemes, group.commonLexemes);
-    if (hasBothDialects === group.hasBothDialects && group.uniqueLexemeCount === uniqueLexemeCount) {
-      return group;
-    }
-    return { ...group, hasBothDialects, uniqueLexemeCount };
-  }
-
-  const adyLexemes = group.adyLexemes.filter((l) => matchesOriginFilter(l.etymologyType, originFilter));
-  const kbdLexemes = group.kbdLexemes.filter((l) => matchesOriginFilter(l.etymologyType, originFilter));
-  const commonLexemes = group.commonLexemes.filter((l) => matchesOriginFilter(l.etymologyType, originFilter));
-
-  return rebuildProjectedGroup(group, adyLexemes, kbdLexemes, commonLexemes);
-}
-
-export function projectConceptGroupByStructure(
-  group: ConceptTranslationGroup,
-  structureFilter: StructureFilter,
-): ConceptTranslationGroup | null {
-  if (structureFilter === 'ALL') return group;
-
-  const adyLexemes = group.adyLexemes.filter((l) => matchesStructureFilter(l, structureFilter));
-  const kbdLexemes = group.kbdLexemes.filter((l) => matchesStructureFilter(l, structureFilter));
-  const commonLexemes = group.commonLexemes.filter((l) => matchesStructureFilter(l, structureFilter));
-
-  return rebuildProjectedGroup(group, adyLexemes, kbdLexemes, commonLexemes);
 }
 
 export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsByConcept }: KavramlarExplorerProps) {
@@ -337,6 +159,8 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
     return counts;
   }, [groups]);
 
+  const visibleOriginOptions = useMemo(() => getVisibleOriginOptions(originCounts), [originCounts]);
+
   const originFilteredGroups = useMemo(() => {
     const projected: ConceptTranslationGroup[] = [];
     for (const g of groups) {
@@ -351,9 +175,7 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
   const filteredGroups = useMemo(() => {
     const q = query.trim().toLowerCase();
     const filtered = originFilteredGroups.filter((g) => {
-      if (dialectTab === 'BOTH' && !g.hasBothDialects) return false;
-      if (dialectTab === 'ADY' && g.adyLexemes.length === 0 && g.commonLexemes.length === 0) return false;
-      if (dialectTab === 'KBD' && g.kbdLexemes.length === 0 && g.commonLexemes.length === 0) return false;
+      if (!matchesDialectTab(g, dialectTab)) return false;
       return !q || g.searchBlob.includes(q);
     });
 
@@ -375,17 +197,26 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
   }, [originFilteredGroups, query, dialectTab, sortMode]);
 
   const visibleGroups = useMemo(() => filteredGroups.slice(0, visibleCount), [filteredGroups, visibleCount]);
-  const bothDialectCount = useMemo(
-    () => originFilteredGroups.filter((g) => g.hasBothDialects).length,
-    [originFilteredGroups],
-  );
+  const dialectTabCounts = useMemo(() => {
+    let both = 0;
+    let ady = 0;
+    let kbd = 0;
+    let common = 0;
+    for (const g of originFilteredGroups) {
+      if (g.hasBothDialects) both += 1;
+      if (g.adyLexemes.length > 0) ady += 1;
+      if (g.kbdLexemes.length > 0) kbd += 1;
+      if (g.commonLexemes.length > 0) common += 1;
+    }
+    return { BOTH: both, ADY: ady, KBD: kbd, COMMON: common };
+  }, [originFilteredGroups]);
 
   const handleOpenLexeme = useCallback(async (lex: ConceptMemberLexeme, group: ConceptTranslationGroup) => {
     const trText = lex.translations.tr.join(', ') || group.titleTr;
     const enText = lex.translations.en.join(', ') || group.subtitleEn;
     const ruText = lex.translations.ru.join(', ') || group.subtitleRu;
     const fallbackEntry: Partial<DictionaryEntry> & Pick<DictionaryEntry, 'id' | 'word' | 'dialect'> = {
-      id: lex.id,
+      id: lex.sourceLexemeId ?? lex.id,
       word: lex.form,
       spelling: lex.form,
       kelime: lex.form,
@@ -446,7 +277,7 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
             </h1>
             <p className="mt-1.5 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
               Ortak anlam çekirdeğine sahip Adıgece (Batı) ve Kabardeyce (Doğu) kelimeleri yan yana karşılaştırın;
-              bir kelimeye tıklayarak 35 klasik sözlükteki tüm karşılıklarını sağ panelde inceleyin.
+              bir kelimeye tıklayarak 37 klasik sözlükteki tüm karşılıklarını sağ panelde inceleyin.
             </p>
           </div>
 
@@ -502,7 +333,7 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
             <Filter className="h-3 w-3" aria-hidden="true" />
             Köken:
           </span>
-          {ORIGIN_OPTIONS.map((opt) => {
+          {visibleOriginOptions.map((opt) => {
             const active = originFilter === opt.id;
             const count = originCounts[opt.id];
             return (
@@ -569,15 +400,19 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
             <button type="button" onClick={() => { setDialectTab('BOTH'); setVisibleCount(PAGE_SIZE); }}
               className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${dialectTab === 'BOTH' ? 'bg-emerald-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'}`}>
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              ADY + KBD Çift Lehçeli ({bothDialectCount.toLocaleString('tr-TR')})
+              ADY ↔ KBD Çift Lehçeli ({dialectTabCounts.BOTH.toLocaleString('tr-TR')})
             </button>
             <button type="button" onClick={() => { setDialectTab('ADY'); setVisibleCount(PAGE_SIZE); }}
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${dialectTab === 'ADY' ? 'bg-sky-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'}`}>
-              Adıgece (Batı)
+              Adıgece (Batı) ({dialectTabCounts.ADY.toLocaleString('tr-TR')})
             </button>
             <button type="button" onClick={() => { setDialectTab('KBD'); setVisibleCount(PAGE_SIZE); }}
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${dialectTab === 'KBD' ? 'bg-purple-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'}`}>
-              Kabardeyce (Doğu)
+              Kabardeyce (Doğu) ({dialectTabCounts.KBD.toLocaleString('tr-TR')})
+            </button>
+            <button type="button" onClick={() => { setDialectTab('COMMON'); setVisibleCount(PAGE_SIZE); }}
+              className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${dialectTab === 'COMMON' ? 'bg-teal-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'}`}>
+              Ortak (Common) ({dialectTabCounts.COMMON.toLocaleString('tr-TR')})
             </button>
           </div>
           <span className="text-xs text-slate-500 dark:text-slate-400">
@@ -585,7 +420,7 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
           </span>
         </div>
         <p className="mt-2.5 text-[11px] text-slate-500 dark:text-slate-400">
-          Not: Benzersiz kayıt sayısı tekil Lexeme ID üzerinden hesaplanır; Ortak (Common) kayıtlar her iki lehçe sütununda da listelendiği için ADY ve KBD lehçe üyelikleri kesişimlidir.
+          Not: Adıgece (Batı), Kabardeyce (Doğu) ve Ortak (Common) kayıtları kendi sütunlarında ayrı listelenir; ortak kayıtlar kartlarda tekrarlanmaz. ADY ↔ KBD rozeti yalnızca doğrulanmış her iki lehçe kaydı veya kaynaklı çapraz lehçe eşdeğerliği bulunan kavramlarda gösterilir.
         </p>
       </div>
 
@@ -693,12 +528,22 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
                           {adyShown.filter((lex) => !isNonWordOrigin(lex.etymologyType)).map((lex) => {
                             const pos = POS_TR[lex.partOfSpeech.toLowerCase()] || lex.partOfSpeech;
                             const originTag = originFilter === 'ALL' ? getShortOriginTag(lex.etymologyType) : null;
+                            const isCrossEq = lex.provenance === 'cross_dialect_verified';
+                            const titleParts = [
+                              isCrossEq ? 'Kaynaklı çapraz lehçe karşılığı' : undefined,
+                              lex.etymologyType ? `Köken: ${lex.etymologyType}` : undefined,
+                            ].filter(Boolean);
                             return (
                               <button key={lex.id} type="button" onClick={() => handleOpenLexeme(lex, group)}
-                                title={lex.etymologyType ? `Köken: ${lex.etymologyType}` : undefined}
+                                title={titleParts.join(' · ') || undefined}
                                 className="inline-flex max-w-full flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-left rounded-lg border border-sky-200 dark:border-sky-800 bg-white dark:bg-slate-900 px-2.5 py-1 text-sm font-semibold text-sky-950 dark:text-sky-100 shadow-2xs hover:bg-sky-600 hover:text-white hover:border-sky-600 transition-colors cursor-pointer">
                                 <span className="break-words min-w-0">{lex.form}</span>
                                 {pos && <span className="text-[11px] font-normal opacity-70">{pos}</span>}
+                                {isCrossEq && (
+                                  <span className="rounded bg-emerald-100 dark:bg-emerald-950/70 px-1 text-[10px] font-medium text-emerald-700 dark:text-emerald-300">
+                                    eşdeğer
+                                  </span>
+                                )}
                                 {originTag && (
                                   <span className={getOriginTagBadgeClass(lex.etymologyType)}>
                                     {originTag}
@@ -736,12 +581,22 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
                           {kbdShown.filter((lex) => !isNonWordOrigin(lex.etymologyType)).map((lex) => {
                             const pos = POS_TR[lex.partOfSpeech.toLowerCase()] || lex.partOfSpeech;
                             const originTag = originFilter === 'ALL' ? getShortOriginTag(lex.etymologyType) : null;
+                            const isCrossEq = lex.provenance === 'cross_dialect_verified';
+                            const titleParts = [
+                              isCrossEq ? 'Kaynaklı çapraz lehçe karşılığı' : undefined,
+                              lex.etymologyType ? `Köken: ${lex.etymologyType}` : undefined,
+                            ].filter(Boolean);
                             return (
                               <button key={lex.id} type="button" onClick={() => handleOpenLexeme(lex, group)}
-                                title={lex.etymologyType ? `Köken: ${lex.etymologyType}` : undefined}
+                                title={titleParts.join(' · ') || undefined}
                                 className="inline-flex max-w-full flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-left rounded-lg border border-indigo-200 dark:border-indigo-800 bg-white dark:bg-slate-900 px-2.5 py-1 text-sm font-semibold text-indigo-950 dark:text-indigo-100 shadow-2xs hover:bg-indigo-600 hover:text-white hover:border-indigo-600 transition-colors cursor-pointer">
                                 <span className="break-words min-w-0">{lex.form}</span>
                                 {pos && <span className="text-[11px] font-normal opacity-70">{pos}</span>}
+                                {isCrossEq && (
+                                  <span className="rounded bg-emerald-100 dark:bg-emerald-950/70 px-1 text-[10px] font-medium text-emerald-700 dark:text-emerald-300">
+                                    eşdeğer
+                                  </span>
+                                )}
                                 {originTag && (
                                   <span className={getOriginTagBadgeClass(lex.etymologyType)}>
                                     {originTag}
@@ -818,9 +673,8 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
                       const uniqueCount = group.uniqueLexemeCount
                         ?? computeUniqueLexemeCount(group.adyLexemes, group.kbdLexemes, group.commonLexemes);
                       return (
-                        <span title="Benzersiz kayıt tekil Lexeme ID sayısını, lehçe üyeliği ADY/KBD sütunlarına yansıyan kayıt sayısını gösterir.">
-                          <strong>{uniqueCount}</strong> benzersiz kayıt · Lehçe üyeliği: {group.adyLexemes.length} ADY / {group.kbdLexemes.length} KBD
-                          {group.commonLexemes.length > 0 ? ` (${group.commonLexemes.length} Ortak)` : ''}
+                        <span title="Benzersiz kayıt tekil Lexeme ID sayısını, ADY / KBD / Ortak dağılımı ise her sütundaki doğrulanmış kayıt sayısını gösterir.">
+                          <strong>{uniqueCount}</strong> benzersiz kayıt · {group.adyLexemes.length} ADY · {group.kbdLexemes.length} KBD · {group.commonLexemes.length} Ortak
                         </span>
                       );
                     })()}

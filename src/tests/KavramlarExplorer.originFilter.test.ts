@@ -2,12 +2,14 @@ import { describe, expect, it } from 'vitest';
 import {
   computeHasBothDialects,
   computeUniqueLexemeCount,
+  getVisibleOriginOptions,
   isNonWordOrigin,
+  matchesDialectTab,
   matchesOriginFilter,
   projectConceptGroupByOrigin,
   projectConceptGroupByStructure,
   type ConceptTranslationGroup,
-} from '@/components/dictionary/KavramlarExplorer';
+} from '@/lib/concept/kavramlarModel';
 
 const baseTranslations = { tr: ['test'], en: ['test'], ru: ['тест'], ar: [] };
 
@@ -29,7 +31,7 @@ function makeGroup(overrides: Partial<ConceptTranslationGroup>): ConceptTranslat
   };
 }
 
-describe('TASK-CONCEPT-ORIGIN-FILTER-001 & TASK-CONCEPT-DIALECT-BADGE-001', () => {
+describe('TASK-CONCEPT-ORIGIN-FILTER-001 & TASK-DIALECT-VARIANT-UI-SAFETY-001', () => {
   it('matchesOriginFilter 5 köken kategorisini doğru sınıflandırır', () => {
     expect(matchesOriginFilter('native', 'native')).toBe(true);
     expect(matchesOriginFilter('loanword', 'native')).toBe(false);
@@ -48,8 +50,6 @@ describe('TASK-CONCEPT-ORIGIN-FILTER-001 & TASK-CONCEPT-DIALECT-BADGE-001', () =
     expect(matchesOriginFilter('native', 'compound')).toBe(false);
     expect(matchesOriginFilter('compound', 'derived')).toBe(false);
 
-    // "Diğer" yalnızca varyant / ek / hibrit / ifade / belirsiz türleri kapsar
-    // (TASK-KAVRAMLAR-ORIGIN-OTHER-001: birleşik ve türetilmiş kendi filtrelerine taşındı).
     expect(matchesOriginFilter('compound', 'other')).toBe(false);
     expect(matchesOriginFilter('derived', 'other')).toBe(false);
     expect(matchesOriginFilter('variant', 'other')).toBe(true);
@@ -74,7 +74,31 @@ describe('TASK-CONCEPT-ORIGIN-FILTER-001 & TASK-CONCEPT-DIALECT-BADGE-001', () =
     expect(isNonWordOrigin('native')).toBe(false);
   });
 
-  it('ABORTION: L-ABORT otomatik lehçe projeksiyonunda ADY ↔ KBD rozeti göstermez, lehçe bilgisini korur', () => {
+  it('getVisibleOriginOptions: Ek 0 iken gizlenir, sıfırdan büyükse gösterilir', () => {
+    const zeroOther = getVisibleOriginOptions({
+      ALL: 100,
+      native: 80,
+      loan: 10,
+      loan_compound: 5,
+      compound: 3,
+      derived: 2,
+      other: 0,
+    });
+    expect(zeroOther.some((o) => o.id === 'other')).toBe(false);
+
+    const positiveOther = getVisibleOriginOptions({
+      ALL: 101,
+      native: 80,
+      loan: 10,
+      loan_compound: 5,
+      compound: 3,
+      derived: 2,
+      other: 1,
+    });
+    expect(positiveOther.some((o) => o.id === 'other')).toBe(true);
+  });
+
+  it('ABORTION: sentetik lehçe projeksiyonunda ADY ↔ KBD rozeti göstermez', () => {
     const abortionGroup = makeGroup({
       conceptId: 'ABORTION',
       titleCircassian: 'аборт',
@@ -86,6 +110,7 @@ describe('TASK-CONCEPT-ORIGIN-FILTER-001 & TASK-CONCEPT-DIALECT-BADGE-001', () =
           dialect: 'ADY',
           partOfSpeech: 'noun',
           etymologyType: 'loanword',
+          provenance: 'synthetic',
           dialectVariants: { adyghe: 'аборт', kabardian: 'аборт' },
           translations: { tr: ['kürtaj'], en: ['abortion'], ru: ['аборт'], ar: [] },
         },
@@ -97,7 +122,8 @@ describe('TASK-CONCEPT-ORIGIN-FILTER-001 & TASK-CONCEPT-DIALECT-BADGE-001', () =
           dialect: 'KBD',
           partOfSpeech: 'noun',
           etymologyType: 'loanword',
-          dialectVariants: { adyghe: 'аборт', kabardian: 'аборт' },
+          provenance: 'direct',
+          dialectVariants: { kabardian: 'аборт' },
           translations: { tr: ['kürtaj'], en: ['abortion'], ru: ['аборт'], ar: [] },
         },
       ],
@@ -112,96 +138,79 @@ describe('TASK-CONCEPT-ORIGIN-FILTER-001 & TASK-CONCEPT-DIALECT-BADGE-001', () =
     const loanView = projectConceptGroupByOrigin(abortionGroup, 'loan');
     expect(loanView).not.toBeNull();
     expect(loanView?.conceptId).toBe('ABORTION');
-    expect(loanView?.adyLexemes).toHaveLength(1);
-    expect(loanView?.kbdLexemes).toHaveLength(1);
     expect(loanView?.hasBothDialects).toBe(false);
 
     const allView = projectConceptGroupByOrigin(abortionGroup, 'ALL');
-    expect(allView).not.toBeNull();
     expect(allView?.hasBothDialects).toBe(false);
   });
 
-  it('DIALECT: COMMON абдзэ ve KBD loanword диалект karışmaz; COMMON bağımsız ADY/KBD sayılmaz', () => {
+  it('DIALECT: COMMON абдзэ yalnızca COMMON sütununda tutulur ve bağımsız ADY/KBD sayılmaz', () => {
     const dialectGroup = makeGroup({
       conceptId: 'DIALECT',
       titleCircassian: 'абдзэ • диалект',
       titleTr: 'Abzeh lehçesi',
-      adyLexemes: [
-        { id: 'L-AUTO-00100-ady', form: 'абдзэ', dialect: 'ADY', partOfSpeech: 'noun', etymologyType: 'native', translations: baseTranslations },
-      ],
+      adyLexemes: [],
       kbdLexemes: [
-        { id: 'L-AUTO-00100-kbd', form: 'абдзэ', dialect: 'KBD', partOfSpeech: 'noun', etymologyType: 'native', translations: baseTranslations },
-        { id: 'L-WIKT-KBD-28081', form: 'диалект', dialect: 'KBD', partOfSpeech: 'noun', etymologyType: 'loanword', translations: baseTranslations },
+        { id: 'L-WIKT-KBD-28081', form: 'диалект', dialect: 'KBD', partOfSpeech: 'noun', etymologyType: 'loanword', provenance: 'direct', translations: baseTranslations },
       ],
       commonLexemes: [
-        { id: 'L-AUTO-00100', form: 'абдзэ', dialect: 'COMMON', partOfSpeech: 'noun', etymologyType: 'native', translations: baseTranslations },
+        { id: 'L-AUTO-00100', form: 'абдзэ', dialect: 'COMMON', partOfSpeech: 'noun', etymologyType: 'native', provenance: 'direct', translations: baseTranslations },
       ],
-      totalCount: 3,
-      hasBothDialects: true,
+      totalCount: 2,
+      uniqueLexemeCount: 2,
+      hasBothDialects: false,
       searchBlob: 'dialect abzeh lehçesi абдзэ диалект',
     });
 
     const nativeView = projectConceptGroupByOrigin(dialectGroup, 'native');
     expect(nativeView).not.toBeNull();
-    expect(nativeView?.adyLexemes.map((l) => l.form)).toEqual(['абдзэ']);
-    expect(nativeView?.kbdLexemes.map((l) => l.form)).toEqual(['абдзэ']);
+    expect(nativeView?.adyLexemes).toHaveLength(0);
+    expect(nativeView?.kbdLexemes).toHaveLength(0);
     expect(nativeView?.commonLexemes.map((l) => l.form)).toEqual(['абдзэ']);
+    expect(nativeView?.totalCount).toBe(1);
     expect(nativeView?.hasBothDialects).toBe(false);
     expect(nativeView?.searchBlob).toContain('абдзэ');
     expect(nativeView?.searchBlob).not.toContain('диалект');
 
     const loanView = projectConceptGroupByOrigin(dialectGroup, 'loan');
     expect(loanView).not.toBeNull();
-    expect(loanView?.adyLexemes).toHaveLength(0);
     expect(loanView?.kbdLexemes.map((l) => l.form)).toEqual(['диалект']);
+    expect(loanView?.commonLexemes).toHaveLength(0);
     expect(loanView?.hasBothDialects).toBe(false);
 
-    const allView = projectConceptGroupByOrigin(dialectGroup, 'ALL');
-    expect(allView?.hasBothDialects).toBe(false);
+    expect(matchesDialectTab(dialectGroup, 'COMMON')).toBe(true);
+    expect(matchesDialectTab(dialectGroup, 'ADY')).toBe(false);
+    expect(matchesDialectTab(dialectGroup, 'KBD')).toBe(true);
+    expect(matchesDialectTab(dialectGroup, 'BOTH')).toBe(false);
   });
 
-  it('WORLD: yerli lehçe bağlantıları korunur, yalnızca alıntı filtresinde otomatik projeksiyon rozeti kapanır', () => {
-    const worldGroup = makeGroup({
-      conceptId: 'WORLD',
-      titleCircassian: 'дуней • вагъуэлэкъум',
-      titleTr: 'dünya',
-      adyLexemes: [
-        { id: 'L-VAGHUELEKUEM-ady', form: 'жъуагъуэлэкъум', dialect: 'ADY', partOfSpeech: 'noun', etymologyType: 'native', translations: baseTranslations },
-        { id: 'L-DUNEY-ady', form: 'дунай', dialect: 'ADY', partOfSpeech: 'noun', etymologyType: 'borrowed', translations: baseTranslations },
-      ],
-      kbdLexemes: [
-        { id: 'L-VAGHUELEKUEM', form: 'вагъуэлэкъум', dialect: 'KBD', partOfSpeech: 'noun', etymologyType: 'native', translations: baseTranslations },
-        { id: 'L-DUNEY', form: 'дуней', dialect: 'KBD', partOfSpeech: 'noun', etymologyType: 'borrowed', translations: baseTranslations },
-      ],
-      commonLexemes: [
-        { id: 'L-AKHRET', form: 'ахърэт', dialect: 'COMMON', partOfSpeech: 'noun', etymologyType: 'borrowed', translations: baseTranslations },
-      ],
-      totalCount: 4,
-      hasBothDialects: true,
-      searchBlob: 'world dünya дуней вагъуэлэкъум',
-    });
-
-    const nativeView = projectConceptGroupByOrigin(worldGroup, 'native');
-    expect(nativeView?.hasBothDialects).toBe(true);
-
-    const allView = projectConceptGroupByOrigin(worldGroup, 'ALL');
-    expect(allView?.hasBothDialects).toBe(true);
-
-    const loanView = projectConceptGroupByOrigin(worldGroup, 'loan');
-    expect(loanView?.hasBothDialects).toBe(false);
-  });
-
-  it('bağımsız ADY ve KBD sözlük tanıklıkları varsa alıntılarda dahi ADY ↔ KBD rozeti korunur', () => {
+  it('sentetik ADY projeksiyonu native olsa bile hasBothDialects=false döner; kaynaklı eşdeğerlik veya bağımsız ADY+KBD true döner', () => {
     expect(
       computeHasBothDialects(
-        [{ id: 'L-INDEP-ADY', form: 'тест', dialect: 'ADY', partOfSpeech: 'noun', etymologyType: 'loanword', translations: baseTranslations }],
-        [{ id: 'L-INDEP-KBD', form: 'тест', dialect: 'KBD', partOfSpeech: 'noun', etymologyType: 'loanword', translations: baseTranslations }],
+        [{ id: 'L-SYN-ady', form: 'гушӀо', dialect: 'ADY', partOfSpeech: 'noun', etymologyType: 'native', provenance: 'synthetic', translations: baseTranslations }],
+        [{ id: 'L-SYN', form: 'гуфӀэ', dialect: 'KBD', partOfSpeech: 'noun', etymologyType: 'native', provenance: 'direct', translations: baseTranslations }],
+        [],
+      ),
+    ).toBe(false);
+
+    expect(
+      computeHasBothDialects(
+        [{ id: 'L-CROSS-ady', form: 'фыжьыбз', dialect: 'ADY', partOfSpeech: 'adj', etymologyType: 'loan_compound', provenance: 'cross_dialect_verified', sourceLexemeId: 'L-CROSS', translations: baseTranslations }],
+        [{ id: 'L-CROSS', form: 'уэсчэсей', dialect: 'KBD', partOfSpeech: 'adj', etymologyType: 'loan_compound', provenance: 'direct', translations: baseTranslations }],
+        [],
+      ),
+    ).toBe(true);
+
+    expect(
+      computeHasBothDialects(
+        [{ id: 'L-INDEP-ADY', form: 'тест', dialect: 'ADY', partOfSpeech: 'noun', etymologyType: 'loanword', provenance: 'direct', translations: baseTranslations }],
+        [{ id: 'L-INDEP-KBD', form: 'тест', dialect: 'KBD', partOfSpeech: 'noun', etymologyType: 'loanword', provenance: 'direct', translations: baseTranslations }],
         [],
       ),
     ).toBe(true);
   });
 
-  it('OCTOBER: köken filtresinde titleTr ve subtitleEn yalnızca filtrelenen alt kümeden türetilir (Rusça sızıntısı önlenir)', () => {
+  it('OCTOBER: köken filtresinde titleTr ve subtitleEn yalnızca filtrelenen alt kümeden türetilir', () => {
     const octoberGroup = makeGroup({
       conceptId: 'OCTOBER',
       titleCircassian: 'жэпуэгъуэ • октябрь',
@@ -215,6 +224,8 @@ describe('TASK-CONCEPT-ORIGIN-FILTER-001 & TASK-CONCEPT-DIALECT-BADGE-001', () =
           dialect: 'ADY',
           partOfSpeech: 'noun',
           etymologyType: 'native',
+          provenance: 'cross_dialect_verified',
+          sourceLexemeId: 'L-VERIFIED-01021',
           translations: { tr: ['Ekim ayı (yılın onuncu ayı)'], en: ['October'], ru: ['возвр. название октября месяца'], ar: [] },
         },
         {
@@ -223,6 +234,7 @@ describe('TASK-CONCEPT-ORIGIN-FILTER-001 & TASK-CONCEPT-DIALECT-BADGE-001', () =
           dialect: 'ADY',
           partOfSpeech: 'noun',
           etymologyType: 'loanword',
+          provenance: 'direct',
           translations: { tr: ['ekim ayı (Rusça kökenli)'], en: ['October'], ru: ['октябрь'], ar: [] },
         },
       ],
@@ -233,6 +245,8 @@ describe('TASK-CONCEPT-ORIGIN-FILTER-001 & TASK-CONCEPT-DIALECT-BADGE-001', () =
           dialect: 'KBD',
           partOfSpeech: 'noun',
           etymologyType: 'native',
+          provenance: 'cross_dialect_verified',
+          sourceLexemeId: 'L-VERIFIED-01021',
           translations: { tr: ['Ekim ayı (yılın onuncu ayı)'], en: ['October'], ru: ['возвр. название октября месяца'], ar: [] },
         },
         {
@@ -241,6 +255,7 @@ describe('TASK-CONCEPT-ORIGIN-FILTER-001 & TASK-CONCEPT-DIALECT-BADGE-001', () =
           dialect: 'KBD',
           partOfSpeech: 'noun',
           etymologyType: 'loanword',
+          provenance: 'direct',
           translations: { tr: ['ekim ayı (Rusça kökenli)'], en: ['October'], ru: ['октябрь'], ar: [] },
         },
       ],
@@ -251,10 +266,11 @@ describe('TASK-CONCEPT-ORIGIN-FILTER-001 & TASK-CONCEPT-DIALECT-BADGE-001', () =
           dialect: 'COMMON',
           partOfSpeech: 'noun',
           etymologyType: 'native',
+          provenance: 'direct',
           translations: { tr: ['Ekim ayı (yılın onuncu ayı)'], en: ['October'], ru: ['возвр. название октября месяца'], ar: [] },
         },
       ],
-      totalCount: 4,
+      totalCount: 5,
       hasBothDialects: true,
       searchBlob: 'october ekim ayı rusça kökenli жэпуэгъуэ октябрь',
     });
@@ -276,8 +292,8 @@ describe('TASK-CONCEPT-ORIGIN-FILTER-001 & TASK-CONCEPT-DIALECT-BADGE-001', () =
       titleCircassian: 'жэуап етын • жэуэпын',
       titleTr: 'Cevap vermek, yanıtlamak',
       kbdLexemes: [
-        { id: 'L-ZHEUAPETYN-kbd', form: 'жэуап етын', dialect: 'KBD', partOfSpeech: 'verb', etymologyType: 'compound', translations: { tr: ['Cevap vermek'], en: ['respond'], ru: [], ar: [] } },
-        { id: 'L-SINGLE', form: 'жэуэпын', dialect: 'KBD', partOfSpeech: 'verb', etymologyType: 'derived', translations: { tr: ['yanıtlamak'], en: ['reply'], ru: [], ar: [] } },
+        { id: 'L-ZHEUAPETYN-kbd', form: 'жэуап етын', dialect: 'KBD', partOfSpeech: 'verb', etymologyType: 'compound', provenance: 'direct', translations: { tr: ['Cevap vermek'], en: ['respond'], ru: [], ar: [] } },
+        { id: 'L-SINGLE', form: 'жэуэпын', dialect: 'KBD', partOfSpeech: 'verb', etymologyType: 'derived', provenance: 'direct', translations: { tr: ['yanıtlamak'], en: ['reply'], ru: [], ar: [] } },
       ],
       totalCount: 2,
     });
@@ -291,35 +307,35 @@ describe('TASK-CONCEPT-ORIGIN-FILTER-001 & TASK-CONCEPT-DIALECT-BADGE-001', () =
     expect(singleOnly?.titleTr).toBe('yanıtlamak');
   });
 
-  it('benzersiz Lexeme ID sayımını ADY/KBD lehçe üyelik toplamından ayırır', () => {
-    const commonAndKbdGroup = makeGroup({
+  it('benzersiz Lexeme ID sayımını ve totalCount toplamını doğru hesaplar', () => {
+    const group = makeGroup({
       conceptId: 'DIALECT',
       adyLexemes: [
-        { id: 'L-AUTO-00100-ady', form: 'абдзэ', dialect: 'ADY', partOfSpeech: 'noun', etymologyType: 'native', translations: baseTranslations },
+        { id: 'L-CROSS-ady', form: 'зэрджай', dialect: 'ADY', partOfSpeech: 'noun', etymologyType: 'native', provenance: 'cross_dialect_verified', sourceLexemeId: 'L-CROSS', translations: baseTranslations },
       ],
       kbdLexemes: [
-        { id: 'L-AUTO-00100-kbd', form: 'абдзэ', dialect: 'KBD', partOfSpeech: 'noun', etymologyType: 'native', translations: baseTranslations },
-        { id: 'L-WIKT-KBD-28081', form: 'диалект', dialect: 'KBD', partOfSpeech: 'noun', etymologyType: 'loanword', translations: baseTranslations },
+        { id: 'L-CROSS', form: 'зэрыджей', dialect: 'KBD', partOfSpeech: 'noun', etymologyType: 'native', provenance: 'direct', translations: baseTranslations },
+        { id: 'L-WIKT-KBD-28081', form: 'диалект', dialect: 'KBD', partOfSpeech: 'noun', etymologyType: 'loanword', provenance: 'direct', translations: baseTranslations },
       ],
       commonLexemes: [
-        { id: 'L-AUTO-00100', form: 'абдзэ', dialect: 'COMMON', partOfSpeech: 'noun', etymologyType: 'native', translations: baseTranslations },
+        { id: 'L-AUTO-00100', form: 'абдзэ', dialect: 'COMMON', partOfSpeech: 'noun', etymologyType: 'native', provenance: 'direct', translations: baseTranslations },
       ],
-      totalCount: 3,
+      totalCount: 4,
     });
 
     expect(
       computeUniqueLexemeCount(
-        commonAndKbdGroup.adyLexemes,
-        commonAndKbdGroup.kbdLexemes,
-        commonAndKbdGroup.commonLexemes,
+        group.adyLexemes,
+        group.kbdLexemes,
+        group.commonLexemes,
       ),
-    ).toBe(2);
+    ).toBe(3);
 
-    const projectedAll = projectConceptGroupByOrigin(commonAndKbdGroup, 'ALL');
-    expect(projectedAll?.uniqueLexemeCount).toBe(2);
-    expect(projectedAll?.totalCount).toBe(3);
+    const projectedAll = projectConceptGroupByOrigin(group, 'ALL');
+    expect(projectedAll?.uniqueLexemeCount).toBe(3);
+    expect(projectedAll?.totalCount).toBe(4);
 
-    const projectedLoan = projectConceptGroupByOrigin(commonAndKbdGroup, 'loan');
+    const projectedLoan = projectConceptGroupByOrigin(group, 'loan');
     expect(projectedLoan?.uniqueLexemeCount).toBe(1);
     expect(projectedLoan?.totalCount).toBe(1);
   });

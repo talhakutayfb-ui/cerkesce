@@ -1,0 +1,234 @@
+export type ConceptMemberProvenance = 'direct' | 'cross_dialect_verified' | 'synthetic';
+
+export interface ConceptMemberLexeme {
+  id: string;
+  form: string;
+  dialect: 'ADY' | 'KBD' | 'COMMON';
+  partOfSpeech: string;
+  ipa?: string;
+  wordFamilyId?: string;
+  rootIds?: string[];
+  etymologyType?: string;
+  translations: { tr: string[]; en: string[]; ru: string[]; ar: string[] };
+  dialectVariants?: { adyghe?: string; kabardian?: string };
+  provenance?: ConceptMemberProvenance;
+  sourceLexemeId?: string;
+}
+
+export interface ConceptTranslationGroup {
+  conceptId: string;
+  titleCircassian: string;
+  titleTr: string;
+  subtitleEn: string;
+  subtitleRu: string;
+  adyLexemes: ConceptMemberLexeme[];
+  kbdLexemes: ConceptMemberLexeme[];
+  commonLexemes: ConceptMemberLexeme[];
+  totalCount: number;
+  uniqueLexemeCount?: number;
+  hasBothDialects: boolean;
+  isBroadBucket: boolean;
+  searchBlob: string;
+}
+
+export type OriginFilter = 'ALL' | 'native' | 'loan' | 'loan_compound' | 'compound' | 'derived' | 'other';
+export type StructureFilter = 'ALL' | 'single' | 'multi';
+export type DialectTab = 'ALL' | 'BOTH' | 'ADY' | 'KBD' | 'COMMON';
+
+export const ORIGIN_OPTIONS: Array<{ id: OriginFilter; label: string; hint: string }> = [
+  { id: 'ALL', label: 'Tümü', hint: 'Tüm köken türleri' },
+  { id: 'native', label: 'Öz Çerkesce', hint: 'native' },
+  { id: 'loan', label: 'Alıntı', hint: 'loanword, borrowed' },
+  { id: 'loan_compound', label: 'Karma alıntı', hint: 'loan_compound' },
+  { id: 'compound', label: 'Birleşik', hint: 'compound' },
+  { id: 'derived', label: 'Türetilmiş', hint: 'derived' },
+  { id: 'other', label: 'Ek', hint: 'ek kayıtları (affix)' },
+];
+
+export function getVisibleOriginOptions(
+  originCounts: Record<OriginFilter, number>,
+): Array<{ id: OriginFilter; label: string; hint: string }> {
+  return ORIGIN_OPTIONS.filter((opt) => opt.id !== 'other' || originCounts.other > 0);
+}
+
+export function matchesOriginFilter(etymologyType: string | undefined, filter: OriginFilter): boolean {
+  if (filter === 'ALL') return true;
+  const norm = (etymologyType || '').trim().toLowerCase();
+  if (filter === 'native') return norm === 'native';
+  if (filter === 'loan') return norm === 'loanword' || norm === 'borrowed';
+  if (filter === 'loan_compound') return norm === 'loan_compound';
+  if (filter === 'compound') return norm === 'compound';
+  if (filter === 'derived') return norm === 'derived';
+  return (
+    norm !== 'native' &&
+    norm !== 'loanword' &&
+    norm !== 'borrowed' &&
+    norm !== 'loan_compound' &&
+    norm !== 'compound' &&
+    norm !== 'derived'
+  );
+}
+
+export function isMultiWordLexeme(lex: Pick<ConceptMemberLexeme, 'form' | 'partOfSpeech'>): boolean {
+  if ((lex.partOfSpeech || '').trim().toLowerCase() === 'phrase') return true;
+  return /\s+/.test((lex.form || '').trim());
+}
+
+export function matchesStructureFilter(
+  lex: Pick<ConceptMemberLexeme, 'form' | 'partOfSpeech'>,
+  filter: StructureFilter,
+): boolean {
+  if (filter === 'ALL') return true;
+  const multi = isMultiWordLexeme(lex);
+  return filter === 'multi' ? multi : !multi;
+}
+
+export function isNonWordOrigin(etymologyType?: string): boolean {
+  const norm = (etymologyType || '').trim().toLowerCase();
+  return norm === 'affix' || norm === 'unknown';
+}
+
+export function isVerifiedDialectMember(
+  lex: ConceptMemberLexeme,
+  targetDialect: 'ADY' | 'KBD',
+): boolean {
+  if (lex.provenance === 'synthetic') return false;
+  if (lex.provenance === 'direct' || lex.provenance === 'cross_dialect_verified') return true;
+  const suffix = targetDialect === 'ADY' ? '-ady' : '-kbd';
+  return !lex.id.endsWith(suffix) && !new RegExp(`-(?:ady|kbd)-\\d+$`).test(lex.id);
+}
+
+export function computeUniqueLexemeCount(
+  adyLexemes: readonly ConceptMemberLexeme[],
+  kbdLexemes: readonly ConceptMemberLexeme[],
+  commonLexemes: readonly ConceptMemberLexeme[],
+): number {
+  const uniqueIds = new Set<string>();
+  for (const lex of adyLexemes) {
+    uniqueIds.add(lex.sourceLexemeId ?? lex.id.replace(/-(?:ady|kbd)(?:-\d+)?$/, ''));
+  }
+  for (const lex of kbdLexemes) {
+    uniqueIds.add(lex.sourceLexemeId ?? lex.id.replace(/-(?:ady|kbd)(?:-\d+)?$/, ''));
+  }
+  for (const lex of commonLexemes) {
+    uniqueIds.add(lex.sourceLexemeId ?? lex.id.replace(/-(?:ady|kbd)(?:-\d+)?$/, ''));
+  }
+  return uniqueIds.size;
+}
+
+export function computeHasBothDialects(
+  adyLexemes: readonly ConceptMemberLexeme[],
+  kbdLexemes: readonly ConceptMemberLexeme[],
+  _commonLexemes: readonly ConceptMemberLexeme[],
+): boolean {
+  const hasVerifiedAdy = adyLexemes.some((l) => isVerifiedDialectMember(l, 'ADY'));
+  if (!hasVerifiedAdy) return false;
+  return kbdLexemes.some((l) => isVerifiedDialectMember(l, 'KBD'));
+}
+
+export function matchesDialectTab(group: ConceptTranslationGroup, tab: DialectTab): boolean {
+  if (tab === 'ALL') return true;
+  if (tab === 'BOTH') return group.hasBothDialects;
+  if (tab === 'ADY') return group.adyLexemes.length > 0;
+  if (tab === 'KBD') return group.kbdLexemes.length > 0;
+  return group.commonLexemes.length > 0;
+}
+
+function rebuildProjectedGroup(
+  group: ConceptTranslationGroup,
+  adyLexemes: ConceptMemberLexeme[],
+  kbdLexemes: ConceptMemberLexeme[],
+  commonLexemes: ConceptMemberLexeme[],
+): ConceptTranslationGroup | null {
+  if (adyLexemes.length === 0 && kbdLexemes.length === 0 && commonLexemes.length === 0) {
+    return null;
+  }
+
+  const totalCount = adyLexemes.length + kbdLexemes.length + commonLexemes.length;
+  const uniqueLexemeCount = computeUniqueLexemeCount(adyLexemes, kbdLexemes, commonLexemes);
+  const hasBothDialects = computeHasBothDialects(adyLexemes, kbdLexemes, commonLexemes);
+  const allLexemes = [...adyLexemes, ...kbdLexemes, ...commonLexemes];
+  const allForms = allLexemes.map((l) => l.form);
+  const matchingFormSet = new Set(allForms);
+
+  const existingTitleForms = group.titleCircassian
+    .split(' • ')
+    .map((s) => s.trim())
+    .filter((s) => matchingFormSet.has(s));
+  const fallbackForms = Array.from(new Set(allForms)).slice(0, 3);
+  const titleCircassian = (existingTitleForms.length > 0 ? existingTitleForms : fallbackForms).slice(0, 3).join(' • ')
+    || group.titleCircassian;
+
+  const filteredTr = Array.from(new Set(allLexemes.flatMap((l) => l.translations.tr)));
+  const filteredEn = Array.from(new Set(allLexemes.flatMap((l) => l.translations.en)));
+  const filteredRu = Array.from(new Set(allLexemes.flatMap((l) => l.translations.ru)));
+
+  const cleanTr = filteredTr.filter((t) => !/\d/.test(t));
+  const titleTr = (cleanTr.length > 0 ? cleanTr : filteredTr).slice(0, 3).join(', ')
+    || filteredEn.slice(0, 2).join(', ')
+    || group.titleTr;
+  const subtitleEn = filteredEn.slice(0, 3).join(', ');
+  const subtitleRu = filteredRu.slice(0, 3).join(', ');
+
+  const searchBlob = [
+    group.conceptId,
+    ...filteredTr,
+    ...filteredEn,
+    ...filteredRu,
+    ...allForms,
+  ].join(' ').toLowerCase();
+
+  return {
+    ...group,
+    titleCircassian,
+    titleTr,
+    subtitleEn,
+    subtitleRu,
+    adyLexemes,
+    kbdLexemes,
+    commonLexemes,
+    totalCount,
+    uniqueLexemeCount,
+    hasBothDialects,
+    isBroadBucket: uniqueLexemeCount > 50,
+    searchBlob,
+  };
+}
+
+export function projectConceptGroupByOrigin(
+  group: ConceptTranslationGroup,
+  originFilter: OriginFilter,
+): ConceptTranslationGroup | null {
+  if (originFilter === 'ALL') {
+    const totalCount = group.adyLexemes.length + group.kbdLexemes.length + group.commonLexemes.length;
+    const hasBothDialects = computeHasBothDialects(group.adyLexemes, group.kbdLexemes, group.commonLexemes);
+    const uniqueLexemeCount = group.uniqueLexemeCount ?? computeUniqueLexemeCount(group.adyLexemes, group.kbdLexemes, group.commonLexemes);
+    if (
+      hasBothDialects === group.hasBothDialects &&
+      group.uniqueLexemeCount === uniqueLexemeCount &&
+      group.totalCount === totalCount
+    ) {
+      return group;
+    }
+    return { ...group, totalCount, hasBothDialects, uniqueLexemeCount };
+  }
+
+  const adyLexemes = group.adyLexemes.filter((l) => matchesOriginFilter(l.etymologyType, originFilter));
+  const kbdLexemes = group.kbdLexemes.filter((l) => matchesOriginFilter(l.etymologyType, originFilter));
+  const commonLexemes = group.commonLexemes.filter((l) => matchesOriginFilter(l.etymologyType, originFilter));
+
+  return rebuildProjectedGroup(group, adyLexemes, kbdLexemes, commonLexemes);
+}
+
+export function projectConceptGroupByStructure(
+  group: ConceptTranslationGroup,
+  structureFilter: StructureFilter,
+): ConceptTranslationGroup | null {
+  if (structureFilter === 'ALL') return group;
+
+  const adyLexemes = group.adyLexemes.filter((l) => matchesStructureFilter(l, structureFilter));
+  const kbdLexemes = group.kbdLexemes.filter((l) => matchesStructureFilter(l, structureFilter));
+  const commonLexemes = group.commonLexemes.filter((l) => matchesStructureFilter(l, structureFilter));
+
+  return rebuildProjectedGroup(group, adyLexemes, kbdLexemes, commonLexemes);
+}

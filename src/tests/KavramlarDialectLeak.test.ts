@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import KavramlarPage from '../../app/kavramlar/page';
-import type { ConceptTranslationGroup } from '@/components/dictionary/KavramlarExplorer';
+import {
+  computeHasBothDialects,
+  type ConceptTranslationGroup,
+} from '@/lib/concept/kavramlarModel';
 
 function getProjectedGroups(): Map<string, ConceptTranslationGroup> {
   const pageElement = KavramlarPage();
@@ -10,7 +13,7 @@ function getProjectedGroups(): Map<string, ConceptTranslationGroup> {
   return new Map(explorerProps.groups.map((g) => [g.conceptId, g]));
 }
 
-describe('TASK-DIALECT-UI-LEAK-001 — /kavramlar ADY/KBD Karşı-Sütun Sızıntı Koruması', () => {
+describe('TASK-DIALECT-UI-LEAK-001 & TASK-DIALECT-VARIANT-UI-SAFETY-001 — /kavramlar Doğrulanmış Lehçe Projeksiyonu', () => {
   const groupsByConcept = getProjectedGroups();
 
   it('1) L-BITKI-00089 (ADY: Зэрджай) KBD sütununa sızmaz', () => {
@@ -23,34 +26,53 @@ describe('TASK-DIALECT-UI-LEAK-001 — /kavramlar ADY/KBD Karşı-Sütun Sızın
     expect(viburnum?.kbdLexemes.some((l) => l.id === 'L-TOBYLYGHU')).toBe(true);
   });
 
-  it('2) L-ZERYDZHEY (KBD: зэрыджей) doğrulanmış ADY karşılığı (зэрджай) ile ADY sütununda korunur', () => {
+  it('2) Doğrulanmamış sentetik dialectVariants kesin ADY/KBD karşılığı olarak sütunlara yansıtılmaz', () => {
     const tree = groupsByConcept.get('TREE');
     expect(tree).toBeDefined();
-
     expect(tree?.kbdLexemes.some((l) => l.id === 'L-ZERYDZHEY' && l.form === 'зэрыджей')).toBe(true);
-    expect(tree?.adyLexemes.some((l) => l.id === 'L-ZERYDZHEY-ady' && l.form === 'зэрджай')).toBe(true);
+    expect(tree?.adyLexemes.some((l) => l.id === 'L-ZERYDZHEY-ady')).toBe(false);
+    expect(tree?.adyLexemes.some((l) => l.form === 'зэрджай')).toBe(false);
+
+    const windowGroup = groupsByConcept.get('WINDOW');
+    expect(windowGroup).toBeDefined();
+    expect(windowGroup?.kbdLexemes.some((l) => l.id === 'L-SHHYEGUBZHE' && l.form === 'щхьэгъубжэ')).toBe(true);
+    expect(windowGroup?.adyLexemes).toHaveLength(0);
+    expect(windowGroup?.hasBothDialects).toBe(false);
+
+    const freedom = groupsByConcept.get('FREEDOM');
+    expect(freedom).toBeDefined();
+    expect(freedom?.adyLexemes.some((l) => l.id === 'L-SHHYEKHUIT-ady')).toBe(false);
   });
 
-  it('3) L-CHYGY (ADY: чъыгы) ADY sütununda kendi kimliğiyle korunur; KBD karşılığı жыг mevcuttur', () => {
+  it('3) TREE bağımsız ADY (чъыгы) ve KBD (зэрыджей) kayıtlarıyla ADY ↔ KBD rozetini korur; COMMON жыг kendi sütununda kalır', () => {
     const tree = groupsByConcept.get('TREE');
     expect(tree).toBeDefined();
 
-    expect(tree?.adyLexemes.some((l) => l.id === 'L-CHYGY' && l.form === 'чъыгы')).toBe(true);
-    expect(tree?.kbdLexemes.some((l) => l.form === 'жыг')).toBe(true);
+    expect(tree?.adyLexemes.some((l) => l.id === 'L-CHYGY' && l.form === 'чъыгы' && l.provenance === 'direct')).toBe(true);
+    expect(tree?.kbdLexemes.some((l) => l.id === 'L-ZERYDZHEY' && l.form === 'зэрыджей' && l.provenance === 'direct')).toBe(true);
+    expect(tree?.commonLexemes.some((l) => l.id === 'L-ZHYG' && l.form === 'жыг')).toBe(true);
+    expect(tree?.hasBothDialects).toBe(true);
   });
 
-  it('4) COMMON kayıtları (L-VERIFIED-00208, L-KHUZHEY, L-CHYG) silinmez ve yeniden sınıflandırılmaz', () => {
+  it('4) COMMON kayıtları (L-VERIFIED-00208, L-KHUZHEY, L-CHYG) aynı kartta 3 kez tekrarlanmaz', () => {
     const boil = groupsByConcept.get('BOIL');
     expect(boil).toBeDefined();
     expect(boil?.commonLexemes.some((l) => l.id === 'L-VERIFIED-00208' && l.form === 'къэпщтын')).toBe(true);
+    expect(boil?.adyLexemes.some((l) => l.id.startsWith('L-VERIFIED-00208'))).toBe(false);
+    expect(boil?.kbdLexemes.some((l) => l.id.startsWith('L-VERIFIED-00208'))).toBe(false);
 
     const tree = groupsByConcept.get('TREE');
     expect(tree).toBeDefined();
     expect(tree?.commonLexemes.some((l) => l.id === 'L-KHUZHEY' && l.form === 'кхъужьей')).toBe(true);
+    expect(tree?.adyLexemes.some((l) => l.id.startsWith('L-KHUZHEY'))).toBe(false);
+    expect(tree?.kbdLexemes.some((l) => l.id.startsWith('L-KHUZHEY'))).toBe(false);
+
     expect(tree?.commonLexemes.some((l) => l.id === 'L-CHYG' && l.form === 'чъыг')).toBe(true);
+    expect(tree?.adyLexemes.some((l) => l.id === 'L-CHYG' || l.id.startsWith('L-CHYG-'))).toBe(false);
+    expect(tree?.kbdLexemes.some((l) => l.id === 'L-CHYG' || l.id.startsWith('L-CHYG-'))).toBe(false);
   });
 
-  it('5) Büyük/küçük harf farklılıkları aynı sütunda tekrar üretmez ve grafem uyumsuz karşı projeksiyon oluşmaz', () => {
+  it('5) Tüm kavramlarda sütun tekilliği, COMMON tek-sütun kuralı ve doğrulanmış kaynak kuralı korunur', () => {
     for (const group of groupsByConcept.values()) {
       const adyKeys = group.adyLexemes.map((l) => l.form.toLocaleLowerCase('ru'));
       const kbdKeys = group.kbdLexemes.map((l) => l.form.toLocaleLowerCase('ru'));
@@ -60,33 +82,54 @@ describe('TASK-DIALECT-UI-LEAK-001 — /kavramlar ADY/KBD Karşı-Sütun Sızın
       expect(new Set(kbdKeys).size).toBe(kbdKeys.length);
       expect(new Set(commonKeys).size).toBe(commonKeys.length);
 
+      const commonIds = new Set(group.commonLexemes.map((c) => c.id));
       for (const lex of group.kbdLexemes) {
-        if (lex.id.endsWith('-kbd') && !group.commonLexemes.some((c) => `${c.id}-kbd` === lex.id)) {
-          expect(lex.form).not.toMatch(/(?:чъ|жъ|шъ|шӀ)/i);
+        expect(lex.provenance === 'direct' || lex.provenance === 'cross_dialect_verified').toBe(true);
+        if (lex.sourceLexemeId) {
+          expect(commonIds.has(lex.sourceLexemeId)).toBe(false);
+        }
+        if (lex.provenance === 'cross_dialect_verified') {
+          expect(lex.form).not.toMatch(/(?:чъ|жъ|шъ|чӀ|шӀ)/i);
         }
       }
       for (const lex of group.adyLexemes) {
-        if (lex.id.endsWith('-ady') && !group.commonLexemes.some((c) => `${c.id}-ady` === lex.id)) {
-          expect(lex.form).not.toMatch(/щӀ/i);
+        expect(lex.provenance === 'direct' || lex.provenance === 'cross_dialect_verified').toBe(true);
+        if (lex.sourceLexemeId) {
+          expect(commonIds.has(lex.sourceLexemeId)).toBe(false);
+        }
+        if (lex.provenance === 'cross_dialect_verified') {
+          expect(lex.form).not.toMatch(/(?:кхъ|щӀ|фӀ)/i);
         }
       }
     }
   });
 
-  it('6) crossDialectEquivalents (L-WIKT-KBD-29303: уэсчэсей ↔ фыжьыбз) /kavramlar sütunlarına sızıntısız yansır', () => {
+  it('6) crossDialectEquivalents (L-WIKT-KBD-29303: уэсчэсей ↔ фыжьыбз) /kavramlar sütunlarına sızıntısız yansır ve ADY ↔ KBD rozeti alır', () => {
     const whiteAsSnow = groupsByConcept.get('WHITE_AS_SNOW');
     expect(whiteAsSnow).toBeDefined();
-    expect(whiteAsSnow?.kbdLexemes.some((l) => l.id === 'L-WIKT-KBD-29303' && l.form === 'уэсчэсей')).toBe(true);
-    expect(whiteAsSnow?.adyLexemes.some((l) => l.form === 'фыжьыбз')).toBe(true);
+    expect(whiteAsSnow?.kbdLexemes.some((l) => l.id === 'L-WIKT-KBD-29303' && l.form === 'уэсчэсей' && l.provenance === 'direct')).toBe(true);
+    expect(whiteAsSnow?.adyLexemes.some((l) => l.form === 'фыжьыбз' && l.provenance === 'cross_dialect_verified')).toBe(true);
+    expect(whiteAsSnow?.hasBothDialects).toBe(true);
   });
 
-  it('7) benzersiz Lexeme ID sayımı lehçe üyelik toplamını aşmaz ve pozitif kalır', () => {
+  it('7) Kayıt sayıları tutarlıdır ve Ek/diğer (other) kökenli kayıt yoktur (Ek 0 gizlenir)', () => {
+    let otherCount = 0;
     for (const group of groupsByConcept.values()) {
+      const sumCols = group.adyLexemes.length + group.kbdLexemes.length + group.commonLexemes.length;
+      expect(group.totalCount).toBe(sumCols);
       expect(group.uniqueLexemeCount).toBeDefined();
       expect(group.uniqueLexemeCount!).toBeGreaterThan(0);
-      expect(group.uniqueLexemeCount!).toBeLessThanOrEqual(
-        group.adyLexemes.length + group.kbdLexemes.length + group.commonLexemes.length,
+      expect(group.uniqueLexemeCount!).toBeLessThanOrEqual(sumCols);
+      expect(group.hasBothDialects).toBe(
+        computeHasBothDialects(group.adyLexemes, group.kbdLexemes, group.commonLexemes),
       );
+      for (const l of [...group.adyLexemes, ...group.kbdLexemes, ...group.commonLexemes]) {
+        const et = (l.etymologyType || '').trim().toLowerCase();
+        if (!['native', 'loanword', 'borrowed', 'loan_compound', 'compound', 'derived'].includes(et)) {
+          otherCount += 1;
+        }
+      }
     }
+    expect(otherCount).toBe(0);
   });
 });

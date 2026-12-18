@@ -2,10 +2,13 @@ import React from 'react';
 import fs from 'fs';
 import path from 'path';
 import type { Metadata } from 'next';
-import KavramlarExplorer, {
-  ConceptTranslationGroup,
-  ConceptMemberLexeme,
-} from '@/components/dictionary/KavramlarExplorer';
+import KavramlarExplorer from '@/components/dictionary/KavramlarExplorer';
+import {
+  computeHasBothDialects,
+  computeUniqueLexemeCount,
+  type ConceptMemberLexeme,
+  type ConceptTranslationGroup,
+} from '@/lib/concept/kavramlarModel';
 import { getHypernymIndex } from '@/domain/concept/ConceptExplorerService';
 import { getConceptDisplayNameTr } from '@/domain/concept/ConceptRegistry';
 import { normalizePalochka } from '@/domain/utils/normalizePalochka';
@@ -119,10 +122,13 @@ export default function KavramlarPage() {
     uniqueLexemeIds: Set<string>;
   }>();
 
+  const indexedLexemeIds = new Set<string>();
+
   for (const item of rawList) {
     const cid = String(item.conceptId || '').trim();
     const form = normalizePalochka(String(item.form || '').trim());
     if (!cid || !form) continue;
+    indexedLexemeIds.add(item.id);
 
     let bucket = groupMap.get(cid);
     if (!bucket) {
@@ -152,103 +158,148 @@ export default function KavramlarPage() {
     const etymologyType = String(item.etymologyType || '').trim().toLowerCase() || undefined;
     const rawDialect = String(item.dialect || 'COMMON').toUpperCase();
     const baseDialect: 'ADY' | 'KBD' | 'COMMON' = rawDialect === 'ADY' ? 'ADY' : rawDialect === 'KBD' ? 'KBD' : 'COMMON';
+    const partOfSpeech = String(item.pos || item.partOfSpeech || '').trim();
+    const translations = { tr: trArr, en: enArr, ru: ruArr, ar: arArr };
 
-    const dbAdy = normalizePalochka(
-      String(item.dialectVariants?.adyghe || item.crossDialectEquivalents?.adyghe?.[0] || '').trim(),
-    );
-    const dbKbd = normalizePalochka(
-      String(item.dialectVariants?.kabardian || item.crossDialectEquivalents?.kabardian?.[0] || '').trim(),
-    );
+    const crossAdyList = Array.isArray(item.crossDialectEquivalents?.adyghe)
+      ? item.crossDialectEquivalents!.adyghe
+        .map((v) => normalizePalochka(String(v || '').trim()))
+        .filter((v) => isVerifiedCrossDialectForm(v, form, 'ADY'))
+      : [];
+    const crossKbdList = Array.isArray(item.crossDialectEquivalents?.kabardian)
+      ? item.crossDialectEquivalents!.kabardian
+        .map((v) => normalizePalochka(String(v || '').trim()))
+        .filter((v) => isVerifiedCrossDialectForm(v, form, 'KBD'))
+      : [];
 
-    const adyForm = baseDialect === 'COMMON'
-      ? (dbAdy || form)
-      : baseDialect === 'ADY'
-        ? (dbAdy || form)
-        : (isVerifiedCrossDialectForm(dbAdy, form, 'ADY') ? dbAdy : '');
-
-    const kbdForm = baseDialect === 'COMMON'
-      ? (dbKbd || form)
-      : baseDialect === 'KBD'
-        ? (dbKbd || form)
-        : (isVerifiedCrossDialectForm(dbKbd, form, 'KBD') ? dbKbd : '');
-
-    const resolvedVariants = {
-      adyghe: adyForm || undefined,
-      kabardian: kbdForm || undefined,
-    };
-
-    if (adyForm) {
-      const adyNorm = normalizeFormKey(adyForm);
+    if (baseDialect === 'ADY') {
+      const adyNorm = normalizeFormKey(form);
       const adyKey = `ADY:${adyNorm}`;
-      const isDirectAdy = baseDialect === 'ADY';
       const nextAdyEntry: ConceptMemberLexeme = {
-        id: isDirectAdy ? item.id : `${item.id}-ady`,
-        form: adyForm,
+        id: item.id,
+        form,
         dialect: 'ADY',
-        partOfSpeech: String(item.pos || item.partOfSpeech || '').trim(),
+        partOfSpeech,
         ipa: item.ipa,
         wordFamilyId: item.wordFamilyId,
         rootIds: item.rootIds,
         etymologyType,
-        translations: { tr: trArr, en: enArr, ru: ruArr, ar: arArr },
-        dialectVariants: resolvedVariants,
+        translations,
+        dialectVariants: {
+          adyghe: form,
+          kabardian: crossKbdList[0] || undefined,
+        },
+        provenance: 'direct',
+        sourceLexemeId: item.id,
       };
       if (!bucket.seenForms.has(adyKey)) {
         bucket.seenForms.add(adyKey);
         bucket.adyLexemes.push(nextAdyEntry);
-      } else if (isDirectAdy) {
-        const syntheticIdx = bucket.adyLexemes.findIndex(
-          (l) => normalizeFormKey(l.form) === adyNorm && l.id.endsWith('-ady'),
+      } else {
+        const crossIdx = bucket.adyLexemes.findIndex(
+          (l) => normalizeFormKey(l.form) === adyNorm && l.provenance === 'cross_dialect_verified',
         );
-        if (syntheticIdx !== -1) {
-          bucket.adyLexemes[syntheticIdx] = nextAdyEntry;
+        if (crossIdx !== -1) {
+          bucket.adyLexemes[crossIdx] = nextAdyEntry;
         }
       }
-    }
-
-    if (kbdForm) {
-      const kbdNorm = normalizeFormKey(kbdForm);
+    } else if (baseDialect === 'KBD') {
+      const kbdNorm = normalizeFormKey(form);
       const kbdKey = `KBD:${kbdNorm}`;
-      const isDirectKbd = baseDialect === 'KBD';
       const nextKbdEntry: ConceptMemberLexeme = {
-        id: isDirectKbd ? item.id : `${item.id}-kbd`,
-        form: kbdForm,
+        id: item.id,
+        form,
         dialect: 'KBD',
-        partOfSpeech: String(item.pos || item.partOfSpeech || '').trim(),
+        partOfSpeech,
         ipa: item.ipa,
         wordFamilyId: item.wordFamilyId,
         rootIds: item.rootIds,
         etymologyType,
-        translations: { tr: trArr, en: enArr, ru: ruArr, ar: arArr },
-        dialectVariants: resolvedVariants,
+        translations,
+        dialectVariants: {
+          adyghe: crossAdyList[0] || undefined,
+          kabardian: form,
+        },
+        provenance: 'direct',
+        sourceLexemeId: item.id,
       };
       if (!bucket.seenForms.has(kbdKey)) {
         bucket.seenForms.add(kbdKey);
         bucket.kbdLexemes.push(nextKbdEntry);
-      } else if (isDirectKbd) {
-        const syntheticIdx = bucket.kbdLexemes.findIndex(
-          (l) => normalizeFormKey(l.form) === kbdNorm && l.id.endsWith('-kbd'),
+      } else {
+        const crossIdx = bucket.kbdLexemes.findIndex(
+          (l) => normalizeFormKey(l.form) === kbdNorm && l.provenance === 'cross_dialect_verified',
         );
-        if (syntheticIdx !== -1) {
-          bucket.kbdLexemes[syntheticIdx] = nextKbdEntry;
+        if (crossIdx !== -1) {
+          bucket.kbdLexemes[crossIdx] = nextKbdEntry;
         }
+      }
+    } else {
+      const commonKey = `COMMON:${normalizeFormKey(form)}`;
+      if (!bucket.seenForms.has(commonKey)) {
+        bucket.seenForms.add(commonKey);
+        bucket.commonLexemes.push({
+          id: item.id,
+          form,
+          dialect: 'COMMON',
+          partOfSpeech,
+          ipa: item.ipa,
+          wordFamilyId: item.wordFamilyId,
+          rootIds: item.rootIds,
+          etymologyType,
+          translations,
+          dialectVariants: { adyghe: form, kabardian: form },
+          provenance: 'direct',
+          sourceLexemeId: item.id,
+        });
       }
     }
 
-    const commonKey = `COMMON:${normalizeFormKey(form)}`;
-    if (baseDialect === 'COMMON' && !bucket.seenForms.has(commonKey)) {
-      bucket.seenForms.add(commonKey);
-      bucket.commonLexemes.push({
-        id: item.id,
-        form,
-        dialect: 'COMMON',
-        partOfSpeech: String(item.pos || item.partOfSpeech || '').trim(),
-        ipa: item.ipa,
-        wordFamilyId: item.wordFamilyId,
-        rootIds: item.rootIds,
-        etymologyType,
-        translations: { tr: trArr, en: enArr, ru: ruArr, ar: arArr },
-        dialectVariants: resolvedVariants,
+    // Yalnızca kaynaklı crossDialectEquivalents çapraz lehçe sütununa yansıtılır;
+    // doğrulanmamış sentetik dialectVariants kesin ADY/KBD karşılığı olarak eklenmez.
+    if (baseDialect !== 'ADY') {
+      crossAdyList.forEach((eq, idx) => {
+        const eqKey = `ADY:${normalizeFormKey(eq)}`;
+        if (!bucket!.seenForms.has(eqKey)) {
+          bucket!.seenForms.add(eqKey);
+          bucket!.adyLexemes.push({
+            id: idx === 0 ? `${item.id}-ady` : `${item.id}-ady-${idx}`,
+            form: eq,
+            dialect: 'ADY',
+            partOfSpeech,
+            ipa: item.ipa,
+            wordFamilyId: item.wordFamilyId,
+            rootIds: item.rootIds,
+            etymologyType,
+            translations,
+            dialectVariants: { adyghe: eq, kabardian: form },
+            provenance: 'cross_dialect_verified',
+            sourceLexemeId: item.id,
+          });
+        }
+      });
+    }
+
+    if (baseDialect !== 'KBD') {
+      crossKbdList.forEach((eq, idx) => {
+        const eqKey = `KBD:${normalizeFormKey(eq)}`;
+        if (!bucket!.seenForms.has(eqKey)) {
+          bucket!.seenForms.add(eqKey);
+          bucket!.kbdLexemes.push({
+            id: idx === 0 ? `${item.id}-kbd` : `${item.id}-kbd-${idx}`,
+            form: eq,
+            dialect: 'KBD',
+            partOfSpeech,
+            ipa: item.ipa,
+            wordFamilyId: item.wordFamilyId,
+            rootIds: item.rootIds,
+            etymologyType,
+            translations,
+            dialectVariants: { adyghe: form, kabardian: eq },
+            provenance: 'cross_dialect_verified',
+            sourceLexemeId: item.id,
+          });
+        }
       });
     }
   }
@@ -262,9 +313,13 @@ export default function KavramlarPage() {
     const titleTr = (cleanTr.length > 0 ? cleanTr : fallbackTr).slice(0, 3).join(', ')
       || enList.slice(0, 2).join(', ')
       || humanizeConceptId(bucket.conceptId);
-    const totalCount = bucket.adyLexemes.length + bucket.kbdLexemes.length;
-    const uniqueLexemeCount = bucket.uniqueLexemeIds.size;
-    const hasBothDialects = bucket.adyLexemes.length > 0 && bucket.kbdLexemes.length > 0;
+    const totalCount = bucket.adyLexemes.length + bucket.kbdLexemes.length + bucket.commonLexemes.length;
+    const uniqueLexemeCount = computeUniqueLexemeCount(
+      bucket.adyLexemes,
+      bucket.kbdLexemes,
+      bucket.commonLexemes,
+    );
+    const hasBothDialects = computeHasBothDialects(bucket.adyLexemes, bucket.kbdLexemes, bucket.commonLexemes);
     const allForms = [...bucket.adyLexemes, ...bucket.kbdLexemes, ...bucket.commonLexemes].map((l) => l.form);
 
     const curatedWords = Array.isArray(conceptWordsMap[bucket.conceptId]?.words)
@@ -306,7 +361,7 @@ export default function KavramlarPage() {
     <main className="min-h-screen">
       <KavramlarExplorer
         groups={groups}
-        totalLexemeCount={rawList.length}
+        totalLexemeCount={indexedLexemeIds.size}
         hypernymsByConcept={hypernymsByConcept}
       />
     </main>
