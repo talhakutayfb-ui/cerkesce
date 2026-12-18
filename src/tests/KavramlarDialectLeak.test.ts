@@ -79,4 +79,14 @@ describe('TASK-DIALECT-UI-LEAK-001 — /kavramlar ADY/KBD Karşı-Sütun Sızın
     expect(whiteAsSnow?.kbdLexemes.some((l) => l.id === 'L-WIKT-KBD-29303' && l.form === 'уэсчэсей')).toBe(true);
     expect(whiteAsSnow?.adyLexemes.some((l) => l.form === 'фыжьыбз')).toBe(true);
   });
+
+  it('7) benzersiz Lexeme ID sayımı lehçe üyelik toplamını aşmaz ve pozitif kalır', () => {
+    for (const group of groupsByConcept.values()) {
+      expect(group.uniqueLexemeCount).toBeDefined();
+      expect(group.uniqueLexemeCount!).toBeGreaterThan(0);
+      expect(group.uniqueLexemeCount!).toBeLessThanOrEqual(
+        group.adyLexemes.length + group.kbdLexemes.length + group.commonLexemes.length,
+      );
+    }
+  });
 });

@@ -116,6 +116,7 @@ export default function KavramlarPage() {
     kbdLexemes: ConceptMemberLexeme[];
     commonLexemes: ConceptMemberLexeme[];
     seenForms: Set<string>;
+    uniqueLexemeIds: Set<string>;
   }>();
 
   for (const item of rawList) {
@@ -134,9 +135,11 @@ export default function KavramlarPage() {
         kbdLexemes: [],
         commonLexemes: [],
         seenForms: new Set<string>(),
+        uniqueLexemeIds: new Set<string>(),
       };
       groupMap.set(cid, bucket);
     }
+    bucket.uniqueLexemeIds.add(item.id);
 
     const trArr = toStringArray(item.translations?.tr);
     const enArr = toStringArray(item.translations?.en);
@@ -260,6 +263,7 @@ export default function KavramlarPage() {
       || enList.slice(0, 2).join(', ')
       || humanizeConceptId(bucket.conceptId);
     const totalCount = bucket.adyLexemes.length + bucket.kbdLexemes.length;
+    const uniqueLexemeCount = bucket.uniqueLexemeIds.size;
     const hasBothDialects = bucket.adyLexemes.length > 0 && bucket.kbdLexemes.length > 0;
     const allForms = [...bucket.adyLexemes, ...bucket.kbdLexemes, ...bucket.commonLexemes].map((l) => l.form);
 
@@ -280,8 +284,9 @@ export default function KavramlarPage() {
       kbdLexemes: bucket.kbdLexemes,
       commonLexemes: bucket.commonLexemes,
       totalCount,
+      uniqueLexemeCount,
       hasBothDialects,
-      isBroadBucket: totalCount > 50,
+      isBroadBucket: uniqueLexemeCount > 50,
       searchBlob: [bucket.conceptId, ...fallbackTr, ...enList, ...ruList, ...allForms].join(' ').toLowerCase(),
     });
   }

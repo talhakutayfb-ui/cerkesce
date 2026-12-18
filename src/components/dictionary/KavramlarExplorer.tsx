@@ -32,6 +32,7 @@ export interface ConceptTranslationGroup {
   kbdLexemes: ConceptMemberLexeme[];
   commonLexemes: ConceptMemberLexeme[];
   totalCount: number;
+  uniqueLexemeCount?: number;
   hasBothDialects: boolean;
   isBroadBucket: boolean;
   searchBlob: string;
@@ -151,6 +152,24 @@ function getOriginTagBadgeClass(etymologyType?: string): string {
 
 const LOAN_ETYMOLOGY_SET = new Set(['loanword', 'borrowed', 'loan_compound']);
 
+export function computeUniqueLexemeCount(
+  adyLexemes: readonly ConceptMemberLexeme[],
+  kbdLexemes: readonly ConceptMemberLexeme[],
+  commonLexemes: readonly ConceptMemberLexeme[],
+): number {
+  const uniqueIds = new Set<string>();
+  for (const lex of adyLexemes) {
+    uniqueIds.add(lex.id.replace(/-(?:ady|kbd)$/, ''));
+  }
+  for (const lex of kbdLexemes) {
+    uniqueIds.add(lex.id.replace(/-(?:ady|kbd)$/, ''));
+  }
+  for (const lex of commonLexemes) {
+    uniqueIds.add(lex.id.replace(/-(?:ady|kbd)$/, ''));
+  }
+  return uniqueIds.size;
+}
+
 export function computeHasBothDialects(
   adyLexemes: readonly ConceptMemberLexeme[],
   kbdLexemes: readonly ConceptMemberLexeme[],
@@ -188,6 +207,7 @@ function rebuildProjectedGroup(
   }
 
   const totalCount = adyLexemes.length + kbdLexemes.length;
+  const uniqueLexemeCount = computeUniqueLexemeCount(adyLexemes, kbdLexemes, commonLexemes);
   const hasBothDialects = computeHasBothDialects(adyLexemes, kbdLexemes, commonLexemes);
   const allLexemes = [...adyLexemes, ...kbdLexemes, ...commonLexemes];
   const allForms = allLexemes.map((l) => l.form);
@@ -230,8 +250,9 @@ function rebuildProjectedGroup(
     kbdLexemes,
     commonLexemes,
     totalCount,
+    uniqueLexemeCount,
     hasBothDialects,
-    isBroadBucket: totalCount > 50,
+    isBroadBucket: uniqueLexemeCount > 50,
     searchBlob,
   };
 }
@@ -242,7 +263,11 @@ export function projectConceptGroupByOrigin(
 ): ConceptTranslationGroup | null {
   if (originFilter === 'ALL') {
     const hasBothDialects = computeHasBothDialects(group.adyLexemes, group.kbdLexemes, group.commonLexemes);
-    return hasBothDialects === group.hasBothDialects ? group : { ...group, hasBothDialects };
+    const uniqueLexemeCount = group.uniqueLexemeCount ?? computeUniqueLexemeCount(group.adyLexemes, group.kbdLexemes, group.commonLexemes);
+    if (hasBothDialects === group.hasBothDialects && group.uniqueLexemeCount === uniqueLexemeCount) {
+      return group;
+    }
+    return { ...group, hasBothDialects, uniqueLexemeCount };
   }
 
   const adyLexemes = group.adyLexemes.filter((l) => matchesOriginFilter(l.etymologyType, originFilter));
@@ -336,6 +361,9 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
       if (sortMode === 'RICHEST') {
         if (a.isBroadBucket !== b.isBroadBucket) return Number(a.isBroadBucket) - Number(b.isBroadBucket);
         if (b.hasBothDialects !== a.hasBothDialects) return Number(b.hasBothDialects) - Number(a.hasBothDialects);
+        const aUnique = a.uniqueLexemeCount ?? computeUniqueLexemeCount(a.adyLexemes, a.kbdLexemes, a.commonLexemes);
+        const bUnique = b.uniqueLexemeCount ?? computeUniqueLexemeCount(b.adyLexemes, b.kbdLexemes, b.commonLexemes);
+        if (bUnique !== aUnique) return bUnique - aUnique;
         if (b.totalCount !== a.totalCount) return b.totalCount - a.totalCount;
         return a.titleTr.localeCompare(b.titleTr, 'tr');
       }
@@ -557,7 +585,7 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
           </span>
         </div>
         <p className="mt-2.5 text-[11px] text-slate-500 dark:text-slate-400">
-          Not: ADY/KBD sayımları kesişimlidir; Ortak (Common) kayıtlar her iki lehçe listesinde de yer alır, Toplam = ADY + KBD (Ortak ayrıca toplanmaz).
+          Not: Benzersiz kayıt sayısı tekil Lexeme ID üzerinden hesaplanır; Ortak (Common) kayıtlar her iki lehçe sütununda da listelendiği için ADY ve KBD lehçe üyelikleri kesişimlidir.
         </p>
       </div>
 
@@ -785,10 +813,17 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
                 </div>
 
                 <div className="mt-4 flex items-center justify-between border-t border-slate-100 dark:border-slate-800 pt-3 text-xs text-slate-500 dark:text-slate-400">
-                  <div className="flex items-center gap-3">
-                    <span title="ADY ve KBD sayımları kesişimlidir; Ortak (Common) kayıtlar her iki lehçede de yer alır, Toplam = ADY + KBD.">
-                      Toplam {group.totalCount} kayıt{group.commonLexemes.length > 0 ? ' (ADY+KBD; Ortak kesişimli)' : ''}
-                    </span>
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    {(() => {
+                      const uniqueCount = group.uniqueLexemeCount
+                        ?? computeUniqueLexemeCount(group.adyLexemes, group.kbdLexemes, group.commonLexemes);
+                      return (
+                        <span title="Benzersiz kayıt tekil Lexeme ID sayısını, lehçe üyeliği ADY/KBD sütunlarına yansıyan kayıt sayısını gösterir.">
+                          <strong>{uniqueCount}</strong> benzersiz kayıt · Lehçe üyeliği: {group.adyLexemes.length} ADY / {group.kbdLexemes.length} KBD
+                          {group.commonLexemes.length > 0 ? ` (${group.commonLexemes.length} Ortak)` : ''}
+                        </span>
+                      );
+                    })()}
                     {isExpanded && (
                       <button type="button" onClick={() => setExpandedCards((p) => ({ ...p, [group.conceptId]: false }))}
                         className="font-medium text-slate-600 dark:text-slate-300 hover:underline">

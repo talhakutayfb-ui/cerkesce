@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   computeHasBothDialects,
+  computeUniqueLexemeCount,
   isNonWordOrigin,
   matchesOriginFilter,
   projectConceptGroupByOrigin,
@@ -288,5 +289,38 @@ describe('TASK-CONCEPT-ORIGIN-FILTER-001 & TASK-CONCEPT-DIALECT-BADGE-001', () =
     const singleOnly = projectConceptGroupByStructure(group, 'single');
     expect(singleOnly?.kbdLexemes.map((l) => l.form)).toEqual(['жэуэпын']);
     expect(singleOnly?.titleTr).toBe('yanıtlamak');
+  });
+
+  it('benzersiz Lexeme ID sayımını ADY/KBD lehçe üyelik toplamından ayırır', () => {
+    const commonAndKbdGroup = makeGroup({
+      conceptId: 'DIALECT',
+      adyLexemes: [
+        { id: 'L-AUTO-00100-ady', form: 'абдзэ', dialect: 'ADY', partOfSpeech: 'noun', etymologyType: 'native', translations: baseTranslations },
+      ],
+      kbdLexemes: [
+        { id: 'L-AUTO-00100-kbd', form: 'абдзэ', dialect: 'KBD', partOfSpeech: 'noun', etymologyType: 'native', translations: baseTranslations },
+        { id: 'L-WIKT-KBD-28081', form: 'диалект', dialect: 'KBD', partOfSpeech: 'noun', etymologyType: 'loanword', translations: baseTranslations },
+      ],
+      commonLexemes: [
+        { id: 'L-AUTO-00100', form: 'абдзэ', dialect: 'COMMON', partOfSpeech: 'noun', etymologyType: 'native', translations: baseTranslations },
+      ],
+      totalCount: 3,
+    });
+
+    expect(
+      computeUniqueLexemeCount(
+        commonAndKbdGroup.adyLexemes,
+        commonAndKbdGroup.kbdLexemes,
+        commonAndKbdGroup.commonLexemes,
+      ),
+    ).toBe(2);
+
+    const projectedAll = projectConceptGroupByOrigin(commonAndKbdGroup, 'ALL');
+    expect(projectedAll?.uniqueLexemeCount).toBe(2);
+    expect(projectedAll?.totalCount).toBe(3);
+
+    const projectedLoan = projectConceptGroupByOrigin(commonAndKbdGroup, 'loan');
+    expect(projectedLoan?.uniqueLexemeCount).toBe(1);
+    expect(projectedLoan?.totalCount).toBe(1);
   });
 });
