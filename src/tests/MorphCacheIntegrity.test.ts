@@ -425,4 +425,19 @@ describe('TASK-MORPH-CACHE-INTEGRITY-002 — Morfolojik Önbellek Bütünlüğü
       expect(lx?.ipa).not.toMatch(cyrillicRe);
     }
   });
+
+  it('12) TASK-CONCEPT-POLLUTION-CURATION-017: TEN, ONCE, PART ve FALL kirliligi temizlenmistir', () => {
+    const byId = new Map(lexemes.map((lx) => [String(lx.id), lx]));
+
+    expect(lexemes.filter((lx) => lx.conceptId === 'TEN')).toHaveLength(10);
+    expect(lexemes.filter((lx) => lx.conceptId === 'ONCE')).toHaveLength(5);
+    expect(lexemes.filter((lx) => lx.conceptId === 'PART')).toHaveLength(13);
+
+    expect(byId.get('L-SHCH-YN')?.conceptId).toBe('DO');
+    expect(byId.get('L-SHCH-YPLH')?.conceptId).toBe('BEET');
+    expect(byId.get('L-SHCH-YPLH')?.tr).toBe('kırmızı pancar, yemek pancarı');
+    expect(byId.get('L-WIKT-KBD-31250')?.conceptId).toBe('ENVY');
+    expect(byId.get('L-VERIFIED-01347')?.conceptId).toBe('PARTICLE');
+    expect(byId.get('L-BZHYHEM')?.conceptId).toBe('AUTUMN');
+  });
 });
