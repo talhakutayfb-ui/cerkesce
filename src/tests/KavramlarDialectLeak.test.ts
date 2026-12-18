@@ -1,3 +1,5 @@
+import fs from 'fs';
+import path from 'path';
 import { describe, expect, it } from 'vitest';
 import KavramlarPage from '../../app/kavramlar/page';
 import {
@@ -131,5 +133,33 @@ describe('TASK-DIALECT-UI-LEAK-001 & TASK-DIALECT-VARIANT-UI-SAFETY-001 — /kav
       }
     }
     expect(otherCount).toBe(0);
+  });
+
+  it('8) TASK-DIALECT-VARIANT-CANONICAL-CLEANUP-002: bozuk sentetik dialectVariants.adyghe kayıtları temizlenmiş, kabardian ve crossDialectEquivalents korunmuştur', () => {
+    const lexPath = path.join(process.cwd(), 'public', 'data', 'linguistic', 'lexemes.json');
+    const lexemes = JSON.parse(fs.readFileSync(lexPath, 'utf-8')) as Array<{
+      id: string;
+      form: string;
+      dialectVariants?: { adyghe?: string; kabardian?: string };
+      crossDialectEquivalents?: { adyghe?: string[]; kabardian?: string[] };
+    }>;
+    const byId = new Map(lexemes.map((l) => [l.id, l]));
+
+    for (const lid of [
+      'L-NESHCHKHEYAGHUE',
+      'L-NEKHYBEU',
+      'L-VERIFIED-01193',
+      'L-OBSHCHESTVENNE',
+      'L-VARENE',
+      'L-XUDOZHNIK',
+    ]) {
+      const lx = byId.get(lid);
+      expect(lx).toBeDefined();
+      expect(lx?.dialectVariants?.adyghe).toBeUndefined();
+      expect(lx?.dialectVariants?.kabardian).toBe(lx?.form);
+    }
+
+    const whiteAsSnow = byId.get('L-WIKT-KBD-29303');
+    expect(whiteAsSnow?.crossDialectEquivalents?.adyghe).toEqual(['фыжьыбз']);
   });
 });
