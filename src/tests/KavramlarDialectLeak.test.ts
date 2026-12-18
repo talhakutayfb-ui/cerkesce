@@ -241,4 +241,45 @@ describe('TASK-DIALECT-UI-LEAK-001 & TASK-DIALECT-VARIANT-UI-SAFETY-001 — /kav
       expect(lx?.dialectVariants?.adyghe).toBe(ady);
     }
   });
+
+  it('11) TASK-DIALECT-VARIANT-XUE-SHWO-014: 57 хуэ-→шъо-, 2 эу→ао ve tekil alan düzeltmeleri korunur', () => {
+    const raw = fs.readFileSync(
+      path.join(process.cwd(), 'public/data/linguistic/lexemes.json'),
+      'utf8',
+    );
+    const lexemes = JSON.parse(raw) as Array<{
+      id: string;
+      form: string;
+      tr?: string;
+      senses?: Array<{ tr?: string }>;
+      dialectVariants?: { adyghe?: string; kabardian?: string; adygheAlt?: string[] };
+    }>;
+
+    const remainingXueShwo = lexemes.filter(
+      (l) =>
+        (l.form || '').toLowerCase().startsWith('хуэ') &&
+        (l.dialectVariants?.adyghe || '').toLowerCase().startsWith('шъо'),
+    );
+    expect(remainingXueShwo).toHaveLength(0);
+
+    const byId = new Map(lexemes.map((l) => [l.id, l]));
+    for (const lid of [
+      'L-XUE-KBD',
+      'L-XUE-UXUESHCH-E',
+      'L-XUEXUEBEN',
+      'L-EUELHAUE',
+      'L-ZYGEKHEULEIN',
+      'L-TEME',
+    ]) {
+      const lx = byId.get(lid);
+      expect(lx).toBeDefined();
+      expect(lx?.dialectVariants?.adyghe).toBeUndefined();
+      expect(lx?.dialectVariants?.kabardian).toBe(lx?.form);
+    }
+    expect(byId.get('L-EUELHAUE')?.dialectVariants?.adygheAlt).toEqual(['куохьау', 'фэжъу']);
+
+    const seb = byId.get('L-KEEGHESEBEPYN');
+    expect(seb?.tr).toBe('kullanmak, yararlanmak');
+    expect(seb?.senses?.[0]?.tr).toBe('kullanmak, yararlanmak');
+  });
 });
