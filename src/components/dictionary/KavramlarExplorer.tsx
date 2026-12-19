@@ -24,6 +24,8 @@ import {
   isSkewedOrBroadGroup,
   projectConceptGroupByOrigin,
   projectConceptGroupByStructure,
+  buildConceptTitleTr,
+  selectTitleCircassianForms,
   sanitizeConceptGlosses,
   scoreConceptSearchMatch,
   type ConceptMemberProvenance,
@@ -50,6 +52,8 @@ export {
   isSkewedOrBroadGroup,
   projectConceptGroupByOrigin,
   projectConceptGroupByStructure,
+  buildConceptTitleTr,
+  selectTitleCircassianForms,
   sanitizeConceptGlosses,
   scoreConceptSearchMatch,
   type ConceptMemberProvenance,
@@ -266,7 +270,7 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
   const activeOriginOption = ORIGIN_OPTIONS.find((o) => o.id === originFilter) || ORIGIN_OPTIONS[1];
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
+    <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6">
       <div className="mb-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-xs">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
@@ -459,7 +463,7 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
           {visibleGroups.map((group) => {
             const isExpanded = !!expandedCards[group.conceptId];
             const adyShown = isExpanded ? group.adyLexemes : group.adyLexemes.slice(0, MAX_CHIPS);
@@ -471,11 +475,11 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
 
             return (
               <article key={group.conceptId}
-                className="flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs hover:border-indigo-300 dark:hover:border-indigo-700 hover:shadow-md transition-all">
+                className="flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-xs hover:border-indigo-300 dark:hover:border-indigo-700 hover:shadow-md transition-all">
                 <div>
-                  <div className="flex items-start justify-between gap-3">
+                  <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
                     <div className="min-w-0 flex-1">
-                      <h2 className="text-xl font-bold leading-snug text-slate-900 dark:text-white">{group.titleCircassian}</h2>
+                      <h2 className="text-lg sm:text-xl font-bold leading-snug break-words text-slate-900 dark:text-white">{group.titleCircassian}</h2>
                         <p className="mt-0.5 text-xs font-medium text-slate-600 dark:text-slate-300">
                           {group.titleTr}
                         </p>
@@ -509,7 +513,7 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
                           </p>
                         )}
                     </div>
-                    <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5">
+                    <div className="flex shrink-0 flex-wrap items-center justify-start sm:justify-end gap-1.5">
                       {group.hasBothDialects && (
                         <span className="rounded-md bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-800 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
                           ADY ↔ KBD
@@ -521,8 +525,8 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
                     </div>
                   </div>
 
-                  <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                    <div className="min-w-0 overflow-hidden rounded-xl border border-sky-100 dark:border-sky-900/50 bg-sky-50/50 dark:bg-sky-950/20 p-3">
+                  <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                    <div className="min-w-0 overflow-hidden rounded-xl border border-sky-100 dark:border-sky-900/50 bg-sky-50/50 dark:bg-sky-950/20 p-2.5">
                       <div className="mb-2 flex items-center justify-between">
                         <span className="text-[11px] font-bold tracking-wider text-sky-700 dark:text-sky-300 uppercase">Adıgece (Batı)</span>
                         <span className="rounded-full bg-sky-100 dark:bg-sky-900/70 px-2 py-0.5 text-[11px] font-semibold text-sky-700 dark:text-sky-300">
@@ -543,8 +547,8 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
                             return (
                               <button key={lex.id} type="button" onClick={() => handleOpenLexeme(lex, group)}
                                 title={titleParts.join(' · ') || undefined}
-                                className="inline-flex max-w-full flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-left rounded-lg border border-sky-200 dark:border-sky-800 bg-white dark:bg-slate-900 px-2 py-1 text-[13px] font-semibold text-sky-950 dark:text-sky-100 shadow-2xs hover:bg-sky-600 hover:text-white hover:border-sky-600 transition-colors cursor-pointer">
-                                <span className="break-normal min-w-0">{lex.form}</span>
+                                className="inline-flex max-w-full min-w-0 flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-left rounded-lg border border-sky-200 dark:border-sky-800 bg-white dark:bg-slate-900 px-2 py-1 text-[13px] font-semibold text-sky-950 dark:text-sky-100 shadow-2xs hover:bg-sky-600 hover:text-white hover:border-sky-600 transition-colors cursor-pointer">
+                                <span className="min-w-0 max-w-full [overflow-wrap:anywhere] hyphens-none">{lex.form}</span>
                                 {pos && <span className="text-[11px] font-normal opacity-70">{pos}</span>}
                                 {isCrossEq && (
                                   <span className="rounded bg-emerald-100 dark:bg-emerald-950/70 px-1 text-[10px] font-medium text-emerald-700 dark:text-emerald-300">
@@ -575,7 +579,7 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
                       )}
                     </div>
 
-                    <div className="min-w-0 overflow-hidden rounded-xl border border-indigo-100 dark:border-indigo-900/50 bg-indigo-50/50 dark:bg-indigo-950/20 p-3">
+                    <div className="min-w-0 overflow-hidden rounded-xl border border-indigo-100 dark:border-indigo-900/50 bg-indigo-50/50 dark:bg-indigo-950/20 p-2.5">
                       <div className="mb-2 flex items-center justify-between">
                         <span className="text-[11px] font-bold tracking-wider text-indigo-700 dark:text-indigo-300 uppercase">Kabardeyce (Doğu)</span>
                         <span className="rounded-full bg-indigo-100 dark:bg-indigo-900/70 px-2 py-0.5 text-[11px] font-semibold text-indigo-700 dark:text-indigo-300">
@@ -596,8 +600,8 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
                             return (
                               <button key={lex.id} type="button" onClick={() => handleOpenLexeme(lex, group)}
                                 title={titleParts.join(' · ') || undefined}
-                                className="inline-flex max-w-full flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-left rounded-lg border border-indigo-200 dark:border-indigo-800 bg-white dark:bg-slate-900 px-2 py-1 text-[13px] font-semibold text-indigo-950 dark:text-indigo-100 shadow-2xs hover:bg-indigo-600 hover:text-white hover:border-indigo-600 transition-colors cursor-pointer">
-                                <span className="break-normal min-w-0">{lex.form}</span>
+                                className="inline-flex max-w-full min-w-0 flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-left rounded-lg border border-indigo-200 dark:border-indigo-800 bg-white dark:bg-slate-900 px-2 py-1 text-[13px] font-semibold text-indigo-950 dark:text-indigo-100 shadow-2xs hover:bg-indigo-600 hover:text-white hover:border-indigo-600 transition-colors cursor-pointer">
+                                <span className="min-w-0 max-w-full [overflow-wrap:anywhere] hyphens-none">{lex.form}</span>
                                 {pos && <span className="text-[11px] font-normal opacity-70">{pos}</span>}
                                 {isCrossEq && (
                                   <span className="rounded bg-emerald-100 dark:bg-emerald-950/70 px-1 text-[10px] font-medium text-emerald-700 dark:text-emerald-300">
@@ -628,7 +632,7 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
                       )}
                     </div>
 
-                    <div className="min-w-0 overflow-hidden rounded-xl border border-emerald-100 dark:border-emerald-900/50 bg-emerald-50/50 dark:bg-emerald-950/20 p-3">
+                    <div className="min-w-0 overflow-hidden rounded-xl border border-emerald-100 dark:border-emerald-900/50 bg-emerald-50/50 dark:bg-emerald-950/20 p-2.5">
                       <div className="mb-2 flex items-center justify-between">
                         <span className="text-[11px] font-bold tracking-wider text-emerald-700 dark:text-emerald-300 uppercase">Ortak (Common)</span>
                         <span className="rounded-full bg-emerald-100 dark:bg-emerald-900/70 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
@@ -644,8 +648,8 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
                             return (
                               <button key={lex.id} type="button" onClick={() => handleOpenLexeme(lex, group)}
                                 title={lex.etymologyType ? `Köken: ${lex.etymologyType}` : undefined}
-                                className="inline-flex max-w-full flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-left rounded-lg border border-emerald-200 dark:border-emerald-800 bg-white dark:bg-slate-900 px-2 py-1 text-[13px] font-semibold text-emerald-950 dark:text-emerald-100 shadow-2xs hover:bg-emerald-600 hover:text-white hover:border-emerald-600 transition-colors cursor-pointer">
-                                <span className="break-normal min-w-0">{lex.form}</span>
+                                className="inline-flex max-w-full min-w-0 flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-left rounded-lg border border-emerald-200 dark:border-emerald-800 bg-white dark:bg-slate-900 px-2 py-1 text-[13px] font-semibold text-emerald-950 dark:text-emerald-100 shadow-2xs hover:bg-emerald-600 hover:text-white hover:border-emerald-600 transition-colors cursor-pointer">
+                                <span className="min-w-0 max-w-full [overflow-wrap:anywhere] hyphens-none">{lex.form}</span>
                                 {pos && <span className="text-[11px] font-normal opacity-70">{pos}</span>}
                                 {originTag && (
                                   <span className={getOriginTagBadgeClass(lex.etymologyType)}>
@@ -674,7 +678,7 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
                   </div>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between border-t border-slate-100 dark:border-slate-800 pt-3 text-xs text-slate-500 dark:text-slate-400">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 dark:border-slate-800 pt-3 text-xs text-slate-500 dark:text-slate-400">
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                     {(() => {
                       const uniqueCount = group.uniqueLexemeCount

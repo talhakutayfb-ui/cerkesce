@@ -93,7 +93,7 @@ export default function UnifiedHeader() {
     // İskelet yükleme durumu (eski Header'dan korundu)
     return (
       <header className="border-b border-slate-200 dark:border-slate-800 px-3 py-2.5 sm:px-8 sm:py-4 bg-white/90 dark:bg-[#090d16]/90 backdrop-blur-md relative z-10">
-        <div className="max-w-6xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
+        <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 sm:gap-4">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <div className="relative h-9 w-9 sm:h-11 sm:w-11 flex items-center justify-center rounded-lg sm:rounded-xl overflow-hidden shrink-0 border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">
               <div className="w-full h-full bg-slate-200 dark:bg-slate-700 animate-pulse" />
@@ -102,7 +102,7 @@ export default function UnifiedHeader() {
               <div className="h-5 w-32 bg-slate-200 dark:bg-slate-700 rounded animate-pulse" />
             </div>
           </div>
-          <div className="h-10 w-48 bg-slate-200 dark:bg-slate-700 rounded animate-pulse" />
+          <div className="h-10 w-36 sm:w-48 bg-slate-200 dark:bg-slate-700 rounded animate-pulse" />
         </div>
       </header>
     );
@@ -228,13 +228,13 @@ export default function UnifiedHeader() {
         </nav>
 
         {/* SAĞ: erişilebilirlik (eski Header'dan) */}
-        <div className="flex items-center gap-1 bg-slate-100 dark:bg-[#131b2e] p-1 rounded-lg sm:rounded-xl border border-slate-300 dark:border-slate-700 transition-colors duration-300 order-2 sm:order-3">
+        <div className="flex flex-wrap items-center justify-end gap-0.5 sm:gap-1 max-w-full min-w-0 bg-slate-100 dark:bg-[#131b2e] p-1 rounded-lg sm:rounded-xl border border-slate-300 dark:border-slate-700 transition-colors duration-300 order-2 sm:order-3">
           <div className="flex items-center">
             {(['sm', 'md', 'lg', 'xl'] as const).map((size) => (
               <button
                 key={size}
                 onClick={() => setFont(size)}
-                className={`px-2 py-1 text-[11px] sm:text-xs font-semibold rounded-lg transition-all duration-200 ${
+                className={`px-1.5 sm:px-2 py-1 text-[11px] sm:text-xs font-semibold rounded-lg transition-all duration-200 ${
                   font === size
                     ? 'bg-amber-500 text-white'
                     : 'text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'
@@ -249,7 +249,7 @@ export default function UnifiedHeader() {
           <select
             value={line}
             onChange={(e) => setLine(e.target.value as 'tight' | 'normal' | 'loose')}
-            className="px-2 py-1 text-[11px] sm:text-xs font-semibold text-slate-700 dark:text-slate-200 bg-transparent border border-slate-300 dark:border-slate-700 rounded-lg cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-500"
+            className="px-1.5 sm:px-2 py-1 text-[11px] sm:text-xs font-semibold text-slate-700 dark:text-slate-200 bg-transparent border border-slate-300 dark:border-slate-700 rounded-lg cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-500"
             title="Satır aralığı"
           >
             <option value="tight">Sıkı</option>
@@ -259,7 +259,7 @@ export default function UnifiedHeader() {
 
           <button
             onClick={() => setLetter(letter === 'wide' ? 'normal' : 'wide')}
-            className={`px-2 py-1 text-[11px] sm:text-xs font-semibold rounded-lg transition-all duration-200 ${
+            className={`px-1.5 sm:px-2 py-1 text-[11px] sm:text-xs font-semibold rounded-lg transition-all duration-200 ${
               letter === 'wide'
                 ? 'bg-sky-500 text-white'
                 : 'text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'
@@ -271,7 +271,7 @@ export default function UnifiedHeader() {
 
           <button
             onClick={() => setContrast(contrast === 'high' ? 'normal' : 'high')}
-            className={`px-2 py-1 text-[11px] sm:text-xs font-semibold rounded-lg transition-all duration-200 ${
+            className={`px-1.5 sm:px-2 py-1 text-[11px] sm:text-xs font-semibold rounded-lg transition-all duration-200 ${
               contrast === 'high'
                 ? 'bg-purple-500 text-white'
                 : 'text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'
@@ -283,7 +283,7 @@ export default function UnifiedHeader() {
 
           <Link
             href="/sozluk/favoriler"
-            className="flex items-center gap-1 px-2 py-1 text-[11px] sm:text-xs font-semibold text-yellow-700 dark:text-yellow-300 hover:bg-yellow-500/20 rounded-lg transition-all duration-200"
+            className="flex items-center gap-1 px-1.5 sm:px-2 py-1 text-[11px] sm:text-xs font-semibold text-yellow-700 dark:text-yellow-300 hover:bg-yellow-500/20 rounded-lg transition-all duration-200"
             title="Favoriler"
           >
             <Star size={14} className="text-yellow-500" fill="currentColor" />
@@ -292,7 +292,7 @@ export default function UnifiedHeader() {
           <button
             onClick={toggleTheme}
             disabled={!themeReady}
-            className="px-2 py-1 text-[11px] sm:text-xs font-semibold text-amber-700 dark:text-amber-300 hover:bg-amber-500/20 rounded-lg transition-all duration-200 disabled:opacity-40"
+            className="px-1.5 sm:px-2 py-1 text-[11px] sm:text-xs font-semibold text-amber-700 dark:text-amber-300 hover:bg-amber-500/20 rounded-lg transition-all duration-200 disabled:opacity-40"
             title={`Tema: ${theme === 'dark' ? 'Karanlık' : 'Aydınlık'}`}
           >
             {theme === 'dark' ? '☀️' : '🌙'}

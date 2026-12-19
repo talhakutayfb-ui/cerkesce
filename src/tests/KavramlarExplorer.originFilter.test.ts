@@ -1,16 +1,19 @@
 import { describe, expect, it } from 'vitest';
 import {
+  buildConceptTitleTr,
   compareConceptsByRichest,
   computeHasBothDialects,
   computeUniqueLexemeCount,
   getVisibleOriginOptions,
   isNonWordOrigin,
+  isSkewedOrBroadGroup,
   matchesDialectTab,
   matchesOriginFilter,
   projectConceptGroupByOrigin,
   projectConceptGroupByStructure,
   sanitizeConceptGlosses,
   scoreConceptSearchMatch,
+  selectTitleCircassianForms,
   type ConceptTranslationGroup,
 } from '@/lib/concept/kavramlarModel';
 
@@ -414,5 +417,159 @@ describe('TASK-CONCEPT-ORIGIN-FILTER-001 & TASK-DIALECT-VARIANT-UI-SAFETY-001', 
 
     const sorted = [shoutSkewed, balanced].sort(compareConceptsByRichest);
     expect(sorted.map((g) => g.conceptId)).toEqual(['BALANCED_8_8', 'SHOUT_LIKE_3_43']);
+  });
+
+  it('UX-A #1 — buildConceptTitleTr: canonicalTr ve aday çevirilerdeki tekrarları token düzeyinde temizler', () => {
+    expect(
+      buildConceptTitleTr('yoksul, fakir', 'POOR', ['fakir, yoksul', 'gariban'], [], 'Poor', 3),
+    ).toBe('yoksul, fakir, gariban');
+
+    expect(
+      buildConceptTitleTr('eğrilmek, bükülmek, eğri', 'CROOKED', ['eğri, çarpık', 'bükülmek'], [], 'Crooked', 3),
+    ).toBe('eğrilmek, bükülmek, eğri');
+
+    expect(
+      buildConceptTitleTr('ekim (yıl, onuncu ay)', 'OCTOBER', ['ekim (yıl, onuncu ay)', 'güz'], [], 'October', 3),
+    ).toBe('ekim (yıl, onuncu ay), güz');
+
+    expect(
+      buildConceptTitleTr('yoksul, yoksul', 'POOR', ['fakir'], [], 'Poor', 3),
+    ).toBe('yoksul, fakir');
+  });
+
+  it('UX-A #2 — selectTitleCircassianForms: kaynaklı, yalın, tek sözcüklü çekirdek sözcüğü bileşiklerden önce seçer', () => {
+    const selected = selectTitleCircassianForms(
+      [
+        {
+          id: 'L-AUTO-999',
+          form: 'псыхэс',
+          dialect: 'KBD',
+          partOfSpeech: 'noun',
+          etymologyType: 'compound',
+          provenance: 'direct',
+          isLemma: false,
+          sourceCount: 0,
+          translations: { tr: ['su canlısı'], en: ['aquatic'], ru: [], ar: [] },
+        },
+        {
+          id: 'L-AUTO-998',
+          form: 'хьэдэгъэпскӀэпс',
+          dialect: 'KBD',
+          partOfSpeech: 'noun',
+          etymologyType: 'compound',
+          provenance: 'direct',
+          isLemma: true,
+          sourceCount: 1,
+          translations: { tr: ['ölü yıkama suyu'], en: ['ritual water'], ru: [], ar: [] },
+        },
+        {
+          id: 'L-VERIFIED-PSY',
+          form: 'псы',
+          dialect: 'COMMON',
+          partOfSpeech: 'noun',
+          etymologyType: 'native',
+          provenance: 'direct',
+          isLemma: true,
+          sourceCount: 5,
+          translations: { tr: ['su'], en: ['water'], ru: ['вода'], ar: [] },
+        },
+        {
+          id: 'L-SYN-ADY',
+          form: 'псы-синтетик',
+          dialect: 'ADY',
+          partOfSpeech: 'noun',
+          etymologyType: 'native',
+          provenance: 'synthetic',
+          isLemma: true,
+          sourceCount: 9,
+          translations: { tr: ['su'], en: ['water'], ru: [], ar: [] },
+        },
+      ],
+      { canonicalTr: 'su', maxCount: 3 },
+    );
+
+    expect(selected[0]).toBe('псы');
+    expect(selected).not.toContain('псы-синтетик');
+  });
+
+  it('UX-A #3 — isSkewedOrBroadGroup: doğrulanmış COMMON üyelerini iki lehçenin etkin sayısına dahil eder', () => {
+    const mkLex = (id: string, dialect: 'ADY' | 'KBD' | 'COMMON', provenance: 'direct' | 'synthetic' = 'direct') => ({
+      id,
+      form: id,
+      dialect,
+      partOfSpeech: 'noun',
+      etymologyType: 'native',
+      provenance,
+      translations: baseTranslations,
+    });
+
+    const wellLike = makeGroup({
+      conceptId: 'WELL_LIKE',
+      adyLexemes: [mkLex('A-1', 'ADY')],
+      kbdLexemes: Array.from({ length: 12 }, (_, i) => mkLex(`K-${i}`, 'KBD')),
+      commonLexemes: Array.from({ length: 11 }, (_, i) => mkLex(`C-${i}`, 'COMMON')),
+      totalCount: 24,
+      uniqueLexemeCount: 24,
+      isBroadBucket: false,
+    });
+    expect(isSkewedOrBroadGroup(wellLike)).toBe(false);
+
+    const shoutLike = makeGroup({
+      conceptId: 'SHOUT_LIKE',
+      adyLexemes: Array.from({ length: 3 }, (_, i) => mkLex(`SA-${i}`, 'ADY')),
+      kbdLexemes: Array.from({ length: 43 }, (_, i) => mkLex(`SK-${i}`, 'KBD')),
+      commonLexemes: [mkLex('SC-1', 'COMMON')],
+      totalCount: 47,
+      uniqueLexemeCount: 47,
+      isBroadBucket: false,
+    });
+    expect(isSkewedOrBroadGroup(shoutLike)).toBe(true);
+
+    const singleDialect = makeGroup({
+      conceptId: 'SINGLE_0_40',
+      adyLexemes: [],
+      kbdLexemes: Array.from({ length: 40 }, (_, i) => mkLex(`SG-${i}`, 'KBD')),
+      commonLexemes: [],
+      totalCount: 40,
+      uniqueLexemeCount: 40,
+      isBroadBucket: false,
+    });
+    expect(isSkewedOrBroadGroup(singleDialect)).toBe(true);
+  });
+
+  it('UX-A #4 — compareConceptsByRichest: eşit sayısal puanlarda conceptId ile deterministik sıralar', () => {
+    const mkLex = (id: string, dialect: 'ADY' | 'KBD') => ({
+      id,
+      form: id,
+      dialect,
+      partOfSpeech: 'noun',
+      etymologyType: 'native',
+      provenance: 'direct' as const,
+      translations: baseTranslations,
+    });
+
+    const aaa = makeGroup({
+      conceptId: 'AAA_CONCEPT',
+      titleTr: 'zaman',
+      hasBothDialects: true,
+      adyLexemes: Array.from({ length: 4 }, (_, i) => mkLex(`AA-${i}`, 'ADY')),
+      kbdLexemes: Array.from({ length: 4 }, (_, i) => mkLex(`AK-${i}`, 'KBD')),
+      totalCount: 8,
+      uniqueLexemeCount: 8,
+    });
+    const zzz = makeGroup({
+      conceptId: 'ZZZ_CONCEPT',
+      titleTr: 'alan',
+      hasBothDialects: true,
+      adyLexemes: Array.from({ length: 4 }, (_, i) => mkLex(`ZA-${i}`, 'ADY')),
+      kbdLexemes: Array.from({ length: 4 }, (_, i) => mkLex(`ZK-${i}`, 'KBD')),
+      totalCount: 8,
+      uniqueLexemeCount: 8,
+    });
+
+    expect([zzz, aaa].sort(compareConceptsByRichest).map((g) => g.conceptId)).toEqual([
+      'AAA_CONCEPT',
+      'ZZZ_CONCEPT',
+    ]);
   });
 });

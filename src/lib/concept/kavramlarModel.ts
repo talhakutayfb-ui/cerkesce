@@ -13,6 +13,8 @@ export interface ConceptMemberLexeme {
   dialectVariants?: { adyghe?: string; kabardian?: string };
   provenance?: ConceptMemberProvenance;
   sourceLexemeId?: string;
+  isLemma?: boolean;
+  sourceCount?: number;
 }
 
 export interface ConceptTranslationGroup {
@@ -143,7 +145,10 @@ export function isSkewedOrBroadGroup(
   if (total < 20) return false;
   const verifiedAdy = group.adyLexemes.filter((l) => isVerifiedDialectMember(l, 'ADY')).length;
   const verifiedKbd = group.kbdLexemes.filter((l) => isVerifiedDialectMember(l, 'KBD')).length;
-  return Math.max(verifiedAdy, verifiedKbd) / Math.max(1, Math.min(verifiedAdy, verifiedKbd)) >= 6;
+  const verifiedCommon = group.commonLexemes.filter((l) => l.provenance !== 'synthetic').length;
+  const effAdy = verifiedAdy + verifiedCommon;
+  const effKbd = verifiedKbd + verifiedCommon;
+  return Math.max(effAdy, effKbd) / Math.max(1, Math.min(effAdy, effKbd)) >= 6;
 }
 
 export function computeHarmonicRichness(
@@ -151,7 +156,7 @@ export function computeHarmonicRichness(
 ): { harmonic: number; minVerified: number; verifiedAdy: number; verifiedKbd: number } {
   const verifiedAdy = group.adyLexemes.filter((l) => isVerifiedDialectMember(l, 'ADY')).length;
   const verifiedKbd = group.kbdLexemes.filter((l) => isVerifiedDialectMember(l, 'KBD')).length;
-  const commonCount = group.commonLexemes.length;
+  const commonCount = group.commonLexemes.filter((l) => l.provenance !== 'synthetic').length;
   const effAdy = verifiedAdy + commonCount;
   const effKbd = verifiedKbd + commonCount;
   if (effAdy === 0 || effKbd === 0) {
@@ -180,6 +185,8 @@ export function compareConceptsByRichest(a: ConceptTranslationGroup, b: ConceptT
   const bUnique = b.uniqueLexemeCount ?? computeUniqueLexemeCount(b.adyLexemes, b.kbdLexemes, b.commonLexemes);
   if (bUnique !== aUnique) return bUnique - aUnique;
   if (b.totalCount !== a.totalCount) return b.totalCount - a.totalCount;
+  const conceptIdCmp = a.conceptId.localeCompare(b.conceptId, 'en');
+  if (conceptIdCmp !== 0) return conceptIdCmp;
   return a.titleTr.localeCompare(b.titleTr, 'tr');
 }
 
@@ -199,6 +206,160 @@ function hasUnbalancedDelimiter(text: string): boolean {
   const openGuillemet = (text.match(/«/g) || []).length;
   const closeGuillemet = (text.match(/»/g) || []).length;
   return openGuillemet !== closeGuillemet;
+}
+
+function splitTopLevelGlossTokens(raw: string): string[] {
+  return String(raw || '')
+    .split(/[,;](?![^()]*\))/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+}
+
+export function buildConceptTitleTr(
+  canonicalTr: string | undefined,
+  conceptId: string,
+  candidateGlosses: readonly string[],
+  fallbackEn: readonly string[] = [],
+  fallbackLabel = '',
+  maxTokens = 3,
+): string {
+  const seen = new Set<string>();
+  const out: string[] = [];
+
+  const pushUnique = (token: string) => {
+    const trimmed = token.trim();
+    if (!trimmed) return;
+    const key = trimmed.toLocaleLowerCase('tr');
+    if (seen.has(key)) return;
+    seen.add(key);
+    out.push(trimmed);
+  };
+
+  if (canonicalTr && canonicalTr.trim() && canonicalTr.trim() !== conceptId) {
+    for (const token of splitTopLevelGlossTokens(canonicalTr)) {
+      pushUnique(token);
+    }
+  }
+
+  for (const gloss of candidateGlosses) {
+    if (out.length >= maxTokens) break;
+    for (const token of splitTopLevelGlossTokens(gloss)) {
+      if (out.length >= maxTokens) break;
+      pushUnique(token);
+    }
+  }
+
+  return out.join(', ') || fallbackEn.slice(0, 2).join(', ') || fallbackLabel;
+}
+
+export function selectTitleCircassianForms(
+  lexemes: readonly ConceptMemberLexeme[],
+  options?: { curatedWords?: readonly string[]; canonicalTr?: string; maxCount?: number },
+): string[] {
+  const maxCount = options?.maxCount ?? 3;
+  if (maxCount <= 0) return [];
+
+  const selected: string[] = [];
+  const selectedKeys = new Set<string>();
+  const eligibleFormKeys = new Set<string>();
+
+  for (const lex of lexemes) {
+    if (lex.provenance === 'synthetic' || isNonWordOrigin(lex.etymologyType)) continue;
+    const trimmed = (lex.form || '').trim();
+    if (trimmed) eligibleFormKeys.add(trimmed.toLocaleLowerCase('ru'));
+  }
+
+  if (options?.curatedWords?.length) {
+    for (const raw of options.curatedWords) {
+      if (selected.length >= maxCount) break;
+      const trimmed = String(raw || '').trim();
+      if (!trimmed) continue;
+      const key = trimmed.toLocaleLowerCase('ru');
+      if (selectedKeys.has(key)) continue;
+      if (lexemes.length === 0 || eligibleFormKeys.has(key)) {
+        selectedKeys.add(key);
+        selected.push(trimmed);
+      }
+    }
+  }
+
+  if (selected.length >= maxCount || lexemes.length === 0) {
+    return selected;
+  }
+
+  const canonicalTokens = new Set<string>();
+  if (options?.canonicalTr) {
+    for (const token of splitTopLevelGlossTokens(options.canonicalTr)) {
+      canonicalTokens.add(token.toLocaleLowerCase('tr'));
+    }
+  }
+
+  const bestByForm = new Map<string, { form: string; score: number }>();
+
+  for (const lex of lexemes) {
+    const form = (lex.form || '').trim();
+    if (!form) continue;
+    const key = form.toLocaleLowerCase('ru');
+    if (selectedKeys.has(key)) continue;
+
+    let score = 0;
+    if (lex.provenance === 'synthetic' || isNonWordOrigin(lex.etymologyType)) {
+      score = -1000;
+    } else {
+      const singleWord = !isMultiWordLexeme(lex);
+      if (singleWord) score += 120;
+
+      const srcCount = lex.sourceCount ?? 0;
+      if (srcCount > 0) {
+        score += 60 + Math.min(srcCount, 5) * 8;
+      }
+
+      if (lex.id.startsWith('L-VERIFIED-')) score += 35;
+      else if (lex.id.startsWith('L-AUTO-') || lex.id.startsWith('L-KBDNEW-')) score -= 25;
+
+      if (lex.isLemma === true) score += 40;
+
+      const etym = (lex.etymologyType || '').trim().toLowerCase();
+      if (etym === 'native') score += 30;
+      else if (etym === 'loanword' || etym === 'borrowed') score += 15;
+      else if (etym === 'derived') score += 5;
+      else if (etym === 'compound' || etym === 'loan_compound') score -= 20;
+
+      if (canonicalTokens.size > 0) {
+        const hasExactCanonicalMatch = lex.translations.tr.some((trGloss) =>
+          splitTopLevelGlossTokens(trGloss).some((tok) => canonicalTokens.has(tok.toLocaleLowerCase('tr'))),
+        );
+        if (hasExactCanonicalMatch) score += 50;
+      }
+
+      if (singleWord) {
+        score += Math.max(0, 18 - form.length) * 3;
+      }
+
+      if (lex.provenance !== 'cross_dialect_verified') score += 10;
+    }
+
+    const existing = bestByForm.get(key);
+    if (!existing || score > existing.score || (score === existing.score && form.length < existing.form.length)) {
+      bestByForm.set(key, { form, score });
+    }
+  }
+
+  const ranked = Array.from(bestByForm.values()).sort((a, b) => {
+    if (b.score !== a.score) return b.score - a.score;
+    if (a.form.length !== b.form.length) return a.form.length - b.form.length;
+    return a.form.localeCompare(b.form, 'ru');
+  });
+
+  for (const item of ranked) {
+    if (selected.length >= maxCount) break;
+    const key = item.form.toLocaleLowerCase('ru');
+    if (selectedKeys.has(key)) continue;
+    selectedKeys.add(key);
+    selected.push(item.form);
+  }
+
+  return selected;
 }
 
 export function sanitizeConceptGlosses(values: readonly string[]): string[] {
@@ -282,9 +443,10 @@ function rebuildProjectedGroup(
     .split(' • ')
     .map((s) => s.trim())
     .filter((s) => matchingFormSet.has(s));
-  const fallbackForms = Array.from(new Set(allForms)).slice(0, 3);
-  const titleCircassian = (existingTitleForms.length > 0 ? existingTitleForms : fallbackForms).slice(0, 3).join(' • ')
-    || group.titleCircassian;
+  const selectedTitleForms = existingTitleForms.length > 0
+    ? existingTitleForms.slice(0, 3)
+    : selectTitleCircassianForms(allLexemes, { canonicalTr: group.canonicalTr, maxCount: 3 });
+  const titleCircassian = selectedTitleForms.join(' • ') || group.titleCircassian;
 
   const filteredTr = sanitizeConceptGlosses(allLexemes.flatMap((l) => l.translations.tr));
   const filteredEn = sanitizeConceptGlosses(allLexemes.flatMap((l) => l.translations.en));
@@ -292,16 +454,14 @@ function rebuildProjectedGroup(
 
   const cleanTr = filteredTr.filter((t) => !/\d/.test(t));
   const rawList = cleanTr.length > 0 ? cleanTr : filteredTr;
-  const trCandidates =
-    group.canonicalTr && group.canonicalTr !== group.conceptId
-      ? [
-          group.canonicalTr,
-          ...rawList.filter((t) => t.toLocaleLowerCase('tr') !== group.canonicalTr!.toLocaleLowerCase('tr')),
-        ]
-      : rawList;
-  const titleTr = trCandidates.slice(0, 3).join(', ')
-    || filteredEn.slice(0, 2).join(', ')
-    || group.titleTr;
+  const titleTr = buildConceptTitleTr(
+    group.canonicalTr,
+    group.conceptId,
+    rawList,
+    filteredEn,
+    group.titleTr,
+    3,
+  );
   const subtitleEn = filteredEn.slice(0, 3).join(', ');
   const subtitleRu = filteredRu.slice(0, 3).join(', ');
 

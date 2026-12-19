@@ -4,9 +4,11 @@ import path from 'path';
 import type { Metadata } from 'next';
 import KavramlarExplorer from '@/components/dictionary/KavramlarExplorer';
 import {
+  buildConceptTitleTr,
   computeHasBothDialects,
   computeUniqueLexemeCount,
   sanitizeConceptGlosses,
+  selectTitleCircassianForms,
   type ConceptMemberLexeme,
   type ConceptTranslationGroup,
 } from '@/lib/concept/kavramlarModel';
@@ -38,6 +40,8 @@ interface RawLexeme {
   translations?: { tr?: string | string[]; en?: string | string[]; ru?: string | string[]; ar?: string | string[] };
   dialectVariants?: { adyghe?: string; kabardian?: string };
   crossDialectEquivalents?: { adyghe?: string[]; kabardian?: string[] };
+  sources?: unknown[];
+  dictionaryEvidence?: { sourceCount?: number; sources?: unknown[] };
 }
 
 function toStringArray(val?: string | string[]): string[] {
@@ -161,6 +165,14 @@ export default function KavramlarPage() {
     const baseDialect: 'ADY' | 'KBD' | 'COMMON' = rawDialect === 'ADY' ? 'ADY' : rawDialect === 'KBD' ? 'KBD' : 'COMMON';
     const partOfSpeech = String(item.pos || item.partOfSpeech || '').trim();
     const translations = { tr: trArr, en: enArr, ru: ruArr, ar: arArr };
+    const evidenceCount = typeof item.dictionaryEvidence?.sourceCount === 'number'
+      ? item.dictionaryEvidence.sourceCount
+      : Array.isArray(item.dictionaryEvidence?.sources)
+        ? item.dictionaryEvidence.sources.length
+        : 0;
+    const directSourcesCount = Array.isArray(item.sources) ? item.sources.length : 0;
+    const sourceCount = Math.max(evidenceCount, directSourcesCount);
+    const isLemma = item.isLemma === true;
 
     const crossAdyList = Array.isArray(item.crossDialectEquivalents?.adyghe)
       ? item.crossDialectEquivalents!.adyghe
@@ -192,6 +204,8 @@ export default function KavramlarPage() {
         },
         provenance: 'direct',
         sourceLexemeId: item.id,
+        isLemma,
+        sourceCount,
       };
       if (!bucket.seenForms.has(adyKey)) {
         bucket.seenForms.add(adyKey);
@@ -223,6 +237,8 @@ export default function KavramlarPage() {
         },
         provenance: 'direct',
         sourceLexemeId: item.id,
+        isLemma,
+        sourceCount,
       };
       if (!bucket.seenForms.has(kbdKey)) {
         bucket.seenForms.add(kbdKey);
@@ -252,6 +268,8 @@ export default function KavramlarPage() {
           dialectVariants: { adyghe: form, kabardian: form },
           provenance: 'direct',
           sourceLexemeId: item.id,
+          isLemma,
+          sourceCount,
         });
       }
     }
@@ -276,6 +294,8 @@ export default function KavramlarPage() {
             dialectVariants: { adyghe: eq, kabardian: form },
             provenance: 'cross_dialect_verified',
             sourceLexemeId: item.id,
+            isLemma,
+            sourceCount,
           });
         }
       });
@@ -299,6 +319,8 @@ export default function KavramlarPage() {
             dialectVariants: { adyghe: form, kabardian: eq },
             provenance: 'cross_dialect_verified',
             sourceLexemeId: item.id,
+            isLemma,
+            sourceCount,
           });
         }
       });
@@ -312,17 +334,19 @@ export default function KavramlarPage() {
     const cleanTr = (sanitizedTr.length > 0 ? sanitizedTr : rawTr).filter((t) => !/\d/.test(t));
     const fallbackTr = sanitizedTr.length > 0 ? sanitizedTr : rawTr;
     const canonicalTr = getConceptDisplayNameTr(bucket.conceptId);
-    const trCandidates = canonicalTr && canonicalTr !== bucket.conceptId
-      ? [canonicalTr, ...(cleanTr.length > 0 ? cleanTr : fallbackTr).filter((t) => t.toLocaleLowerCase('tr') !== canonicalTr.toLocaleLowerCase('tr'))]
-      : (cleanTr.length > 0 ? cleanTr : fallbackTr);
 
     const rawEn = Array.from(bucket.enSet);
     const rawRu = Array.from(bucket.ruSet);
     const enList = sanitizeConceptGlosses(rawEn);
     const ruList = sanitizeConceptGlosses(rawRu);
-    const titleTr = trCandidates.slice(0, 3).join(', ')
-      || (enList.length > 0 ? enList : rawEn).slice(0, 2).join(', ')
-      || humanizeConceptId(bucket.conceptId);
+    const titleTr = buildConceptTitleTr(
+      canonicalTr,
+      bucket.conceptId,
+      cleanTr.length > 0 ? cleanTr : fallbackTr,
+      enList.length > 0 ? enList : rawEn,
+      humanizeConceptId(bucket.conceptId),
+      3,
+    );
     const totalCount = bucket.adyLexemes.length + bucket.kbdLexemes.length + bucket.commonLexemes.length;
     const uniqueLexemeCount = computeUniqueLexemeCount(
       bucket.adyLexemes,
@@ -330,14 +354,18 @@ export default function KavramlarPage() {
       bucket.commonLexemes,
     );
     const hasBothDialects = computeHasBothDialects(bucket.adyLexemes, bucket.kbdLexemes, bucket.commonLexemes);
-    const allForms = [...bucket.adyLexemes, ...bucket.kbdLexemes, ...bucket.commonLexemes].map((l) => l.form);
+    const allMembers = [...bucket.adyLexemes, ...bucket.kbdLexemes, ...bucket.commonLexemes];
+    const allForms = allMembers.map((l) => l.form);
 
     const curatedWords = Array.isArray(conceptWordsMap[bucket.conceptId]?.words)
       ? conceptWordsMap[bucket.conceptId].words!.map((w) => normalizePalochka(String(w).trim())).filter(Boolean)
       : [];
-    const fallbackCirc = Array.from(new Set(allForms)).slice(0, 3);
-    const titleCircassian = (curatedWords.length > 0 ? curatedWords : fallbackCirc).slice(0, 3).join(' • ')
-      || humanizeConceptId(bucket.conceptId);
+    const selectedTitleForms = selectTitleCircassianForms(allMembers, {
+      curatedWords,
+      canonicalTr: canonicalTr && canonicalTr !== bucket.conceptId ? canonicalTr : undefined,
+      maxCount: 3,
+    });
+    const titleCircassian = selectedTitleForms.join(' • ') || humanizeConceptId(bucket.conceptId);
 
     groups.push({
       conceptId: bucket.conceptId,
