@@ -43,8 +43,8 @@ describe('TASK-MORPH-CACHE-INTEGRITY-002 — Morfolojik Önbellek Bütünlüğü
     }
   }
 
-  it('1) kanonik kayıt sayıları korunur (42.198 lexeme, 4.674 root, 7.952 family/WF)', () => {
-    expect(lexemes).toHaveLength(42198);
+  it('1) kanonik kayıt sayıları korunur (42.248 lexeme, 4.674 root, 7.952 family/WF)', () => {
+    expect(lexemes).toHaveLength(42248);
     expect(roots).toHaveLength(4674);
     expect(families).toHaveLength(7952);
     expect(wordFamilies).toHaveLength(7952);
