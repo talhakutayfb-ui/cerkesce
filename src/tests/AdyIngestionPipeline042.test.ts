@@ -60,6 +60,10 @@ function createSyntheticFixture() {
     },
   ];
   fs.writeFileSync(path.join(lingDir, 'lexemes.json'), JSON.stringify(lexemes), 'utf-8');
+  // ADR-GOV-018 morph caches to verify immutability
+  fs.writeFileSync(path.join(lingDir, 'roots.json'), JSON.stringify([]), 'utf-8');
+  fs.writeFileSync(path.join(lingDir, 'families.json'), JSON.stringify([]), 'utf-8');
+  fs.writeFileSync(path.join(lingDir, 'word_families.json'), JSON.stringify([]), 'utf-8');
 
   const decisionsCsv = path.join(root, 'decisions.csv');
   fs.writeFileSync(
@@ -125,9 +129,10 @@ describe('TASK-ADY-INGESTION-PIPELINE-042 — Sentetik Fixture Üzerinde 3 Mod D
     }
   });
 
-  it('2) APPLY yedek+SHA256 doğrular, yalnız onaylı+tanıklı kaydı ekler ve tekrar koşuda idempotenttir', () => {
+  it('2) APPLY yedek+SHA256 doğrular, ADR-GOV-018 önbelleklerine dokunmaz, tekrar koşuda yedeği ezmez ve ROLLBACK geri yükler', () => {
     const fx = createSyntheticFixture();
     const lexPath = path.join(fx.lingDir, 'lexemes.json');
+    const preApplySha = sha256(lexPath);
 
     try {
       const apply1Out = execFileSync(
@@ -146,6 +151,10 @@ describe('TASK-ADY-INGESTION-PIPELINE-042 — Sentetik Fixture Üzerinde 3 Mod D
       const r1 = JSON.parse(apply1Out);
       expect(r1.mode).toBe('APPLY');
       expect(r1.backupVerified).toBe(true);
+      expect(r1.backupSha256).toBe(preApplySha);
+      expect(r1.idempotentNoOp).toBe(false);
+      expect(r1.adrGov018CachesUntouched).toBe(true);
+      expect(r1.ipaProvenanceCounts).toEqual({ ruleBased: 1, sourceAttested: 0 });
       expect(r1.addedCount).toBe(1);
       expect(r1.afterCount).toBe(2);
       expect(fs.existsSync(path.join(fx.backupDir, 'manifest_sha256.json'))).toBe(true);
@@ -154,11 +163,12 @@ describe('TASK-ADY-INGESTION-PIPELINE-042 — Sentetik Fixture Üzerinde 3 Mod D
       expect(written[0].id).toBe('L-KBD-TEST');
       expect(written[1].id).toBe('L-ADY-GOOD');
       expect(written[1].ipaSource).toBe('alphabet-ady-016');
+      expect(written[1].senses[0].conceptId).toBe(written[1].conceptId);
       expect(written[1].sources).toEqual(['ADY1', 'ADY2', 'ADY3', 'ADY4']);
       expect(written[1].rootId).toBeUndefined();
       expect(written[1].wordFamilyId).toBeUndefined();
 
-      // Second run must be 100% idempotent
+      // Second run must be 100% idempotent AND preserve the pre-apply backup SHA-256
       const apply2Out = execFileSync(
         'python',
         [
@@ -173,19 +183,42 @@ describe('TASK-ADY-INGESTION-PIPELINE-042 — Sentetik Fixture Üzerinde 3 Mod D
         { encoding: 'utf-8' },
       );
       const r2 = JSON.parse(apply2Out);
+      expect(r2.idempotentNoOp).toBe(true);
       expect(r2.addedCount).toBe(0);
       expect(r2.skippedExistingCount).toBe(1);
       expect(r2.afterCount).toBe(2);
+      expect(r2.backupSha256).toBe(preApplySha);
+      expect(r2.adrGov018CachesUntouched).toBe(true);
+      expect(sha256(path.join(fx.backupDir, 'lexemes.json'))).toBe(preApplySha);
+
+      // ROLLBACK must atomically restore exact pre-apply file and SHA-256
+      const rollbackOut = execFileSync(
+        'python',
+        [
+          PIPELINE, 'rollback',
+          '--ling-dir', fx.lingDir,
+          '--backup-dir', fx.backupDir,
+          '--out-dir', fx.outDir,
+        ],
+        { encoding: 'utf-8' },
+      );
+      const rb = JSON.parse(rollbackOut);
+      expect(rb.mode).toBe('ROLLBACK');
+      expect(rb.backupVerified).toBe(true);
+      expect(rb.restoredSha256).toBe(preApplySha);
+      expect(rb.restoredCount).toBe(1);
+      expect(sha256(lexPath)).toBe(preApplySha);
     } finally {
       fs.rmSync(fx.root, { recursive: true, force: true });
     }
   });
 
-  it('3) gerçek kanonik lexemes.json üzerinde Görev 042 yeni ADY kaydı üretmemiştir', () => {
+  it('3) gerçek kanonik lexemes.json pilot-043 tabanında (42429/3014) ve sentetik sızıntı içermez', () => {
     const realLex = JSON.parse(
       fs.readFileSync(path.join(process.cwd(), 'public/data/linguistic/lexemes.json'), 'utf-8'),
     ) as Array<Record<string, any>>;
-    expect(realLex).toHaveLength(42424);
-    expect(realLex.filter((l) => l.dialect === 'ADY')).toHaveLength(3009);
+    expect(realLex).toHaveLength(42429);
+    expect(realLex.filter((l) => l.dialect === 'ADY')).toHaveLength(3014);
+    expect(realLex.some((l) => String(l.id).startsWith('L-ADY-TEST') || l.id === 'L-ADY-GOOD')).toBe(false);
   });
 });
