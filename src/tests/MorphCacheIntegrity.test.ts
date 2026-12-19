@@ -43,8 +43,8 @@ describe('TASK-MORPH-CACHE-INTEGRITY-002 — Morfolojik Önbellek Bütünlüğü
     }
   }
 
-  it('1) kanonik kayıt sayıları korunur (42.169 lexeme, 4.674 root, 7.952 family/WF)', () => {
-    expect(lexemes).toHaveLength(42169);
+  it('1) kanonik kayıt sayıları korunur (42.170 lexeme, 4.674 root, 7.952 family/WF)', () => {
+    expect(lexemes).toHaveLength(42170);
     expect(roots).toHaveLength(4674);
     expect(families).toHaveLength(7952);
     expect(wordFamilies).toHaveLength(7952);
@@ -439,5 +439,22 @@ describe('TASK-MORPH-CACHE-INTEGRITY-002 — Morfolojik Önbellek Bütünlüğü
     expect(byId.get('L-WIKT-KBD-31250')?.conceptId).toBe('ENVY');
     expect(byId.get('L-VERIFIED-01347')?.conceptId).toBe('PARTICLE');
     expect(byId.get('L-BZHYHEM')?.conceptId).toBe('AUTUMN');
+  });
+
+  it('13) TASK-ADY-ALIGNMENT-019: адрыщӀ / адрычӀ OTHER_SIDE altinda bagimsiz ADY + R-SH1Y ile hizalanmistir', () => {
+    const byId = new Map(lexemes.map((lx) => [String(lx.id), lx]));
+
+    expect(byId.get('L-KBD-00255')?.conceptId).toBe('OTHER_SIDE');
+    expect(byId.get('L-KBD-00255')?.rootId).toBe('R-SH1Y');
+    expect(byId.get('L-AUTO-00107')?.dialect).toBe('KBD');
+    expect(byId.get('L-AUTO-00107')?.dialectVariants?.adyghe).toBe('адрычӀ');
+
+    const ady = byId.get('L-ADY-HUVAJ-001');
+    expect(ady).toBeDefined();
+    expect(ady?.form).toBe('адрычӀ');
+    expect(ady?.dialect).toBe('ADY');
+    expect(ady?.conceptId).toBe('OTHER_SIDE');
+    expect(ady?.rootId).toBe('R-SH1Y');
+    expect(ady?.wordFamilyId).toBe('WF-SH1Y');
   });
 });
