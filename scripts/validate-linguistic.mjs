@@ -54,6 +54,7 @@ let brokenRootRef = 0;
 let wfEmpty = 0;
 let rootEmpty = 0;
 let rootEmptyNative = 0;
+let independentAdyUnlinked = 0;
 
 const lexemeIdsByRoot = new Map();
 const lexemeIdsByWf = new Map();
@@ -167,7 +168,17 @@ for (const x of lexemes) {
     }
   }
 
-  if (!rid && rids.length === 0) {
+  const isUnlinkedIndependentAdy =
+    x.dialect === 'ADY' &&
+    String(x.notes || '').startsWith('ADY ingestion pipeline') &&
+    !rid &&
+    rids.length === 0 &&
+    !x.wordFamilyId;
+  if (isUnlinkedIndependentAdy) {
+    independentAdyUnlinked += 1;
+  }
+
+  if (!rid && rids.length === 0 && !isUnlinkedIndependentAdy) {
     rootEmpty += 1;
     // ADR-GOV-017: loanword, borrowed ve loan_compound yerli kok kuyruguna girmez
     if (x.etymologyType !== 'loanword' && x.etymologyType !== 'borrowed' && x.etymologyType !== 'loan_compound') {
@@ -176,7 +187,7 @@ for (const x of lexemes) {
   }
 
   if (!x.wordFamilyId) {
-    wfEmpty += 1;
+    if (!isUnlinkedIndependentAdy) wfEmpty += 1;
   } else {
     const wfid = x.wordFamilyId;
     if (!lexemeIdsByWf.has(wfid)) lexemeIdsByWf.set(wfid, new Set());
@@ -667,4 +678,5 @@ if (failed) {
       console.log('  [PASS] ' + lbl + ' : 0 (limit <= 0)');
     }
   }
+console.log(`  [INFO] Bagimsiz ADY (kok/WF bilincli bos, ADR-ROOTS-007): ${independentAdyUnlinked}`);
 console.log('\nSONUC: TUM KONTROLLER GECTI');
