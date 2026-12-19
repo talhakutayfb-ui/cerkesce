@@ -426,12 +426,19 @@ describe('TASK-MORPH-CACHE-INTEGRITY-002 — Morfolojik Önbellek Bütünlüğü
     }
   });
 
-  it('12) TASK-CONCEPT-POLLUTION-CURATION-017: TEN, ONCE, PART ve FALL kirliligi temizlenmistir', () => {
+  it('12) TASK-CONCEPT-POLLUTION-CURATION-017 & WAVE-1: TEN, ONCE, PART, FALL ve L-ARY -> YES_INDEED uyumludur', () => {
     const byId = new Map(lexemes.map((lx) => [String(lx.id), lx]));
 
     expect(lexemes.filter((lx) => lx.conceptId === 'TEN')).toHaveLength(10);
-    expect(lexemes.filter((lx) => lx.conceptId === 'ONCE')).toHaveLength(5);
+    expect(lexemes.filter((lx) => lx.conceptId === 'ONCE')).toHaveLength(4);
     expect(lexemes.filter((lx) => lx.conceptId === 'PART')).toHaveLength(13);
+
+    expect(byId.get('L-ARY')?.conceptId).toBe('YES_INDEED');
+    expect(byId.get('L-WEGU')?.conceptId).toBe('SKY');
+    expect(byId.get('L-DUNAY')?.conceptId).toBe('WORLD');
+    expect(byId.get('L-DZHENET-ADY')?.conceptId).toBe('HEAVEN');
+    expect(byId.get('L-TSAKUE')?.conceptId).toBe('COAT');
+    expect(byId.get('L-1ERYSH1')?.conceptId).toBe('HANDMADE');
 
     expect(byId.get('L-SHCH-YN')?.conceptId).toBe('DO');
     expect(byId.get('L-SHCH-YPLH')?.conceptId).toBe('BEET');
