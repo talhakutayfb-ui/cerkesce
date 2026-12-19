@@ -41,7 +41,7 @@ describe('TASK-CONCEPT-IDENTITY-RESOLUTION-033 — Kavram Kimliği, Homonim Ayr�
     expect(lexemes.filter((l) => l.dialect === 'ADY')).toHaveLength(3014);
     expect(lexemes.filter((l) => l.dialect === 'KBD')).toHaveLength(33182);
     expect(lexemes.filter((l) => l.dialect === 'COMMON')).toHaveLength(6233);
-    expect(concepts).toHaveLength(17990);
+    expect(concepts).toHaveLength(17992);
     expect(concepts.every((c) => c.status === 'active')).toBe(true);
     expect(roots).toHaveLength(4674);
     expect(families).toHaveLength(7952);

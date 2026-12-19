@@ -101,7 +101,7 @@ describe('TASK-ADY-EXPANSION-030 — 50 Kaynaklı Bağımsız ADY Lexeme Genişl
     expect(roots).toHaveLength(4674);
     expect(families).toHaveLength(7952);
     expect(wordFamilies).toHaveLength(7952);
-    expect(activeConcepts).toHaveLength(17990);
+    expect(activeConcepts).toHaveLength(17992);
     expect(morphemes).toHaveLength(373);
   });
 

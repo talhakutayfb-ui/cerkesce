@@ -144,12 +144,21 @@ describe('TASK-048 — Sense / Concept Reference Integrity', () => {
     expect(violations.filter((v) => v.code === 'SINGLE_SENSE_CONCEPT_MISMATCH')).toHaveLength(0);
     expect(violations.filter((v) => v.code === 'MULTI_SENSE_TOP_CONCEPT_MISSING')).toHaveLength(0);
 
-    // Exact 2 remaining NEEDS_CONCEPT_DECISION refs: L-GUASHE[1] MOTHER_IN_LAW & L-SHHE[2] HUNDRED
+    // TASK-053: ZERO remaining broken Sense/Concept references across the entire canonical repository
     const brokenSingle = violations.filter((v) => v.code === 'INVALID_SENSE_CONCEPT_REF' && v.field?.endsWith('.conceptId'));
-    expect(brokenSingle).toHaveLength(2);
-    expect(
-      brokenSingle.map((v) => `${v.lexemeId}:${v.field}`).sort(),
-    ).toEqual(['L-GUASHE:senses[1].conceptId', 'L-SHHE:senses[2].conceptId']);
+    expect(brokenSingle).toHaveLength(0);
+    expect(violations.filter((v) => v.code === 'INVALID_SENSE_CONCEPT_REF')).toHaveLength(0);
+
+    const conceptById = new Map<string, any>(concepts.map((c: any) => [c.id, c]));
+    for (const cid of ['MOTHER_IN_LAW', 'HUNDRED']) {
+      const c = conceptById.get(cid);
+      expect(c, `Expected active concept ${cid}`).toBeDefined();
+      expect(c.status).toBe('active');
+      expect(c.tr).toBeTruthy();
+      expect(c.en).toBeTruthy();
+      expect(c.ru).toBeTruthy();
+      expect(c.ar).toBeTruthy();
+    }
 
     const guashe = lexemes.find((l: any) => l.id === 'L-GUASHE');
     const shhe = lexemes.find((l: any) => l.id === 'L-SHHE');
