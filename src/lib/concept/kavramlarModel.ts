@@ -135,6 +135,51 @@ export function matchesDialectTab(group: ConceptTranslationGroup, tab: DialectTa
   return group.commonLexemes.length > 0;
 }
 
+export function isSkewedOrBroadGroup(
+  group: Pick<ConceptTranslationGroup, 'adyLexemes' | 'kbdLexemes' | 'commonLexemes' | 'totalCount' | 'isBroadBucket'>,
+): boolean {
+  if (group.isBroadBucket) return true;
+  const total = group.totalCount || (group.adyLexemes.length + group.kbdLexemes.length + group.commonLexemes.length);
+  if (total < 20) return false;
+  const verifiedAdy = group.adyLexemes.filter((l) => isVerifiedDialectMember(l, 'ADY')).length;
+  const verifiedKbd = group.kbdLexemes.filter((l) => isVerifiedDialectMember(l, 'KBD')).length;
+  return Math.max(verifiedAdy, verifiedKbd) / Math.max(1, Math.min(verifiedAdy, verifiedKbd)) >= 6;
+}
+
+export function computeHarmonicRichness(
+  group: Pick<ConceptTranslationGroup, 'adyLexemes' | 'kbdLexemes'>,
+): { harmonic: number; minVerified: number; verifiedAdy: number; verifiedKbd: number } {
+  const verifiedAdy = group.adyLexemes.filter((l) => isVerifiedDialectMember(l, 'ADY')).length;
+  const verifiedKbd = group.kbdLexemes.filter((l) => isVerifiedDialectMember(l, 'KBD')).length;
+  if (verifiedAdy === 0 || verifiedKbd === 0) {
+    return { harmonic: 0, minVerified: 0, verifiedAdy, verifiedKbd };
+  }
+  return {
+    harmonic: (2 * verifiedAdy * verifiedKbd) / (verifiedAdy + verifiedKbd),
+    minVerified: Math.min(verifiedAdy, verifiedKbd),
+    verifiedAdy,
+    verifiedKbd,
+  };
+}
+
+export function compareConceptsByRichest(a: ConceptTranslationGroup, b: ConceptTranslationGroup): number {
+  const aDemoted = isSkewedOrBroadGroup(a);
+  const bDemoted = isSkewedOrBroadGroup(b);
+  if (aDemoted !== bDemoted) return Number(aDemoted) - Number(bDemoted);
+  if (b.hasBothDialects !== a.hasBothDialects) return Number(b.hasBothDialects) - Number(a.hasBothDialects);
+
+  const aScore = computeHarmonicRichness(a);
+  const bScore = computeHarmonicRichness(b);
+  if (bScore.harmonic !== aScore.harmonic) return bScore.harmonic - aScore.harmonic;
+  if (bScore.minVerified !== aScore.minVerified) return bScore.minVerified - aScore.minVerified;
+
+  const aUnique = a.uniqueLexemeCount ?? computeUniqueLexemeCount(a.adyLexemes, a.kbdLexemes, a.commonLexemes);
+  const bUnique = b.uniqueLexemeCount ?? computeUniqueLexemeCount(b.adyLexemes, b.kbdLexemes, b.commonLexemes);
+  if (bUnique !== aUnique) return bUnique - aUnique;
+  if (b.totalCount !== a.totalCount) return b.totalCount - a.totalCount;
+  return a.titleTr.localeCompare(b.titleTr, 'tr');
+}
+
 const PARSER_ARTIFACT_RE =
   /(?:имасд\.|лъым\.|каузатив\s+к|прич\.\s*>|зап\.-адыг\.|conjunction\s+definitions:|:\s*см\.?$|^\d+\.\s+[а-яё]+$)/i;
 const DIALECT_NOISE_TAG_RE =

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  compareConceptsByRichest,
   computeHasBothDialects,
   computeUniqueLexemeCount,
   getVisibleOriginOptions,
@@ -380,5 +381,38 @@ describe('TASK-CONCEPT-ORIGIN-FILTER-001 & TASK-DIALECT-VARIANT-UI-SAFETY-001', 
       scoreConceptSearchMatch(calmPolluted, 'su'),
     );
     expect(scoreConceptSearchMatch(waterGroup, 'WATER')).toBe(1000);
+  });
+
+  it('compareConceptsByRichest: dengeli 8 ADY / 8 KBD kavramı, dengesiz 3 ADY / 43 KBD (SHOUT benzeri) kavramdan üstte sıralanır', () => {
+    const mkLex = (id: string, dialect: 'ADY' | 'KBD') => ({
+      id,
+      form: id,
+      dialect,
+      partOfSpeech: 'verb',
+      etymologyType: 'native',
+      provenance: 'direct' as const,
+      translations: baseTranslations,
+    });
+    const balanced = makeGroup({
+      conceptId: 'BALANCED_8_8',
+      hasBothDialects: true,
+      adyLexemes: Array.from({ length: 8 }, (_, i) => mkLex(`A-${i}`, 'ADY')),
+      kbdLexemes: Array.from({ length: 8 }, (_, i) => mkLex(`K-${i}`, 'KBD')),
+      totalCount: 16,
+      uniqueLexemeCount: 16,
+      isBroadBucket: false,
+    });
+    const shoutSkewed = makeGroup({
+      conceptId: 'SHOUT_LIKE_3_43',
+      hasBothDialects: true,
+      adyLexemes: Array.from({ length: 3 }, (_, i) => mkLex(`SA-${i}`, 'ADY')),
+      kbdLexemes: Array.from({ length: 43 }, (_, i) => mkLex(`SK-${i}`, 'KBD')),
+      totalCount: 46,
+      uniqueLexemeCount: 46,
+      isBroadBucket: false,
+    });
+
+    const sorted = [shoutSkewed, balanced].sort(compareConceptsByRichest);
+    expect(sorted.map((g) => g.conceptId)).toEqual(['BALANCED_8_8', 'SHOUT_LIKE_3_43']);
   });
 });

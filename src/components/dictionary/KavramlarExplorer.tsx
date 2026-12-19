@@ -19,6 +19,9 @@ import {
   computeUniqueLexemeCount,
   computeHasBothDialects,
   matchesDialectTab,
+  compareConceptsByRichest,
+  computeHarmonicRichness,
+  isSkewedOrBroadGroup,
   projectConceptGroupByOrigin,
   projectConceptGroupByStructure,
   sanitizeConceptGlosses,
@@ -42,6 +45,9 @@ export {
   computeUniqueLexemeCount,
   computeHasBothDialects,
   matchesDialectTab,
+  compareConceptsByRichest,
+  computeHarmonicRichness,
+  isSkewedOrBroadGroup,
   projectConceptGroupByOrigin,
   projectConceptGroupByStructure,
   sanitizeConceptGlosses,
@@ -187,21 +193,7 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
       .sort((a, b) => {
         if (sortMode === 'RICHEST') {
           if (q && b.score !== a.score) return b.score - a.score;
-          if (a.group.isBroadBucket !== b.group.isBroadBucket) {
-            return Number(a.group.isBroadBucket) - Number(b.group.isBroadBucket);
-          }
-          if (b.group.hasBothDialects !== a.group.hasBothDialects) {
-            return Number(b.group.hasBothDialects) - Number(a.group.hasBothDialects);
-          }
-          const aUnique =
-            a.group.uniqueLexemeCount ??
-            computeUniqueLexemeCount(a.group.adyLexemes, a.group.kbdLexemes, a.group.commonLexemes);
-          const bUnique =
-            b.group.uniqueLexemeCount ??
-            computeUniqueLexemeCount(b.group.adyLexemes, b.group.kbdLexemes, b.group.commonLexemes);
-          if (bUnique !== aUnique) return bUnique - aUnique;
-          if (b.group.totalCount !== a.group.totalCount) return b.group.totalCount - a.group.totalCount;
-          return a.group.titleTr.localeCompare(b.group.titleTr, 'tr');
+          return compareConceptsByRichest(a.group, b.group);
         }
         if (sortMode === 'TR_ASC') return a.group.titleTr.localeCompare(b.group.titleTr, 'tr');
         const aFirst = a.group.adyLexemes[0]?.form || a.group.kbdLexemes[0]?.form || a.group.commonLexemes[0]?.form || '';
