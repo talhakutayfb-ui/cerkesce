@@ -75,7 +75,13 @@ describe('TASK-CANONICAL-INTEGRITY-GUARD-046 — Kanonik Veri Bütünlüğü ve 
     next.lexemes[1].conceptId = 'RETIRED_CONCEPT';
     const report = analyzeCanonicalChangeImpact(makeBaseSnapshot(), next);
     expect(report.verdict).toBe('BLOCK');
-    expect(report.violations.some((v) => v.code === 'INVALID_CONCEPT_REF')).toBe(true);
+    expect(report.violations.some((v) => v.code === 'RETIRED_CONCEPT_REF')).toBe(true);
+
+    const unknown = cloneSnapshot(makeBaseSnapshot());
+    unknown.lexemes[1].conceptId = 'UNKNOWN_CONCEPT_XYZ';
+    const unknownReport = analyzeCanonicalChangeImpact(makeBaseSnapshot(), unknown);
+    expect(unknownReport.verdict).toBe('BLOCK');
+    expect(unknownReport.violations.some((v) => v.code === 'INVALID_CONCEPT_REF')).toBe(true);
   });
 
   it('2) mükerrer Lexeme ID ve legacyIds çakışması BLOCK verir', () => {
