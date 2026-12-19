@@ -144,10 +144,25 @@ describe('TASK-048 — Sense / Concept Reference Integrity', () => {
     expect(violations.filter((v) => v.code === 'SINGLE_SENSE_CONCEPT_MISMATCH')).toHaveLength(0);
     expect(violations.filter((v) => v.code === 'MULTI_SENSE_TOP_CONCEPT_MISSING')).toHaveLength(0);
 
-    // Exact 5 known historical missing concept refs on L-GUASHE (2) and L-SHHE (3)
+    // Exact 2 remaining NEEDS_CONCEPT_DECISION refs: L-GUASHE[1] MOTHER_IN_LAW & L-SHHE[2] HUNDRED
     const brokenSingle = violations.filter((v) => v.code === 'INVALID_SENSE_CONCEPT_REF' && v.field?.endsWith('.conceptId'));
-    expect(brokenSingle).toHaveLength(5);
-    expect(new Set(brokenSingle.map((v) => v.lexemeId))).toEqual(new Set(['L-GUASHE', 'L-SHHE']));
+    expect(brokenSingle).toHaveLength(2);
+    expect(
+      brokenSingle.map((v) => `${v.lexemeId}:${v.field}`).sort(),
+    ).toEqual(['L-GUASHE:senses[1].conceptId', 'L-SHHE:senses[2].conceptId']);
+
+    const guashe = lexemes.find((l: any) => l.id === 'L-GUASHE');
+    const shhe = lexemes.find((l: any) => l.id === 'L-SHHE');
+    expect(guashe.senses[1].conceptId).toBe('MOTHER_IN_LAW');
+    expect(guashe.senses[1].conceptIds).toEqual(['MOTHER_IN_LAW']);
+    expect(guashe.senses[3].conceptId).toBe('SPOUSE');
+    expect(guashe.senses[3].conceptIds).toEqual(['SPOUSE']);
+    expect(shhe.senses[1].conceptId).toBe('THRICE');
+    expect(shhe.senses[1].conceptIds).toEqual(['THRICE']);
+    expect(shhe.senses[2].conceptId).toBe('HUNDRED');
+    expect(shhe.senses[2].conceptIds).toEqual(['HUNDRED']);
+    expect(shhe.senses[3].conceptId).toBe('INTERROGATIVE_PARTICLE');
+    expect(shhe.senses[3].conceptIds).toEqual(['INTERROGATIVE_PARTICLE']);
 
     // All 90 legitimate polysemous lexemes preserved
     const polyCount = lexemes.filter((l: any) => Array.isArray(l.senses) && l.senses.length > 1).length;
@@ -157,5 +172,35 @@ describe('TASK-048 — Sense / Concept Reference Integrity', () => {
     const divList = auditCrossDialectSenseDivergence({ lexemes, concepts });
     expect(Array.isArray(divList)).toBe(true);
     expect(divList.length).toBeGreaterThan(0);
+  });
+
+  it('7) clean Concept move leaves no stale ref; Root/WordFamily/Dialect/Top-Concept stay intact on L-GUASHE & L-SHHE', () => {
+    const base = makeSnapshot();
+    const moved = clone(base);
+    moved.lexemes[1].conceptId = 'SOIL';
+    moved.lexemes[1].senses[0].conceptId = 'SOIL';
+    moved.lexemes[1].senses[0].conceptIds = ['SOIL'];
+
+    const impact = analyzeCanonicalChangeImpact(base, moved);
+    expect(impact.violations.filter((v) => v.severity === 'BLOCK')).toHaveLength(0);
+    expect(impact.violations.some((v) => v.code === 'SINGLE_SENSE_CONCEPT_MISMATCH')).toBe(false);
+    expect(impact.changes.some((c) => c.reasons.some((r) => r.includes('STALE_SENSE_AFTER_CONCEPT_MOVE')))).toBe(false);
+
+    const lingDir = path.join(process.cwd(), 'public', 'data', 'linguistic');
+    const lexemes = JSON.parse(fs.readFileSync(path.join(lingDir, 'lexemes.json'), 'utf-8').replace(/^\uFEFF/, ''));
+    const guashe = lexemes.find((l: any) => l.id === 'L-GUASHE');
+    const shhe = lexemes.find((l: any) => l.id === 'L-SHHE');
+
+    expect(guashe.rootId).toBe('R-GUASHCH');
+    expect(guashe.rootIds).toEqual(['R-GUASHCH']);
+    expect(guashe.wordFamilyId).toBe('WF-GUASHE');
+    expect(guashe.dialect).toBe('COMMON');
+    expect(guashe.conceptId).toBe('PRINCESS');
+
+    expect(shhe.rootId).toBe('R-SHE');
+    expect(shhe.rootIds).toEqual(['R-SHE']);
+    expect(shhe.wordFamilyId).toBe('WF-SHE');
+    expect(shhe.dialect).toBe('KBD');
+    expect(shhe.conceptId).toBe('FAT');
   });
 });

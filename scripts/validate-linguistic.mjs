@@ -470,9 +470,9 @@ checks.push(['IPA alaninda Kiril karakter sizintisi', ipaCyrillicLeak, 0]);
   checks.push(['Bos TR / gecersiz status (concepts.json)', conceptEmptyTr + conceptBadStatus, 0]);
   checks.push(['Tek-anlamli sense.conceptId != conceptId', singleSenseConceptMismatch, 0]);
   checks.push(['Cok-anlamli lexeme ust conceptId sense eksigi', multiSenseTopConceptMissing, 0]);
-  checks.push(['Kirik senses[].conceptId (concepts.json eksigi)', brokenSenseConceptRef, 5]);
+  checks.push(['Kirik senses[].conceptId (concepts.json eksigi)', brokenSenseConceptRef, 2]);
   checks.push(['senses[].conceptId != senses[].conceptIds[0]', senseConceptIdArrMismatch, 0]);
-  checks.push(['Kirik senses[].conceptIds[] (concepts.json eksigi)', brokenSenseConceptIdsArrRef, 5]);
+  checks.push(['Kirik senses[].conceptIds[] (concepts.json eksigi)', brokenSenseConceptIdsArrRef, 2]);
 
   // SPRINT-CE-ENRICH-01: cok dilli etiket kapsamasi (gerileme sinirlari)
   // Baseline (2026-12-11): EN 11.111 / RU 10.935 / AR 9.609 dolu kayit.
