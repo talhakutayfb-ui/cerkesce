@@ -301,6 +301,12 @@ function flattenSections(sections: SourceSection[]): string[] {
   return result;
 }
 
+const PLACEHOLDER_MEANING_RE = /^(?:tanım\s+(?:bulunamadı|belirtilmemiş))$/i;
+
+export function isPlaceholderMeaning(text: string): boolean {
+  return PLACEHOLDER_MEANING_RE.test(String(text || '').trim());
+}
+
 // ============================================================
 // Ana fonksiyon
 // ============================================================
@@ -406,7 +412,7 @@ export function normalizeToSourceContents(
         sourceLanguage,
         targetLanguage,
         dialect: sourceDialect,
-        meanings: flat.length > 0 ? flat : ['Tanım belirtilmemiş'],
+        meanings: flat.length > 0 ? flat : [],
         sections: sections.length > 0 ? sections : undefined,
         examples: [],
         notes: undefined,
@@ -428,28 +434,30 @@ export function normalizeToSourceContents(
     const sections = buildSections(cleanedFallback);
     const flat = flattenSections(sections);
 
-    const defaultSourceTitle = kaynagiDuzenle(
-      (raw.group as string) ||
-        (raw.dictionaryName as string) ||
-        (raw.source as string) ||
-        'Genel Sözlük'
-    );
+    if (flat.length > 0) {
+      const defaultSourceTitle = kaynagiDuzenle(
+        (raw.group as string) ||
+          (raw.dictionaryName as string) ||
+          (raw.source as string) ||
+          'Genel Sözlük'
+      );
 
-    sourceList.push({
-      sourceId: 'default-0',
-      sourceName: defaultSourceTitle,
-      title: defaultSourceTitle,
-      author:
-        temizleHtml((raw.author || raw.yazar || '') as string) || undefined,
-      year: (raw.year || raw.yil) as string | number | undefined,
-      sourceLanguage: 'TR',
-      targetLanguage: 'ADY',
-      dialect: temizleHtml((raw.dialect || raw.lehce || '') as string),
-      meanings: flat.length > 0 ? flat : ['Tanım bulunamadı'],
-      sections: sections.length > 0 ? sections : undefined,
-      examples: [],
-      notes: undefined,
-    });
+      sourceList.push({
+        sourceId: 'default-0',
+        sourceName: defaultSourceTitle,
+        title: defaultSourceTitle,
+        author:
+          temizleHtml((raw.author || raw.yazar || '') as string) || undefined,
+        year: (raw.year || raw.yil) as string | number | undefined,
+        sourceLanguage: 'TR',
+        targetLanguage: 'ADY',
+        dialect: temizleHtml((raw.dialect || raw.lehce || '') as string),
+        meanings: flat,
+        sections: sections.length > 0 ? sections : undefined,
+        examples: [],
+        notes: undefined,
+      });
+    }
   }
 
   return sourceList;

@@ -15,7 +15,7 @@ import { getEtymologyMeta } from '@/components/dictionary/EtymologyFilter';
 import type { DictionaryEntry, SourceContent, SourceSection } from '@/types/dictionary';
 import { normalizeDrawerContent } from '@/lib/normalizers/drawerContent';
 import PaylasimGorseliModal from '@/components/dictionary/PaylasimGorseliModal';
-import { normalizeToSourceContents } from '@/lib/normalizers/sourceContentNormalizer';
+import { isPlaceholderMeaning, normalizeToSourceContents } from '@/lib/normalizers/sourceContentNormalizer';
 import { resolveSourceMetadata } from '@/lib/normalizers/sourceMetadataResolver';
 import { CorpusExplorerService } from '@/domain/discovery/services/CorpusExplorerService';
 import { CorpusExplorerResult } from '@/domain/discovery/dto/CorpusExplorerDTO';
@@ -124,7 +124,7 @@ function pickFeatured(sources: SourceContent[]): SourceContent | null {
 }
 
 function extractMeanings(source: SourceContent, limit = 3): string[] {
-  const direct = (source.meanings ?? []).map(cleanHtml).filter(Boolean);
+  const direct = (source.meanings ?? []).map(cleanHtml).filter((m) => Boolean(m) && !isPlaceholderMeaning(m));
   if (direct.length) {
     const expanded: string[] = [];
     for (const m of direct) {
@@ -375,9 +375,13 @@ export default function KelimeDetayDrawer({
     if (!word) { setCorpusData(null); return; }
     const sc = normalizeToSourceContents(seciliKelime);
     const allLangs = new Set<string>();
+    const validSources: SourceContent[] = [];
     let totalMeanings = 0;
     for (const source of sc) {
-      totalMeanings += (source.meanings || []).length;
+      const realMeanings = (source.meanings || []).map(cleanHtml).filter((m) => Boolean(m) && !isPlaceholderMeaning(m));
+      if (!realMeanings.length) continue;
+      validSources.push(source);
+      totalMeanings += realMeanings.length;
       if (source.sourceLanguage) allLangs.add(source.sourceLanguage);
       if (source.targetLanguage) allLangs.add(source.targetLanguage);
     }
@@ -385,7 +389,7 @@ export default function KelimeDetayDrawer({
       word,
       meaningCount: totalMeanings,
       languages: Array.from(allLangs),
-      dictionaries: sc.map((s) => ({
+      dictionaries: validSources.map((s) => ({
         file: s.sourceId || s.sourceName || '',
         title: s.sourceName || s.title || '',
         sourceLanguage: s.sourceLanguage || '',
@@ -394,7 +398,7 @@ export default function KelimeDetayDrawer({
         year: String(s.year || ''),
         author: s.author || '',
       })),
-      totalDictionaries: sc.length,
+      totalDictionaries: validSources.length,
     });
   }, [seciliKelime]);
 
@@ -577,6 +581,16 @@ export default function KelimeDetayDrawer({
       },
     ].filter((c) => Boolean(c.value));
   }, [seciliKelime, cokDilliKarsiliklar]);
+  const renderedDictCount = useMemo(() => {
+    const ids = new Set<string>();
+    for (const item of Object.values(cokDilliKarsiliklar)) {
+      for (const s of item.sources) {
+        const key = s.sourceId || s.sourceName;
+        if (key) ids.add(key);
+      }
+    }
+    return ids.size;
+  }, [cokDilliKarsiliklar]);
   if (!isDrawerOpen || !seciliKelime || !content) return null;
 
   const targetWord = content.cerkesce || content.word;
@@ -628,12 +642,12 @@ const variantDisplay = resolveDialectVariantDisplay({
         {(corpusData && corpusData.totalDictionaries > 0 || Object.keys(cokDilliKarsiliklar).length > 0) && (() => {
           const renderedLangCount = Object.keys(cokDilliKarsiliklar).length;
           const displayLangCount = renderedLangCount > 0 ? renderedLangCount : (corpusData?.languages.length ?? 0);
-          const fallbackMeaningCount = Object.values(cokDilliKarsiliklar).reduce(
+          const renderedMeaningCount = Object.values(cokDilliKarsiliklar).reduce(
             (sum, item) => sum + (item.meanings?.length ?? 0),
             0,
           );
-          const displayMeaningCount = Math.max(corpusData?.meaningCount ?? 0, fallbackMeaningCount);
-          const displayDictCount = Math.max(corpusData?.totalDictionaries ?? 0, sourceContents.length);
+          const displayMeaningCount = Math.max(corpusData?.meaningCount ?? 0, renderedMeaningCount);
+          const displayDictCount = renderedDictCount > 0 ? renderedDictCount : (corpusData?.totalDictionaries ?? 0);
           return (
             <Flex align="center" gap="4" px="4" py="2" className="border-b border-[var(--amber-6)] shrink-0" style={{ backgroundColor: 'var(--amber-2)' }}>
               <Text size="1" weight="medium">{displayMeaningCount} anlam</Text>
@@ -710,7 +724,7 @@ const variantDisplay = resolveDialectVariantDisplay({
             <section className="space-y-2" aria-label="Çok dilli karşılıklar ve sözlük kaynakları">
               <SectionHead
                 icon={<Globe size={16} className="text-[var(--orange-9)]" aria-hidden="true" />}
-                extra={<Badge size="1" color="orange" variant="soft" highContrast><BookOpen size={10} aria-hidden="true" />{sourceContents.length} sözlük</Badge>}
+                extra={<Badge size="1" color="orange" variant="soft" highContrast><BookOpen size={10} aria-hidden="true" />{renderedDictCount} sözlük</Badge>}
               >
                 Sözlük Kaynakları
               </SectionHead>
@@ -726,7 +740,7 @@ const variantDisplay = resolveDialectVariantDisplay({
                         {idx > 0 && <Separator size="4" />}
                         <Flex align="center" gap="2" px="2" py="2">
                           <span className="w-5 shrink-0 text-center text-sm" aria-hidden="true">
-                            {isNative ? <Star size={13} className="fill-amber-500 text-amber-500 inline" /> : langKey === 'tr' ? '🇹🇷' : langKey === 'en' ? '🇬🇧' : langKey === 'ru' ? '🇷🇺' : langKey === 'ar' ? '🇸🇦' : '🏳️'}
+                            {isNative ? <Star size={13} className="fill-amber-500 text-amber-500 inline" /> : <Globe size={13} className="text-[var(--sky-10)] inline" />}
                           </span>
                           <Badge size="1" color={isLangOpen ? 'orange' : isNative ? 'amber' : 'sky'} variant="soft" highContrast className="w-10 justify-center shrink-0 font-mono">
                             {langLabel}
@@ -798,7 +812,7 @@ const variantDisplay = resolveDialectVariantDisplay({
               >
                 <Flex align="center" gap="2">
                   <BookOpen size={15} className="text-[var(--jade-9)]" aria-hidden="true" />
-                  <Text size="2" weight="bold">Склоненэ (İsim Çekimi)</Text>
+                  <Text size="2" weight="bold">Склонение (İsim Çekimi)</Text>
                   <Badge size="1" color="gray" variant="soft">Закъуэ / Куэд</Badge>
                 </Flex>
                 <ChevronDown

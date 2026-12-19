@@ -36,7 +36,36 @@ export interface ConceptTranslationGroup {
 
 export type OriginFilter = 'ALL' | 'native' | 'loan' | 'loan_compound' | 'compound' | 'derived' | 'other';
 export type StructureFilter = 'ALL' | 'single' | 'multi';
+export type PosFilter = 'ALL' | 'noun' | 'verb' | 'adj' | 'adv' | 'other';
 export type DialectTab = 'ALL' | 'BOTH' | 'ADY' | 'KBD' | 'COMMON';
+
+export const POS_OPTIONS: Array<{ id: PosFilter; label: string; hint: string }> = [
+  { id: 'ALL', label: 'Tüm Türler', hint: 'Tüm sözcük türleri' },
+  { id: 'noun', label: 'İsim', hint: 'noun' },
+  { id: 'verb', label: 'Fiil', hint: 'verb' },
+  { id: 'adj', label: 'Sıfat', hint: 'adj, adjective' },
+  { id: 'adv', label: 'Zarf', hint: 'adv, adverb' },
+  { id: 'other', label: 'Diğer', hint: 'ifade, zamir, sayı, ünlem, edat, bağlaç vb.' },
+];
+
+export function matchesPosFilter(partOfSpeech: string | undefined, filter: PosFilter): boolean {
+  if (filter === 'ALL') return true;
+  const norm = (partOfSpeech || '').trim().toLowerCase();
+  if (filter === 'noun') return norm === 'noun';
+  if (filter === 'verb') return norm === 'verb' || norm === 'transitive verb' || norm === 'intransitive verb';
+  if (filter === 'adj') return norm === 'adj' || norm === 'adjective';
+  if (filter === 'adv') return norm === 'adv' || norm === 'adverb';
+  return (
+    norm !== 'noun' &&
+    norm !== 'verb' &&
+    norm !== 'transitive verb' &&
+    norm !== 'intransitive verb' &&
+    norm !== 'adj' &&
+    norm !== 'adjective' &&
+    norm !== 'adv' &&
+    norm !== 'adverb'
+  );
+}
 
 export const ORIGIN_OPTIONS: Array<{ id: OriginFilter; label: string; hint: string }> = [
   { id: 'ALL', label: 'Tümü', hint: 'Tüm köken türleri' },
@@ -524,6 +553,19 @@ export function projectConceptGroupByStructure(
   const adyLexemes = group.adyLexemes.filter((l) => matchesStructureFilter(l, structureFilter));
   const kbdLexemes = group.kbdLexemes.filter((l) => matchesStructureFilter(l, structureFilter));
   const commonLexemes = group.commonLexemes.filter((l) => matchesStructureFilter(l, structureFilter));
+
+  return rebuildProjectedGroup(group, adyLexemes, kbdLexemes, commonLexemes);
+}
+
+export function projectConceptGroupByPos(
+  group: ConceptTranslationGroup,
+  posFilter: PosFilter,
+): ConceptTranslationGroup | null {
+  if (posFilter === 'ALL') return group;
+
+  const adyLexemes = group.adyLexemes.filter((l) => matchesPosFilter(l.partOfSpeech, posFilter));
+  const kbdLexemes = group.kbdLexemes.filter((l) => matchesPosFilter(l.partOfSpeech, posFilter));
+  const commonLexemes = group.commonLexemes.filter((l) => matchesPosFilter(l.partOfSpeech, posFilter));
 
   return rebuildProjectedGroup(group, adyLexemes, kbdLexemes, commonLexemes);
 }

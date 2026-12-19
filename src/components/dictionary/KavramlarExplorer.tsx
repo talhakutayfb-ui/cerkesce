@@ -10,8 +10,10 @@ import { getEtymologyMeta, type EtymologyBadgeColor } from '@/components/diction
 import type { DictionaryEntry } from '@/types/dictionary';
 import {
   ORIGIN_OPTIONS,
+  POS_OPTIONS,
   getVisibleOriginOptions,
   matchesOriginFilter,
+  matchesPosFilter,
   isMultiWordLexeme,
   matchesStructureFilter,
   isNonWordOrigin,
@@ -24,6 +26,7 @@ import {
   isSkewedOrBroadGroup,
   projectConceptGroupByOrigin,
   projectConceptGroupByStructure,
+  projectConceptGroupByPos,
   buildConceptTitleTr,
   selectTitleCircassianForms,
   sanitizeConceptGlosses,
@@ -33,13 +36,16 @@ import {
   type ConceptTranslationGroup,
   type OriginFilter,
   type StructureFilter,
+  type PosFilter,
   type DialectTab,
 } from '@/lib/concept/kavramlarModel';
 
 export {
   ORIGIN_OPTIONS,
+  POS_OPTIONS,
   getVisibleOriginOptions,
   matchesOriginFilter,
+  matchesPosFilter,
   isMultiWordLexeme,
   matchesStructureFilter,
   isNonWordOrigin,
@@ -52,6 +58,7 @@ export {
   isSkewedOrBroadGroup,
   projectConceptGroupByOrigin,
   projectConceptGroupByStructure,
+  projectConceptGroupByPos,
   buildConceptTitleTr,
   selectTitleCircassianForms,
   sanitizeConceptGlosses,
@@ -61,6 +68,7 @@ export {
   type ConceptTranslationGroup,
   type OriginFilter,
   type StructureFilter,
+  type PosFilter,
   type DialectTab,
 };
 
@@ -130,6 +138,7 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
   const [query, setQuery] = useState('');
   const [originFilter, setOriginFilter] = useState<OriginFilter>('native');
   const [structureFilter, setStructureFilter] = useState<StructureFilter>('ALL');
+  const [posFilter, setPosFilter] = useState<PosFilter>('ALL');
   const [dialectTab, setDialectTab] = useState<DialectTab>('ALL');
   const [sortMode, setSortMode] = useState<SortMode>('RICHEST');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
@@ -175,7 +184,7 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
 
   const visibleOriginOptions = useMemo(() => getVisibleOriginOptions(originCounts), [originCounts]);
 
-  const originFilteredGroups = useMemo(() => {
+  const originAndStructureGroups = useMemo(() => {
     const projected: ConceptTranslationGroup[] = [];
     for (const g of groups) {
       const byOrigin = projectConceptGroupByOrigin(g, originFilter);
@@ -185,6 +194,48 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
     }
     return projected;
   }, [groups, originFilter, structureFilter]);
+
+  const posCounts = useMemo(() => {
+    const counts: Record<PosFilter, number> = {
+      ALL: originAndStructureGroups.length,
+      noun: 0,
+      verb: 0,
+      adj: 0,
+      adv: 0,
+      other: 0,
+    };
+    for (const g of originAndStructureGroups) {
+      const allLex = [...g.adyLexemes, ...g.kbdLexemes, ...g.commonLexemes];
+      let hasNoun = false;
+      let hasVerb = false;
+      let hasAdj = false;
+      let hasAdv = false;
+      let hasOther = false;
+      for (const l of allLex) {
+        if (matchesPosFilter(l.partOfSpeech, 'noun')) hasNoun = true;
+        else if (matchesPosFilter(l.partOfSpeech, 'verb')) hasVerb = true;
+        else if (matchesPosFilter(l.partOfSpeech, 'adj')) hasAdj = true;
+        else if (matchesPosFilter(l.partOfSpeech, 'adv')) hasAdv = true;
+        else hasOther = true;
+      }
+      if (hasNoun) counts.noun += 1;
+      if (hasVerb) counts.verb += 1;
+      if (hasAdj) counts.adj += 1;
+      if (hasAdv) counts.adv += 1;
+      if (hasOther) counts.other += 1;
+    }
+    return counts;
+  }, [originAndStructureGroups]);
+
+  const originFilteredGroups = useMemo(() => {
+    if (posFilter === 'ALL') return originAndStructureGroups;
+    const projected: ConceptTranslationGroup[] = [];
+    for (const g of originAndStructureGroups) {
+      const byPos = projectConceptGroupByPos(g, posFilter);
+      if (byPos) projected.push(byPos);
+    }
+    return projected;
+  }, [originAndStructureGroups, posFilter]);
 
   const filteredGroups = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -354,7 +405,7 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
                 title={opt.hint}
                 aria-pressed={active}
                 onClick={() => { setOriginFilter(opt.id); setVisibleCount(PAGE_SIZE); }}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-1 ${
                   active
                     ? opt.id === 'native'
                       ? 'bg-emerald-600 text-white'
@@ -390,7 +441,7 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
                 title={opt.hint}
                 aria-pressed={active}
                 onClick={() => { setStructureFilter(opt.id); setVisibleCount(PAGE_SIZE); }}
-                className={`rounded-lg px-3 py-1 text-xs font-semibold transition-colors ${
+                className={`rounded-lg px-3 py-1 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-1 ${
                   active
                     ? 'bg-slate-800 dark:bg-slate-200 text-white dark:text-slate-900'
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
@@ -402,27 +453,57 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
           })}
         </div>
 
+        <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-100 dark:border-slate-800 pt-3" role="group" aria-label="Sözcük türü filtresi">
+          <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mr-1">
+            Tür:
+          </span>
+          {POS_OPTIONS.map((opt) => {
+            const active = posFilter === opt.id;
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                title={opt.hint}
+                aria-pressed={active}
+                onClick={() => { setPosFilter(opt.id); setVisibleCount(PAGE_SIZE); }}
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-1 ${
+                  active
+                    ? 'bg-indigo-600 text-white'
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                }`}
+              >
+                <span>{opt.label}</span>
+                <span className={`rounded-full px-1.5 py-0.2 text-[10px] ${
+                  active ? 'bg-white/20 text-white' : 'bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
+                }`}>
+                  {posCounts[opt.id].toLocaleString('tr-TR')}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 dark:border-slate-800 pt-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <button type="button" onClick={() => { setDialectTab('ALL'); setVisibleCount(PAGE_SIZE); }}
-              className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${dialectTab === 'ALL' ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'}`}>
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Lehçe filtresi">
+            <button type="button" aria-pressed={dialectTab === 'ALL'} onClick={() => { setDialectTab('ALL'); setVisibleCount(PAGE_SIZE); }}
+              className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-1 ${dialectTab === 'ALL' ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'}`}>
               Tümü ({originFilteredGroups.length.toLocaleString('tr-TR')})
             </button>
-            <button type="button" onClick={() => { setDialectTab('BOTH'); setVisibleCount(PAGE_SIZE); }}
-              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${dialectTab === 'BOTH' ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'}`}>
+            <button type="button" aria-pressed={dialectTab === 'BOTH'} onClick={() => { setDialectTab('BOTH'); setVisibleCount(PAGE_SIZE); }}
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-1 ${dialectTab === 'BOTH' ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'}`}>
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               ADY ↔ KBD Çift Lehçeli ({dialectTabCounts.BOTH.toLocaleString('tr-TR')})
             </button>
-            <button type="button" onClick={() => { setDialectTab('ADY'); setVisibleCount(PAGE_SIZE); }}
-              className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${dialectTab === 'ADY' ? 'border-sky-600 bg-sky-600 text-white' : 'border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'}`}>
+            <button type="button" aria-pressed={dialectTab === 'ADY'} onClick={() => { setDialectTab('ADY'); setVisibleCount(PAGE_SIZE); }}
+              className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-1 ${dialectTab === 'ADY' ? 'border-sky-600 bg-sky-600 text-white' : 'border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'}`}>
               Adıgece (Batı) ({dialectTabCounts.ADY.toLocaleString('tr-TR')})
             </button>
-            <button type="button" onClick={() => { setDialectTab('KBD'); setVisibleCount(PAGE_SIZE); }}
-              className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${dialectTab === 'KBD' ? 'border-purple-600 bg-purple-600 text-white' : 'border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'}`}>
+            <button type="button" aria-pressed={dialectTab === 'KBD'} onClick={() => { setDialectTab('KBD'); setVisibleCount(PAGE_SIZE); }}
+              className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-1 ${dialectTab === 'KBD' ? 'border-purple-600 bg-purple-600 text-white' : 'border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'}`}>
               Kabardeyce (Doğu) ({dialectTabCounts.KBD.toLocaleString('tr-TR')})
             </button>
-            <button type="button" onClick={() => { setDialectTab('COMMON'); setVisibleCount(PAGE_SIZE); }}
-              className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${dialectTab === 'COMMON' ? 'border-teal-600 bg-teal-600 text-white' : 'border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'}`}>
+            <button type="button" aria-pressed={dialectTab === 'COMMON'} onClick={() => { setDialectTab('COMMON'); setVisibleCount(PAGE_SIZE); }}
+              className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-1 ${dialectTab === 'COMMON' ? 'border-teal-600 bg-teal-600 text-white' : 'border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'}`}>
               Ortak (Common) ({dialectTabCounts.COMMON.toLocaleString('tr-TR')})
             </button>
           </div>
@@ -455,7 +536,7 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
             )}
             <button
               type="button"
-              onClick={() => { setQuery(''); setDialectTab('ALL'); setOriginFilter('native'); setStructureFilter('ALL'); setVisibleCount(PAGE_SIZE); }}
+              onClick={() => { setQuery(''); setDialectTab('ALL'); setOriginFilter('native'); setStructureFilter('ALL'); setPosFilter('ALL'); setVisibleCount(PAGE_SIZE); }}
               className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
             >
               Filtreleri Sıfırla
@@ -547,7 +628,7 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
                             return (
                               <button key={lex.id} type="button" onClick={() => handleOpenLexeme(lex, group)}
                                 title={titleParts.join(' · ') || undefined}
-                                className="inline-flex max-w-full min-w-0 flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-left rounded-lg border border-sky-200 dark:border-sky-800 bg-white dark:bg-slate-900 px-2 py-1 text-[13px] font-semibold text-sky-950 dark:text-sky-100 shadow-2xs hover:bg-sky-600 hover:text-white hover:border-sky-600 transition-colors cursor-pointer">
+                                className="inline-flex max-w-full min-w-0 flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-left rounded-lg border border-sky-200 dark:border-sky-800 bg-white dark:bg-slate-900 px-2 py-1 text-[13px] font-semibold text-sky-950 dark:text-sky-100 shadow-2xs hover:bg-sky-600 hover:text-white hover:border-sky-600 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-1">
                                 <span className="min-w-0 max-w-full [overflow-wrap:anywhere] hyphens-none">{lex.form}</span>
                                 {pos && <span className="text-[11px] font-normal opacity-70">{pos}</span>}
                                 {isCrossEq && (
@@ -600,7 +681,7 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
                             return (
                               <button key={lex.id} type="button" onClick={() => handleOpenLexeme(lex, group)}
                                 title={titleParts.join(' · ') || undefined}
-                                className="inline-flex max-w-full min-w-0 flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-left rounded-lg border border-indigo-200 dark:border-indigo-800 bg-white dark:bg-slate-900 px-2 py-1 text-[13px] font-semibold text-indigo-950 dark:text-indigo-100 shadow-2xs hover:bg-indigo-600 hover:text-white hover:border-indigo-600 transition-colors cursor-pointer">
+                                className="inline-flex max-w-full min-w-0 flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-left rounded-lg border border-indigo-200 dark:border-indigo-800 bg-white dark:bg-slate-900 px-2 py-1 text-[13px] font-semibold text-indigo-950 dark:text-indigo-100 shadow-2xs hover:bg-indigo-600 hover:text-white hover:border-indigo-600 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-1">
                                 <span className="min-w-0 max-w-full [overflow-wrap:anywhere] hyphens-none">{lex.form}</span>
                                 {pos && <span className="text-[11px] font-normal opacity-70">{pos}</span>}
                                 {isCrossEq && (
@@ -648,7 +729,7 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
                             return (
                               <button key={lex.id} type="button" onClick={() => handleOpenLexeme(lex, group)}
                                 title={lex.etymologyType ? `Köken: ${lex.etymologyType}` : undefined}
-                                className="inline-flex max-w-full min-w-0 flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-left rounded-lg border border-emerald-200 dark:border-emerald-800 bg-white dark:bg-slate-900 px-2 py-1 text-[13px] font-semibold text-emerald-950 dark:text-emerald-100 shadow-2xs hover:bg-emerald-600 hover:text-white hover:border-emerald-600 transition-colors cursor-pointer">
+                                className="inline-flex max-w-full min-w-0 flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-left rounded-lg border border-emerald-200 dark:border-emerald-800 bg-white dark:bg-slate-900 px-2 py-1 text-[13px] font-semibold text-emerald-950 dark:text-emerald-100 shadow-2xs hover:bg-emerald-600 hover:text-white hover:border-emerald-600 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-1">
                                 <span className="min-w-0 max-w-full [overflow-wrap:anywhere] hyphens-none">{lex.form}</span>
                                 {pos && <span className="text-[11px] font-normal opacity-70">{pos}</span>}
                                 {originTag && (
@@ -684,7 +765,7 @@ export default function KavramlarExplorer({ groups, totalLexemeCount, hypernymsB
                       const uniqueCount = group.uniqueLexemeCount
                         ?? computeUniqueLexemeCount(group.adyLexemes, group.kbdLexemes, group.commonLexemes);
                       return (
-                        <span title="Benzersiz kayıt tekil Lexeme ID sayısını, ADY / KBD / Ortak dağılımı ise her sütundaki doğrulanmış kayıt sayısını gösterir.">
+                        <span title="Benzersiz kayıt, kartta gösterilen tekil Lexeme ID sayısını ifade eder (önek ve varyant kayıtları kavram detay sayfasında ayrıca listelenir). ADY / KBD / Ortak dağılımı her sütundaki doğrulanmış kayıt sayısını gösterir.">
                           <strong>{uniqueCount}</strong> benzersiz kayıt · {group.adyLexemes.length} ADY · {group.kbdLexemes.length} KBD · {group.commonLexemes.length} Ortak
                         </span>
                       );
