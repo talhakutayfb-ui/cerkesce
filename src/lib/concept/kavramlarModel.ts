@@ -147,16 +147,19 @@ export function isSkewedOrBroadGroup(
 }
 
 export function computeHarmonicRichness(
-  group: Pick<ConceptTranslationGroup, 'adyLexemes' | 'kbdLexemes'>,
+  group: Pick<ConceptTranslationGroup, 'adyLexemes' | 'kbdLexemes' | 'commonLexemes'>,
 ): { harmonic: number; minVerified: number; verifiedAdy: number; verifiedKbd: number } {
   const verifiedAdy = group.adyLexemes.filter((l) => isVerifiedDialectMember(l, 'ADY')).length;
   const verifiedKbd = group.kbdLexemes.filter((l) => isVerifiedDialectMember(l, 'KBD')).length;
-  if (verifiedAdy === 0 || verifiedKbd === 0) {
+  const commonCount = group.commonLexemes.length;
+  const effAdy = verifiedAdy + commonCount;
+  const effKbd = verifiedKbd + commonCount;
+  if (effAdy === 0 || effKbd === 0) {
     return { harmonic: 0, minVerified: 0, verifiedAdy, verifiedKbd };
   }
   return {
-    harmonic: (2 * verifiedAdy * verifiedKbd) / (verifiedAdy + verifiedKbd),
-    minVerified: Math.min(verifiedAdy, verifiedKbd),
+    harmonic: (2 * effAdy * effKbd) / (effAdy + effKbd),
+    minVerified: Math.min(effAdy, effKbd),
     verifiedAdy,
     verifiedKbd,
   };
