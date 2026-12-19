@@ -3,6 +3,10 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
+  formatIpaProvenance,
+  resolveLexemeSources,
+} from "@/lib/normalizers/lexemeProvenanceResolver";
+import {
   Container,
   Box,
   Flex,
@@ -63,6 +67,8 @@ export interface LexemeDetailProps {
     form: string;
     dialect?: string;
     ipa?: string;
+    ipaSource?: string;
+    sources?: string[];
     partOfSpeech?: string;
     rootIds?: string[];
     wordFamilyId?: string;
@@ -127,6 +133,8 @@ export default function LexemeDetailClient({
 
   const dialectBadge = getDialectHeaderLabel(lex.dialect, lex.id);
   const translations = lex.translations || {};
+  const resolvedSources = resolveLexemeSources(lex.sources);
+  const ipaProvenance = formatIpaProvenance(lex.ipaSource);
 
   return (
     <Container size="3" px={{ initial: "4", sm: "6" }} py="6">
@@ -187,6 +195,16 @@ export default function LexemeDetailClient({
                     >
                       <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
                       [{lex.ipa}]
+                    </Badge>
+                  )}
+                  {lex.ipa && ipaProvenance && (
+                    <Badge
+                      variant="outline"
+                      color={ipaProvenance.isRuleBased ? "amber" : "teal"}
+                      size="1"
+                      title={ipaProvenance.tooltip}
+                    >
+                      {ipaProvenance.label}
                     </Badge>
                   )}
                 </Flex>
@@ -493,6 +511,44 @@ export default function LexemeDetailClient({
                       <li key={i} className="flex items-start gap-2">
                         <Text color="indigo" weight="bold" aria-hidden="true">•</Text>
                         <Text size="3">{typeof ex === "string" ? ex : ex.text || ""}</Text>
+                      </li>
+                    ))}
+                  </ul>
+                </Flex>
+              </Flex>
+            </section>
+          </Card>
+        )}
+
+        {/* Kaynaklar (Sözlük Tanıklıkları) */}
+        {resolvedSources.length > 0 && (
+          <Card size="3" variant="surface" asChild>
+            <section aria-labelledby="sources-provenance-heading">
+              <Flex direction="column" gap="2">
+                <Heading id="sources-provenance-heading" as="h2" size="4" weight="bold">
+                  <Flex align="center" gap="2">
+                    <BookOpen className="w-4 h-4 text-[var(--indigo-9)]" aria-hidden="true" />
+                    Kaynaklar ({resolvedSources.length})
+                  </Flex>
+                </Heading>
+                <Flex asChild direction="column" gap="2" pl="1">
+                  <ul>
+                    {resolvedSources.map((src) => (
+                      <li key={src.key} className="flex flex-wrap items-center gap-2 text-sm">
+                        <Text weight="bold">{src.title}</Text>
+                        {src.author && (
+                          <Text size="2" color="gray">
+                            {src.author}{src.year ? ` (${src.year})` : ""}
+                          </Text>
+                        )}
+                        {!src.author && src.year && (
+                          <Text size="2" color="gray">({src.year})</Text>
+                        )}
+                        {src.dialectLabel && (
+                          <Badge size="1" variant="soft" color="indigo">
+                            {src.dialectLabel}
+                          </Badge>
+                        )}
                       </li>
                     ))}
                   </ul>

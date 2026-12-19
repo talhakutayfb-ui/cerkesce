@@ -16,6 +16,7 @@ import type { DictionaryEntry, SourceContent, SourceSection } from '@/types/dict
 import { normalizeDrawerContent } from '@/lib/normalizers/drawerContent';
 import PaylasimGorseliModal from '@/components/dictionary/PaylasimGorseliModal';
 import { isPlaceholderMeaning, normalizeToSourceContents } from '@/lib/normalizers/sourceContentNormalizer';
+import { formatIpaProvenance, resolveLexemeSources } from '@/lib/normalizers/lexemeProvenanceResolver';
 import { resolveSourceMetadata } from '@/lib/normalizers/sourceMetadataResolver';
 import { CorpusExplorerService } from '@/domain/discovery/services/CorpusExplorerService';
 import { CorpusExplorerResult } from '@/domain/discovery/dto/CorpusExplorerDTO';
@@ -669,6 +670,14 @@ const variantDisplay = resolveDialectVariantDisplay({
               <Badge size="1" color="cyan" variant="soft" highContrast className="font-mono">[{seciliKelime.ipa}]</Badge>
             )}
             {(() => {
+              const ipaInfo = seciliKelime.ipa ? formatIpaProvenance((seciliKelime as { ipaSource?: string }).ipaSource) : null;
+              return ipaInfo ? (
+                <Badge size="1" color={ipaInfo.isRuleBased ? 'amber' : 'teal'} variant="outline" title={ipaInfo.tooltip}>
+                  {ipaInfo.label}
+                </Badge>
+              ) : null;
+            })()}
+            {(() => {
               const etymBadge = getEtymologyMeta(seciliKelime.etymologyType);
               return etymBadge ? (
                 <Badge size="1" color={etymBadge.color} variant="soft" highContrast>
@@ -801,6 +810,38 @@ const variantDisplay = resolveDialectVariantDisplay({
               </Card>
             </section>
           )}
+
+          {(() => {
+            const rawSources = (seciliKelime as { sources?: string[] }).sources;
+            const resolved = resolveLexemeSources(rawSources);
+            if (!resolved.length || Object.keys(cokDilliKarsiliklar).length > 0) return null;
+            return (
+              <section className="space-y-2" aria-label="Sözlük tanıklıkları">
+                <SectionHead
+                  icon={<BookOpen size={16} className="text-[var(--indigo-9)]" aria-hidden="true" />}
+                  extra={<Badge size="1" color="indigo" variant="soft" highContrast>{resolved.length} kaynak</Badge>}
+                >
+                  Sözlük Tanıklıkları
+                </SectionHead>
+                <Card size="1" variant="surface">
+                  <Flex direction="column" gap="2">
+                    {resolved.map((src) => (
+                      <Flex key={src.key} wrap="wrap" align="center" gap="2" className="text-xs">
+                        <Text weight="bold">{src.title}</Text>
+                        {src.author && (
+                          <Text color="gray">
+                            {src.author}{src.year ? ` (${src.year})` : ''}
+                          </Text>
+                        )}
+                        {!src.author && src.year && <Text color="gray">({src.year})</Text>}
+                        {src.dialectLabel && <Badge size="1" color="indigo" variant="soft">{src.dialectLabel}</Badge>}
+                      </Flex>
+                    ))}
+                  </Flex>
+                </Card>
+              </section>
+            );
+          })()}
 
           {declension && (
             <Card size="1" variant="surface">
