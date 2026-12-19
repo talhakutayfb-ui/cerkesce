@@ -295,6 +295,12 @@ def validate_decisions(args):
             ar = str(row.get("ar") or "").strip()
             etym = str(row.get("etymologyType") or "native").strip()
             donor = str(row.get("donorLanguage") or "").strip() or None
+            confidence = str(row.get("confidence") or "").strip() or None
+            attestation_tier = str(row.get("attestationTier") or "").strip() or None
+            raw_source_fams = str(row.get("sourceFamilies") or "").strip()
+            source_fams = [x.strip() for x in raw_source_fams.split("|") if x.strip()] if raw_source_fams else []
+            raw_corr = str(row.get("corroboratingSources") or "").strip()
+            corr_sources = [x.strip() for x in raw_corr.split("|") if x.strip()] if raw_corr else []
 
             if decision != "APPROVE":
                 rejected.append({"id": lid, "form": form, "reason": f"decision={decision or 'EMPTY'} (not APPROVE)"})
@@ -346,6 +352,11 @@ def validate_decisions(args):
                 sense["ar"] = ar
                 sense["translations"] = {"ar": ar}
 
+            notes = (
+                f"ADY ingestion pipeline ({attestation_tier}): {len(hits)} pure-ADY headword attestations."
+                if attestation_tier
+                else f"ADY ingestion pipeline: {len(hits)} pure-ADY headword attestations."
+            )
             obj = {
                 "id": lid,
                 "form": form,
@@ -366,9 +377,17 @@ def validate_decisions(args):
                 "senses": [sense],
                 "dialectVariants": {"adyghe": form, **({"kabardian": kbd_form} if kbd_form else {})},
                 "sources": srcs,
-                "notes": f"ADY ingestion pipeline: {len(hits)} pure-ADY headword attestations.",
+                "notes": notes,
                 "relatedConcepts": [],
             }
+            if confidence:
+                obj["confidence"] = confidence
+            if attestation_tier:
+                obj["attestationTier"] = attestation_tier
+            if source_fams:
+                obj["sourceFamilies"] = source_fams
+            if corr_sources:
+                obj["corroboratingSources"] = corr_sources
             if donor:
                 obj["donorLanguage"] = donor
             if ar:
