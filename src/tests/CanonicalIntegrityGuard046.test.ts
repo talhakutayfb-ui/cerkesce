@@ -177,9 +177,9 @@ describe('TASK-CANONICAL-INTEGRITY-GUARD-046 — Kanonik Veri Bütünlüğü ve 
       ['SOIL', ['src/tests/ConceptCheck.test.ts']],
     ]);
 
-    // SAFE: non-semantic source/note enrichment on unlocked lexeme
+    // SAFE: non-semantic source/note enrichment using COMPLETE-metadata dictionaries on unlocked lexeme
     const safeNext = cloneSnapshot(base);
-    safeNext.lexemes[1].sources = ['AIG (2006)', 'Huvaj (2007)'];
+    safeNext.lexemes[1].sources = ['AIG (2006)', 'Huvaj TR-ADY (2007)'];
     safeNext.lexemes[1].notes = 'Verified attestation note';
     const safeReport = analyzeCanonicalChangeImpact(base, safeNext, { testContractIndex });
     expect(safeReport.verdict).toBe('SAFE');

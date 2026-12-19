@@ -8,6 +8,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { resolveLexemeSources } from '../normalizers/lexemeProvenanceResolver';
 
 export type GuardVerdict = 'SAFE' | 'REVIEW' | 'BLOCK';
 
@@ -516,6 +517,21 @@ export function auditCrossDialectSenseDivergence(snapshot: CanonicalSnapshot): C
   return out.sort((a, b) => a.conceptId.localeCompare(b.conceptId));
 }
 
+function collectSourceLabelsForGuard(lx: Record<string, any>): string[] {
+  const out: string[] = [];
+  if (Array.isArray(lx?.sources)) {
+    for (const s of lx.sources) {
+      if (typeof s === 'string' && s.trim()) out.push(s.trim());
+    }
+  }
+  if (Array.isArray(lx?.dictionaryEvidence?.sources)) {
+    for (const s of lx.dictionaryEvidence.sources) {
+      if (typeof s === 'string' && s.trim()) out.push(s.trim());
+    }
+  }
+  return out;
+}
+
 export function analyzeCanonicalChangeImpact(
   baseSnapshot: CanonicalSnapshot,
   nextSnapshot: CanonicalSnapshot,
@@ -576,6 +592,13 @@ export function analyzeCanonicalChangeImpact(
         if (nextLx.conceptId && newDivergenceConcepts.has(nextLx.conceptId)) {
           reasons.push(`CROSS_DIALECT_POS_DIVERGENCE: new disjoint ADY/KBD POS pairing under ${nextLx.conceptId}`);
         }
+        const srcLabels = collectSourceLabelsForGuard(nextLx);
+        if (srcLabels.length > 0) {
+          const incomplete = resolveLexemeSources(srcLabels).filter((r) => r.metadataStatus === 'REVIEW');
+          if (incomplete.length > 0) {
+            reasons.push(`SOURCE_METADATA_REVIEW: ${incomplete.map((r) => r.rawLabel).join(', ')}`);
+          }
+        }
         if (affectedTests.length > 0) reasons.push(`Touches ${affectedTests.length} test contract file(s)`);
       }
       changes.push({
@@ -614,11 +637,21 @@ export function analyzeCanonicalChangeImpact(
       baseLx.conceptId !== nextLx.conceptId &&
       nextSenseCids.includes(baseLx.conceptId),
     );
+    const sourcesChanged = changedFields.includes('sources') || changedFields.includes('dictionaryEvidence');
+    const sourceReviewItems = sourcesChanged
+      ? resolveLexemeSources(collectSourceLabelsForGuard(nextLx)).filter((r) => r.metadataStatus === 'REVIEW')
+      : [];
     if (lexViolations.some((v) => v.severity === 'BLOCK') || globalBlockViolations.length > 0) {
       verdict = 'BLOCK';
       reasons.push(...lexViolations.map((v) => `${v.code}: ${v.message}`));
       reasons.push(...globalBlockViolations.map((v) => `${v.code}: ${v.message}`));
-    } else if (semanticChanged.length > 0 || affectedTests.length > 0 || hasNewDivergence || movedConceptWithOldSense) {
+    } else if (
+      semanticChanged.length > 0 ||
+      affectedTests.length > 0 ||
+      hasNewDivergence ||
+      movedConceptWithOldSense ||
+      sourceReviewItems.length > 0
+    ) {
       verdict = 'REVIEW';
       if (semanticChanged.length > 0) {
         reasons.push(`Semantic/morphological fields changed: ${semanticChanged.join(', ')}`);
@@ -628,6 +661,9 @@ export function analyzeCanonicalChangeImpact(
       }
       if (hasNewDivergence) {
         reasons.push(`CROSS_DIALECT_POS_DIVERGENCE: new disjoint ADY/KBD POS pairing under ${nextLx.conceptId}`);
+      }
+      if (sourceReviewItems.length > 0) {
+        reasons.push(`SOURCE_METADATA_REVIEW: ${sourceReviewItems.map((r) => r.rawLabel).join(', ')}`);
       }
       if (affectedTests.length > 0) {
         reasons.push(`Touches ${affectedTests.length} test contract file(s)`);
