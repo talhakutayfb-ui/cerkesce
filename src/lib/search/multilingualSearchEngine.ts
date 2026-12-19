@@ -17,9 +17,9 @@ import {
   type ResolvedLexemeSource,
 } from '@/lib/normalizers/lexemeProvenanceResolver';
 import {
+  getCanonicalCacheVersion,
   getCanonicalConceptsMap,
   getCanonicalLexemes,
-  getCanonicalLexemesMtime,
   type CanonicalConceptRecord,
   type CanonicalLexemeRecord,
   type CanonicalSenseRecord,
@@ -129,7 +129,7 @@ interface SearchRecord {
 }
 
 interface CachedSearchIndex {
-  mtime: number;
+  version: string;
   list: CanonicalLexemeRecord[];
   lexemeIndex: Map<string, CanonicalLexemeRecord>;
   exactById: Map<string, CanonicalLexemeRecord>;
@@ -148,6 +148,15 @@ const ADY_EXCLUSIVE_GRAPHEMES_RE = /(?:чъ|жъ|шъ|чӀ|шӀ)/i;
 const KBD_EXCLUSIVE_GRAPHEMES_RE = /(?:кхъ|щӀ|фӀ)/i;
 
 let cachedIndex: CachedSearchIndex | null = null;
+let indexBuildCount = 0;
+
+export function getSearchIndexStats(): { buildCount: number; version: string | null; recordCount: number } {
+  return {
+    buildCount: indexBuildCount,
+    version: cachedIndex?.version ?? null,
+    recordCount: cachedIndex?.records.length ?? 0,
+  };
+}
 
 /** Fast exact Turkish lowercase avoiding ~150k ICU Locale allocations during index build. */
 export function toLowerTr(s: string): string {
@@ -286,10 +295,11 @@ function rankSearchRecord(a: SearchRecord, b: SearchRecord): number {
 }
 
 function ensureSearchIndex(): CachedSearchIndex {
-  const mtime = getCanonicalLexemesMtime();
-  if (cachedIndex && mtime === cachedIndex.mtime && mtime > 0) {
+  const version = getCanonicalCacheVersion();
+  if (cachedIndex && version === cachedIndex.version) {
     return cachedIndex;
   }
+  indexBuildCount += 1;
 
   const allLex = getCanonicalLexemes();
   const list = allLex.filter((l) => l && l.status !== 'uncertain');
@@ -409,7 +419,7 @@ function ensureSearchIndex(): CachedSearchIndex {
   }
 
   cachedIndex = {
-    mtime,
+    version,
     list,
     lexemeIndex,
     exactById,

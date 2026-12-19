@@ -15,8 +15,10 @@ import {
 import { getHypernymIndex } from '@/domain/concept/ConceptExplorerService';
 import { getConceptDisplayNameTr } from '@/domain/concept/ConceptRegistry';
 import {
+  getCanonicalCacheVersion,
+  getCanonicalDataDir,
   getCanonicalLexemes,
-  getCanonicalLexemesMtime,
+  getFileSignature,
   type CanonicalLexemeRecord,
 } from '@/lib/linguistic/canonicalLexemesCache';
 import { normalizePalochka } from '@/domain/utils/normalizePalochka';
@@ -32,8 +34,8 @@ export const metadata: Metadata = {
 type RawLexeme = CanonicalLexemeRecord;
 
 interface CachedKavramlarProjection {
-  lexMtime: number;
-  conceptWordsMtime: number;
+  canonicalVersion: string;
+  conceptWordsSig: string;
   groups: ConceptTranslationGroup[];
   totalLexemeCount: number;
   hypernymsByConcept: Record<string, { id: string; tr: string }[]>;
@@ -148,30 +150,22 @@ function buildCompactMember(
   return entry;
 }
 
-function getFileMtime(filePath: string): number {
-  try {
-    return fs.statSync(filePath).mtimeMs;
-  } catch {
-    return 0;
-  }
-}
-
 function getKavramlarProjection(): CachedKavramlarProjection {
-  const conceptWordsPath = path.join(process.cwd(), 'public', 'data', 'linguistic', 'concept-words.json');
-  const lexMtime = getCanonicalLexemesMtime();
-  const conceptWordsMtime = getFileMtime(conceptWordsPath);
+  const conceptWordsPath = path.join(getCanonicalDataDir(), 'concept-words.json');
+  const canonicalVersion = getCanonicalCacheVersion();
+  const conceptWordsSig = getFileSignature(conceptWordsPath);
 
   if (
     cachedProjection &&
-    cachedProjection.lexMtime === lexMtime &&
-    cachedProjection.conceptWordsMtime === conceptWordsMtime
+    cachedProjection.canonicalVersion === canonicalVersion &&
+    cachedProjection.conceptWordsSig === conceptWordsSig
   ) {
     return cachedProjection;
   }
 
   let conceptWordsMap: Record<string, { words?: string[] }> = {};
   try {
-    if (conceptWordsMtime > 0) {
+    if (conceptWordsSig !== 'missing') {
       conceptWordsMap = JSON.parse(fs.readFileSync(conceptWordsPath, 'utf-8').replace(/^\uFEFF/, ''));
     }
   } catch {
@@ -479,8 +473,8 @@ function getKavramlarProjection(): CachedKavramlarProjection {
   }
 
   cachedProjection = {
-    lexMtime,
-    conceptWordsMtime,
+    canonicalVersion,
+    conceptWordsSig,
     groups,
     totalLexemeCount: indexedLexemeIds.size,
     hypernymsByConcept,

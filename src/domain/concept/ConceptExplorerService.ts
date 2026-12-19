@@ -13,7 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { getConceptCatalogEntry, getConceptDisplayNameTr } from './ConceptRegistry';
-import { getCanonicalLexemes } from '@/lib/linguistic/canonicalLexemesCache';
+import { getCanonicalCacheVersion, getCanonicalLexemes } from '@/lib/linguistic/canonicalLexemesCache';
 import type {
   ConceptCefrBadge,
   ConceptEtymologySummary,
@@ -68,6 +68,7 @@ const CEFR_MASTER_PATH = path.join(process.cwd(), 'storage', 'cefr_a1_c2_master.
 const MAX_GRAPH_LEXEMES = 100;
 
 let lexemeIndex: Map<string, RawLexeme[]> | null = null;
+let lexemeIndexVersion: string | null = null;
 let rootLabels: Map<string, string> | null = null;
 let familyLabels: Map<string, string> | null = null;
 let familyRootIds: Map<string, string[]> | null = null;
@@ -97,7 +98,9 @@ function asString(value: unknown): string | undefined {
 }
 
 function ensureLexemeIndex(): Map<string, RawLexeme[]> {
-  if (lexemeIndex) return lexemeIndex;
+  const version = getCanonicalCacheVersion();
+  if (lexemeIndex && lexemeIndexVersion === version) return lexemeIndex;
+  dtoCache.clear();
   const index = new Map<string, RawLexeme[]>();
   for (const raw of getCanonicalLexemes()) {
     const lx = raw as RawLexeme;
@@ -108,6 +111,7 @@ function ensureLexemeIndex(): Map<string, RawLexeme[]> {
     else index.set(conceptId, [lx]);
   }
   lexemeIndex = index;
+  lexemeIndexVersion = version;
   return index;
 }
 
@@ -605,6 +609,7 @@ export function getConceptExplorerCacheSize(): number {
 /** İndeks ve DTO önbelleğini sıfırlar (test hook'u / veri güncellemesi). */
 export function clearConceptExplorerCache(): void {
   lexemeIndex = null;
+  lexemeIndexVersion = null;
   rootLabels = null;
   familyLabels = null;
   familyRootIds = null;
