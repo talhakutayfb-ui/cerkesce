@@ -18,6 +18,7 @@ import csv
 import hashlib
 import html
 import json
+import os
 import re
 import shutil
 import sys
@@ -379,10 +380,67 @@ def validate_decisions(args):
     return lexemes, approved_ready, skipped_existing, rejected
 
 
+def snapshot_morph_caches(ling_dir: Path) -> dict[str, str]:
+    """Captures SHA-256 of ADR-GOV-018 morphological caches if present."""
+    hashes: dict[str, str] = {}
+    for fname in ("roots.json", "families.json", "word_families.json"):
+        p = ling_dir / fname
+        if p.exists():
+            hashes[fname] = sha256_file(p)
+    return hashes
+
+
+def count_ipa_provenance(records: list[dict]) -> dict[str, int]:
+    rule_based = 0
+    source_attested = 0
+    for rec in records:
+        src = str(rec.get("ipaSource") or "").strip().lower()
+        if src in ("alphabet-ady-016", "form-derived", "root-derived", "phonemic-ady"):
+            rule_based += 1
+        else:
+            source_attested += 1
+    return {"ruleBased": rule_based, "sourceAttested": source_attested}
+
+
+def atomic_write_json(target_path: Path, data, expected_len: int | None = None, added_records: list[dict] | None = None) -> str:
+    """Writes UTF-8 BOM-free minified JSON via temp file, verifies before atomic os.replace()."""
+    tmp_path = target_path.with_name(target_path.name + ".tmp")
+    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    try:
+        tmp_path.write_bytes(payload)
+        raw_check = tmp_path.read_bytes()
+        if raw_check.startswith(b"\xef\xbb\xbf"):
+            raise ValueError("Refusing to write UTF-8 BOM into canonical JSON.")
+        parsed = json.loads(raw_check.decode("utf-8"))
+        if not isinstance(parsed, list):
+            raise ValueError("Canonical lexemes.json must remain a JSON array.")
+        if expected_len is not None and len(parsed) != expected_len:
+            raise ValueError(f"Post-write length mismatch: got {len(parsed)}, expected {expected_len}")
+        if added_records:
+            tail = parsed[-len(added_records):]
+            for rec in tail:
+                for fk in FORBIDDEN_MORPH_FIELDS:
+                    if fk in rec:
+                        raise ValueError(f"Forbidden morph field {fk} present on {rec.get('id')}")
+                senses = rec.get("senses") or []
+                if not senses or senses[0].get("conceptId") != rec.get("conceptId"):
+                    raise ValueError(f"Sense/Concept mismatch on {rec.get('id')}")
+        os.replace(tmp_path, target_path)
+        return sha256_file(target_path)
+    except Exception:
+        if tmp_path.exists():
+            tmp_path.unlink(missing_ok=True)
+        raise
+
+
 def cmd_dry_run(args):
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     lexemes, approved_ready, skipped_existing, rejected = validate_decisions(args)
+    for rec in approved_ready:
+        senses = rec.get("senses") or []
+        if not senses or senses[0].get("conceptId") != rec.get("conceptId"):
+            raise SystemExit(f"ERROR: Sense/Concept alignment failed for {rec.get('id')}")
     report = {
         "mode": "DRY_RUN",
         "readOnly": True,
@@ -390,6 +448,7 @@ def cmd_dry_run(args):
         "approvedReadyCount": len(approved_ready),
         "skippedExistingCount": len(skipped_existing),
         "rejectedCount": len(rejected),
+        "ipaProvenanceCounts": count_ipa_provenance(approved_ready),
         "approvedReadyIds": [x["id"] for x in approved_ready],
         "skippedExisting": skipped_existing,
         "rejected": rejected,
@@ -404,36 +463,102 @@ def cmd_apply(args):
     ling_dir = Path(args.ling_dir)
     lex_path = ling_dir / "lexemes.json"
     backup_dir = Path(args.backup_dir)
-    backup_dir.mkdir(parents=True, exist_ok=True)
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    # Mandatory pre-write backup + SHA-256 verification
+    # Validate decisions BEFORE touching backups or canonical files
+    lexemes, approved_ready, skipped_existing, rejected = validate_decisions(args)
+    before_count = len(lexemes)
+    ipa_counts = count_ipa_provenance(approved_ready)
+    caches_before = snapshot_morph_caches(ling_dir)
+
     bk_lex = backup_dir / "lexemes.json"
+    manifest_path = backup_dir / "manifest_sha256.json"
+
+    # Idempotent re-run: NEVER overwrite an existing pre-apply backup when nothing is to be added
+    if not approved_ready:
+        backup_verified = False
+        backup_sha = None
+        if bk_lex.exists() and manifest_path.exists():
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            actual_bk = sha256_file(bk_lex)
+            expected_bk = str(manifest.get("sha256") or "").upper()
+            if actual_bk != expected_bk:
+                raise SystemExit("ERROR: Existing backup SHA-256 mismatch with manifest!")
+            backup_verified = True
+            backup_sha = actual_bk
+        else:
+            backup_sha = sha256_file(lex_path)
+            backup_verified = True
+        caches_after = snapshot_morph_caches(ling_dir)
+        report = {
+            "mode": "APPLY",
+            "readOnly": False,
+            "idempotentNoOp": True,
+            "backupVerified": backup_verified,
+            "backupSha256": backup_sha,
+            "beforeCount": before_count,
+            "afterCount": before_count,
+            "addedCount": 0,
+            "skippedExistingCount": len(skipped_existing),
+            "rejectedCount": len(rejected),
+            "ipaProvenanceCounts": ipa_counts,
+            "adrGov018CachesUntouched": caches_before == caches_after,
+            "adrGov018CacheHashes": caches_after,
+            "addedIds": [],
+            "skippedExisting": skipped_existing,
+            "rejected": rejected,
+        }
+        (out_dir / "apply_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(json.dumps(report, ensure_ascii=False))
+        return
+
+    # Guard against accidentally clobbering an existing rollback snapshot
+    backup_dir.mkdir(parents=True, exist_ok=True)
+    if manifest_path.exists() and not getattr(args, "allow_backup_overwrite", False):
+        raise SystemExit(
+            f"ERROR: Backup manifest already exists at {manifest_path}; use a fresh --backup-dir or pass --allow-backup-overwrite."
+        )
+
+    # Mandatory pre-write backup + SHA-256 verification
     shutil.copy2(lex_path, bk_lex)
     h_src = sha256_file(lex_path)
     h_bk = sha256_file(bk_lex)
     if h_src != h_bk:
         raise SystemExit("ERROR: Backup SHA-256 mismatch; aborting APPLY.")
     manifest = {"source": str(lex_path), "backup": str(bk_lex), "sha256": h_src, "bytes": lex_path.stat().st_size}
-    (backup_dir / "manifest_sha256.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    lexemes, approved_ready, skipped_existing, rejected = validate_decisions(args)
-    before_count = len(lexemes)
-    if approved_ready:
-        lexemes.extend(approved_ready)
-        lex_path.write_bytes(json.dumps(lexemes, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+    # Atomic write with post-write verification & automatic rollback on error
+    expected_after = before_count + len(approved_ready)
+    lexemes.extend(approved_ready)
+    rolled_back = False
+    try:
+        after_sha = atomic_write_json(lex_path, lexemes, expected_len=expected_after, added_records=approved_ready)
+    except Exception as exc:
+        shutil.copy2(bk_lex, lex_path)
+        restored_sha = sha256_file(lex_path)
+        rolled_back = restored_sha == h_src
+        raise SystemExit(f"ERROR: Atomic APPLY failed ({exc}); rolled_back={rolled_back} sha256={restored_sha}")
+
+    caches_after = snapshot_morph_caches(ling_dir)
+    caches_untouched = caches_before == caches_after
 
     report = {
         "mode": "APPLY",
         "readOnly": False,
+        "idempotentNoOp": False,
         "backupVerified": True,
         "backupSha256": h_src,
+        "afterSha256": after_sha,
         "beforeCount": before_count,
         "afterCount": len(lexemes),
         "addedCount": len(approved_ready),
         "skippedExistingCount": len(skipped_existing),
         "rejectedCount": len(rejected),
+        "ipaProvenanceCounts": ipa_counts,
+        "adrGov018CachesUntouched": caches_untouched,
+        "adrGov018CacheHashes": caches_after,
         "addedIds": [x["id"] for x in approved_ready],
         "skippedExisting": skipped_existing,
         "rejected": rejected,
@@ -442,11 +567,54 @@ def cmd_apply(args):
     print(json.dumps(report, ensure_ascii=False))
 
 
+def cmd_rollback(args):
+    backup_dir = Path(args.backup_dir)
+    ling_dir = Path(args.ling_dir)
+    out_dir = Path(args.out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    bk_lex = backup_dir / "lexemes.json"
+    manifest_path = backup_dir / "manifest_sha256.json"
+    lex_path = ling_dir / "lexemes.json"
+
+    if not bk_lex.exists() or not manifest_path.exists():
+        raise SystemExit(f"ERROR: Missing backup or manifest in {backup_dir}")
+
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    expected_sha = str(manifest.get("sha256") or "").upper()
+    actual_bk_sha = sha256_file(bk_lex)
+    if not expected_sha or actual_bk_sha != expected_sha:
+        raise SystemExit(f"ERROR: Backup SHA-256 mismatch ({actual_bk_sha} != {expected_sha}); aborting ROLLBACK.")
+
+    before_sha = sha256_file(lex_path) if lex_path.exists() else None
+    tmp_restore = lex_path.with_name(lex_path.name + ".rollback.tmp")
+    shutil.copy2(bk_lex, tmp_restore)
+    if sha256_file(tmp_restore) != expected_sha:
+        tmp_restore.unlink(missing_ok=True)
+        raise SystemExit("ERROR: Temp restore copy SHA-256 mismatch; aborting ROLLBACK.")
+    os.replace(tmp_restore, lex_path)
+    restored_sha = sha256_file(lex_path)
+    if restored_sha != expected_sha:
+        raise SystemExit(f"ERROR: Post-restore SHA-256 mismatch ({restored_sha} != {expected_sha}).")
+
+    restored_data = json.loads(lex_path.read_text(encoding="utf-8-sig"))
+    report = {
+        "mode": "ROLLBACK",
+        "backupVerified": True,
+        "previousSha256": before_sha,
+        "restoredSha256": restored_sha,
+        "restoredCount": len(restored_data) if isinstance(restored_data, list) else -1,
+        "backupDir": str(backup_dir),
+    }
+    (out_dir / "rollback_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(report, ensure_ascii=False))
+
+
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(description="Reusable ADY Lexeme ingestion pipeline (AUDIT / DRY_RUN / APPLY)")
+    p = argparse.ArgumentParser(description="Reusable ADY Lexeme ingestion pipeline (AUDIT / DRY_RUN / APPLY / ROLLBACK)")
     sub = p.add_subparsers(dest="command", required=True)
 
-    for name in ("audit", "dry-run", "apply"):
+    for name in ("audit", "dry-run", "apply", "rollback"):
         sp = sub.add_parser(name)
         sp.add_argument("--data-dir", default="public/data")
         sp.add_argument("--ling-dir", default="public/data/linguistic")
@@ -455,8 +623,10 @@ def build_parser() -> argparse.ArgumentParser:
         sp.add_argument("--min-pure-sources", type=int, default=4)
         if name in ("dry-run", "apply"):
             sp.add_argument("--decisions", required=True)
-        if name == "apply":
+        if name in ("apply", "rollback"):
             sp.add_argument("--backup-dir", required=True)
+        if name == "apply":
+            sp.add_argument("--allow-backup-overwrite", action="store_true")
 
     return p
 
@@ -469,6 +639,8 @@ def main():
         cmd_dry_run(args)
     elif args.command == "apply":
         cmd_apply(args)
+    elif args.command == "rollback":
+        cmd_rollback(args)
 
 
 if __name__ == "__main__":
