@@ -13,6 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { getConceptCatalogEntry, getConceptDisplayNameTr } from './ConceptRegistry';
+import { getCanonicalLexemes } from '@/lib/linguistic/canonicalLexemesCache';
 import type {
   ConceptCefrBadge,
   ConceptEtymologySummary,
@@ -98,7 +99,7 @@ function asString(value: unknown): string | undefined {
 function ensureLexemeIndex(): Map<string, RawLexeme[]> {
   if (lexemeIndex) return lexemeIndex;
   const index = new Map<string, RawLexeme[]>();
-  for (const raw of readJsonArray('lexemes.json')) {
+  for (const raw of getCanonicalLexemes()) {
     const lx = raw as RawLexeme;
     const conceptId = asString(lx.conceptId);
     if (!conceptId) continue;

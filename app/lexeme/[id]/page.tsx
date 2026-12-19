@@ -1,16 +1,12 @@
-import fs from 'fs';
-import path from 'path';
 import { notFound } from 'next/navigation';
+import {
+  getCanonicalLexemeById,
+  getCanonicalRelatedLexemes,
+} from '@/lib/linguistic/canonicalLexemesCache';
 import { resolveDialectVariantDisplay } from '@/lib/linguistic/dialectVariantsHelper';
 import { generateNounDeclension } from '@/lib/linguistic/declensionGenerator';
 import { generateVerbConjugation } from '@/lib/linguistic/verbConjugationGenerator';
 import LexemeDetailClient from './LexemeDetailClient';
-
-function loadLexemes() {
-  const p = path.join(process.cwd(), 'public', 'data', 'linguistic', 'lexemes.json');
-  const raw = JSON.parse(fs.readFileSync(p, 'utf-8'));
-  return Array.isArray(raw) ? raw : raw.lexemes ?? [];
-}
 
 function formatTr(val: any): string {
   if (!val) return '';
@@ -21,10 +17,7 @@ function formatTr(val: any): string {
 export default async function LexemePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const decodedId = decodeURIComponent(id);
-  const list = loadLexemes();
-  const lex = list.find(
-    (l: any) => l.id === decodedId || (Array.isArray(l.legacyIds) && l.legacyIds.includes(decodedId))
-  );
+  const lex = getCanonicalLexemeById(decodedId);
   if (!lex) notFound();
 
   const variants = resolveDialectVariantDisplay({
@@ -42,25 +35,19 @@ export default async function LexemePage({ params }: { params: Promise<{ id: str
   const declension = isNoun ? generateNounDeclension(lex.form) : null;
   const verbConjugation = isVerb ? generateVerbConjugation(lex.form) : null;
 
-  const relatedLexemes = list
-    .filter((item: any) => {
-      if (item.id === lex.id || !item.form || item.status === 'uncertain') return false;
-      if (lex.wordFamilyId && item.wordFamilyId === lex.wordFamilyId) return true;
-      if (Array.isArray(lex.rootIds) && lex.rootIds.length > 0 && Array.isArray(item.rootIds)) {
-        return item.rootIds.some((r: string) => lex.rootIds.includes(r));
-      }
-      return false;
-    })
-    .slice(0, 10)
-    .map((rel: any) => ({
-      id: rel.id,
-      form: rel.form,
-      tr: formatTr(rel.translations?.tr) || rel.meaning || '',
-      dialect: rel.dialect,
-    }));
+  const relatedLexemes = getCanonicalRelatedLexemes(lex, 10).map((rel: any) => ({
+    id: rel.id,
+    form: rel.form,
+    tr: formatTr(rel.translations?.tr) || rel.meaning || '',
+    dialect: rel.dialect,
+  }));
 
   const normalizedLex = {
     ...lex,
+    sources: Array.isArray(lex.sources)
+      ? lex.sources.filter((s): s is string => typeof s === 'string')
+      : undefined,
+    examples: Array.isArray(lex.examples) ? (lex.examples as any) : undefined,
     translations: {
       tr: formatTr(lex.translations?.tr),
       en: formatTr(lex.translations?.en),

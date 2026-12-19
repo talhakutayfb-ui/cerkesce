@@ -9,7 +9,7 @@ export interface ConceptMemberLexeme {
   wordFamilyId?: string;
   rootIds?: string[];
   etymologyType?: string;
-  translations: { tr: string[]; en: string[]; ru: string[]; ar: string[] };
+  translations: { tr: string[]; en: string[]; ru: string[]; ar?: string[] };
   dialectVariants?: { adyghe?: string; kabardian?: string };
   provenance?: ConceptMemberProvenance;
   sourceLexemeId?: string;
@@ -31,7 +31,7 @@ export interface ConceptTranslationGroup {
   uniqueLexemeCount?: number;
   hasBothDialects: boolean;
   isBroadBucket: boolean;
-  searchBlob: string;
+  searchBlob?: string;
 }
 
 export type OriginFilter = 'ALL' | 'native' | 'loan' | 'loan_compound' | 'compound' | 'derived' | 'other';
@@ -407,10 +407,35 @@ export function sanitizeConceptGlosses(values: readonly string[]): string[] {
   return out;
 }
 
+const searchBlobCache = new WeakMap<ConceptTranslationGroup, string>();
+
+export function getGroupSearchBlob(group: ConceptTranslationGroup): string {
+  if (typeof group.searchBlob === 'string') return group.searchBlob;
+  const cached = searchBlobCache.get(group);
+  if (cached !== undefined) return cached;
+  const allLexemes = [...group.adyLexemes, ...group.kbdLexemes, ...group.commonLexemes];
+  const parts: string[] = [group.conceptId];
+  if (group.canonicalTr) parts.push(group.canonicalTr);
+  if (group.titleTr) parts.push(group.titleTr);
+  if (group.subtitleEn) parts.push(group.subtitleEn);
+  if (group.subtitleRu) parts.push(group.subtitleRu);
+  for (const lex of allLexemes) {
+    if (lex.form) parts.push(lex.form);
+    for (const arr of [lex.translations.tr, lex.translations.en, lex.translations.ru]) {
+      for (const s of arr) {
+        if (s) parts.push(s);
+      }
+    }
+  }
+  const built = parts.join(' ').toLowerCase();
+  searchBlobCache.set(group, built);
+  return built;
+}
+
 export function scoreConceptSearchMatch(group: ConceptTranslationGroup, rawQuery: string): number {
   const q = rawQuery.trim().toLocaleLowerCase('tr');
   if (!q) return 1;
-  if (!group.searchBlob.includes(q)) return 0;
+  if (!getGroupSearchBlob(group).includes(q)) return 0;
 
   if (group.conceptId.toLocaleLowerCase('tr') === q) return 1000;
   if (group.canonicalTr && group.canonicalTr.trim().toLocaleLowerCase('tr') === q) return 960;
