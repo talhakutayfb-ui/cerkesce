@@ -46,13 +46,14 @@ const nextConfig: NextConfig = {
   },
 
   async rewrites() {
-    if (process.env.NODE_ENV !== 'production') {
+    const apiUrl = process.env.API_URL?.trim();
+    if (process.env.NODE_ENV !== 'production' || !apiUrl) {
       return [];
     }
     return [
       {
         source: '/api/:path*',
-        destination: `${process.env.API_URL || 'http://express-api:3001'}/api/:path*`,
+        destination: `${apiUrl}/api/:path*`,
       },
     ];
   },
