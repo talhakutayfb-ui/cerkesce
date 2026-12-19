@@ -53,7 +53,9 @@
     "sourceLanguage": "en",
     "targetLanguage": "kbd",
     "publisher": "Circassian Language Institute",
-    "total_words": 10757
+    "total_words": 10757,
+    "shortLabel": "Yamisha",
+    "shortLabelKiril": "ЙамыЩа"
   },
   {
     "file": "12.En-Kbd-Ziwar.json",
@@ -63,7 +65,9 @@
     "sourceLanguage": "en",
     "targetLanguage": "kbd",
     "publisher": "Dijital Korpus",
-    "total_words": 7178
+    "total_words": 7178,
+    "shortLabel": "Ziwar Gish",
+    "shortLabelKiril": "Gish"
   },
   {
     "file": "13.Kbd-Ar-Jonty.json",
@@ -72,7 +76,9 @@
     "author": "Jonty Yamisha",
     "sourceLanguage": "kbd",
     "targetLanguage": "ar",
-    "total_words": 4011
+    "total_words": 4011,
+    "shortLabel": "Yamisha",
+    "shortLabelKiril": "ЙамыЩа"
   },
   {
     "file": "14.Kbd-En-2-Jonty.json",
@@ -81,7 +87,9 @@
     "author": "Jonty Yamisha",
     "sourceLanguage": "kbd",
     "targetLanguage": "en",
-    "total_words": 9526
+    "total_words": 9526,
+    "shortLabel": "Yamisha",
+    "shortLabelKiril": "ЙамыЩа"
   },
   {
     "file": "15.Kbd-En-Jonty.json",
@@ -90,7 +98,9 @@
     "author": "Jonty Yamisha",
     "sourceLanguage": "kbd",
     "targetLanguage": "en",
-    "total_words": 10726
+    "total_words": 10726,
+    "shortLabel": "Yamisha",
+    "shortLabelKiril": "ЙамыЩа"
   },
   {
     "file": "16.Kbd-En-Ziwar.json",
@@ -99,7 +109,9 @@
     "author": "Ziwar Gish",
     "sourceLanguage": "kbd",
     "targetLanguage": "en",
-    "total_words": 7664
+    "total_words": 7664,
+    "shortLabel": "Ziwar Gish",
+    "shortLabelKiril": "Gish"
   },
   {
     "file": "17.Kbd-En_Amjad.json",
@@ -136,7 +148,9 @@
     "author": "Jonty Yamisha",
     "sourceLanguage": "kbd",
     "targetLanguage": "ru",
-    "total_words": 9524
+    "total_words": 9524,
+    "shortLabel": "Yamisha",
+    "shortLabelKiril": "ЙамыЩа"
   },
   {
     "file": "2.Ady-Ara.json",
@@ -159,7 +173,9 @@
     "author": "Jonty Yamisha",
     "sourceLanguage": "kbd",
     "targetLanguage": "ru",
-    "total_words": 10726
+    "total_words": 10726,
+    "shortLabel": "Yamisha",
+    "shortLabelKiril": "ЙамыЩа"
   },
   {
     "file": "21.Kbd-Tu-Jonty.json",
@@ -168,7 +184,9 @@
     "author": "Jonty Yamisha",
     "sourceLanguage": "kbd",
     "targetLanguage": "tr",
-    "total_words": 4012
+    "total_words": 4012,
+    "shortLabel": "Yamisha",
+    "shortLabelKiril": "ЙамыЩа"
   },
   {
     "file": "22.Ru-Kbd-Jonty.json",
@@ -177,7 +195,9 @@
     "author": "Jonty Yamisha",
     "sourceLanguage": "ru",
     "targetLanguage": "kbd",
-    "total_words": 12509
+    "total_words": 12509,
+    "shortLabel": "Yamisha",
+    "shortLabelKiril": "ЙамыЩа"
   },
   {
     "file": "23.Rus-Ady_Blaghoj.json",
@@ -226,7 +246,9 @@
     "author": "Jonty Yamisha",
     "sourceLanguage": "tr",
     "targetLanguage": "kbd",
-    "total_words": 3931
+    "total_words": 3931,
+    "shortLabel": "Yamisha",
+    "shortLabelKiril": "ЙамыЩа"
   },
   {
     "file": "27.Tur-Ady_Abaze.json",
@@ -411,7 +433,9 @@
     "total_words": 3056,
     "sourceLanguage": "en",
     "targetLanguage": "ady",
-    "confidence": "HIGH"
+    "confidence": "HIGH",
+    "shortLabel": "En-Ady Korpus",
+    "shortLabelKiril": "En-Ady Korpus"
   },
   {
     "file": "34.Kbd-Ru&En&Tr_Sukunov.json",
