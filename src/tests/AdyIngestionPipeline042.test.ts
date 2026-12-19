@@ -50,6 +50,7 @@ function createSyntheticFixture() {
   const lexemes = [
     {
       id: 'L-KBD-TEST',
+      legacyIds: ['L-LEGACY-CLASH'],
       form: 'тестщӀы',
       dialect: 'KBD',
       pos: 'noun',
@@ -71,6 +72,8 @@ function createSyntheticFixture() {
     [
       'id,form,pos,conceptId,kbdId,decision,tr,en,ru,ar,etymologyType',
       'L-ADY-GOOD,тестчӀы,noun,TEST_EARTH,L-KBD-TEST,APPROVE,test toprak,test earth,тест земля,,native',
+      'L-ADY-GOOD-DUP,тестчӀы,noun,TEST_EARTH,L-KBD-TEST,APPROVE,test toprak dup,test earth dup,тест земля дубль,,native',
+      'L-LEGACY-CLASH,тестчӀык,noun,TEST_EARTH,L-KBD-TEST,APPROVE,eski id,legacy id,старый id,,native',
       'L-ADY-UNATTESTED,ысысыс,noun,TEST_EARTH,L-KBD-TEST,APPROVE,hayali,fake,фейк,,native',
       'L-ADY-KBDGRAPHEME,тестщӀых,noun,TEST_EARTH,L-KBD-TEST,APPROVE,kbd,kbd,kbd,,native',
       'L-ADY-RETIRED,тестчӀых,noun,VILLIAN,L-KBD-TEST,APPROVE,kötü,villain,злодей,,native',
@@ -122,7 +125,9 @@ describe('TASK-ADY-INGESTION-PIPELINE-042 — Sentetik Fixture Üzerinde 3 Mod D
       const dryJson = JSON.parse(dryOut);
       expect(dryJson.mode).toBe('DRY_RUN');
       expect(dryJson.approvedReadyCount).toBe(1);
-      expect(dryJson.rejectedCount).toBe(4);
+      expect(dryJson.skippedExistingCount).toBe(1);
+      expect(dryJson.rejectedCount).toBe(5);
+      expect((dryJson.rejected as Array<{ reason: string }>).some((r) => r.reason.includes('legacyIds'))).toBe(true);
       expect(sha256(lexPath)).toBe(hashBefore);
     } finally {
       fs.rmSync(fx.root, { recursive: true, force: true });
@@ -185,7 +190,7 @@ describe('TASK-ADY-INGESTION-PIPELINE-042 — Sentetik Fixture Üzerinde 3 Mod D
       const r2 = JSON.parse(apply2Out);
       expect(r2.idempotentNoOp).toBe(true);
       expect(r2.addedCount).toBe(0);
-      expect(r2.skippedExistingCount).toBe(1);
+      expect(r2.skippedExistingCount).toBe(2);
       expect(r2.afterCount).toBe(2);
       expect(r2.backupSha256).toBe(preApplySha);
       expect(r2.adrGov018CachesUntouched).toBe(true);
