@@ -22,8 +22,8 @@ describe('TASK-KBD-TR-ADY-SEMANTIC-BRIDGE-076 (+100 Attested ADY Lexemes)', () =
   );
 
   it('1) canonical totals match +100 ADY with KBD/COMMON/Concept counts unchanged', () => {
-    expect(lexemes.length).toBe(42964);
-    expect(lexemes.filter((m) => m.dialect === 'ADY').length).toBe(3549);
+    expect(lexemes.length).toBe(42967);
+    expect(lexemes.filter((m) => m.dialect === 'ADY').length).toBe(3552);
     expect(lexemes.filter((m) => m.dialect === 'KBD').length).toBe(33182);
     expect(lexemes.filter((m) => m.dialect === 'COMMON').length).toBe(6233);
     expect(activeConcepts.size).toBe(17992);
@@ -88,6 +88,40 @@ describe('TASK-KBD-TR-ADY-SEMANTIC-BRIDGE-076 (+100 Attested ADY Lexemes)', () =
       );
       expect(hit, `Expected direct L-ADY-B76-* hit for ${form}`).toBeDefined();
       expect(hit?.conceptId ?? hit?.concept, `${form} conceptId`).toBe(expectedConcept);
+    }
+  });
+
+  it('4) TASK-076B TB28 reconciliation adds 3 verified records and keeps 3 ambiguous items in REVIEW', async () => {
+    const added: Array<[string, string, string, string, number]> = [
+      ['L-ADY-TB75-002', 'техъон', 'verb', 'COVER', 7],
+      ['L-ADY-TB75-007', 'псыгъо', 'adj', 'THIN', 6],
+      ['L-ADY-TB75-009', 'нэцӀэкӀ', 'noun', 'LACK', 5],
+    ];
+    for (const [id, form, pos, cid, minSrc] of added) {
+      const m = byId.get(id);
+      expect(m, id).toBeDefined();
+      expect(m?.form, id).toBe(form);
+      expect(m?.dialect, id).toBe('ADY');
+      expect(m?.pos, id).toBe(pos);
+      expect(m?.partOfSpeech, id).toBe(pos);
+      expect(m?.conceptId, id).toBe(cid);
+      expect(m?.senses?.[0]?.conceptId, id).toBe(cid);
+      expect(m?.ipaSource, id).toBe('alphabet-ady-016');
+      expect(m?.rootId, id).toBeUndefined();
+      expect(m?.wordFamilyId, id).toBeUndefined();
+      expect(Array.isArray(m?.sources) ? m!.sources.length : 0, id).toBeGreaterThanOrEqual(minSrc);
+
+      const req = new NextRequest(`http://localhost:3000/api/search?q=${encodeURIComponent(form)}`);
+      const res = await searchGet(req);
+      expect(res.status, form).toBe(200);
+      const body = (await res.json()) as Record<string, any>;
+      const results = (body.results ?? body.items ?? body.data ?? []) as Array<Record<string, any>>;
+      expect(results.some((r) => r.id === id), `search hit ${id}`).toBe(true);
+    }
+
+    // Held-back REVIEW items must NOT appear under L-ADY-TB75-*
+    for (const held of ['шъун', 'шӀоигъу', 'ӀэпэӀас']) {
+      expect(lexemes.some((m) => m.form === held && String(m.id).startsWith('L-ADY-TB75-'))).toBe(false);
     }
   });
 });
