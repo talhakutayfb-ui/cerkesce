@@ -33,6 +33,8 @@ EDGE_PUNCT_RE = re.compile(r"^[—\-\s]+|[—\-\s.,;:!?()0-9]+$")
 CYR_ONLY_RE = re.compile(r"^[а-яёӀ\-]+$")
 
 DEFAULT_RETIRED_CONCEPTS = {"VILLIAN", "AXLEPIN_CART_AXLE_WHICH"}
+MANAGED_CANONICAL_FILES = ("lexemes.json", "concepts.json", "roots.json", "families.json", "word_families.json")
+FORBIDDEN_FREQUENCY_FIELDS = ("frequency", "freq", "zipf", "rank", "corpusCount")
 EXCLUDED_KBD_FILES = {
     "1.ady-ady_ap.json",
     "5.ady-rus_qarden.json",
@@ -380,6 +382,395 @@ def validate_decisions(args):
     return lexemes, approved_ready, skipped_existing, rejected
 
 
+def _extract_concepts_list(concepts_raw) -> list[dict]:
+    if isinstance(concepts_raw, list):
+        return [c for c in concepts_raw if isinstance(c, dict)]
+    if isinstance(concepts_raw, dict):
+        items = concepts_raw.get("concepts", list(concepts_raw.values()))
+        if isinstance(items, list):
+            return [c for c in items if isinstance(c, dict)]
+    return []
+
+
+def _extract_morph_list(raw, key: str) -> list[dict]:
+    if isinstance(raw, list):
+        return [x for x in raw if isinstance(x, dict)]
+    if isinstance(raw, dict):
+        items = raw.get(key)
+        if isinstance(items, list):
+            return [x for x in items if isinstance(x, dict)]
+    return []
+
+
+def _canonical_json_bytes(data) -> bytes:
+    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    if payload.startswith(b"\xef\xbb\xbf"):
+        raise ValueError("Refusing to write UTF-8 BOM into canonical JSON.")
+    return payload
+
+
+class CanonicalTransaction:
+    """
+    TASK-049: Atomic, dry-run-enforced, SHA-256-verified multi-file transaction
+    manager for canonical linguistic data (lexemes.json, concepts.json, and
+    ADR-GOV-018 morphological caches: roots.json, families.json, word_families.json).
+    """
+
+    def __init__(self, ling_dir: Path):
+        self.ling_dir = Path(ling_dir)
+
+    def _load_existing(self, filename: str):
+        p = self.ling_dir / filename
+        if not p.exists():
+            return None
+        return json.loads(p.read_text(encoding="utf-8-sig"))
+
+    def validate_payloads(self, staged_data: dict[str, object]) -> dict[str, object]:
+        """
+        Validates cross-file canonical invariants in memory BEFORE writing to disk:
+          - lexemes.json is a list with unique IDs and zero forbidden frequency fields
+          - every lexeme conceptId and senses[].conceptId/conceptIds[] exists & is active
+          - ADR-GOV-018 caches (roots.json, families.json, word_families.json) match
+            lexemes.json membership whenever present
+        """
+        effective: dict[str, object] = {}
+        for fname in MANAGED_CANONICAL_FILES:
+            if fname in staged_data:
+                effective[fname] = staged_data[fname]
+            else:
+                loaded = self._load_existing(fname)
+                if loaded is not None:
+                    effective[fname] = loaded
+
+        # Ensure every staged JSON payload serializes cleanly as BOM-free UTF-8
+        for fname, obj in staged_data.items():
+            if fname not in MANAGED_CANONICAL_FILES:
+                raise ValueError(f"Unmanaged canonical file in transaction: {fname}")
+            raw_bytes = _canonical_json_bytes(obj)
+            reparsed = json.loads(raw_bytes.decode("utf-8"))
+            if fname in ("lexemes.json", "concepts.json") and not isinstance(reparsed, list):
+                raise ValueError(f"Canonical {fname} must remain a JSON array.")
+
+        lexemes = effective.get("lexemes.json")
+        if not isinstance(lexemes, list):
+            raise ValueError("Canonical lexemes.json must be a JSON array.")
+
+        concepts_raw = effective.get("concepts.json")
+        active_concepts: set[str] | None = None
+        if concepts_raw is not None:
+            active_concepts = set()
+            for c in _extract_concepts_list(concepts_raw):
+                cid = str(c.get("id") or c.get("conceptId") or "").strip()
+                if cid and c.get("status", "active") == "active":
+                    active_concepts.add(cid)
+
+        seen_ids: set[str] = set()
+        root_members: dict[str, set[str]] = defaultdict(set)
+        wf_members: dict[str, set[str]] = defaultdict(set)
+
+        for lx in lexemes:
+            if not isinstance(lx, dict):
+                raise ValueError("Non-object record in lexemes.json")
+            lid = str(lx.get("id") or "").strip()
+            if not lid:
+                raise ValueError("Lexeme missing id in transaction payload")
+            if lid in seen_ids:
+                raise ValueError(f"Duplicate lexeme id in transaction payload: {lid}")
+            seen_ids.add(lid)
+
+            for fk in FORBIDDEN_FREQUENCY_FIELDS:
+                if fk in lx:
+                    raise ValueError(f"Forbidden frequency field '{fk}' on {lid}")
+
+            cid = str(lx.get("conceptId") or "").strip()
+            if active_concepts is not None:
+                if not cid or cid not in active_concepts:
+                    raise ValueError(f"Inactive or missing conceptId '{cid}' on {lid}")
+                for si, sense in enumerate(lx.get("senses") or []):
+                    if not isinstance(sense, dict):
+                        continue
+                    sc = str(sense.get("conceptId") or "").strip()
+                    if sc and sc not in active_concepts:
+                        raise ValueError(f"Inactive or missing senses[{si}].conceptId '{sc}' on {lid}")
+                    sc_arr = sense.get("conceptIds")
+                    if isinstance(sc_arr, list):
+                        for sc2 in sc_arr:
+                            s2 = str(sc2 or "").strip()
+                            if s2 and s2 not in active_concepts:
+                                raise ValueError(f"Inactive or missing senses[{si}].conceptIds '{s2}' on {lid}")
+
+            rid = str(lx.get("rootId") or "").strip()
+            if rid:
+                root_members[rid].add(lid)
+            rids = lx.get("rootIds")
+            if isinstance(rids, list):
+                for r2 in rids:
+                    rv = str(r2 or "").strip()
+                    if rv:
+                        root_members[rv].add(lid)
+
+            wfid = str(lx.get("wordFamilyId") or "").strip()
+            if wfid:
+                wf_members[wfid].add(lid)
+
+        # ADR-GOV-018 morphological cache consistency validation when caches exist
+        roots_raw = effective.get("roots.json")
+        if roots_raw is not None:
+            for r in _extract_morph_list(roots_raw, "roots"):
+                rid = str(r.get("id") or r.get("rootId") or "").strip()
+                if not rid or "lexemeIds" not in r:
+                    continue
+                cache_ids = {str(x) for x in (r.get("lexemeIds") or [])}
+                expected_ids = root_members.get(rid, set())
+                if cache_ids != expected_ids:
+                    raise ValueError(
+                        f"ADR-GOV-018 roots.json drift on {rid}: cache={len(cache_ids)} != lexemes={len(expected_ids)}"
+                    )
+
+        for cache_file, key in (("families.json", "families"), ("word_families.json", "wordFamilies")):
+            cache_raw = effective.get(cache_file)
+            if cache_raw is None:
+                continue
+            for wf in _extract_morph_list(cache_raw, key):
+                wfid = str(wf.get("id") or wf.get("wordFamilyId") or "").strip()
+                if not wfid or "lexemeIds" not in wf:
+                    continue
+                cache_ids = {str(x) for x in (wf.get("lexemeIds") or [])}
+                expected_ids = wf_members.get(wfid, set())
+                if cache_ids != expected_ids:
+                    raise ValueError(
+                        f"ADR-GOV-018 {cache_file} drift on {wfid}: cache={len(cache_ids)} != lexemes={len(expected_ids)}"
+                    )
+
+        return {
+            "lexemeCount": len(lexemes),
+            "activeConceptCount": len(active_concepts) if active_concepts is not None else None,
+            "validatedFiles": sorted(staged_data.keys()),
+        }
+
+    def create_verified_backup(self, backup_dir: Path, allow_overwrite: bool = False) -> dict:
+        backup_dir = Path(backup_dir)
+        backup_dir.mkdir(parents=True, exist_ok=True)
+        manifest_path = backup_dir / "manifest_sha256.json"
+        if manifest_path.exists() and not allow_overwrite:
+            raise ValueError(
+                f"Backup manifest already exists at {manifest_path}; use a fresh --backup-dir or pass --allow-backup-overwrite."
+            )
+
+        files_meta: dict[str, dict] = {}
+        for fname in MANAGED_CANONICAL_FILES:
+            src = self.ling_dir / fname
+            if not src.exists():
+                continue
+            dst = backup_dir / fname
+            shutil.copy2(src, dst)
+            h_src = sha256_file(src)
+            h_dst = sha256_file(dst)
+            if h_src != h_dst:
+                raise ValueError(f"Backup SHA-256 mismatch for {fname}: {h_src} != {h_dst}")
+            files_meta[fname] = {
+                "source": str(src),
+                "backup": str(dst),
+                "sha256": h_src,
+                "bytes": src.stat().st_size,
+            }
+
+        lex_meta = files_meta.get("lexemes.json", {})
+        manifest = {
+            "transactionVersion": 2,
+            "source": lex_meta.get("source", str(self.ling_dir / "lexemes.json")),
+            "backup": lex_meta.get("backup", str(backup_dir / "lexemes.json")),
+            "sha256": lex_meta.get("sha256", ""),
+            "bytes": lex_meta.get("bytes", 0),
+            "files": files_meta,
+        }
+        manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        return manifest
+
+    def execute(
+        self,
+        updates: dict[str, object],
+        backup_dir: Path | None,
+        *,
+        dry_run: bool = True,
+        allow_backup_overwrite: bool = False,
+        fail_after_file: str | None = None,
+    ) -> dict:
+        if not updates:
+            return {"mode": "DRY_RUN" if dry_run else "APPLY", "noOp": True, "updatedFiles": []}
+
+        # Phase 1: in-memory validation BEFORE touching backups or disk
+        validation = self.validate_payloads(updates)
+        if dry_run:
+            return {
+                "mode": "DRY_RUN",
+                "readOnly": True,
+                "validation": validation,
+                "plannedFiles": list(updates.keys()),
+            }
+
+        if backup_dir is None:
+            raise ValueError("backup_dir is mandatory when dry_run=False.")
+
+        # Phase 2: verified multi-file backup + SHA-256 manifest
+        manifest = self.create_verified_backup(Path(backup_dir), allow_overwrite=allow_backup_overwrite)
+        files_meta = manifest["files"]
+
+        # Phase 3: stage every updated file to .tx.tmp and verify on disk
+        staged_tmp: dict[str, Path] = {}
+        try:
+            for fname, obj in updates.items():
+                target = self.ling_dir / fname
+                tmp_path = target.with_name(f"{fname}.tx.tmp")
+                payload = _canonical_json_bytes(obj)
+                tmp_path.write_bytes(payload)
+                raw_check = tmp_path.read_bytes()
+                if raw_check.startswith(b"\xef\xbb\xbf"):
+                    raise ValueError(f"Refusing to write UTF-8 BOM into {fname}")
+                json.loads(raw_check.decode("utf-8"))
+                staged_tmp[fname] = tmp_path
+        except Exception:
+            for tmp_path in staged_tmp.values():
+                if tmp_path.exists():
+                    tmp_path.unlink(missing_ok=True)
+            raise
+
+        # Phase 4: atomic replace with automatic multi-file rollback on ANY error
+        replaced: list[str] = []
+        created_new: list[str] = []
+        after_hashes: dict[str, str] = {}
+        try:
+            for fname in updates.keys():
+                target = self.ling_dir / fname
+                existed_before = fname in files_meta
+                os.replace(staged_tmp[fname], target)
+                replaced.append(fname)
+                if not existed_before:
+                    created_new.append(fname)
+                after_hashes[fname] = sha256_file(target)
+                if fail_after_file and fname == fail_after_file:
+                    raise RuntimeError(f"Injected mid-transaction failure after replacing {fname}")
+        except Exception as exc:
+            # Clean remaining temp files first
+            for tmp_path in staged_tmp.values():
+                if tmp_path.exists():
+                    tmp_path.unlink(missing_ok=True)
+            restored_hashes: dict[str, str] = {}
+            rollback_ok = True
+            for fname in reversed(replaced):
+                target = self.ling_dir / fname
+                if fname in created_new:
+                    if target.exists():
+                        target.unlink(missing_ok=True)
+                    continue
+                meta = files_meta[fname]
+                bk_path = Path(meta["backup"])
+                expected_sha = str(meta["sha256"]).upper()
+                tmp_rb = target.with_name(f"{fname}.rollback.tmp")
+                shutil.copy2(bk_path, tmp_rb)
+                if sha256_file(tmp_rb) != expected_sha:
+                    tmp_rb.unlink(missing_ok=True)
+                    rollback_ok = False
+                    continue
+                os.replace(tmp_rb, target)
+                actual_sha = sha256_file(target)
+                restored_hashes[fname] = actual_sha
+                if actual_sha != expected_sha:
+                    rollback_ok = False
+            raise RuntimeError(
+                f"Transaction failed ({exc}); rolled_back={rollback_ok}; restored={json.dumps(restored_hashes, ensure_ascii=False)}"
+            ) from exc
+
+        return {
+            "mode": "APPLY",
+            "readOnly": False,
+            "validation": validation,
+            "backupVerified": True,
+            "backupManifest": str(Path(backup_dir) / "manifest_sha256.json"),
+            "updatedFiles": replaced,
+            "afterHashes": after_hashes,
+            "beforeHashes": {k: v["sha256"] for k, v in files_meta.items()},
+        }
+
+
+def rollback_from_backup(ling_dir: Path, backup_dir: Path) -> dict:
+    """
+    TASK-049: Verifies SHA-256 of EVERY file recorded in manifest_sha256.json
+    (supporting both v2 multi-file manifests and legacy single-file lexemes.json manifests)
+    and atomically restores them.
+    """
+    ling_dir = Path(ling_dir)
+    backup_dir = Path(backup_dir)
+    manifest_path = backup_dir / "manifest_sha256.json"
+    if not manifest_path.exists():
+        raise ValueError(f"Missing manifest in {backup_dir}")
+
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    files_meta = manifest.get("files")
+    if not isinstance(files_meta, dict) or not files_meta:
+        bk_lex = backup_dir / "lexemes.json"
+        expected_sha = str(manifest.get("sha256") or "").upper()
+        if not bk_lex.exists() or not expected_sha:
+            raise ValueError(f"Missing backup or SHA-256 in {backup_dir}")
+        files_meta = {
+            "lexemes.json": {
+                "source": str(ling_dir / "lexemes.json"),
+                "backup": str(bk_lex),
+                "sha256": expected_sha,
+            }
+        }
+
+    # Verify ALL backups before mutating any canonical file
+    for fname, meta in files_meta.items():
+        bk_path = backup_dir / fname
+        if not bk_path.exists():
+            bk_path = Path(meta.get("backup", ""))
+        expected_sha = str(meta.get("sha256") or "").upper()
+        if not bk_path.exists() or not expected_sha:
+            raise ValueError(f"Missing backup entry for {fname} in {backup_dir}")
+        actual_bk_sha = sha256_file(bk_path)
+        if actual_bk_sha != expected_sha:
+            raise ValueError(f"Backup SHA-256 mismatch for {fname} ({actual_bk_sha} != {expected_sha}); aborting ROLLBACK.")
+
+    previous_hashes: dict[str, str | None] = {}
+    restored_hashes: dict[str, str] = {}
+    for fname, meta in files_meta.items():
+        target = ling_dir / fname
+        bk_path = backup_dir / fname
+        if not bk_path.exists():
+            bk_path = Path(meta["backup"])
+        expected_sha = str(meta["sha256"]).upper()
+        previous_hashes[fname] = sha256_file(target) if target.exists() else None
+        tmp_restore = target.with_name(f"{fname}.rollback.tmp")
+        shutil.copy2(bk_path, tmp_restore)
+        if sha256_file(tmp_restore) != expected_sha:
+            tmp_restore.unlink(missing_ok=True)
+            raise ValueError(f"Temp restore copy SHA-256 mismatch for {fname}; aborting ROLLBACK.")
+        os.replace(tmp_restore, target)
+        actual_sha = sha256_file(target)
+        if actual_sha != expected_sha:
+            raise ValueError(f"Post-restore SHA-256 mismatch for {fname} ({actual_sha} != {expected_sha}).")
+        restored_hashes[fname] = actual_sha
+
+    lex_path = ling_dir / "lexemes.json"
+    restored_count = -1
+    if lex_path.exists():
+        restored_data = json.loads(lex_path.read_text(encoding="utf-8-sig"))
+        restored_count = len(restored_data) if isinstance(restored_data, list) else -1
+
+    return {
+        "mode": "ROLLBACK",
+        "backupVerified": True,
+        "previousSha256": previous_hashes.get("lexemes.json"),
+        "restoredSha256": restored_hashes.get("lexemes.json"),
+        "restoredCount": restored_count,
+        "restoredFiles": sorted(restored_hashes.keys()),
+        "restoredHashes": restored_hashes,
+        "previousHashes": previous_hashes,
+        "backupDir": str(backup_dir),
+    }
+
+
 def snapshot_morph_caches(ling_dir: Path) -> dict[str, str]:
     """Captures SHA-256 of ADR-GOV-018 morphological caches if present."""
     hashes: dict[str, str] = {}
@@ -513,33 +904,26 @@ def cmd_apply(args):
         print(json.dumps(report, ensure_ascii=False))
         return
 
-    # Guard against accidentally clobbering an existing rollback snapshot
-    backup_dir.mkdir(parents=True, exist_ok=True)
-    if manifest_path.exists() and not getattr(args, "allow_backup_overwrite", False):
-        raise SystemExit(
-            f"ERROR: Backup manifest already exists at {manifest_path}; use a fresh --backup-dir or pass --allow-backup-overwrite."
-        )
-
-    # Mandatory pre-write backup + SHA-256 verification
-    shutil.copy2(lex_path, bk_lex)
-    h_src = sha256_file(lex_path)
-    h_bk = sha256_file(bk_lex)
-    if h_src != h_bk:
-        raise SystemExit("ERROR: Backup SHA-256 mismatch; aborting APPLY.")
-    manifest = {"source": str(lex_path), "backup": str(bk_lex), "sha256": h_src, "bytes": lex_path.stat().st_size}
-    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-
-    # Atomic write with post-write verification & automatic rollback on error
+    # Guard against accidentally clobbering an existing rollback snapshot & create verified multi-file backup
+    tx = CanonicalTransaction(ling_dir)
     expected_after = before_count + len(approved_ready)
     lexemes.extend(approved_ready)
-    rolled_back = False
     try:
-        after_sha = atomic_write_json(lex_path, lexemes, expected_len=expected_after, added_records=approved_ready)
+        tx_res = tx.execute(
+            {"lexemes.json": lexemes},
+            backup_dir,
+            dry_run=False,
+            allow_backup_overwrite=getattr(args, "allow_backup_overwrite", False),
+        )
+    except ValueError as exc:
+        raise SystemExit(f"ERROR: {exc}")
     except Exception as exc:
-        shutil.copy2(bk_lex, lex_path)
-        restored_sha = sha256_file(lex_path)
-        rolled_back = restored_sha == h_src
-        raise SystemExit(f"ERROR: Atomic APPLY failed ({exc}); rolled_back={rolled_back} sha256={restored_sha}")
+        raise SystemExit(f"ERROR: Atomic APPLY failed ({exc})")
+
+    h_src = tx_res["beforeHashes"]["lexemes.json"]
+    after_sha = tx_res["afterHashes"]["lexemes.json"]
+    if len(lexemes) != expected_after:
+        raise SystemExit(f"ERROR: Post-apply length mismatch ({len(lexemes)} != {expected_after})")
 
     caches_after = snapshot_morph_caches(ling_dir)
     caches_untouched = caches_before == caches_after
@@ -573,39 +957,11 @@ def cmd_rollback(args):
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    bk_lex = backup_dir / "lexemes.json"
-    manifest_path = backup_dir / "manifest_sha256.json"
-    lex_path = ling_dir / "lexemes.json"
+    try:
+        report = rollback_from_backup(ling_dir, backup_dir)
+    except Exception as exc:
+        raise SystemExit(f"ERROR: {exc}")
 
-    if not bk_lex.exists() or not manifest_path.exists():
-        raise SystemExit(f"ERROR: Missing backup or manifest in {backup_dir}")
-
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    expected_sha = str(manifest.get("sha256") or "").upper()
-    actual_bk_sha = sha256_file(bk_lex)
-    if not expected_sha or actual_bk_sha != expected_sha:
-        raise SystemExit(f"ERROR: Backup SHA-256 mismatch ({actual_bk_sha} != {expected_sha}); aborting ROLLBACK.")
-
-    before_sha = sha256_file(lex_path) if lex_path.exists() else None
-    tmp_restore = lex_path.with_name(lex_path.name + ".rollback.tmp")
-    shutil.copy2(bk_lex, tmp_restore)
-    if sha256_file(tmp_restore) != expected_sha:
-        tmp_restore.unlink(missing_ok=True)
-        raise SystemExit("ERROR: Temp restore copy SHA-256 mismatch; aborting ROLLBACK.")
-    os.replace(tmp_restore, lex_path)
-    restored_sha = sha256_file(lex_path)
-    if restored_sha != expected_sha:
-        raise SystemExit(f"ERROR: Post-restore SHA-256 mismatch ({restored_sha} != {expected_sha}).")
-
-    restored_data = json.loads(lex_path.read_text(encoding="utf-8-sig"))
-    report = {
-        "mode": "ROLLBACK",
-        "backupVerified": True,
-        "previousSha256": before_sha,
-        "restoredSha256": restored_sha,
-        "restoredCount": len(restored_data) if isinstance(restored_data, list) else -1,
-        "backupDir": str(backup_dir),
-    }
     (out_dir / "rollback_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False))
 
