@@ -398,7 +398,10 @@
     "sourceLanguage": "ady",
     "targetLanguage": "tr",
     "confidence": "VERIFIED",
-    "publisher": "Kafkas Vakfı / KAFDAV Yayınları"
+    "publisher": "Kafkas Vakfı / KAFDAV Yayınları",
+    "year": "2007",
+    "shortLabel": "Huvaj (2007)",
+    "shortLabelKiril": "Хъуваж (2007)"
   },
   {
     "file": "9.En-Ady.json",

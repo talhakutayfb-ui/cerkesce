@@ -77,20 +77,23 @@ describe('TASK-051 — Source Provenance Integrity', () => {
   it('4) missing metadata yields REVIEW without fabrication and triggers SOURCE_METADATA_REVIEW in guard', () => {
     const res = resolveLexemeSources([
       '3.Ady-En.json',
-      '8.Ady-Tur_Huvaj.json',
       'ALMATUS_KESHOKOV',
       '15.Kbd-En-Jonty.json',
       'Wiktionary (2023)',
     ]);
-    expect(res).toHaveLength(5);
+    expect(res).toHaveLength(4);
     for (const item of res) {
       expect(item.metadataStatus).toBe('REVIEW');
       expect(item.missingMetadataFields.length).toBeGreaterThan(0);
     }
     expect(res.find((r) => r.file === '3.Ady-En.json')?.year).toBeUndefined();
-    expect(res.find((r) => r.file === '8.Ady-Tur_Huvaj.json')?.year).toBeUndefined();
     expect(res.find((r) => r.rawLabel === 'ALMATUS_KESHOKOV')?.year).toBeUndefined();
     expect(res.find((r) => r.rawLabel === 'Wiktionary (2023)')?.matched).toBe(false);
+
+    // TASK-057: 8.Ady-Tur_Huvaj.json now carries its attested year 2007
+    const huvaj = resolveLexemeSources(['8.Ady-Tur_Huvaj.json'])[0];
+    expect(huvaj.metadataStatus).toBe('COMPLETE');
+    expect(huvaj.year).toBe('2007');
 
     const base: CanonicalSnapshot = {
       concepts: [{ id: 'EARTH', tr: 'toprak', status: 'active' }],

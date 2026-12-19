@@ -68,13 +68,12 @@
     "displayName": "\"İngilizce-Kabardeyce\", Gish, Z., Çerkes Net Dijital",
     "dialect": "DOGU",
     "author": "Ziwar Gish (Zıwar Gış)",
-    "year": "0000",
     "sourceLanguage": "en",
     "targetLanguage": "kbd",
     "publisher": "Dijital Korpus",
     "total_words": 7178,
-    "shortLabel": "Zıwar Gış (0000)",
-    "shortLabelKiril": "Gish (0000)"
+    "shortLabel": "Zıwar Gış",
+    "shortLabelKiril": "Gish"
   },
   {
     "file": "13.Kbd-Ar-Jonty.json",
@@ -121,12 +120,11 @@
     "displayName": "\"Kabardeyce-İngilizce\", Gish, Z., Çerkes Net Dijital",
     "dialect": "DOGU",
     "author": "Ziwar Gish",
-    "year": "0000",
     "sourceLanguage": "kbd",
     "targetLanguage": "en",
     "total_words": 7664,
-    "shortLabel": "Gish (0000)",
-    "shortLabelKiril": "Gish (0000)"
+    "shortLabel": "Gish",
+    "shortLabelKiril": "Gish"
   },
   {
     "file": "17.Kbd-En_Amjad.json",
@@ -331,12 +329,11 @@
     "displayName": "\"Adıgece-İngilizce\", Community, D., Dijital Derlem",
     "dialect": "western",
     "author": "Çevrim içi dijital veri tabanı",
-    "year": "0000",
     "sourceLanguage": "ady",
     "targetLanguage": "en",
     "total_words": 3821,
-    "shortLabel": "tabanı (0000)",
-    "shortLabelKiril": "Derleme (0000)"
+    "shortLabel": "Derleme Kaynak",
+    "shortLabelKiril": "Derleme"
   },
   {
     "file": "30.Ady-Rus_ThreeVolumes.json",
@@ -477,13 +474,12 @@
     "displayName": "\"İngilizce-Adıgece\", Community, D., Dijital Derlem",
     "dialect": "western",
     "author": "Çevrim içi dijital korpus",
-    "year": "0000",
     "total_words": 3056,
     "sourceLanguage": "en",
     "targetLanguage": "ady",
     "confidence": "HIGH",
-    "shortLabel": "korpus (0000)",
-    "shortLabelKiril": "korpus (0000)"
+    "shortLabel": "Dijital Korpus",
+    "shortLabelKiril": "Dijital Korpus"
   },
   {
     "file": "36.Kbd-Rus-Aciklamali-LSD.json",
