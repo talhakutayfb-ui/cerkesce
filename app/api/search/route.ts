@@ -1,11 +1,16 @@
-// app/api/search/route.ts - Lexeme + 35 Klasik Sözlük Birleşik Çok Dilli Arama API'si
+// app/api/search/route.ts - Concept-mediated multilingual cross-dialect search + legacy fallback API
 import { NextRequest, NextResponse } from 'next/server';
 import { normalizeLatinToKiril } from '@/lib/latinNormalize';
-import fs from 'fs';
-import path from 'path';
 import { normalizePalochka } from '@/domain/utils/normalizePalochka';
-import { buildLexemeIndex, normKey } from '@/lib/lexemeIndex';
+import { normKey } from '@/lib/lexemeIndex';
 import { loadDictionaryData } from '@/lib/dictionaryLoader';
+import { getCanonicalRootFormMap, type CanonicalLexemeRecord } from '@/lib/linguistic/canonicalLexemesCache';
+import {
+  extractStructuredSenses,
+  resolveCanonicalLexemeSources,
+  searchMultilingualCrossDialect,
+} from '@/lib/search/multilingualSearchEngine';
+import type { ResolvedLexemeSource } from '@/lib/normalizers/lexemeProvenanceResolver';
 
 export interface KaynakInfo {
   kelime: string;
@@ -19,10 +24,18 @@ export interface KaynakInfo {
   targetLanguage?: string;
 }
 
-let cachedIndex: Map<string, any> | null = null;
-let cachedList: any[] = [];
+interface IndexedLegacyEntry {
+  key: string;
+  headword: string;
+  hwNorm: string;
+  meaning: string;
+  mTr: string;
+  mEn: string;
+  kaynak: KaynakInfo;
+}
+
 let cachedSourcesByHeadword: Map<string, KaynakInfo[]> | null = null;
-let cachedLegacyEntries: { key: string; headword: string; meaning: string; kaynak: KaynakInfo }[] | null = null;
+let cachedLegacyEntries: IndexedLegacyEntry[] | null = null;
 
 function isTurkishSource(k: KaynakInfo): boolean {
   const tl = String(k.targetLanguage || '').toLowerCase();
@@ -70,14 +83,15 @@ function getLegacySources() {
   }
   const { entries } = loadDictionaryData();
   const sourcesMap = new Map<string, KaynakInfo[]>();
-  const legacyList: { key: string; headword: string; meaning: string; kaynak: KaynakInfo }[] = [];
+  const legacyList: IndexedLegacyEntry[] = [];
   const dedup = new Set<string>();
 
   for (const item of entries) {
     const headword = String(item.kelime || item.word || item.spelling || item.headword || '').trim();
     const meaning = extractLegacyMeaning(item);
     if (!headword || !meaning) continue;
-    const k = normKey(normalizePalochka(headword).toLowerCase());
+    const hwNorm = normalizePalochka(headword).toLowerCase();
+    const k = normKey(hwNorm);
     if (!k) continue;
 
     const kaynak: KaynakInfo = {
@@ -100,7 +114,15 @@ function getLegacySources() {
     if (arr) arr.push(kaynak);
     else sourcesMap.set(k, [kaynak]);
 
-    legacyList.push({ key: k, headword, meaning, kaynak });
+    legacyList.push({
+      key: k,
+      headword,
+      hwNorm,
+      meaning,
+      mTr: meaning.toLocaleLowerCase('tr-TR'),
+      mEn: meaning.toLowerCase(),
+      kaynak,
+    });
   }
 
   cachedSourcesByHeadword = sourcesMap;
@@ -108,53 +130,31 @@ function getLegacySources() {
   return { sourcesMap, legacyList };
 }
 
-function getIndex() {
-  if (cachedIndex) return { index: cachedIndex, list: cachedList };
-  const p = path.join(process.cwd(), 'public', 'data', 'linguistic', 'lexemes.json');
-  const raw = JSON.parse(fs.readFileSync(p, 'utf-8'));
-  const list = (Array.isArray(raw) ? raw : raw.lexemes ?? []).filter((l: any) => l?.status !== 'uncertain');
-  const index = buildLexemeIndex(list);
-  cachedIndex = index;
-  cachedList = list;
-  return { index, list };
-}
-
-function toStringList(val: any): string[] {
-  if (!val) return [];
-  if (Array.isArray(val)) {
-    return val.flatMap((v) => String(v || '').split(/[;,/]+/)).map((s) => s.trim()).filter(Boolean);
-  }
-  return String(val).split(/[;,/]+/).map((s) => s.trim()).filter(Boolean);
-}
-
-function formatField(val: any): string {
+function formatField(val: unknown): string {
   if (!val) return '';
   if (Array.isArray(val)) return val.filter(Boolean).join(', ');
   return String(val).trim();
 }
 
-function resolveDialect(lex: any, kaynaklar: KaynakInfo[]): string {
+function resolveDialect(lex: CanonicalLexemeRecord, kaynaklar: KaynakInfo[]): string {
   if (typeof lex.dialect === 'string' && lex.dialect.trim()) return lex.dialect.trim();
   const id = String(lex.id || '');
   if (id.includes('KBD')) return 'KBD';
   if (id.includes('ADY')) return 'ADY';
   if (kaynaklar[0]?.dialect) return kaynaklar[0].dialect;
-  if (lex.dialectVariants?.kabardian && !lex.dialectVariants?.adyghe) return 'KBD';
-  if (lex.dialectVariants?.adyghe && !lex.dialectVariants?.kabardian) return 'ADY';
   return 'COMMON';
 }
 
-function collectSourcesForLex(lex: any, sourcesMap: Map<string, KaynakInfo[]>): KaynakInfo[] {
+function collectSourcesForLex(lex: CanonicalLexemeRecord, sourcesMap: Map<string, KaynakInfo[]>): KaynakInfo[] {
+  // Match strictly against attested canonical headword/form — NEVER unverified synthetic dialectVariants
   const forms = new Set<string>();
-  const addForm = (f: any) => {
+  const addForm = (f: unknown) => {
     if (!f || typeof f !== 'string') return;
     const k = normKey(normalizePalochka(f).toLowerCase());
     if (k) forms.add(k);
   };
   addForm(lex.form);
   addForm(lex.headword);
-  addForm(lex.dialectVariants?.adyghe);
-  addForm(lex.dialectVariants?.kabardian);
 
   const collected: KaynakInfo[] = [];
   const seenSrc = new Set<string>();
@@ -171,24 +171,21 @@ function collectSourcesForLex(lex: any, sourcesMap: Map<string, KaynakInfo[]>): 
   collected.sort((a, b) => (isTurkishSource(b) ? 1 : 0) - (isTurkishSource(a) ? 1 : 0));
   return collected;
 }
-let cachedRootFormMap: Map<string, string> | null = null;
-function getRootFormMap(): Map<string, string> {
-  if (cachedRootFormMap) return cachedRootFormMap;
-  const map = new Map<string, string>();
-  try {
-    const rootsPath = path.join(process.cwd(), 'public', 'data', 'linguistic', 'roots.json');
-    if (fs.existsSync(rootsPath)) {
-      const raw = JSON.parse(fs.readFileSync(rootsPath, 'utf-8'));
-      const arr = Array.isArray(raw) ? raw : raw?.roots ?? [];
-      for (const r of arr) {
-        const rid = r?.id || r?.rootId;
-        const rform = r?.form || r?.rootForm || r?.headword || r?.root;
-        if (rid && rform) map.set(String(rid), String(rform));
-      }
-    }
-  } catch (e) { console.error('roots.json okunamadi:', e); }
-  cachedRootFormMap = map;
-  return map;
+
+function mapResolvedSourceToKaynak(
+  src: ResolvedLexemeSource,
+  form: string,
+  meaningFallback: string,
+): KaynakInfo {
+  return {
+    kelime: form,
+    sözlük: src.title || src.rawLabel,
+    anlam: meaningFallback,
+    author: src.author,
+    year: src.year,
+    dialect: src.dialectLabel,
+    sourceFile: src.file,
+  };
 }
 
 export async function GET(request: NextRequest) {
@@ -196,87 +193,43 @@ export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
     const rawQ = (searchParams.get('q') || '').trim();
-    const mode = (searchParams.get('mode') || 'baslayan').toLowerCase();
+    const rawMode = (searchParams.get('mode') || 'baslayan').toLowerCase();
+    const mode: 'tam' | 'baslayan' | 'iceren' =
+      rawMode === 'tam' || rawMode === 'iceren' ? rawMode : 'baslayan';
     const limit = Math.max(1, Math.min(100, parseInt(searchParams.get('limit') || '40', 10)));
 
-    if (!rawQ) return NextResponse.json({ success: true, results: [], total: 0, ms: 0 });
-
-    const hasCyrillic = /[\u0400-\u04FF]/.test(rawQ);
-     const q = hasCyrillic
-       ? normalizePalochka(rawQ).toLowerCase()
-       : normalizePalochka(normalizeLatinToKiril(rawQ)).toLowerCase();
-    const qAlt = q.includes('е') ? q.replace(/е/g, 'э') : q.includes('э') ? q.replace(/э/g, 'е') : null;
-    const qNoPal = qAlt ? qAlt.replace(/Ӏ(?!.*Ӏ)/, '') : q.includes('Ӏ') ? q.replace(/Ӏ(?!.*Ӏ)/, '') : null;
-
-    const rawLower = rawQ.toLocaleLowerCase('tr-TR');
-    const rawEnLower = rawQ.toLowerCase();
-
-    const { index, list } = getIndex();
-    const { sourcesMap, legacyList } = getLegacySources();
-
-    const exact = index.get(normKey(q));
-    const exactAlt = qAlt ? index.get(normKey(qAlt)) : null;
-    const exactNoPal = qNoPal ? index.get(normKey(qNoPal)) : null;
-
-    const circassianStarts: any[] = [];
-    const circassianContains: any[] = [];
-    const translationExact: any[] = [];
-    const translationStarts: any[] = [];
-    const translationContains: any[] = [];
-
-    for (const lex of list) {
-      const form = normalizePalochka(String(lex.form || lex.headword || '')).toLowerCase();
-
-      if (form && mode !== 'tam') {
-        if (form.startsWith(q) && form !== q) circassianStarts.push(lex);
-        else if (qAlt && form.startsWith(qAlt) && form !== qAlt) circassianStarts.push(lex);
-        else if (qNoPal && form.startsWith(qNoPal) && form !== qNoPal) circassianStarts.push(lex);
-        else if (mode === 'iceren' && q.length >= 2 && form.includes(q)) circassianContains.push(lex);
-      }
-
-      const trChunks = toStringList(lex.translations?.tr);
-      const otherChunks = [
-        ...toStringList(lex.translations?.en),
-        ...toStringList(lex.translations?.ru),
-        ...toStringList(lex.translations?.ar),
-        ...toStringList(lex.literalMeaning),
-      ];
-
-      let matchedRank = 0;
-      for (const chunk of trChunks) {
-        const c = chunk.toLocaleLowerCase('tr-TR');
-        if (c === rawLower) matchedRank = Math.max(matchedRank, 3);
-        else if (mode !== 'tam' && (c.startsWith(rawLower) || c.split(/\s+/).some((w) => w.startsWith(rawLower)))) matchedRank = Math.max(matchedRank, 2);
-        else if (mode !== 'tam' && c.includes(rawLower)) matchedRank = Math.max(matchedRank, 1);
-      }
-      for (const chunk of otherChunks) {
-        const c = chunk.toLowerCase();
-        if (c === rawEnLower) matchedRank = Math.max(matchedRank, 3);
-        else if (mode !== 'tam' && (c.startsWith(rawEnLower) || c.split(/\s+/).some((w) => w.startsWith(rawEnLower)))) matchedRank = Math.max(matchedRank, 2);
-        else if (mode !== 'tam' && c.includes(rawEnLower)) matchedRank = Math.max(matchedRank, 1);
-      }
-
-      if (matchedRank === 3) translationExact.push(lex);
-      else if (matchedRank === 2) translationStarts.push(lex);
-      else if (matchedRank === 1 && (mode === 'iceren' || rawLower.length >= 3)) translationContains.push(lex);
+    if (!rawQ) {
+      return NextResponse.json({ success: true, results: [], conceptMatches: [], total: 0, ms: 0 });
     }
+
+    const searchRes = searchMultilingualCrossDialect(rawQ, { mode, limit });
+    const rootFormMap = getCanonicalRootFormMap();
 
     const seen = new Set<string>();
     const seenForms = new Set<string>();
-    const results: any[] = [];
+    const results: Record<string, unknown>[] = [];
 
-    const pushLex = (lex: any) => {
-      if (!lex || seen.has(lex.id) || results.length >= limit) return;
+    for (const lex of searchRes.lexemeMatches) {
+      if (!lex || seen.has(lex.id) || results.length >= limit) continue;
       seen.add(lex.id);
       const fk = normKey(normalizePalochka(String(lex.form || '')).toLowerCase());
       if (fk) seenForms.add(fk);
 
-      const kaynaklar = collectSourcesForLex(lex, sourcesMap);
-      const resolvedDialect = resolveDialect(lex, kaynaklar);
-
+      const resolvedSources = resolveCanonicalLexemeSources(lex);
       const translations = { ...(lex.translations || {}) };
-      let trText = formatField(translations.tr);
-      if (!trText) {
+      let trText = formatField(translations.tr ?? lex.tr ?? lex.meaning);
+      const enText = formatField(translations.en ?? lex.en);
+      const ruText = formatField(translations.ru ?? lex.ru);
+      const arText = formatField(translations.ar ?? lex.ar);
+
+      let kaynaklar: KaynakInfo[] = resolvedSources.map((s) =>
+        mapResolvedSourceToKaynak(s, lex.form, trText || enText || ruText || ''),
+      );
+
+      // Load legacy dictionary index lazily ONLY if canonical record lacks both Turkish gloss and resolved sources
+      if (!trText && kaynaklar.length === 0) {
+        const { sourcesMap } = getLegacySources();
+        kaynaklar = collectSourcesForLex(lex, sourcesMap);
         const trSrc = kaynaklar.find(isTurkishSource);
         if (trSrc) {
           const cleanedTr = cleanMeaningSummary(trSrc.anlam);
@@ -287,75 +240,63 @@ export async function GET(request: NextRequest) {
         }
       }
 
-      const item: any = {
+      const resolvedDialect = resolveDialect(lex, kaynaklar);
+      const senses = extractStructuredSenses(lex);
+
+      const item: Record<string, unknown> = {
         id: lex.id,
         form: lex.form,
         ipa: lex.ipa ?? null,
-        partOfSpeech: lex.partOfSpeech ?? null,
+        partOfSpeech: lex.partOfSpeech ?? lex.pos ?? null,
         dialect: resolvedDialect,
         lehce: resolvedDialect,
         translations,
         kaynaklar,
+        resolvedSources,
       };
 
       if (trText) item.tr = trText;
-      const enText = formatField(translations.en);
       if (enText) item.en = enText;
-      const ruText = formatField(translations.ru);
       if (ruText) item.ru = ruText;
-      const arText = formatField(translations.ar);
       if (arText) item.ar = arText;
+      if (senses.length > 0) item.senses = senses;
       if (lex.literalMeaning) item.literalMeaning = String(lex.literalMeaning);
       if (lex.rootIds?.length) {
-          item.rootIds = lex.rootIds;
-          const rf = getRootFormMap().get(String(lex.rootIds[0]));
-          if (rf) item.rootForm = rf;
-        }
+        item.rootIds = lex.rootIds;
+        const rf = rootFormMap.get(String(lex.rootIds[0]));
+        if (rf) item.rootForm = rf;
+      }
       if (lex.wordFamilyId) item.wordFamilyId = lex.wordFamilyId;
-       if (lex.etymologyType) item.etymologyType = lex.etymologyType;
+      if (lex.etymologyType) item.etymologyType = lex.etymologyType;
       if (lex.conceptId) item.conceptId = lex.conceptId;
       if (lex.dialectVariants) item.dialectVariants = lex.dialectVariants;
 
       results.push(item);
-    };
-
-    const rankTranslationMatch = (a: any, b: any) => {
-      const aLemma = a.isLemma ? 1 : 0;
-      const bLemma = b.isLemma ? 1 : 0;
-      if (bLemma !== aLemma) return bLemma - aLemma;
-      const lenDiff = String(a.form || '').length - String(b.form || '').length;
-      if (lenDiff !== 0) return lenDiff;
-      return String(a.id || '').localeCompare(String(b.id || ''));
-    };
-
-    translationExact.sort(rankTranslationMatch);
-    translationStarts.sort(rankTranslationMatch);
-    translationContains.sort(rankTranslationMatch);
-
-    if (exact) pushLex(exact);
-    if (exactAlt) pushLex(exactAlt);
-    if (exactNoPal) pushLex(exactNoPal);
-    for (const lex of translationExact) pushLex(lex);
-    for (const lex of circassianStarts) pushLex(lex);
-    for (const lex of translationStarts) pushLex(lex);
-    for (const lex of circassianContains) pushLex(lex);
-    for (const lex of translationContains) pushLex(lex);
+    }
 
     if (results.length < limit) {
+      const hasCyrillic = /[\u0400-\u04FF]/.test(rawQ);
+      const q = hasCyrillic
+        ? normalizePalochka(rawQ).toLowerCase()
+        : normalizePalochka(normalizeLatinToKiril(rawQ)).toLowerCase();
+      const qAlt = q.includes('е') ? q.replace(/е/g, 'э') : q.includes('э') ? q.replace(/э/g, 'е') : null;
+      const rawLower = rawQ.toLocaleLowerCase('tr-TR');
+      const rawEnLower = rawQ.toLowerCase();
+      const allowContains = mode === 'iceren' || rawLower.length >= 3;
+      const allowCircContains = mode === 'iceren' && q.length >= 2;
+
+      const { legacyList } = getLegacySources();
       const groupedLegacy = new Map<string, { headword: string; kaynaklar: KaynakInfo[] }>();
       for (const leg of legacyList) {
         if (seenForms.has(leg.key)) continue;
-        const hwNorm = normalizePalochka(leg.headword).toLowerCase();
-        const mTr = leg.meaning.toLocaleLowerCase('tr-TR');
-        const mEn = leg.meaning.toLowerCase();
 
         const isCircMatch =
-          hwNorm === q || (qAlt && hwNorm === qAlt) ||
-          (mode !== 'tam' && (hwNorm.startsWith(q) || (qAlt && hwNorm.startsWith(qAlt)) || (mode === 'iceren' && q.length >= 2 && hwNorm.includes(q))));
+          leg.hwNorm === q || (qAlt && leg.hwNorm === qAlt) ||
+          (mode !== 'tam' && (leg.hwNorm.startsWith(q) || (qAlt && leg.hwNorm.startsWith(qAlt)) || (allowCircContains && leg.hwNorm.includes(q))));
 
         const isMeaningMatch =
-          mTr === rawLower || mEn === rawEnLower ||
-          (mode !== 'tam' && (mTr.startsWith(rawLower) || mEn.startsWith(rawEnLower) || ((mode === 'iceren' || rawLower.length >= 3) && (mTr.includes(rawLower) || mEn.includes(rawEnLower)))));
+          leg.mTr === rawLower || leg.mEn === rawEnLower ||
+          (mode !== 'tam' && (leg.mTr.startsWith(rawLower) || leg.mEn.startsWith(rawEnLower) || (allowContains && (leg.mTr.includes(rawLower) || leg.mEn.includes(rawEnLower)))));
 
         if (!isCircMatch && !isMeaningMatch) continue;
 
@@ -386,9 +327,16 @@ export async function GET(request: NextRequest) {
 
     const ms = Date.now() - start;
     if (ms > 500) console.warn(`[search] YAVAS: ${rawQ} ${ms}ms`);
-    return NextResponse.json({ success: true, results, total: results.length, ms });
-  } catch (e: any) {
+    return NextResponse.json({
+      success: true,
+      results,
+      conceptMatches: searchRes.conceptMatches,
+      total: results.length,
+      ms,
+    });
+  } catch (e: unknown) {
+    const message = e instanceof Error ? e.message : String(e);
     console.error('[search] Hata:', e);
-    return NextResponse.json({ success: false, error: e.message }, { status: 500 });
+    return NextResponse.json({ success: false, error: message }, { status: 500 });
   }
 }
