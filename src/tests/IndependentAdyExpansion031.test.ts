@@ -30,11 +30,11 @@ const EXPANSION_031_ITEMS: Array<[string, string, string, string, string]> = [
   ['L-ADY-DEK1OTEN', 'дэкӀотэн', 'verb', 'SEE_OFF', 'L-DEK-UETEN'],
   ['L-ADY-ZEXESHYPYK1YN', 'зэхэшыпыкӀын', 'verb', 'SORT_OUT', 'L-ZEXESHCHYPYK-YN'],
   ['L-ADY-SYHATYSH1', 'сыхьатышӀ', 'noun', 'WATCHMAKER', 'L-WIKT-KBD-28412'],
-  ['L-ADY-KUPE1UN', 'купэӀун', 'noun', 'AXLEPIN_CART_AXLE_WHICH', 'L-WIKT-KBD-30357'],
+  ['L-ADY-KUPE1UN', 'купэӀун', 'noun', 'AXLE_PIN', 'L-WIKT-KBD-30357'],
   ['L-ADY-CH1YPLH', 'чӀыплъ', 'noun', 'BEET', 'L-SHCH-YPLH'],
   ['L-ADY-SHWHARYKHON', 'шъхьарыхъон', 'noun', 'HOOD', 'L-KBDNEW-40851'],
   ['L-ADY-K1YTEN', 'кӀытэн', 'verb', 'SOAK', 'L-KBD-05183'],
-  ['L-ADY-BZEDZHASH1E', 'бзэджашӀэ', 'noun', 'VILLIAN', 'L-WIKT-KBD-30310'],
+  ['L-ADY-BZEDZHASH1E', 'бзэджашӀэ', 'noun', 'VILLAIN', 'L-WIKT-KBD-30310'],
   ['L-ADY-THAK1EN', 'тхьакӀэн', 'verb', 'WASH_DISHES', 'L-THESHCH-EN'],
   ['L-ADY-TEGHETK1ON', 'тегъэткӀон', 'verb', 'DRIP', 'L-WIKT-KBD-33635'],
   ['L-ADY-GOK1YN', 'гокӀын', 'verb', 'SEPARATE', 'L-GUEK-YN'],
@@ -101,7 +101,7 @@ describe('TASK-ADY-EXPANSION-031 — İkinci 50 Kaynaklı Bağımsız ADY Lexeme
     expect(roots).toHaveLength(4674);
     expect(families).toHaveLength(7952);
     expect(wordFamilies).toHaveLength(7952);
-    expect(activeConcepts).toHaveLength(17991);
+    expect(activeConcepts).toHaveLength(17990);
     expect(morphemes).toHaveLength(373);
   });
 

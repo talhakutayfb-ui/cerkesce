@@ -82,7 +82,7 @@ describe('TASK-INDEPENDENT-ADY-LEXEME-PILOT-029 — İkinci Pilot (25 Bağımsı
     expect(roots).toHaveLength(4674);
     expect(families).toHaveLength(7952);
     expect(wordFamilies).toHaveLength(7952);
-    expect(activeConcepts).toHaveLength(17991);
+    expect(activeConcepts).toHaveLength(17990);
   });
 
   it('2) 25 yeni ADY kaydının şeması, kaynakları ve kanıtsız kök/aile yasağı korunur', () => {

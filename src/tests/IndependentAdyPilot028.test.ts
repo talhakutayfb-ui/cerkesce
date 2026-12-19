@@ -44,7 +44,7 @@ describe('TASK-INDEPENDENT-ADY-PILOT-028 — Bağımsız ADY Lexeme Pilotu', () 
     expect(roots).toHaveLength(4674);
     expect(families).toHaveLength(7952);
     expect(wordFamilies).toHaveLength(7952);
-    expect(activeConcepts).toHaveLength(17991);
+    expect(activeConcepts).toHaveLength(17990);
   });
 
   it('2) 3 yeni bağımsız ADY kaydı geçerli Concept ve kaynaklarla eklendi; kanıtsız Root/WordFamily bağlanmadı', () => {
