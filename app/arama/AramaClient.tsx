@@ -29,37 +29,35 @@ import {
 import { MagnifyingGlassIcon, HeartIcon, Cross2Icon } from "@radix-ui/react-icons";
 import { AkilliKlavye } from "@/components/features/AkilliKlavye";
 import "./arama.css";
-import { getDialectMapper } from "@/lib/dialectRules";
-import { DialectCode } from "@/domain/dialect/types/DialectTypes";
+import { formatIpaProvenance } from "@/lib/normalizers/lexemeProvenanceResolver";
+import {
+  filterAramaResultsByDialect,
+  formatConfidenceLabel,
+  formatDialectBadge,
+  normalizeAramaConceptMatches,
+  normalizeAramaResult,
+  type AramaConceptMatch,
+  type AramaDialectFilter,
+  type AramaLexemeResult,
+} from "@/lib/search/aramaViewModel";
 
-type LexemeResult = { id: string; form: string; tr: string; ipa: string; partOfSpeech: string; dialectVariants?: { adyghe?: string; kabardian?: string }; };
 type RawResult = Record<string, unknown>;
 const POPULAR_TERMS = ["гу", "псы", "унэ", "шы", "псалъэ"];
 const GECMIS_KEY = "cerkesce-arama-gecmisi";
 const FAVORI_KEY = "cerkesce-favoriler";
 
-function asString(v: unknown): string { if (typeof v === "string") return v; return v == null ? "" : String(v); }
 export function isNavigableLexemeId(id: string): boolean {
   const trimmed = id.trim();
   if (!trimmed) return false;
   return !trimmed.startsWith("DICT-");
-}
-function normalizeResult(raw: RawResult): LexemeResult {
-  return {
-    id: asString(raw.id ?? raw.lexemeId ?? raw.form),
-    form: asString(raw.form ?? raw.headword ?? raw.lexeme),
-    tr: asString(raw.tr ?? raw.turkish ?? raw.meaning_tr ?? raw.meaning),
-    ipa: asString(raw.ipa ?? raw.pronunciation),
-    partOfSpeech: asString(raw.pos ?? raw.partOfSpeech),
-    dialectVariants: (raw.dialectVariants as { adyghe?: string; kabardian?: string } | undefined),
-  };
 }
 
 export default function AramaClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [query, setQuery] = useState("");
-  const [results, setResults] = useState<LexemeResult[]>([]);
+  const [results, setResults] = useState<AramaLexemeResult[]>([]);
+  const [conceptMatches, setConceptMatches] = useState<AramaConceptMatch[]>([]);
   const [loading, setLoading] = useState(false);
   const [searched, setSearched] = useState(false);
   const [error, setError] = useState("");
@@ -69,9 +67,9 @@ export default function AramaClient() {
   const [favoritesLoaded, setFavoritesLoaded] = useState(false);
   const [gecmis, setGecmis] = useState<string[]>([]);
   const [klavyeAcik, setKlavyeAcik] = useState(false);
-  const [oneriler, setOneriler] = useState<LexemeResult[]>([]);
+  const [oneriler, setOneriler] = useState<AramaLexemeResult[]>([]);
   const [oneriAcik, setOneriAcik] = useState(false);
-  const [dialect, setDialect] = useState<"all" | "adyghe" | "kabardian">("all");
+  const [dialect, setDialect] = useState<AramaDialectFilter>("all");
   const requestIdRef = useRef(0);
   const initialSearchDoneRef = useRef(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -97,7 +95,7 @@ export default function AramaClient() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setQuery(""); setResults([]); setSearched(false); setError(""); setOneriAcik(false);
+        setQuery(""); setResults([]); setConceptMatches([]); setSearched(false); setError(""); setOneriAcik(false);
       }
     };
     window.addEventListener("keydown", onKey);
@@ -113,8 +111,8 @@ export default function AramaClient() {
         const res = await fetch(`/api/search?q=${encodeURIComponent(trimmed)}&limit=5`);
         if (!res.ok) return;
         const data = await res.json();
-        const list: LexemeResult[] = Array.isArray(data.results) ? data.results.map((r: RawResult) => normalizeResult(r)) : [];
-        setOneriler(list.filter((r: LexemeResult) => r.form !== trimmed && r.form.toLowerCase() !== trimmed.toLowerCase()).slice(0, 5));
+        const list: AramaLexemeResult[] = Array.isArray(data.results) ? data.results.map((r: RawResult) => normalizeAramaResult(r)) : [];
+        setOneriler(list.filter((r: AramaLexemeResult) => r.form !== trimmed && r.form.toLowerCase() !== trimmed.toLowerCase()).slice(0, 5));
         setOneriAcik(true);
       } catch {}
     }, 300);
@@ -143,7 +141,7 @@ export default function AramaClient() {
     const trimmed = term.trim();
     if (!trimmed) {
       requestIdRef.current += 1;
-      setResults([]); setSearched(false); setError(""); setMs(0);
+      setResults([]); setConceptMatches([]); setSearched(false); setError(""); setMs(0);
       router.replace("/arama", { scroll: false });
       return;
     }
@@ -158,11 +156,12 @@ export default function AramaClient() {
       const data = await res.json();
       if (requestId !== requestIdRef.current) return;
       const list = Array.isArray(data.results) ? data.results : [];
-      setResults(list.map((r: RawResult) => normalizeResult(r)));
+      setResults(list.map((r: RawResult) => normalizeAramaResult(r)));
+      setConceptMatches(normalizeAramaConceptMatches(data.conceptMatches));
       setMs(typeof data.ms === "number" ? data.ms : Math.round(performance.now() - started));
     } catch {
       if (requestId !== requestIdRef.current) return;
-      setResults([]); setMs(0); setError("Arama şu anda tamamlanamadı. Lütfen tekrar dene.");
+      setResults([]); setConceptMatches([]); setMs(0); setError("Arama şu anda tamamlanamadı. Lütfen tekrar dene.");
     } finally {
       if (requestId === requestIdRef.current) setLoading(false);
     }
@@ -175,7 +174,8 @@ export default function AramaClient() {
     if (q) { initialSearchDoneRef.current = true; setQuery(q); doSearch(q); }
   }, [searchParams, doSearch]);
 
-  const visibleResults = showFavorites ? results.filter((r: LexemeResult) => favorites.has(r.id)) : results;
+  const dialectFilteredResults = filterAramaResultsByDialect(results, dialect);
+  const visibleResults = showFavorites ? dialectFilteredResults.filter((r: AramaLexemeResult) => favorites.has(r.id)) : dialectFilteredResults;
   const toggleFavorite = (id: string) => {
     setFavorites((p: Set<string>) => { const n = new Set(p); if (n.has(id)) n.delete(id); else n.add(id); return n; });
   };
@@ -192,7 +192,7 @@ export default function AramaClient() {
               <form className="search-form" role="search" aria-label="Sözlükte kelime ara" onSubmit={(e) => { e.preventDefault(); doSearch(query); }}>
                 <Text as="label" htmlFor="arama-girdisi" size="2" weight="medium" className="search-label">Sözlükte ara</Text>
                 <Flex gap="2" className="search-controls">
-                  <TextField.Root id="arama-girdisi" size="3" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Türkçe veya Çerkesce ara..." aria-label="Aranacak kelime" autoComplete="off" spellCheck={false} className="search-input">
+                  <TextField.Root id="arama-girdisi" size="3" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Türkçe, İngilizce, Rusça veya Çerkesce ara..." aria-label="Aranacak kelime" autoComplete="off" spellCheck={false} className="search-input">
                     <TextField.Slot><MagnifyingGlassIcon aria-hidden="true" /></TextField.Slot>
                   </TextField.Root>
                   <Button type="submit" size="3" highContrast disabled={loading} className="search-submit">{loading ? <Spinner size="2" /> : "Ara"}</Button>
@@ -207,7 +207,7 @@ export default function AramaClient() {
                 <Box className="oneri-kutu">
                   <Text size="1" weight="medium" className="oneri-baslik">Bunu mu demek istediniz?</Text>
                   <Flex gap="2" wrap="wrap" className="oneri-list">
-                    {oneriler.map((o: LexemeResult) => (
+                    {oneriler.map((o: AramaLexemeResult) => (
                       <button key={o.id || o.form} type="button" className="oneri-chip" title={o.tr} onClick={() => { setQuery(o.form); setOneriAcik(false); doSearch(o.form); }}>
                         <span lang="ady-Cyrl" className="oneri-form">{o.form}</span>
                         {o.tr && <span className="oneri-tr">{o.tr}</span>}
@@ -258,17 +258,96 @@ export default function AramaClient() {
                   <Flex align="center" gap="2" wrap="wrap" className="popular-row">
                     <Text size="1" color="gray">Gozlem: Latin {gozlemOku().l} - Kiril {gozlemOku().k}</Text>
                   </Flex>
-                  <Flex align="center" gap="2" wrap="wrap" className="popular-row">
-                    <Text size="1" color="gray">Dialect:</Text>
-                    <button type="button" style={{ background: dialect === "all" ? "#e5e7eb" : "#f3f4f6", color: "#111827", border: "1px solid #d1d5db", borderRadius: "999px", padding: "4px 12px", minWidth: "64px", height: "28px", fontSize: "12px", fontWeight: dialect === "all" ? 700 : 400 }} onClick={() => setDialect("all")}>Зэкӏэ</button>
-                    <button type="button" style={{ background: dialect === "adyghe" ? "#2563eb" : "#dbeafe", color: dialect === "adyghe" ? "#fff" : "#1e40af", border: "1px solid #93c5fd", borderRadius: "999px", padding: "4px 12px", minWidth: "64px", height: "28px", fontSize: "12px", fontWeight: dialect === "adyghe" ? 700 : 400 }} onClick={() => setDialect("adyghe")}>ADY</button>
-                    <button type="button" style={{ background: dialect === "kabardian" ? "#16a34a" : "#dcfce7", color: dialect === "kabardian" ? "#fff" : "#166534", border: "1px solid #86efac", borderRadius: "999px", padding: "4px 12px", minWidth: "64px", height: "28px", fontSize: "12px", fontWeight: dialect === "kabardian" ? 700 : 400 }} onClick={() => setDialect("kabardian")}>KBD</button>
-                  </Flex>
                 </>
               )}
+              <Separator my="4" />
+              <Flex align="center" gap="2" wrap="wrap" className="popular-row" role="group" aria-label="Lehçe filtresi">
+                <Text size="1" color="gray">Lehçe:</Text>
+                <button type="button" aria-pressed={dialect === "all"} style={{ background: dialect === "all" ? "#e5e7eb" : "#f3f4f6", color: "#111827", border: "1px solid #d1d5db", borderRadius: "999px", padding: "4px 12px", minWidth: "64px", height: "28px", fontSize: "12px", fontWeight: dialect === "all" ? 700 : 400 }} onClick={() => setDialect("all")}>Зэкӏэ</button>
+                <button type="button" aria-pressed={dialect === "adyghe"} style={{ background: dialect === "adyghe" ? "#2563eb" : "#dbeafe", color: dialect === "adyghe" ? "#fff" : "#1e40af", border: "1px solid #93c5fd", borderRadius: "999px", padding: "4px 12px", minWidth: "64px", height: "28px", fontSize: "12px", fontWeight: dialect === "adyghe" ? 700 : 400 }} onClick={() => setDialect("adyghe")}>ADY</button>
+                <button type="button" aria-pressed={dialect === "kabardian"} style={{ background: dialect === "kabardian" ? "#16a34a" : "#dcfce7", color: dialect === "kabardian" ? "#fff" : "#166534", border: "1px solid #86efac", borderRadius: "999px", padding: "4px 12px", minWidth: "64px", height: "28px", fontSize: "12px", fontWeight: dialect === "kabardian" ? 700 : 400 }} onClick={() => setDialect("kabardian")}>KBD</button>
+              </Flex>
             </Card>
 
             <Separator my="6" />
+
+            {!loading && !error && conceptMatches.length > 0 && (
+              <section aria-labelledby="kavram-eslesmeleri-baslik" style={{ marginBottom: "24px" }}>
+                <Flex justify="between" align="center" mb="3" wrap="wrap" gap="2">
+                  <Heading as="h2" size="4" weight="bold" id="kavram-eslesmeleri-baslik">Kavram eşleşmeleri</Heading>
+                  <Text size="1" color="gray">{conceptMatches.length} kavram</Text>
+                </Flex>
+                <Flex direction="column" gap="3">
+                  {conceptMatches.slice(0, 5).map((cm) => {
+                    const topMember = cm.kbd[0] ?? cm.ady[0] ?? cm.common[0];
+                    const topSource = topMember?.resolvedSources?.[0];
+                    const confInfo = formatConfidenceLabel(topMember?.confidence);
+                    return (
+                      <Card key={cm.conceptId} variant="surface">
+                        <Flex direction="column" gap="2">
+                          <Flex align="center" justify="between" wrap="wrap" gap="2">
+                            <Flex align="center" gap="2" wrap="wrap">
+                              <Link href={`/kavram/${encodeURIComponent(cm.conceptId)}`}>
+                                <Badge variant="solid" color="indigo" highContrast>{cm.conceptId}</Badge>
+                              </Link>
+                              <Text size="3" weight="bold">{cm.labelTr || cm.labelEn || cm.labelRu || cm.conceptId}</Text>
+                              {(cm.labelEn || cm.labelRu) && (
+                                <Text size="1" color="gray">{[cm.labelEn, cm.labelRu].filter(Boolean).join(" • ")}</Text>
+                              )}
+                            </Flex>
+                            <Flex align="center" gap="2" wrap="wrap">
+                              <Badge variant="soft" color="gray">{cm.uniqueLexemeCount} tekil kayıt</Badge>
+                              {confInfo && <Badge variant="soft" color={confInfo.color}>{confInfo.label}</Badge>}
+                              {cm.isPolysemous && <Badge variant="outline" color="amber">Çok anlamlı</Badge>}
+                            </Flex>
+                          </Flex>
+                          <Flex gap="3" wrap="wrap">
+                            {cm.kbd.length > 0 && (
+                              <Flex align="center" gap="1" wrap="wrap">
+                                <Badge variant="soft" color="green">KBD</Badge>
+                                {cm.kbd.slice(0, 3).map((m) => (
+                                  <Link key={m.id} href={`/lexeme/${encodeURIComponent(m.id)}`}>
+                                    <Text size="2" weight="medium"><span lang="kbd-Cyrl">{m.form}</span></Text>
+                                  </Link>
+                                ))}
+                              </Flex>
+                            )}
+                            {cm.ady.length > 0 && (
+                              <Flex align="center" gap="1" wrap="wrap">
+                                <Badge variant="soft" color="blue">ADY</Badge>
+                                {cm.ady.slice(0, 3).map((m) => (
+                                  <Link key={m.id} href={`/lexeme/${encodeURIComponent(m.id)}`}>
+                                    <Text size="2" weight="medium"><span lang="ady-Cyrl">{m.form}</span></Text>
+                                  </Link>
+                                ))}
+                              </Flex>
+                            )}
+                            {cm.common.length > 0 && (
+                              <Flex align="center" gap="1" wrap="wrap">
+                                <Badge variant="soft" color="indigo">COMMON</Badge>
+                                {cm.common.slice(0, 3).map((m) => (
+                                  <Link key={m.id} href={`/lexeme/${encodeURIComponent(m.id)}`}>
+                                    <Text size="2" weight="medium"><span lang="ady-Cyrl">{m.form}</span></Text>
+                                  </Link>
+                                ))}
+                              </Flex>
+                            )}
+                          </Flex>
+                          {(topMember?.matchedSense?.tr || topSource) && (
+                            <Text size="1" color="gray">
+                              {[
+                                topMember?.matchedSense?.tr ? `Anlam: ${topMember.matchedSense.tr}` : "",
+                                topSource ? `Kaynak: ${topSource.title}${topSource.year ? ` (${topSource.year})` : ""}` : "",
+                              ].filter(Boolean).join(" • ")}
+                            </Text>
+                          )}
+                        </Flex>
+                      </Card>
+                    );
+                  })}
+                </Flex>
+              </section>
+            )}
 
             <section aria-labelledby="sonuclar-baslik" className="results-section">
               <Flex justify="between" align="end" gap="4" wrap="wrap" className="results-heading">
@@ -307,19 +386,12 @@ export default function AramaClient() {
                     <Text size="2" color="gray">{showFavorites ? "Bir kelimenin yanındaki kalp simgesini seçerek buraya ekleyebilirsin." : "Başka bir kelime dene veya popüler aramalardan birini seç."}</Text>
                   </Card>
                 )}
-                {!loading && visibleResults.map((result: LexemeResult, index: number) => {
-                  const displayForm = (() => {
-                    if (dialect === "all") return result.form;
-                    const pre = dialect === "adyghe" ? result.dialectVariants?.adyghe : result.dialectVariants?.kabardian;
-                    if (pre) return pre;
-                    // dialectVariants yoksa, eski DialectMapper kuralla uret
-                    try {
-                      const m = getDialectMapper();
-                      const src = dialect === "adyghe" ? DialectCode.KBD : DialectCode.ADY;
-                      const tgt = dialect === "adyghe" ? DialectCode.ADY : DialectCode.KBD;
-                      return m.transform(result.form, src, tgt);
-                    } catch { return result.form; }
-                  })();
+                {!loading && visibleResults.map((result: AramaLexemeResult, index: number) => {
+                  const displayForm = result.form;
+                  const dialectBadge = formatDialectBadge(result.dialect);
+                  const confInfo = formatConfidenceLabel(result.confidence);
+                  const ipaProv = formatIpaProvenance(result.ipaSource);
+                  const topSource = result.resolvedSources[0];
                   const isFavorite = favorites.has(result.id);
                   const canOpenDetail = isNavigableLexemeId(result.id);
                   const accessibleName = [result.form, result.tr, canOpenDetail ? "Sözlük detayına git" : "Sözlük kaydı"].filter(Boolean).join(". ");
@@ -328,16 +400,33 @@ export default function AramaClient() {
                       <Flex align="center" gap="3" className="result-layout">
                         {canOpenDetail ? (
                           <Link href={`/lexeme/${result.id}`} className="result-main" aria-label={accessibleName}>
-                            <Flex align="center" gap="3" className="result-word-row">
+                            <Flex align="center" gap="2" wrap="wrap" className="result-word-row">
                               <Heading as="h3" size="5" weight="bold" className="result-word"><span lang="ady-Cyrl">{displayForm}</span></Heading>
+                              <Badge variant="soft" color={dialectBadge.color}>{dialectBadge.label}</Badge>
                               {result.partOfSpeech && (<Badge variant="soft" color="indigo" highContrast>{result.partOfSpeech}</Badge>)}
+                              {confInfo && (<Badge variant="outline" color={confInfo.color}>{confInfo.label}</Badge>)}
                             </Flex>
-                            <Text size="2" color="gray" className="result-ipa">{result.ipa ? `[${result.ipa}]` : "Telaffuz bilgisi yok"}</Text>
+                            <Flex align="center" gap="2" wrap="wrap">
+                              <Text size="2" color="gray" className="result-ipa">{result.ipa ? `[${result.ipa}]` : "Telaffuz bilgisi yok"}</Text>
+                              {result.ipa && ipaProv && (
+                                <Badge variant="outline" color={ipaProv.isRuleBased ? "amber" : "teal"} title={ipaProv.tooltip}>{ipaProv.label}</Badge>
+                              )}
+                            </Flex>
+                            {(result.conceptId || result.matchedSense?.tr || topSource) && (
+                              <Text size="1" color="gray">
+                                {[
+                                  result.conceptId ? `Kavram: ${result.conceptId}` : "",
+                                  result.matchedSense?.tr ? `Anlam: ${result.matchedSense.tr}` : "",
+                                  topSource ? `Kaynak: ${topSource.title}${topSource.year ? ` (${topSource.year})` : ""}` : "",
+                                ].filter(Boolean).join(" • ")}
+                              </Text>
+                            )}
                           </Link>
                         ) : (
                           <div className="result-main" data-dict-only="true" aria-label={accessibleName}>
-                            <Flex align="center" gap="3" className="result-word-row" wrap="wrap">
+                            <Flex align="center" gap="2" className="result-word-row" wrap="wrap">
                               <Heading as="h3" size="5" weight="bold" className="result-word"><span lang="ady-Cyrl">{displayForm}</span></Heading>
+                              <Badge variant="soft" color={dialectBadge.color}>{dialectBadge.label}</Badge>
                               {result.partOfSpeech && (<Badge variant="soft" color="indigo" highContrast>{result.partOfSpeech}</Badge>)}
                               <Badge variant="soft" color="gray">Sözlük kaydı</Badge>
                             </Flex>
