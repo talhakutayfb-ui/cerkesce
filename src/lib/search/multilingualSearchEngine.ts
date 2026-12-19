@@ -10,7 +10,7 @@
  */
 
 import { normalizeLatinToKiril } from '@/lib/latinNormalize';
-import { buildLexemeIndex, normKey } from '@/lib/lexemeIndex';
+import { normKey } from '@/lib/lexemeIndex';
 import { normalizePalochka } from '@/domain/utils/normalizePalochka';
 import {
   resolveLexemeSources,
@@ -131,7 +131,7 @@ interface SearchRecord {
 interface CachedSearchIndex {
   version: string;
   list: CanonicalLexemeRecord[];
-  lexemeIndex: Map<string, CanonicalLexemeRecord>;
+  exactFormMap: Map<string, CanonicalLexemeRecord>;
   exactById: Map<string, CanonicalLexemeRecord>;
   records: SearchRecord[];
   exactTranslationMap: Map<string, SearchRecord[]>;
@@ -141,25 +141,38 @@ interface CachedSearchIndex {
 }
 
 const NUMBERED_SENSE_SPLIT_RE = /(?:^|\s)\d+[.)]\s*/g;
+const DIGIT_RE = /\d/;
 const PAREN_RE = /\([^)]*\)/g;
 const GLOSS_SEP_RE = /[;,/]+/;
 const EN_INFINITIVE_RE = /^to\s+(.+)$/i;
+const PLACEHOLDER_MEANINGS = new Set(['?', '??', '???', '-', '--', '']);
 const ADY_EXCLUSIVE_GRAPHEMES_RE = /(?:чъ|жъ|шъ|чӀ|шӀ)/i;
 const KBD_EXCLUSIVE_GRAPHEMES_RE = /(?:кхъ|щӀ|фӀ)/i;
 
 let cachedIndex: CachedSearchIndex | null = null;
 let indexBuildCount = 0;
+let lastBuildMs = 0;
+let lastHeapDeltaMb = 0;
 
-export function getSearchIndexStats(): { buildCount: number; version: string | null; recordCount: number } {
+export function getSearchIndexStats(): {
+  buildCount: number;
+  version: string | null;
+  recordCount: number;
+  lastBuildMs: number;
+  lastHeapDeltaMb: number;
+} {
   return {
     buildCount: indexBuildCount,
     version: cachedIndex?.version ?? null,
     recordCount: cachedIndex?.records.length ?? 0,
+    lastBuildMs,
+    lastHeapDeltaMb,
   };
 }
 
-/** Fast exact Turkish lowercase avoiding ~150k ICU Locale allocations during index build. */
+/** Fast exact Turkish lowercase avoiding regex passes & ICU Locale allocations. */
 export function toLowerTr(s: string): string {
+  if (!s.includes('I') && !s.includes('İ')) return s.toLowerCase();
   return s.replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase();
 }
 
@@ -170,47 +183,67 @@ function formatField(val: unknown): string {
 }
 
 function normalizeToken(raw: string, locale: 'tr' | 'en'): string {
-  const cleaned = raw.replace(/\s+/g, ' ').trim();
+  const needsCollapse = raw.includes('  ') || raw.includes('\t') || raw.includes('\n');
+  const cleaned = needsCollapse ? raw.replace(/\s+/g, ' ').trim() : raw.trim();
+  if (!cleaned) return '';
   return locale === 'tr' ? toLowerTr(cleaned) : cleaned.toLowerCase();
 }
 
-export function extractNormalizedGlossTokens(val: unknown, locale: 'tr' | 'en'): string[] {
-  if (!val) return [];
+function collectGlossTokensInto(
+  val: unknown,
+  locale: 'tr' | 'en',
+  target: Set<string>,
+  ordered?: string[],
+): void {
+  if (!val) return;
   const rawItems = Array.isArray(val) ? val : [val];
-  const out: string[] = [];
-  const seen = new Set<string>();
 
   const pushTok = (s: string) => {
     const t = normalizeToken(s, locale);
-    if (!t || t.length < 1 || seen.has(t)) return;
-    seen.add(t);
-    out.push(t);
+    if (!t || target.has(t)) return;
+    target.add(t);
+    if (ordered) ordered.push(t);
   };
 
-  for (const item of rawItems) {
+  for (let i = 0; i < rawItems.length; i++) {
+    const item = rawItems[i];
     if (!item || typeof item !== 'string') continue;
-    // Split numbered senses like "1. Earth (planet) 2. soil, ground"
-    const numberedParts = item.split(NUMBERED_SENSE_SPLIT_RE);
-    for (const part of numberedParts) {
-      if (!part.trim()) continue;
-      for (const chunk of part.split(GLOSS_SEP_RE)) {
-        const trimmed = chunk.trim();
+    const numberedParts = DIGIT_RE.test(item) ? item.split(NUMBERED_SENSE_SPLIT_RE) : [item];
+    for (let p = 0; p < numberedParts.length; p++) {
+      const part = numberedParts[p];
+      if (!part) continue;
+      const chunks = part.includes(';') || part.includes(',') || part.includes('/') ? part.split(GLOSS_SEP_RE) : [part];
+      for (let c = 0; c < chunks.length; c++) {
+        const trimmed = chunks[c].trim();
         if (!trimmed) continue;
         pushTok(trimmed);
         if (trimmed.includes('(') && trimmed.includes(')')) {
-          const base = trimmed.replace(PAREN_RE, ' ').replace(/\s+/g, ' ').trim();
+          const base = trimmed.replace(PAREN_RE, ' ');
           if (base && base !== trimmed) pushTok(base);
         }
-        if (locale === 'en') {
+        if (
+          locale === 'en' &&
+          trimmed.length > 3 &&
+          (trimmed.charCodeAt(0) === 116 || trimmed.charCodeAt(0) === 84) &&
+          (trimmed.charCodeAt(1) === 111 || trimmed.charCodeAt(1) === 79) &&
+          trimmed.charCodeAt(2) === 32
+        ) {
           const inf = EN_INFINITIVE_RE.exec(trimmed);
           if (inf?.[1]) {
-            const bare = inf[1].replace(PAREN_RE, ' ').replace(/\s+/g, ' ').trim();
+            const bare = inf[1].includes('(') ? inf[1].replace(PAREN_RE, ' ') : inf[1];
             if (bare) pushTok(bare);
           }
         }
       }
     }
   }
+}
+
+export function extractNormalizedGlossTokens(val: unknown, locale: 'tr' | 'en'): string[] {
+  if (!val) return [];
+  const seen = new Set<string>();
+  const out: string[] = [];
+  collectGlossTokensInto(val, locale, seen, out);
   return out;
 }
 
@@ -291,7 +324,30 @@ function rankSearchRecord(a: SearchRecord, b: SearchRecord): number {
   const lenDiff = a.formLen - b.formLen;
   if (lenDiff !== 0) return lenDiff;
   if (b.sourceCount !== a.sourceCount) return b.sourceCount - a.sourceCount;
-  return a.idLower.localeCompare(b.idLower);
+  return a.idLower < b.idLower ? -1 : a.idLower > b.idLower ? 1 : 0;
+}
+
+function registerExactForm(
+  map: Map<string, CanonicalLexemeRecord>,
+  key: string,
+  candidate: CanonicalLexemeRecord,
+  isPrimaryForm: boolean,
+): void {
+  if (!key) return;
+  const prev = map.get(key);
+  if (!prev) {
+    map.set(key, candidate);
+    return;
+  }
+  const prevPrimary = normKey(prev.form) === key ? 1 : 0;
+  const nextPrimary = isPrimaryForm ? 1 : 0;
+  if (nextPrimary !== prevPrimary) {
+    if (nextPrimary > prevPrimary) map.set(key, candidate);
+    return;
+  }
+  const pid = prev.id || '';
+  const nid = candidate.id || '';
+  if (nid < pid) map.set(key, candidate);
 }
 
 function ensureSearchIndex(): CachedSearchIndex {
@@ -299,13 +355,15 @@ function ensureSearchIndex(): CachedSearchIndex {
   if (cachedIndex && version === cachedIndex.version) {
     return cachedIndex;
   }
+  const allLex = getCanonicalLexemes();
+  const conceptsMap = getCanonicalConceptsMap();
+  const t0 = typeof performance !== 'undefined' ? performance.now() : Date.now();
+  const h0 = process.memoryUsage().heapUsed;
   indexBuildCount += 1;
 
-  const allLex = getCanonicalLexemes();
   const list = allLex.filter((l) => l && l.status !== 'uncertain');
-  const lexemeIndex = buildLexemeIndex(list as unknown as Parameters<typeof buildLexemeIndex>[0]) as unknown as Map<string, CanonicalLexemeRecord>;
-  const conceptsMap = getCanonicalConceptsMap();
 
+  const exactFormMap = new Map<string, CanonicalLexemeRecord>();
   const exactById = new Map<string, CanonicalLexemeRecord>();
   const records: SearchRecord[] = [];
   const exactTranslationMap = new Map<string, SearchRecord[]>();
@@ -320,45 +378,54 @@ function ensureSearchIndex(): CachedSearchIndex {
     }
   };
 
-  for (const lex of list) {
+  for (let i = 0; i < list.length; i++) {
+    const lex = list[i];
     exactById.set(lex.id, lex);
     const formNorm = normalizePalochka(String(lex.form || lex.headword || '')).toLowerCase();
     const formKey = formNorm ? normKey(formNorm) : '';
+    if (formKey) {
+      registerExactForm(exactFormMap, formKey, lex, true);
+    }
+    if (typeof lex.literalMeaning === 'string') {
+      const lmTrim = lex.literalMeaning.trim();
+      if (lmTrim && !PLACEHOLDER_MEANINGS.has(lmTrim)) {
+        const parts = lmTrim.includes(',') ? lmTrim.split(',') : [lmTrim];
+        for (let p = 0; p < parts.length; p++) {
+          const pk = normKey(parts[p]);
+          if (pk && pk !== formKey) registerExactForm(exactFormMap, pk, lex, false);
+        }
+      }
+    }
 
     const trTokensSet = new Set<string>();
     const otherTokensSet = new Set<string>();
-
-    const addTokens = (val: unknown, target: Set<string>, locale: 'tr' | 'en') => {
-      for (const t of extractNormalizedGlossTokens(val, locale)) {
-        target.add(t);
-      }
-    };
 
     const trVal = lex.translations?.tr;
     const enVal = lex.translations?.en;
     const ruVal = lex.translations?.ru;
     const arVal = lex.translations?.ar;
 
-    addTokens(trVal, trTokensSet, 'tr');
-    if (lex.tr && lex.tr !== trVal) addTokens(lex.tr, trTokensSet, 'tr');
-    if (lex.meaning && lex.meaning !== trVal && lex.meaning !== lex.tr) addTokens(lex.meaning, trTokensSet, 'tr');
+    collectGlossTokensInto(trVal, 'tr', trTokensSet);
+    if (lex.tr && lex.tr !== trVal) collectGlossTokensInto(lex.tr, 'tr', trTokensSet);
+    if (lex.meaning && lex.meaning !== trVal && lex.meaning !== lex.tr) collectGlossTokensInto(lex.meaning, 'tr', trTokensSet);
 
-    addTokens(enVal, otherTokensSet, 'en');
-    if (lex.en && lex.en !== enVal) addTokens(lex.en, otherTokensSet, 'en');
-    addTokens(ruVal, otherTokensSet, 'en');
-    if (lex.ru && lex.ru !== ruVal) addTokens(lex.ru, otherTokensSet, 'en');
-    addTokens(arVal, otherTokensSet, 'en');
-    if (lex.ar && lex.ar !== arVal) addTokens(lex.ar, otherTokensSet, 'en');
-    if (lex.literalMeaning) addTokens(lex.literalMeaning, otherTokensSet, 'en');
+    collectGlossTokensInto(enVal, 'en', otherTokensSet);
+    if (lex.en && lex.en !== enVal) collectGlossTokensInto(lex.en, 'en', otherTokensSet);
+    collectGlossTokensInto(ruVal, 'en', otherTokensSet);
+    if (lex.ru && lex.ru !== ruVal) collectGlossTokensInto(lex.ru, 'en', otherTokensSet);
+    collectGlossTokensInto(arVal, 'en', otherTokensSet);
+    if (lex.ar && lex.ar !== arVal) collectGlossTokensInto(lex.ar, 'en', otherTokensSet);
+    if (lex.literalMeaning) collectGlossTokensInto(lex.literalMeaning, 'en', otherTokensSet);
 
     if (Array.isArray(lex.senses)) {
-      for (const s of lex.senses) {
+      for (let si = 0; si < lex.senses.length; si++) {
+        const s = lex.senses[si];
         if (!s || typeof s !== 'object') continue;
-        if (s.tr && s.tr !== trVal && s.tr !== lex.tr) addTokens(s.tr, trTokensSet, 'tr');
-        if (s.en && s.en !== enVal && s.en !== lex.en) addTokens(s.en, otherTokensSet, 'en');
-        if (s.ru && s.ru !== ruVal && s.ru !== lex.ru) addTokens(s.ru, otherTokensSet, 'en');
+        if (s.tr && s.tr !== trVal && s.tr !== lex.tr) collectGlossTokensInto(s.tr, 'tr', trTokensSet);
+        if (s.en && s.en !== enVal && s.en !== lex.en) collectGlossTokensInto(s.en, 'en', otherTokensSet);
+        if (s.ru && s.ru !== ruVal && s.ru !== lex.ru) collectGlossTokensInto(s.ru, 'en', otherTokensSet);
         const sar = s.ar ?? s.translations?.ar;
-        if (sar && sar !== arVal && sar !== lex.ar) addTokens(sar, otherTokensSet, 'en');
+        if (sar && sar !== arVal && sar !== lex.ar) collectGlossTokensInto(sar, 'en', otherTokensSet);
       }
     }
 
@@ -384,8 +451,8 @@ function ensureSearchIndex(): CachedSearchIndex {
     };
     records.push(rec);
 
-    for (const t of trTokens) addExactTok(t, rec);
-    for (const t of otherTokens) addExactTok(t, rec);
+    for (let t = 0; t < trTokens.length; t++) addExactTok(trTokens[t], rec);
+    for (let t = 0; t < otherTokens.length; t++) addExactTok(otherTokens[t], rec);
 
     if (conceptId) {
       const cb = conceptMembersMap.get(conceptId);
@@ -412,16 +479,20 @@ function ensureSearchIndex(): CachedSearchIndex {
 
   for (const [cid, c] of conceptsMap.entries()) {
     if (c.status && c.status !== 'active') continue;
-    for (const t of extractNormalizedGlossTokens(c.tr, 'tr')) addConceptLabel(t, cid);
-    for (const t of extractNormalizedGlossTokens(c.en, 'en')) addConceptLabel(t, cid);
-    for (const t of extractNormalizedGlossTokens(c.ru, 'en')) addConceptLabel(t, cid);
+    const cTrSet = new Set<string>();
+    const cOtherSet = new Set<string>();
+    collectGlossTokensInto(c.tr, 'tr', cTrSet);
+    collectGlossTokensInto(c.en, 'en', cOtherSet);
+    collectGlossTokensInto(c.ru, 'en', cOtherSet);
+    for (const t of cTrSet) addConceptLabel(t, cid);
+    for (const t of cOtherSet) addConceptLabel(t, cid);
     addConceptLabel(cid.toLowerCase(), cid);
   }
 
   cachedIndex = {
     version,
     list,
-    lexemeIndex,
+    exactFormMap,
     exactById,
     records,
     exactTranslationMap,
@@ -429,6 +500,9 @@ function ensureSearchIndex(): CachedSearchIndex {
     conceptMembersMap,
     conceptsMap,
   };
+  const t1 = typeof performance !== 'undefined' ? performance.now() : Date.now();
+  lastBuildMs = Math.round((t1 - t0) * 10) / 10;
+  lastHeapDeltaMb = Math.round(((process.memoryUsage().heapUsed - h0) / 1048576) * 10) / 10;
   return cachedIndex;
 }
 
@@ -826,9 +900,9 @@ export function searchMultilingualCrossDialect(
       exactFormMatches.push(candidate);
     }
   };
-  pushExact(idx.lexemeIndex.get(normKey(q)));
-  if (qAlt) pushExact(idx.lexemeIndex.get(normKey(qAlt)));
-  if (qNoPal) pushExact(idx.lexemeIndex.get(normKey(qNoPal)));
+  pushExact(idx.exactFormMap.get(normKey(q)));
+  if (qAlt) pushExact(idx.exactFormMap.get(normKey(qAlt)));
+  if (qNoPal) pushExact(idx.exactFormMap.get(normKey(qNoPal)));
 
   // O(1) exact translation match lookup (TR + EN/RU/AR)
   const translationExactSet = new Set<SearchRecord>();

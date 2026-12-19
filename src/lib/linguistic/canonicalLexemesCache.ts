@@ -94,6 +94,19 @@ let cachedConceptsSig = '';
 let cachedRootForms: Map<string, string> | null = null;
 let cachedRootsSig = '';
 
+let lexemeLoadCount = 0;
+let conceptsLoadCount = 0;
+let rootsLoadCount = 0;
+
+export function getCanonicalCacheStats(): {
+  lexemeLoadCount: number;
+  conceptsLoadCount: number;
+  rootsLoadCount: number;
+  epoch: number;
+} {
+  return { lexemeLoadCount, conceptsLoadCount, rootsLoadCount, epoch: cacheEpoch };
+}
+
 export function getCanonicalDataDir(): string {
   return overrideLingDir ?? DEFAULT_LING_DIR;
 }
@@ -187,6 +200,7 @@ function ensureLexemesLoaded(): CanonicalLexemeRecord[] {
   }
 
   const parsed = readJsonFile(lexPath);
+  lexemeLoadCount += 1;
   const rawList: CanonicalLexemeRecord[] = Array.isArray(parsed)
     ? (parsed as CanonicalLexemeRecord[])
     : Array.isArray((parsed as { lexemes?: unknown[] })?.lexemes)
@@ -323,6 +337,7 @@ export function getCanonicalConceptsMap(): Map<string, CanonicalConceptRecord> {
   const map = new Map<string, CanonicalConceptRecord>();
   if (sig !== 'missing') {
     const parsed = readJsonFile(conceptsPath);
+    conceptsLoadCount += 1;
     const list = Array.isArray(parsed)
       ? parsed
       : Array.isArray((parsed as { concepts?: unknown[] })?.concepts)
@@ -351,6 +366,7 @@ export function getCanonicalRootFormMap(): Map<string, string> {
   if (sig !== 'missing') {
     try {
       const parsed = readJsonFile(rootsPath);
+      rootsLoadCount += 1;
       const arr = Array.isArray(parsed)
         ? parsed
         : Array.isArray((parsed as { roots?: unknown[] })?.roots)

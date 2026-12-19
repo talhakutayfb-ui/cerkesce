@@ -284,7 +284,8 @@ export async function GET(request: NextRequest) {
       results.push(item);
     }
 
-    if (results.length < limit) {
+    // Only load the 34 raw legacy dictionaries on genuine canonical misses (0 canonical hits)
+    if (results.length === 0) {
       const hasCyrillic = /[\u0400-\u04FF]/.test(rawQ);
       const q = hasCyrillic
         ? normalizePalochka(rawQ).toLowerCase()
