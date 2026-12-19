@@ -75,8 +75,8 @@ describe('TASK-INDEPENDENT-ADY-LEXEME-PILOT-029 — İkinci Pilot (25 Bağımsı
   const groupsByConcept = getProjectedGroups();
 
   it('1) kanonik sayılar hedef değerlerle birebir eşleşir', () => {
-    expect(lexemes).toHaveLength(47247);
-    expect(lexemes.filter((l) => l.dialect === 'ADY')).toHaveLength(7832);
+    expect(lexemes).toHaveLength(47253);
+    expect(lexemes.filter((l) => l.dialect === 'ADY')).toHaveLength(7838);
     expect(lexemes.filter((l) => l.dialect === 'KBD')).toHaveLength(33182);
     expect(lexemes.filter((l) => l.dialect === 'COMMON')).toHaveLength(6233);
     expect(roots).toHaveLength(4674);
