@@ -39,6 +39,11 @@ const GECMIS_KEY = "cerkesce-arama-gecmisi";
 const FAVORI_KEY = "cerkesce-favoriler";
 
 function asString(v: unknown): string { if (typeof v === "string") return v; return v == null ? "" : String(v); }
+export function isNavigableLexemeId(id: string): boolean {
+  const trimmed = id.trim();
+  if (!trimmed) return false;
+  return !trimmed.startsWith("DICT-");
+}
 function normalizeResult(raw: RawResult): LexemeResult {
   return {
     id: asString(raw.id ?? raw.lexemeId ?? raw.form),
@@ -316,17 +321,29 @@ export default function AramaClient() {
                     } catch { return result.form; }
                   })();
                   const isFavorite = favorites.has(result.id);
-                  const accessibleName = [result.form, result.tr, "Sözlük detayına git"].filter(Boolean).join(". ");
+                  const canOpenDetail = isNavigableLexemeId(result.id);
+                  const accessibleName = [result.form, result.tr, canOpenDetail ? "Sözlük detayına git" : "Sözlük kaydı"].filter(Boolean).join(". ");
                   return (
                     <Card key={result.id || `${result.form}-${index}`} variant="surface" className="result-card">
                       <Flex align="center" gap="3" className="result-layout">
-                        <Link href={`/lexeme/${result.id}`} className="result-main" aria-label={accessibleName}>
-                          <Flex align="center" gap="3" className="result-word-row">
-                            <Heading as="h3" size="5" weight="bold" className="result-word"><span lang="ady-Cyrl">{displayForm}</span></Heading>
-                            {result.partOfSpeech && (<Badge variant="soft" color="indigo" highContrast>{result.partOfSpeech}</Badge>)}
-                          </Flex>
-                          <Text size="2" color="gray" className="result-ipa">{result.ipa ? `[${result.ipa}]` : "Telaffuz bilgisi yok"}</Text>
-                        </Link>
+                        {canOpenDetail ? (
+                          <Link href={`/lexeme/${result.id}`} className="result-main" aria-label={accessibleName}>
+                            <Flex align="center" gap="3" className="result-word-row">
+                              <Heading as="h3" size="5" weight="bold" className="result-word"><span lang="ady-Cyrl">{displayForm}</span></Heading>
+                              {result.partOfSpeech && (<Badge variant="soft" color="indigo" highContrast>{result.partOfSpeech}</Badge>)}
+                            </Flex>
+                            <Text size="2" color="gray" className="result-ipa">{result.ipa ? `[${result.ipa}]` : "Telaffuz bilgisi yok"}</Text>
+                          </Link>
+                        ) : (
+                          <div className="result-main" data-dict-only="true" aria-label={accessibleName}>
+                            <Flex align="center" gap="3" className="result-word-row" wrap="wrap">
+                              <Heading as="h3" size="5" weight="bold" className="result-word"><span lang="ady-Cyrl">{displayForm}</span></Heading>
+                              {result.partOfSpeech && (<Badge variant="soft" color="indigo" highContrast>{result.partOfSpeech}</Badge>)}
+                              <Badge variant="soft" color="gray">Sözlük kaydı</Badge>
+                            </Flex>
+                            <Text size="2" color="gray" className="result-ipa">{result.ipa ? `[${result.ipa}]` : "Telaffuz bilgisi yok"}</Text>
+                          </div>
+                        )}
                         <Flex align="center" gap="3" className="result-meaning">
                           <Text size="3" weight="medium">{result.tr || "Anlam eklenmemiş"}</Text>
                           <Tooltip content={isFavorite ? "Favorilerden çıkar" : "Favorilere ekle"}>
