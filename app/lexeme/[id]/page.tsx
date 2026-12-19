@@ -42,11 +42,21 @@ export default async function LexemePage({ params }: { params: Promise<{ id: str
     dialect: rel.dialect,
   }));
 
+  const mergedSourceLabels = Array.from(
+    new Set(
+      [
+        ...(Array.isArray(lex.sources) ? lex.sources : []),
+        ...(Array.isArray(lex.dictionaryEvidence?.sources) ? lex.dictionaryEvidence.sources : []),
+      ]
+        .filter((s): s is string => typeof s === 'string')
+        .map((s) => s.trim())
+        .filter(Boolean),
+    ),
+  );
+
   const normalizedLex = {
     ...lex,
-    sources: Array.isArray(lex.sources)
-      ? lex.sources.filter((s): s is string => typeof s === 'string')
-      : undefined,
+    sources: mergedSourceLabels.length > 0 ? mergedSourceLabels : undefined,
     examples: Array.isArray(lex.examples) ? (lex.examples as any) : undefined,
     translations: {
       tr: formatTr(lex.translations?.tr),

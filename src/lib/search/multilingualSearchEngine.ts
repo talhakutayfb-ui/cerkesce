@@ -101,10 +101,16 @@ interface CachedSearchIndex {
 const NUMBERED_SENSE_SPLIT_RE = /(?:^|\s)\d+[.)]\s*/g;
 const PAREN_RE = /\([^)]*\)/g;
 const GLOSS_SEP_RE = /[;,/]+/;
-const ADY_EXCLUSIVE_RE = /(?:чъ|жъ|шъ|чӀ|шӀ)/i;
-const KBD_EXCLUSIVE_RE = /(?:кхъ|щӀ|фӀ)/i;
+const EN_INFINITIVE_RE = /^to\s+(.+)$/i;
+const ADY_EXCLUSIVE_GRAPHEMES_RE = /(?:чъ|жъ|шъ|чӀ|шӀ)/i;
+const KBD_EXCLUSIVE_GRAPHEMES_RE = /(?:кхъ|щӀ|фӀ)/i;
 
 let cachedIndex: CachedSearchIndex | null = null;
+
+/** Fast exact Turkish lowercase avoiding ~150k ICU Locale allocations during index build. */
+export function toLowerTr(s: string): string {
+  return s.replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase();
+}
 
 function formatField(val: unknown): string {
   if (!val) return '';
@@ -114,7 +120,7 @@ function formatField(val: unknown): string {
 
 function normalizeToken(raw: string, locale: 'tr' | 'en'): string {
   const cleaned = raw.replace(/\s+/g, ' ').trim();
-  return locale === 'tr' ? cleaned.toLocaleLowerCase('tr-TR') : cleaned.toLowerCase();
+  return locale === 'tr' ? toLowerTr(cleaned) : cleaned.toLowerCase();
 }
 
 export function extractNormalizedGlossTokens(val: unknown, locale: 'tr' | 'en'): string[] {
@@ -143,6 +149,13 @@ export function extractNormalizedGlossTokens(val: unknown, locale: 'tr' | 'en'):
         if (trimmed.includes('(') && trimmed.includes(')')) {
           const base = trimmed.replace(PAREN_RE, ' ').replace(/\s+/g, ' ').trim();
           if (base && base !== trimmed) pushTok(base);
+        }
+        if (locale === 'en') {
+          const inf = EN_INFINITIVE_RE.exec(trimmed);
+          if (inf?.[1]) {
+            const bare = inf[1].replace(PAREN_RE, ' ').replace(/\s+/g, ' ').trim();
+            if (bare) pushTok(bare);
+          }
         }
       }
     }
@@ -185,19 +198,29 @@ export function extractStructuredSenses(lex: CanonicalLexemeRecord): StructuredS
   return out;
 }
 
-export function resolveCanonicalLexemeSources(lex: CanonicalLexemeRecord): ResolvedLexemeSource[] {
+export function collectCanonicalSourceLabels(lex: CanonicalLexemeRecord): string[] {
   const labels: string[] = [];
+  const seen = new Set<string>();
+  const push = (val: unknown) => {
+    if (typeof val !== 'string') return;
+    const trimmed = val.trim();
+    if (!trimmed) return;
+    const key = trimmed.toLowerCase();
+    if (seen.has(key)) return;
+    seen.add(key);
+    labels.push(trimmed);
+  };
   if (Array.isArray(lex.sources)) {
-    for (const s of lex.sources) {
-      if (typeof s === 'string' && s.trim()) labels.push(s.trim());
-    }
+    for (const s of lex.sources) push(s);
   }
   if (Array.isArray(lex.dictionaryEvidence?.sources)) {
-    for (const s of lex.dictionaryEvidence.sources) {
-      if (typeof s === 'string' && s.trim()) labels.push(s.trim());
-    }
+    for (const s of lex.dictionaryEvidence.sources) push(s);
   }
-  return resolveLexemeSources(labels);
+  return labels;
+}
+
+export function resolveCanonicalLexemeSources(lex: CanonicalLexemeRecord): ResolvedLexemeSource[] {
+  return resolveLexemeSources(collectCanonicalSourceLabels(lex));
 }
 
 function getSourceCount(lex: CanonicalLexemeRecord): number {
@@ -259,25 +282,31 @@ function ensureSearchIndex(): CachedSearchIndex {
       }
     };
 
-    addTokens(lex.translations?.tr, trTokensSet, 'tr');
-    addTokens(lex.tr, trTokensSet, 'tr');
-    addTokens(lex.meaning, trTokensSet, 'tr');
+    const trVal = lex.translations?.tr;
+    const enVal = lex.translations?.en;
+    const ruVal = lex.translations?.ru;
+    const arVal = lex.translations?.ar;
 
-    addTokens(lex.translations?.en, otherTokensSet, 'en');
-    addTokens(lex.en, otherTokensSet, 'en');
-    addTokens(lex.translations?.ru, otherTokensSet, 'en');
-    addTokens(lex.ru, otherTokensSet, 'en');
-    addTokens(lex.translations?.ar, otherTokensSet, 'en');
-    addTokens(lex.ar, otherTokensSet, 'en');
-    addTokens(lex.literalMeaning, otherTokensSet, 'en');
+    addTokens(trVal, trTokensSet, 'tr');
+    if (lex.tr && lex.tr !== trVal) addTokens(lex.tr, trTokensSet, 'tr');
+    if (lex.meaning && lex.meaning !== trVal && lex.meaning !== lex.tr) addTokens(lex.meaning, trTokensSet, 'tr');
+
+    addTokens(enVal, otherTokensSet, 'en');
+    if (lex.en && lex.en !== enVal) addTokens(lex.en, otherTokensSet, 'en');
+    addTokens(ruVal, otherTokensSet, 'en');
+    if (lex.ru && lex.ru !== ruVal) addTokens(lex.ru, otherTokensSet, 'en');
+    addTokens(arVal, otherTokensSet, 'en');
+    if (lex.ar && lex.ar !== arVal) addTokens(lex.ar, otherTokensSet, 'en');
+    if (lex.literalMeaning) addTokens(lex.literalMeaning, otherTokensSet, 'en');
 
     if (Array.isArray(lex.senses)) {
       for (const s of lex.senses) {
         if (!s || typeof s !== 'object') continue;
-        addTokens(s.tr, trTokensSet, 'tr');
-        addTokens(s.en, otherTokensSet, 'en');
-        addTokens(s.ru, otherTokensSet, 'en');
-        addTokens(s.ar ?? s.translations?.ar, otherTokensSet, 'en');
+        if (s.tr && s.tr !== trVal && s.tr !== lex.tr) addTokens(s.tr, trTokensSet, 'tr');
+        if (s.en && s.en !== enVal && s.en !== lex.en) addTokens(s.en, otherTokensSet, 'en');
+        if (s.ru && s.ru !== ruVal && s.ru !== lex.ru) addTokens(s.ru, otherTokensSet, 'en');
+        const sar = s.ar ?? s.translations?.ar;
+        if (sar && sar !== arVal && sar !== lex.ar) addTokens(sar, otherTokensSet, 'en');
       }
     }
 
@@ -355,8 +384,8 @@ function isVerifiedCrossDialect(candidate: string, primaryForm: string, target: 
   const ck = normKey(normalizePalochka(candidate).toLowerCase());
   const pk = normKey(normalizePalochka(primaryForm).toLowerCase());
   if (!ck || ck === pk) return false;
-  if (target === 'KBD' && ADY_EXCLUSIVE_RE.test(candidate)) return false;
-  if (target === 'ADY' && KBD_EXCLUSIVE_RE.test(candidate)) return false;
+  if (target === 'KBD' && ADY_EXCLUSIVE_GRAPHEMES_RE.test(candidate)) return false;
+  if (target === 'ADY' && KBD_EXCLUSIVE_GRAPHEMES_RE.test(candidate)) return false;
   return true;
 }
 
@@ -505,7 +534,7 @@ export function searchMultilingualCrossDialect(
   const qAlt = q.includes('е') ? q.replace(/е/g, 'э') : q.includes('э') ? q.replace(/э/g, 'е') : null;
   const qNoPal = qAlt ? qAlt.replace(/Ӏ(?!.*Ӏ)/, '') : q.includes('Ӏ') ? q.replace(/Ӏ(?!.*Ӏ)/, '') : null;
 
-  const rawLower = trimmed.toLocaleLowerCase('tr-TR');
+  const rawLower = toLowerTr(trimmed);
   const rawEnLower = trimmed.toLowerCase();
 
   // O(1) exact Cyrillic form lookup
@@ -529,8 +558,9 @@ export function searchMultilingualCrossDialect(
   }
   const translationExact = Array.from(translationExactSet).sort(rankSearchRecord);
 
-  // Concept-mediated cross-dialect matching (from exact translation hits & exact concept labels)
+  // Concept-mediated cross-dialect matching (from exact translation hits & corroborated concept labels)
   const matchedConceptScore = new Map<string, number>();
+  const exactMatchedConcepts = new Set<string>();
   const bumpConcept = (cid: string, delta: number) => {
     if (!cid) return;
     const c = idx.conceptsMap.get(cid);
@@ -538,15 +568,26 @@ export function searchMultilingualCrossDialect(
     matchedConceptScore.set(cid, (matchedConceptScore.get(cid) ?? 0) + delta);
   };
 
-  for (const cid of idx.exactConceptLabelMap.get(rawLower) ?? []) bumpConcept(cid, 100);
-  if (rawEnLower !== rawLower) {
-    for (const cid of idx.exactConceptLabelMap.get(rawEnLower) ?? []) bumpConcept(cid, 100);
-  }
   for (const rec of translationExact) {
     if (!rec.conceptId) continue;
-    bumpConcept(rec.conceptId, rec.isLemma ? 40 : 10);
+    exactMatchedConcepts.add(rec.conceptId);
+    bumpConcept(rec.conceptId, rec.isLemma ? 55 : 10);
     if (conceptMatchesQueryDirectly(rec, rawLower, rawEnLower)) {
       bumpConcept(rec.conceptId, rec.dialect === 'KBD' || rec.dialect === 'ADY' ? 20 : 15);
+    }
+  }
+  const conceptLabelHits = new Set<string>([
+    ...(idx.exactConceptLabelMap.get(rawLower) ?? []),
+    ...(rawEnLower !== rawLower ? (idx.exactConceptLabelMap.get(rawEnLower) ?? []) : []),
+  ]);
+  for (const cid of conceptLabelHits) {
+    if (cid.toLowerCase() === rawEnLower) {
+      bumpConcept(cid, 120);
+    } else if (exactMatchedConcepts.has(cid)) {
+      bumpConcept(cid, 40);
+    } else {
+      // Uncorroborated concept label alone must never outrank attested lexemes
+      bumpConcept(cid, 15);
     }
   }
   // If exact Cyrillic query resolved to a known lexeme, also surface its Concept cross-dialect card

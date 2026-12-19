@@ -812,9 +812,18 @@ const variantDisplay = resolveDialectVariantDisplay({
           )}
 
           {(() => {
-            const rawSources = (seciliKelime as { sources?: string[] }).sources;
-            const resolved = resolveLexemeSources(rawSources);
-            if (!resolved.length || Object.keys(cokDilliKarsiliklar).length > 0) return null;
+            const entryAny = seciliKelime as {
+              sources?: string[];
+              dictionaryEvidence?: { sources?: string[] };
+              resolvedSources?: ReturnType<typeof resolveLexemeSources>;
+            };
+            const preResolved = Array.isArray(entryAny.resolvedSources) ? entryAny.resolvedSources : [];
+            const combinedRaw = [
+              ...(Array.isArray(entryAny.sources) ? entryAny.sources : []),
+              ...(Array.isArray(entryAny.dictionaryEvidence?.sources) ? entryAny.dictionaryEvidence.sources : []),
+            ].filter((s): s is string => typeof s === 'string' && s.trim().length > 0);
+            const resolved = preResolved.length > 0 ? preResolved : resolveLexemeSources(combinedRaw);
+            if (!resolved.length) return null;
             return (
               <section className="space-y-2" aria-label="Sözlük tanıklıkları">
                 <SectionHead

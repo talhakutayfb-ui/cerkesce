@@ -6,9 +6,11 @@ import { normKey } from '@/lib/lexemeIndex';
 import { loadDictionaryData } from '@/lib/dictionaryLoader';
 import { getCanonicalRootFormMap, type CanonicalLexemeRecord } from '@/lib/linguistic/canonicalLexemesCache';
 import {
+  collectCanonicalSourceLabels,
   extractStructuredSenses,
   resolveCanonicalLexemeSources,
   searchMultilingualCrossDialect,
+  toLowerTr,
 } from '@/lib/search/multilingualSearchEngine';
 import type { ResolvedLexemeSource } from '@/lib/normalizers/lexemeProvenanceResolver';
 
@@ -119,7 +121,7 @@ function getLegacySources() {
       headword,
       hwNorm,
       meaning,
-      mTr: meaning.toLocaleLowerCase('tr-TR'),
+      mTr: toLowerTr(meaning),
       mEn: meaning.toLowerCase(),
       kaynak,
     });
@@ -215,6 +217,7 @@ export async function GET(request: NextRequest) {
       const fk = normKey(normalizePalochka(String(lex.form || '')).toLowerCase());
       if (fk) seenForms.add(fk);
 
+      const sourceLabels = collectCanonicalSourceLabels(lex);
       const resolvedSources = resolveCanonicalLexemeSources(lex);
       const translations = { ...(lex.translations || {}) };
       let trText = formatField(translations.tr ?? lex.tr ?? lex.meaning);
@@ -226,8 +229,8 @@ export async function GET(request: NextRequest) {
         mapResolvedSourceToKaynak(s, lex.form, trText || enText || ruText || ''),
       );
 
-      // Load legacy dictionary index lazily ONLY if canonical record lacks both Turkish gloss and resolved sources
-      if (!trText && kaynaklar.length === 0) {
+      // Load legacy dictionary index lazily ONLY if canonical record lacks glosses and resolved sources
+      if (!trText && !enText && !ruText && kaynaklar.length === 0) {
         const { sourcesMap } = getLegacySources();
         kaynaklar = collectSourcesForLex(lex, sourcesMap);
         const trSrc = kaynaklar.find(isTurkishSource);
@@ -247,11 +250,13 @@ export async function GET(request: NextRequest) {
         id: lex.id,
         form: lex.form,
         ipa: lex.ipa ?? null,
+        ...(lex.ipaSource ? { ipaSource: lex.ipaSource } : {}),
         partOfSpeech: lex.partOfSpeech ?? lex.pos ?? null,
         dialect: resolvedDialect,
         lehce: resolvedDialect,
         translations,
         kaynaklar,
+        ...(sourceLabels.length > 0 ? { sources: sourceLabels } : {}),
         resolvedSources,
       };
 
@@ -280,7 +285,7 @@ export async function GET(request: NextRequest) {
         ? normalizePalochka(rawQ).toLowerCase()
         : normalizePalochka(normalizeLatinToKiril(rawQ)).toLowerCase();
       const qAlt = q.includes('е') ? q.replace(/е/g, 'э') : q.includes('э') ? q.replace(/э/g, 'е') : null;
-      const rawLower = rawQ.toLocaleLowerCase('tr-TR');
+      const rawLower = toLowerTr(rawQ);
       const rawEnLower = rawQ.toLowerCase();
       const allowContains = mode === 'iceren' || rawLower.length >= 3;
       const allowCircContains = mode === 'iceren' && q.length >= 2;
