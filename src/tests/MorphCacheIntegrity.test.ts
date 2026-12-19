@@ -430,7 +430,9 @@ describe('TASK-MORPH-CACHE-INTEGRITY-002 — Morfolojik Önbellek Bütünlüğü
     const byId = new Map(lexemes.map((lx) => [String(lx.id), lx]));
 
     expect(lexemes.filter((lx) => lx.conceptId === 'TEN')).toHaveLength(10);
-    expect(lexemes.filter((lx) => lx.conceptId === 'ONCE')).toHaveLength(4);
+    const onceMembers = lexemes.filter((lx) => lx.conceptId === 'ONCE');
+    expect(onceMembers).toHaveLength(4);
+    expect(onceMembers.map((lx) => String(lx.id))).not.toContain('L-ARY');
     expect(lexemes.filter((lx) => lx.conceptId === 'PART')).toHaveLength(13);
 
     expect(byId.get('L-ARY')?.conceptId).toBe('YES_INDEED');
