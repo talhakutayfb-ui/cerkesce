@@ -30,7 +30,7 @@ const EXPANSION_034_ITEMS: Array<[string, string, string, string, string]> = [
   ['L-ADY-UTSY', 'уцы', 'noun', 'GRASS', 'L-UDZ'],
   ['L-ADY-ZEGHESH1EN', 'зэгъэшӀэн', 'verb', 'LEARN', 'L-ZEGHESHCH-EN'],
   ['L-ADY-OGHU', 'огъу', 'noun', 'DROUGHT', 'L-UEGHU'],
-  ['L-ADY-SHEK1Y', 'шэкӀы', 'noun', 'MATERIAL', 'L-WIKT-KBD-28012'],
+  ['L-ADY-SHEK1Y', 'шэкӀы', 'noun', 'FABRIC', 'L-WIKT-KBD-28012'],
   ['L-ADY-SHWEFY', 'шъэфы', 'noun', 'SECRET', 'L-SHCHEXU'],
   ['L-ADY-SHXO1U', 'шхоӀу', 'noun', 'BRIDLE_BIT', 'L-KBD-05041'],
   ['L-ADY-SHCHYKHON', 'щыхъон', 'verb', 'RUB', 'L-WIKT-KBD-33004'],
