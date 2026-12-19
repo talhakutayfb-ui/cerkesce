@@ -174,17 +174,18 @@ export function validateCanonicalSnapshot(snapshot: CanonicalSnapshot): Integrit
       }
     }
 
-    // Concept invariants
+    // Concept invariants (distinguish RETIRED_CONCEPT_REF vs unknown/missing INVALID_CONCEPT_REF)
     const cid = typeof lx.conceptId === 'string' ? lx.conceptId.trim() : '';
     if (!cid || !activeConceptIds.has(cid)) {
+      const isRetired = Boolean(cid && allConceptIds.has(cid));
       violations.push({
-        code: 'INVALID_CONCEPT_REF',
+        code: isRetired ? 'RETIRED_CONCEPT_REF' : 'INVALID_CONCEPT_REF',
         severity: 'BLOCK',
         lexemeId: id,
         field: 'conceptId',
         message: !cid
           ? 'Missing conceptId'
-          : allConceptIds.has(cid)
+          : isRetired
             ? `Inactive/retired conceptId: ${cid}`
             : `Unknown conceptId: ${cid}`,
       });
@@ -192,18 +193,51 @@ export function validateCanonicalSnapshot(snapshot: CanonicalSnapshot): Integrit
 
     // Sense invariants (legitimate polysemy with multiple active concepts incl. top conceptId passes cleanly)
     const senses = Array.isArray(lx.senses) ? lx.senses : [];
-    const senseCids = senses
-      .map((s: Record<string, any>) => (s && typeof s.conceptId === 'string' ? s.conceptId.trim() : ''))
-      .filter(Boolean);
-    for (const sc of senseCids) {
-      if (!activeConceptIds.has(sc)) {
-        violations.push({
-          code: 'INVALID_SENSE_CONCEPT_REF',
-          severity: 'BLOCK',
-          lexemeId: id,
-          field: 'senses.conceptId',
-          message: `Sense references inactive or unknown conceptId: ${sc}`,
-        });
+    const senseCids: string[] = [];
+    for (let si = 0; si < senses.length; si++) {
+      const s = senses[si];
+      if (!s || typeof s !== 'object') continue;
+      const sc = typeof s.conceptId === 'string' ? s.conceptId.trim() : '';
+      if (sc) {
+        senseCids.push(sc);
+        if (!activeConceptIds.has(sc)) {
+          const isRetired = allConceptIds.has(sc);
+          violations.push({
+            code: isRetired ? 'RETIRED_CONCEPT_REF' : 'INVALID_SENSE_CONCEPT_REF',
+            severity: 'BLOCK',
+            lexemeId: id,
+            field: `senses[${si}].conceptId`,
+            message: isRetired
+              ? `Sense references inactive/retired conceptId: ${sc}`
+              : `Sense references unknown conceptId: ${sc}`,
+          });
+        }
+      }
+      if (Array.isArray(s.conceptIds)) {
+        const arr = s.conceptIds.map((v: unknown) => String(v || '').trim()).filter(Boolean);
+        for (const sc2 of arr) {
+          if (!activeConceptIds.has(sc2)) {
+            const isRetired = allConceptIds.has(sc2);
+            violations.push({
+              code: isRetired ? 'RETIRED_CONCEPT_REF' : 'INVALID_SENSE_CONCEPT_REF',
+              severity: 'BLOCK',
+              lexemeId: id,
+              field: `senses[${si}].conceptIds`,
+              message: isRetired
+                ? `Sense conceptIds[] references inactive/retired conceptId: ${sc2}`
+                : `Sense conceptIds[] references unknown conceptId: ${sc2}`,
+            });
+          }
+        }
+        if (sc && arr.length > 0 && arr[0] !== sc) {
+          violations.push({
+            code: 'SENSE_CONCEPT_IDS_MISMATCH',
+            severity: 'BLOCK',
+            lexemeId: id,
+            field: `senses[${si}].conceptIds`,
+            message: `Sense conceptId (${sc}) != conceptIds[0] (${arr[0]})`,
+          });
+        }
       }
     }
     if (senses.length === 1 && senseCids.length === 1 && cid && senseCids[0] !== cid) {
@@ -440,6 +474,48 @@ export function scanTestContractReferences(testsDir: string): Map<string, string
   return out;
 }
 
+export interface CrossDialectDivergenceEntry {
+  conceptId: string;
+  adyPos: string[];
+  kbdPos: string[];
+  adyIds: string[];
+  kbdIds: string[];
+}
+
+/**
+ * TASK-048: Strictly read-only audit reporting Concepts where ADY and KBD
+ * members share zero overlapping POS values (candidate cross-dialect semantic merge).
+ * Never mutates ambiguous records automatically.
+ */
+export function auditCrossDialectSenseDivergence(snapshot: CanonicalSnapshot): CrossDialectDivergenceEntry[] {
+  const byConcept = new Map<string, Array<Record<string, any>>>();
+  for (const lx of snapshot.lexemes) {
+    const cid = typeof lx?.conceptId === 'string' ? lx.conceptId.trim() : '';
+    if (!cid) continue;
+    if (!byConcept.has(cid)) byConcept.set(cid, []);
+    byConcept.get(cid)!.push(lx);
+  }
+  const out: CrossDialectDivergenceEntry[] = [];
+  for (const [cid, members] of byConcept.entries()) {
+    const adyMembers = members.filter((m) => m.dialect === 'ADY' && m.pos);
+    const kbdMembers = members.filter((m) => m.dialect === 'KBD' && m.pos);
+    if (adyMembers.length === 0 || kbdMembers.length === 0) continue;
+    const adyPos = new Set(adyMembers.map((m) => String(m.pos)));
+    const kbdPos = new Set(kbdMembers.map((m) => String(m.pos)));
+    const overlap = Array.from(adyPos).some((p) => kbdPos.has(p));
+    if (!overlap) {
+      out.push({
+        conceptId: cid,
+        adyPos: Array.from(adyPos).sort(),
+        kbdPos: Array.from(kbdPos).sort(),
+        adyIds: adyMembers.map((m) => String(m.id)).sort(),
+        kbdIds: kbdMembers.map((m) => String(m.id)).sort(),
+      });
+    }
+  }
+  return out.sort((a, b) => a.conceptId.localeCompare(b.conceptId));
+}
+
 export function analyzeCanonicalChangeImpact(
   baseSnapshot: CanonicalSnapshot,
   nextSnapshot: CanonicalSnapshot,
@@ -448,6 +524,12 @@ export function analyzeCanonicalChangeImpact(
   const baseById = new Map(baseSnapshot.lexemes.map((l) => [String(l.id), l]));
   const nextById = new Map(nextSnapshot.lexemes.map((l) => [String(l.id), l]));
   const testIdx = options?.testContractIndex ?? new Map<string, string[]>();
+
+  const baseDivergenceConcepts = new Set(auditCrossDialectSenseDivergence(baseSnapshot).map((d) => d.conceptId));
+  const nextDivergenceMap = new Map(auditCrossDialectSenseDivergence(nextSnapshot).map((d) => [d.conceptId, d]));
+  const newDivergenceConcepts = new Set(
+    Array.from(nextDivergenceMap.keys()).filter((cid) => !baseDivergenceConcepts.has(cid)),
+  );
 
   const violations = validateCanonicalSnapshot(nextSnapshot);
   const baseViolations = validateCanonicalSnapshot(baseSnapshot);
@@ -491,6 +573,9 @@ export function analyzeCanonicalChangeImpact(
         reasons.push(...globalBlockViolations.map((v) => `${v.code}: ${v.message}`));
       } else {
         reasons.push('New lexeme added (requires source & semantic verification)');
+        if (nextLx.conceptId && newDivergenceConcepts.has(nextLx.conceptId)) {
+          reasons.push(`CROSS_DIALECT_POS_DIVERGENCE: new disjoint ADY/KBD POS pairing under ${nextLx.conceptId}`);
+        }
         if (affectedTests.length > 0) reasons.push(`Touches ${affectedTests.length} test contract file(s)`);
       }
       changes.push({
@@ -519,14 +604,30 @@ export function analyzeCanonicalChangeImpact(
     let verdict: GuardVerdict = 'SAFE';
 
     const semanticChanged = changedFields.filter((f) => SEMANTIC_REVIEW_FIELDS.has(f));
+    const hasNewDivergence = Boolean(nextLx.conceptId && newDivergenceConcepts.has(nextLx.conceptId));
+    const nextSenseCids = Array.isArray(nextLx.senses)
+      ? nextLx.senses.map((s: Record<string, any>) => (typeof s?.conceptId === 'string' ? s.conceptId.trim() : '')).filter(Boolean)
+      : [];
+    const movedConceptWithOldSense = Boolean(
+      baseLx.conceptId &&
+      nextLx.conceptId &&
+      baseLx.conceptId !== nextLx.conceptId &&
+      nextSenseCids.includes(baseLx.conceptId),
+    );
     if (lexViolations.some((v) => v.severity === 'BLOCK') || globalBlockViolations.length > 0) {
       verdict = 'BLOCK';
       reasons.push(...lexViolations.map((v) => `${v.code}: ${v.message}`));
       reasons.push(...globalBlockViolations.map((v) => `${v.code}: ${v.message}`));
-    } else if (semanticChanged.length > 0 || affectedTests.length > 0) {
+    } else if (semanticChanged.length > 0 || affectedTests.length > 0 || hasNewDivergence || movedConceptWithOldSense) {
       verdict = 'REVIEW';
       if (semanticChanged.length > 0) {
         reasons.push(`Semantic/morphological fields changed: ${semanticChanged.join(', ')}`);
+      }
+      if (movedConceptWithOldSense) {
+        reasons.push(`STALE_SENSE_AFTER_CONCEPT_MOVE: senses[] still retains previous conceptId (${baseLx.conceptId}) alongside ${nextLx.conceptId}`);
+      }
+      if (hasNewDivergence) {
+        reasons.push(`CROSS_DIALECT_POS_DIVERGENCE: new disjoint ADY/KBD POS pairing under ${nextLx.conceptId}`);
       }
       if (affectedTests.length > 0) {
         reasons.push(`Touches ${affectedTests.length} test contract file(s)`);

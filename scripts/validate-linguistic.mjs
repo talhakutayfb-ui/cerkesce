@@ -416,6 +416,8 @@ checks.push(['IPA alaninda Kiril karakter sizintisi', ipaCyrillicLeak, 0]);
   // Kural 1: her lexeme conceptId concepts.json icinde olmali
   let missingConceptRef = 0;
   let brokenSenseConceptRef = 0;
+  let brokenSenseConceptIdsArrRef = 0;
+  let senseConceptIdArrMismatch = 0;
   let singleSenseConceptMismatch = 0;
   let multiSenseTopConceptMissing = 0;
   const activeConceptIds = new Set();
@@ -426,11 +428,21 @@ checks.push(['IPA alaninda Kiril karakter sizintisi', ipaCyrillicLeak, 0]);
       if (!conceptIds.has(cid)) missingConceptRef += 1;
     }
     const senses = Array.isArray(x.senses) ? x.senses : [];
-    const senseCids = senses
-      .map((s) => (s && typeof s === 'object' && typeof s.conceptId === 'string' ? s.conceptId.trim() : ''))
-      .filter(Boolean);
-    for (const sc of senseCids) {
-      if (!activeConceptIdsInRegistry.has(sc)) brokenSenseConceptRef += 1;
+    const senseCids = [];
+    for (const s of senses) {
+      if (!s || typeof s !== 'object') continue;
+      const sc = typeof s.conceptId === 'string' ? s.conceptId.trim() : '';
+      if (sc) {
+        senseCids.push(sc);
+        if (!activeConceptIdsInRegistry.has(sc)) brokenSenseConceptRef += 1;
+      }
+      if (Array.isArray(s.conceptIds)) {
+        const arr = s.conceptIds.map((v) => String(v || '').trim()).filter(Boolean);
+        for (const sc2 of arr) {
+          if (!activeConceptIdsInRegistry.has(sc2)) brokenSenseConceptIdsArrRef += 1;
+        }
+        if (sc && arr.length > 0 && arr[0] !== sc) senseConceptIdArrMismatch += 1;
+      }
     }
     if (senses.length === 1 && senseCids.length === 1 && cid && senseCids[0] !== cid) {
       singleSenseConceptMismatch += 1;
@@ -459,6 +471,8 @@ checks.push(['IPA alaninda Kiril karakter sizintisi', ipaCyrillicLeak, 0]);
   checks.push(['Tek-anlamli sense.conceptId != conceptId', singleSenseConceptMismatch, 0]);
   checks.push(['Cok-anlamli lexeme ust conceptId sense eksigi', multiSenseTopConceptMissing, 0]);
   checks.push(['Kirik senses[].conceptId (concepts.json eksigi)', brokenSenseConceptRef, 5]);
+  checks.push(['senses[].conceptId != senses[].conceptIds[0]', senseConceptIdArrMismatch, 0]);
+  checks.push(['Kirik senses[].conceptIds[] (concepts.json eksigi)', brokenSenseConceptIdsArrRef, 5]);
 
   // SPRINT-CE-ENRICH-01: cok dilli etiket kapsamasi (gerileme sinirlari)
   // Baseline (2026-12-11): EN 11.111 / RU 10.935 / AR 9.609 dolu kayit.
