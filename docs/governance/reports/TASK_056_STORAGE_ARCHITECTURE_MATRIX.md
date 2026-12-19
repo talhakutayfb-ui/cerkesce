@@ -1,7 +1,7 @@
 # TASK-056 — Kanonik Veri Depolama Mimarisi Karar Matrisi
 
-**Tarih:** 2026-12-19  
-**Kapsam:** [lexemes.json](file:///d:/projeler/Cerkesce/public/data/linguistic/lexemes.json) (`70.30 MB`, `42.447` kayıt) ve GH001 uyarısı değerlendirmesi.  
+**Tarih:** 2026-12-19
+**Kapsam:** [lexemes.json](file:///d:/projeler/Cerkesce/public/data/linguistic/lexemes.json) (`70.30 MB`, `42.447` kayıt) ve GH001 uyarısı değerlendirmesi.
 **Kısıt:** Bu görevde **Git LFS geçişi veya kanonik JSON parçalama uygulanmamıştır.**
 
 ## Ölçülmüş Mevcut Telemetri
