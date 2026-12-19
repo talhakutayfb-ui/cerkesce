@@ -502,12 +502,6 @@ class CanonicalTransaction:
             rid = str(lx.get("rootId") or "").strip()
             if rid:
                 root_members[rid].add(lid)
-            rids = lx.get("rootIds")
-            if isinstance(rids, list):
-                for r2 in rids:
-                    rv = str(r2 or "").strip()
-                    if rv:
-                        root_members[rv].add(lid)
 
             wfid = str(lx.get("wordFamilyId") or "").strip()
             if wfid:

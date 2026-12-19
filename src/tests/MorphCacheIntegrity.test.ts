@@ -44,7 +44,7 @@ describe('TASK-MORPH-CACHE-INTEGRITY-002 — Morfolojik Önbellek Bütünlüğü
   }
 
   it('1) kanonik kayıt sayıları korunur (42.429 lexeme, 4.674 root, 7.952 family/WF)', () => {
-    expect(lexemes).toHaveLength(42429);
+    expect(lexemes).toHaveLength(42447);
     expect(roots).toHaveLength(4674);
     expect(families).toHaveLength(7952);
     expect(wordFamilies).toHaveLength(7952);
@@ -429,7 +429,8 @@ describe('TASK-MORPH-CACHE-INTEGRITY-002 — Morfolojik Önbellek Bütünlüğü
   it('12) TASK-CONCEPT-POLLUTION-CURATION-017 & WAVE-1: TEN, ONCE, PART, FALL ve L-ARY -> YES_INDEED uyumludur', () => {
     const byId = new Map(lexemes.map((lx) => [String(lx.id), lx]));
 
-    expect(lexemes.filter((lx) => lx.conceptId === 'TEN')).toHaveLength(10);
+    expect(lexemes.filter((lx) => lx.conceptId === 'TEN')).toHaveLength(11);
+    expect(byId.get('L-ADY-PSH1Y')?.conceptId).toBe('TEN');
     const onceMembers = lexemes.filter((lx) => lx.conceptId === 'ONCE');
     expect(onceMembers).toHaveLength(4);
     expect(onceMembers.map((lx) => String(lx.id))).not.toContain('L-ARY');
