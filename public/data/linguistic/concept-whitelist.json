@@ -24,5 +24,15 @@
   {
     "id": "SACRED_IBIS",
     "reason": "Kürasyon sonrası korunan kavram (kutsal ibis)"
+  },
+  {
+    "id": "MOTHER_IN_LAW",
+    "tr": "kayınvalide, kaynana (kocanın annesi)",
+    "reason": "TASK-053: L-GUASHE.senses[1] (гуащэ = свекровь / kocanın annesi) kaynaklı çok anlamlı Sense kavramı (Apaşev 2008, Kardanov 1957, Amjad 1997, Huvaj 2007, Tharkaho 1991)"
+  },
+  {
+    "id": "HUNDRED",
+    "tr": "yüz (100)",
+    "reason": "TASK-053: L-SHHE.senses[2] (щэ / шъэ = 100 / сто) kaynaklı Sense kavramı (Apaşev 2008, Kardanov 1957, Amjad 1997, Huvaj 2007, Tharkaho 1991, ThreeVolumes 2011)"
   }
 ]
