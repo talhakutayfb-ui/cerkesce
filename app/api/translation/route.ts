@@ -40,6 +40,7 @@ export async function GET(req: NextRequest) {
         ...(ar ? [{ id: `${lex.id}-ar`, language: 'AR', text: ar, value: ar }] : []),
       ];
 
+      const matchMeta = searchRes.lexemeMatchMeta.get(lex.id);
       return {
         id: lex.id,
         lemma: lex.form,
@@ -60,6 +61,10 @@ export async function GET(req: NextRequest) {
           sourceFile: s.file,
         })),
         resolvedSources,
+        matchType: matchMeta?.matchType ?? 'concept_counterpart',
+        confidence: matchMeta?.confidence ?? 'low',
+        matchedSense: matchMeta?.matchedSense ?? null,
+        provenance: matchMeta?.provenance ?? 'direct',
       };
     });
 

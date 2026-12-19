@@ -245,6 +245,7 @@ export async function GET(request: NextRequest) {
 
       const resolvedDialect = resolveDialect(lex, kaynaklar);
       const senses = extractStructuredSenses(lex);
+      const matchMeta = searchRes.lexemeMatchMeta.get(lex.id);
 
       const item: Record<string, unknown> = {
         id: lex.id,
@@ -258,6 +259,10 @@ export async function GET(request: NextRequest) {
         kaynaklar,
         ...(sourceLabels.length > 0 ? { sources: sourceLabels } : {}),
         resolvedSources,
+        matchType: matchMeta?.matchType ?? 'concept_counterpart',
+        confidence: matchMeta?.confidence ?? 'low',
+        matchedSense: matchMeta?.matchedSense ?? null,
+        provenance: matchMeta?.provenance ?? 'direct',
       };
 
       if (trText) item.tr = trText;
@@ -326,6 +331,10 @@ export async function GET(request: NextRequest) {
           dialect: d,
           lehce: d,
           kaynaklar: grp.kaynaklar,
+          matchType: 'legacy_fallback',
+          confidence: 'low',
+          matchedSense: null,
+          provenance: 'legacy_dictionary',
         });
       }
     }
