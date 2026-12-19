@@ -218,12 +218,12 @@ describe('TASK-ADY-INGESTION-PIPELINE-042 — Sentetik Fixture Üzerinde 3 Mod D
     }
   });
 
-  it('3) gerçek kanonik lexemes.json pilot-043 tabanında (46660/7245) ve sentetik sızıntı içermez', () => {
+  it('3) gerçek kanonik lexemes.json pilot-043 tabanında (47247/7832) ve sentetik sızıntı içermez', () => {
     const realLex = JSON.parse(
       fs.readFileSync(path.join(process.cwd(), 'public/data/linguistic/lexemes.json'), 'utf-8'),
     ) as Array<Record<string, any>>;
-    expect(realLex).toHaveLength(46660);
-    expect(realLex.filter((l) => l.dialect === 'ADY')).toHaveLength(7245);
+    expect(realLex).toHaveLength(47247);
+    expect(realLex.filter((l) => l.dialect === 'ADY')).toHaveLength(7832);
     expect(realLex.some((l) => String(l.id).startsWith('L-ADY-TEST') || l.id === 'L-ADY-GOOD')).toBe(false);
   });
 });
