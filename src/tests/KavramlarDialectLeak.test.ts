@@ -29,11 +29,17 @@ describe('TASK-DIALECT-UI-LEAK-001 & TASK-DIALECT-VARIANT-UI-SAFETY-001 — /kav
   });
 
   it('2) Doğrulanmamış sentetik dialectVariants kesin ADY/KBD karşılığı olarak sütunlara yansıtılmaz', () => {
+    const viburnum = groupsByConcept.get('VIBURNUM');
+    expect(viburnum).toBeDefined();
+    expect(viburnum?.kbdLexemes.some((l) => l.id === 'L-ZERYDZHEY' && l.form === 'зэрыджей' && l.provenance === 'direct')).toBe(true);
+    expect(viburnum?.adyLexemes.some((l) => l.id === 'L-ZERYDZHEY-ady')).toBe(false);
+
     const tree = groupsByConcept.get('TREE');
     expect(tree).toBeDefined();
-    expect(tree?.kbdLexemes.some((l) => l.id === 'L-ZERYDZHEY' && l.form === 'зэрыджей')).toBe(true);
-    expect(tree?.adyLexemes.some((l) => l.id === 'L-ZERYDZHEY-ady')).toBe(false);
-    expect(tree?.adyLexemes.some((l) => l.form === 'зэрджай')).toBe(false);
+    expect(tree?.kbdLexemes.some((l) => l.id === 'L-ZERYDZHEY')).toBe(false);
+    expect(tree?.kbdLexemes.some((l) => l.id === 'L-HAKUNOV-PLANT-212' && l.form === 'хьэкхъужьей')).toBe(true);
+    expect(tree?.adyLexemes.some((l) => l.id === 'L-HAKUNOV-PLANT-212-ady')).toBe(false);
+    expect(tree?.adyLexemes.some((l) => l.id === 'L-HAKUNOV-PLANT-159' && l.form === 'къужьчъыг' && l.provenance === 'direct')).toBe(true);
 
     const windowGroup = groupsByConcept.get('WINDOW');
     expect(windowGroup).toBeDefined();
@@ -46,12 +52,12 @@ describe('TASK-DIALECT-UI-LEAK-001 & TASK-DIALECT-VARIANT-UI-SAFETY-001 — /kav
     expect(freedom?.adyLexemes.some((l) => l.id === 'L-SHHYEKHUIT-ady')).toBe(false);
   });
 
-  it('3) TREE bağımsız ADY (чъыгы) ve KBD (зэрыджей) kayıtlarıyla ADY ↔ KBD rozetini korur; COMMON жыг kendi sütununda kalır', () => {
+  it('3) TREE bağımsız ADY (чъыгы) ve KBD (жыгхадэ) kayıtlarıyla ADY ↔ KBD rozetini korur; COMMON жыг kendi sütununda kalır', () => {
     const tree = groupsByConcept.get('TREE');
     expect(tree).toBeDefined();
 
     expect(tree?.adyLexemes.some((l) => l.id === 'L-CHYGY' && l.form === 'чъыгы' && l.provenance === 'direct')).toBe(true);
-    expect(tree?.kbdLexemes.some((l) => l.id === 'L-ZERYDZHEY' && l.form === 'зэрыджей' && l.provenance === 'direct')).toBe(true);
+    expect(tree?.kbdLexemes.some((l) => l.id === 'L-ZHYGXADE' && l.form === 'жыгхадэ' && l.provenance === 'direct')).toBe(true);
     expect(tree?.commonLexemes.some((l) => l.id === 'L-ZHYG' && l.form === 'жыг')).toBe(true);
     expect(tree?.hasBothDialects).toBe(true);
   });
