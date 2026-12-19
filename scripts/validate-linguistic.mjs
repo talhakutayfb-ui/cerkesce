@@ -62,6 +62,9 @@ const conceptsByWf = new Map();
 const rootIdsByWf = new Map();
 const dialectsByWf = new Map();
 const lemmaCountByWf = new Map();
+const CYRILLIC_IPA_RE = /[А-Яа-яЁёӀӏІі]/;
+let legacyIdCollision = 0;
+let ipaCyrillicLeak = 0;
 let forbiddenFreqFieldCount = 0;
 
 function hasOwn(obj, key) {
@@ -113,6 +116,10 @@ for (const x of lexemes) {
   }
   if (seenIds.has(id)) dupIds += 1;
   seenIds.add(id);
+
+  if (typeof x.ipa === 'string' && x.ipa.trim() && CYRILLIC_IPA_RE.test(x.ipa)) {
+    ipaCyrillicLeak += 1;
+  }
 
   if (!x.form || !x.meaning || !Array.isArray(x.senses) || x.senses.length === 0) {
     missingCore += 1;
@@ -371,6 +378,17 @@ if (fs.existsSync(WORD_FAMILIES_PATH)) {
   checks.push(['word_families sema butunlugu ihlali', wfSchemaViolation, 0]);
 }
 checks.push(['Kanonik JSON yasakli frekans alani', forbiddenFreqFieldCount, 0]);
+// TASK-CANONICAL-INTEGRITY-GUARD-046: legacyIds <-> aktif ID catismasi ve IPA Kiril sizintisi
+for (const x of lexemes) {
+  if (!x || !Array.isArray(x.legacyIds)) continue;
+  for (const leg of x.legacyIds) {
+    if (typeof leg === 'string' && leg !== x.id && seenIds.has(leg)) {
+      legacyIdCollision += 1;
+    }
+  }
+}
+checks.push(['legacyIds <-> aktif ID catismasi', legacyIdCollision, 0]);
+checks.push(['IPA alaninda Kiril karakter sizintisi', ipaCyrillicLeak, 0]);
 
 // === P0: Concept Registry (concepts.json) kontrolleri ===
 {
@@ -385,22 +403,41 @@ checks.push(['Kanonik JSON yasakli frekans alani', forbiddenFreqFieldCount, 0]);
   let conceptDup = 0;
   let conceptEmptyTr = 0;
   let conceptBadStatus = 0;
+  const activeConceptIdsInRegistry = new Set();
   for (const c of concepts) {
     const id = (c && typeof c.id === 'string') ? c.id.trim() : '';
     if (!id) { conceptDup += 1; continue; }
     if (conceptIds.has(id)) conceptDup += 1;
     conceptIds.add(id);
+    if (c.status === 'active') activeConceptIdsInRegistry.add(id);
     if (typeof c.tr !== 'string' || !c.tr.trim()) conceptEmptyTr += 1;
     if (c.status !== 'active') conceptBadStatus += 1;
   }
   // Kural 1: her lexeme conceptId concepts.json icinde olmali
   let missingConceptRef = 0;
+  let brokenSenseConceptRef = 0;
+  let singleSenseConceptMismatch = 0;
+  let multiSenseTopConceptMissing = 0;
   const activeConceptIds = new Set();
   for (const x of lexemes) {
     const cid = typeof x.conceptId === 'string' ? x.conceptId.trim() : '';
-    if (!cid) continue;
-    activeConceptIds.add(cid);
-    if (!conceptIds.has(cid)) missingConceptRef += 1;
+    if (cid) {
+      activeConceptIds.add(cid);
+      if (!conceptIds.has(cid)) missingConceptRef += 1;
+    }
+    const senses = Array.isArray(x.senses) ? x.senses : [];
+    const senseCids = senses
+      .map((s) => (s && typeof s === 'object' && typeof s.conceptId === 'string' ? s.conceptId.trim() : ''))
+      .filter(Boolean);
+    for (const sc of senseCids) {
+      if (!activeConceptIdsInRegistry.has(sc)) brokenSenseConceptRef += 1;
+    }
+    if (senses.length === 1 && senseCids.length === 1 && cid && senseCids[0] !== cid) {
+      singleSenseConceptMismatch += 1;
+    }
+    if (senses.length > 1 && senseCids.length > 0 && cid && !senseCids.includes(cid)) {
+      multiSenseTopConceptMissing += 1;
+    }
   }
   // Kural 2: concepts.json kayitlari aktif veya whitelist'te olmali
   const whitelistIds = new Set();
@@ -419,6 +456,9 @@ checks.push(['Kanonik JSON yasakli frekans alani', forbiddenFreqFieldCount, 0]);
   checks.push(['Yetim concept (whitelist disi, kullanilmayan)', orphanConcepts, 0]);
   checks.push(['Mukerrer concept id (concepts.json)', conceptDup, 0]);
   checks.push(['Bos TR / gecersiz status (concepts.json)', conceptEmptyTr + conceptBadStatus, 0]);
+  checks.push(['Tek-anlamli sense.conceptId != conceptId', singleSenseConceptMismatch, 0]);
+  checks.push(['Cok-anlamli lexeme ust conceptId sense eksigi', multiSenseTopConceptMissing, 0]);
+  checks.push(['Kirik senses[].conceptId (concepts.json eksigi)', brokenSenseConceptRef, 5]);
 
   // SPRINT-CE-ENRICH-01: cok dilli etiket kapsamasi (gerileme sinirlari)
   // Baseline (2026-12-11): EN 11.111 / RU 10.935 / AR 9.609 dolu kayit.

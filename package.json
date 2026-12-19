@@ -11,6 +11,7 @@
     "test:watch": "vitest",
     "test:cert": "vitest run --config vitest.cert.config.ts",
     "validate:data": "node scripts/validate-linguistic.mjs",
+    "guard:impact": "tsx scripts/canonical-impact-guard.ts",
     "report:governance": "node scripts/report-governance.mjs",
     "test:all": "npm run validate:data && npm test && npm run test:cert",
     "ts-node": "ts-node",
