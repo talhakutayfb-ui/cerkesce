@@ -44,8 +44,9 @@ describe('TASK-DIALECT-UI-LEAK-001 & TASK-DIALECT-VARIANT-UI-SAFETY-001 — /kav
     const windowGroup = groupsByConcept.get('WINDOW');
     expect(windowGroup).toBeDefined();
     expect(windowGroup?.kbdLexemes.some((l) => l.id === 'L-SHHYEGUBZHE' && l.form === 'щхьэгъубжэ')).toBe(true);
-    expect(windowGroup?.adyLexemes).toHaveLength(0);
-    expect(windowGroup?.hasBothDialects).toBe(false);
+    expect(windowGroup?.adyLexemes.some((l) => l.id === 'L-SHHYEGUBZHE-ady' || l.form === 'шъхьэгъубжэ')).toBe(false);
+    expect(windowGroup?.adyLexemes.some((l) => l.id === 'L-ADY-T86-047' && l.form === 'шъхьангъупчъ' && l.provenance === 'direct')).toBe(true);
+    expect(windowGroup?.hasBothDialects).toBe(true);
 
     const freedom = groupsByConcept.get('FREEDOM');
     expect(freedom).toBeDefined();

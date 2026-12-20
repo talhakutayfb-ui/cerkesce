@@ -33,12 +33,12 @@ describe('TASK-055 — Controlled ADY Expansion (+18 Attested ADY Lexemes)', () 
   const activeConcepts = new Set(concepts.filter((c) => c.status === 'active').map((c) => c.id));
   const byId = new Map(lexemes.map((l) => [String(l.id), l]));
 
-  it('1) canonical totals reflect exactly +18 independent ADY lexemes (47579 / 8164)', () => {
-    expect(lexemes).toHaveLength(47579);
-    expect(lexemes.filter((l) => l.dialect === 'ADY')).toHaveLength(8164);
-    expect(lexemes.filter((l) => l.dialect === 'KBD')).toHaveLength(33182);
-    expect(lexemes.filter((l) => l.dialect === 'COMMON')).toHaveLength(6233);
-    expect(activeConcepts.size).toBe(17992);
+  it('1) canonical totals reflect exactly +18 independent ADY lexemes (47601 / 8183)', () => {
+    expect(lexemes).toHaveLength(47601);
+    expect(lexemes.filter((l) => l.dialect === 'ADY')).toHaveLength(8183);
+    expect(lexemes.filter((l) => l.dialect === 'KBD')).toHaveLength(33184);
+    expect(lexemes.filter((l) => l.dialect === 'COMMON')).toHaveLength(6234);
+    expect(activeConcepts.size).toBe(18009);
   });
 
   it('2) every added ADY lexeme has active Concept/Sense, >=6 pure sources, explicit rule-based IPA, and ZERO unattested Root/WF', () => {

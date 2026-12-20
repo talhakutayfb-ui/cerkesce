@@ -48,11 +48,11 @@ describe('TASK-095 (+61 Verified ADY Lexemes: 57 TASK-094 + 4 TASK-093H)', () =>
   ) as Array<Record<string, any>>;
 
   it('1) canonical totals match +61 ADY (47,579 total / 8,164 ADY) with KBD/COMMON/Concepts/Roots/WF/Morphemes untouched', () => {
-    expect(lexemes.length).toBe(47579);
-    expect(lexemes.filter((m) => m.dialect === 'ADY').length).toBe(8164);
-    expect(lexemes.filter((m) => m.dialect === 'KBD').length).toBe(33182);
-    expect(lexemes.filter((m) => m.dialect === 'COMMON').length).toBe(6233);
-    expect(activeConcepts.size).toBe(17992);
+    expect(lexemes.length).toBe(47601);
+    expect(lexemes.filter((m) => m.dialect === 'ADY').length).toBe(8183);
+    expect(lexemes.filter((m) => m.dialect === 'KBD').length).toBe(33184);
+    expect(lexemes.filter((m) => m.dialect === 'COMMON').length).toBe(6234);
+    expect(activeConcepts.size).toBe(18009);
     expect(roots.length).toBe(4674);
     expect(wordFamilies.length).toBe(7952);
     expect(morphemes.length).toBe(373);

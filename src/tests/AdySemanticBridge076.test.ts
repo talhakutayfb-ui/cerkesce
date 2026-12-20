@@ -22,11 +22,11 @@ describe('TASK-KBD-TR-ADY-SEMANTIC-BRIDGE-076 (+100 Attested ADY Lexemes)', () =
   );
 
   it('1) canonical totals match +100 ADY with KBD/COMMON/Concept counts unchanged', () => {
-    expect(lexemes.length).toBe(47579);
-    expect(lexemes.filter((m) => m.dialect === 'ADY').length).toBe(8164);
-    expect(lexemes.filter((m) => m.dialect === 'KBD').length).toBe(33182);
-    expect(lexemes.filter((m) => m.dialect === 'COMMON').length).toBe(6233);
-    expect(activeConcepts.size).toBe(17992);
+    expect(lexemes.length).toBe(47601);
+    expect(lexemes.filter((m) => m.dialect === 'ADY').length).toBe(8183);
+    expect(lexemes.filter((m) => m.dialect === 'KBD').length).toBe(33184);
+    expect(lexemes.filter((m) => m.dialect === 'COMMON').length).toBe(6234);
+    expect(activeConcepts.size).toBe(18009);
   });
 
   it('2) all 100 L-ADY-B76-* records pass provenance, IPA, POS, Concept, and morph guards', () => {

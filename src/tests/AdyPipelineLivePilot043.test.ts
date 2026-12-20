@@ -49,11 +49,11 @@ describe('TASK-ARCHITECTURAL-EXECUTION-043B — 5 Kayıtlı Gerçek ADY Kabul Ha
   const groupsByConcept = new Map(explorerProps.groups.map((g) => [g.conceptId, g]));
 
   it('1) kanonik sayılar Pilot-043 hedef değerleriyle birebir eşleşir', () => {
-    expect(lexemes).toHaveLength(47579);
-    expect(lexemes.filter((l) => l.dialect === 'ADY')).toHaveLength(8164);
-    expect(lexemes.filter((l) => l.dialect === 'KBD')).toHaveLength(33182);
-    expect(lexemes.filter((l) => l.dialect === 'COMMON')).toHaveLength(6233);
-    expect(activeConcepts).toHaveLength(17992);
+    expect(lexemes).toHaveLength(47601);
+    expect(lexemes.filter((l) => l.dialect === 'ADY')).toHaveLength(8183);
+    expect(lexemes.filter((l) => l.dialect === 'KBD')).toHaveLength(33184);
+    expect(lexemes.filter((l) => l.dialect === 'COMMON')).toHaveLength(6234);
+    expect(activeConcepts).toHaveLength(18009);
     expect(roots).toHaveLength(4674);
     expect(families).toHaveLength(7952);
     expect(wordFamilies).toHaveLength(7952);

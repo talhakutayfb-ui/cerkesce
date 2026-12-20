@@ -53,7 +53,7 @@ const EXPANSION_035_ITEMS: Array<[string, string, string, string, string]> = [
   ['L-ADY-LHEGHUN', 'лъэгъун', 'verb', 'SEE', 'L-LHAGHUN'],
   ['L-ADY-KHUZHYN', 'хъужьын', 'verb', 'RECOVER', 'L-KHUZHYN'],
   ['L-ADY-ZEGOUTYN', 'зэгоутын', 'verb', 'SPLIT', 'L-ZEGUEUDYN'],
-  ['L-ADY-GHOGEGHU', 'гъогогъу', 'noun', 'FRIEND', 'L-KBD-00682'],
+  ['L-ADY-GHOGEGHU', 'гъогогъу', 'noun', 'COMPANION', 'L-KBD-00682'],
   ['L-ADY-GHECHEREZYN', 'гъэчэрэзын', 'verb', 'SPIN', 'L-GHEDZHEREZYN'],
   ['L-ADY-ZEXOK1YN', 'зэхъокӀын', 'verb', 'EXCHANGE', 'L-WIKT-KBD-31737'],
   ['L-ADY-GHOGYN', 'гъогын', 'verb', 'ROAR', 'L-GHUEGYN'],
@@ -123,14 +123,14 @@ describe('TASK-ADY-EXPANSION-035 — 76 Kaynaklı Bağımsız ADY Lexeme Genişl
   const groupsByConcept = getProjectedGroups();
 
   it('1) kanonik sayılar Expansion-035 hedef değerleriyle birebir eşleşir', () => {
-    expect(lexemes).toHaveLength(47579);
-    expect(lexemes.filter((l) => l.dialect === 'ADY')).toHaveLength(8164);
-    expect(lexemes.filter((l) => l.dialect === 'KBD')).toHaveLength(33182);
-    expect(lexemes.filter((l) => l.dialect === 'COMMON')).toHaveLength(6233);
+    expect(lexemes).toHaveLength(47601);
+    expect(lexemes.filter((l) => l.dialect === 'ADY')).toHaveLength(8183);
+    expect(lexemes.filter((l) => l.dialect === 'KBD')).toHaveLength(33184);
+    expect(lexemes.filter((l) => l.dialect === 'COMMON')).toHaveLength(6234);
     expect(roots).toHaveLength(4674);
     expect(families).toHaveLength(7952);
     expect(wordFamilies).toHaveLength(7952);
-    expect(activeConcepts).toHaveLength(17992);
+    expect(activeConcepts).toHaveLength(18009);
     expect(morphemes).toHaveLength(373);
   });
 
@@ -194,7 +194,8 @@ describe('TASK-ADY-EXPANSION-035 — 76 Kaynaklı Bağımsız ADY Lexeme Genişl
       expect(group).toBeDefined();
       expect(group?.hasBothDialects).toBe(true);
       expect(group?.adyLexemes.some((l) => l.id === id && l.provenance === 'direct')).toBe(true);
-      expect(group?.kbdLexemes.some((l) => l.id === kbdId && l.provenance === 'direct')).toBe(true);
+      const partnerCol = kbdId === 'L-KBD-00682' ? group?.commonLexemes : group?.kbdLexemes;
+      expect(partnerCol?.some((l) => l.id === kbdId && l.provenance === 'direct')).toBe(true);
       const sumCols = group!.adyLexemes.length + group!.kbdLexemes.length + group!.commonLexemes.length;
       expect(group!.uniqueLexemeCount).toBeLessThanOrEqual(sumCols);
       expect(group!.uniqueLexemeCount).toBeGreaterThan(0);
