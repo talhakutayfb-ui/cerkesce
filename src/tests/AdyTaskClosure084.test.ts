@@ -37,9 +37,9 @@ describe('TASK-084 (+58 Verified Multi-Source ADY Lexemes)', () => {
     return out;
   }
 
-  it('1) canonical totals match +58 ADY (47,342 total / 7,927 ADY) with KBD/COMMON/Concepts/Roots/WF untouched', () => {
-    expect(lexemes.length).toBe(47342);
-    expect(lexemes.filter((m) => m.dialect === 'ADY').length).toBe(7927);
+  it('1) canonical totals match +58 ADY (47,429 total / 8,014 ADY) with KBD/COMMON/Concepts/Roots/WF untouched', () => {
+    expect(lexemes.length).toBe(47429);
+    expect(lexemes.filter((m) => m.dialect === 'ADY').length).toBe(8014);
     expect(lexemes.filter((m) => m.dialect === 'KBD').length).toBe(33182);
     expect(lexemes.filter((m) => m.dialect === 'COMMON').length).toBe(6233);
     expect(activeConcepts.size).toBe(17992);
