@@ -59,6 +59,31 @@ describe('TASK-051 — Source Provenance Integrity', () => {
     expect(countIndependentSourceFamilies(mixed)).toBe(3);
   });
 
+  it('2b) TASK-090/088C: AIG 2006 + Şıgaje 1960 are ONE editorial tradition; ThreeVolumes 2011 is separate', () => {
+    // AIG 2006 (Адыгабзэм изэхэф гущӀалъ) ve Şıgaje 1960 (Адыгейско-русский
+    // словарь): 13.076 ortak madde, ~%91 5-gram paylaşımı -> tek gelenek.
+    const oneTradition = resolveLexemeSources(['AIG (2006)', 'Şıgaje (1960)']);
+    expect(oneTradition).toHaveLength(2);
+    expect(oneTradition.every((r) => r.sourceFamily === 'AIG_SHIGAJE_1960_TRAD')).toBe(true);
+    expect(countIndependentSourceFamilies(oneTradition)).toBe(1);
+
+    // ThreeVolumes 2011 aynı enstitüde yayımlandı ama editoryal olarak bağımsız
+    // (Jaccard ~0.16); ayrı gelenek sayılır ve ikinci bağımsız tanıklık sağlar.
+    const withThreeVolumes = resolveLexemeSources([
+      'AIG (2006)',
+      'Şıgaje (1960)',
+      'Enstitüsü (2011)',
+    ]);
+    expect(countIndependentSourceFamilies(withThreeVolumes)).toBe(2);
+    expect(
+      withThreeVolumes.find((r) => r.file === '30.Ady-Rus_ThreeVolumes.json')?.sourceFamily,
+    ).not.toBe('AIG_SHIGAJE_1960_TRAD');
+
+    // Aynı kurumda yayımlanmak tek başına bağımlılık kanıtı değildir:
+    // ThreeVolumes kendi başına bağımsız bir ailedir.
+    expect(countIndependentSourceFamilies(resolveLexemeSources(['Enstitüsü (2011)']))).toBe(1);
+  });
+
   it('3) rule-based IPA (alphabet-ady-016) stays strictly separated from dictionary-attested IPA', () => {
     for (const ruleSrc of ['alphabet-ady-016', 'form-derived', 'root-derived', 'phonemic-ady']) {
       const info = formatIpaProvenance(ruleSrc);

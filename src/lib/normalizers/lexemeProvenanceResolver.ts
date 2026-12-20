@@ -115,6 +115,13 @@ const SOURCE_FAMILY_MAP: Record<string, string> = {
   '26.tu-kbd-jonty.json': 'JONTY_YAMISHA',
   '12.en-kbd-ziwar.json': 'ZIWAR_GISH',
   '16.kbd-en-ziwar.json': 'ZIWAR_GISH',
+  // TASK-090/088C: AIG 2006 (Адыгабзэм изэхэф гущӀалъ) ve Şıgaje 1960
+  // (Адыгейско-русский словарь) tek editoryal gelenektir: 13.076 ortak madde,
+  // ortak maddelerde ~%91 5-gram paylaşımı (Metoş bağımsız denetimi).
+  // ThreeVolumes 2011 (AC_ENSTITUSU_2011) aynı enstitüde yayımlanmış olsa da
+  // ayrı editoryal gelenektir (Jaccard ~0.16); haritalamaya dahil edilmez.
+  '0.ady-ady_aig.json': 'AIG_SHIGAJE_1960_TRAD',
+  '33.ady-rus-1960.json': 'AIG_SHIGAJE_1960_TRAD',
   '4.ady-en_adam.json': 'SHAGASH_ADAM_2020',
   '10.en-ady_adam.json': 'SHAGASH_ADAM_2020',
   '8.ady-tur_huvaj.json': 'HUVAJ_2007',
