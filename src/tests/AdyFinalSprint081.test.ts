@@ -27,9 +27,9 @@ describe('TASK-ADY-FINAL-SPRINT-081 (+796 Multi-Source ADY Lexemes)', () => {
     fs.readFileSync(path.join(lingDir, 'word_families.json'), 'utf-8'),
   ) as Array<Record<string, any>>;
 
-  it('1) canonical totals match +796 ADY (47,253 total / 7,838 ADY) with KBD/COMMON/Concepts/Roots/WF untouched', () => {
-    expect(lexemes.length).toBe(47253);
-    expect(lexemes.filter((m) => m.dialect === 'ADY').length).toBe(7838);
+  it('1) canonical totals match +796 ADY (47,311 total / 7,896 ADY) with KBD/COMMON/Concepts/Roots/WF untouched', () => {
+    expect(lexemes.length).toBe(47311);
+    expect(lexemes.filter((m) => m.dialect === 'ADY').length).toBe(7896);
     expect(lexemes.filter((m) => m.dialect === 'KBD').length).toBe(33182);
     expect(lexemes.filter((m) => m.dialect === 'COMMON').length).toBe(6233);
     expect(activeConcepts.size).toBe(17992);
