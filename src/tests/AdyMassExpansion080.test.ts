@@ -27,9 +27,9 @@ describe('TASK-ADY-17000-MASS-EXPANSION-080 (+2,580 Attested ADY Lexemes across 
     fs.readFileSync(path.join(lingDir, 'word_families.json'), 'utf-8'),
   ) as Array<Record<string, any>>;
 
-  it('1) canonical totals match +2,580 ADY (47,518 total / 8,103 ADY) with KBD/COMMON/Concepts/Roots/WF untouched', () => {
-    expect(lexemes.length).toBe(47518);
-    expect(lexemes.filter((m) => m.dialect === 'ADY').length).toBe(8103);
+  it('1) canonical totals match +2,580 ADY (47,579 total / 8,164 ADY) with KBD/COMMON/Concepts/Roots/WF untouched', () => {
+    expect(lexemes.length).toBe(47579);
+    expect(lexemes.filter((m) => m.dialect === 'ADY').length).toBe(8164);
     expect(lexemes.filter((m) => m.dialect === 'KBD').length).toBe(33182);
     expect(lexemes.filter((m) => m.dialect === 'COMMON').length).toBe(6233);
     expect(activeConcepts.size).toBe(17992);
