@@ -26,6 +26,9 @@ from collections import defaultdict
 from pathlib import Path
 
 TAG_RE = re.compile(r"<[^>]+>")
+BOLD_TAG_RE = re.compile(r"<b>(.*?)</b>", re.IGNORECASE | re.DOTALL)
+DIV_TAG_RE = re.compile(r"<div[^>]*>(.*?)</div>", re.IGNORECASE | re.DOTALL)
+HEADWORD_SPLIT_RE = re.compile(r"[/,;]")
 WS_RE = re.compile(r"\s+")
 CYR_RE = re.compile(r"[А-Яа-яЁёӀӏІі]")
 KBD_ONLY_RE = re.compile(r"(?:кхъ|щӀ|фӀ)", re.IGNORECASE)
@@ -126,11 +129,63 @@ def convert_ady_ipa(form: str) -> str:
     return ipa
 
 
+def _canonical_work_key(file_name: str, label: str) -> str:
+    combined = f"{file_name} {label}".lower()
+    if "huvaj" in combined:
+        return "work:huvaj_2007"
+    if "adam" in file_name.lower() or "shagash" in label.lower():
+        return "work:shagash_2020"
+    return f"file:{file_name.lower()}"
+
+
+def _is_huvaj_bilingual_dict(d: dict) -> bool:
+    fn = str(d.get("file") or "").lower()
+    lbl = str(d.get("label") or "").lower()
+    return fn == "8.ady-tur_huvaj.json" or "huvaj" in f"{fn} {lbl}"
+
+
+def _extract_huvaj_ady_headwords(e: dict) -> list[str]:
+    meaning = e.get("meaning")
+    meaning_dict = meaning if isinstance(meaning, dict) else {}
+    sp = str(e.get("spelling") or meaning_dict.get("spelling") or "").strip()
+    html_s = str(e.get("full_definition_in_html") or meaning_dict.get("full_definition_in_html") or "")
+    divs = DIV_TAG_RE.findall(html_s)
+
+    header_div = ""
+    for d in divs[:2]:
+        txt = clean_html(d)
+        if txt.startswith("(") and txt.endswith(")") and len(divs) > 1:
+            continue
+        header_div = d
+        break
+    if not header_div and divs:
+        header_div = divs[0]
+
+    if header_div and BOLD_TAG_RE.search(header_div):
+        non_bold_txt = clean_html(BOLD_TAG_RE.sub(" / ", header_div))
+        if not CYR_RE.search(non_bold_txt):
+            return []
+        raw_parts = HEADWORD_SPLIT_RE.split(non_bold_txt)
+    else:
+        raw_source = sp or str(e.get("word") or "")
+        raw_parts = HEADWORD_SPLIT_RE.split(raw_source)
+
+    out: list[str] = []
+    for part in raw_parts:
+        hw = norm(part)
+        if not hw or " " in hw or not CYR_ONLY_RE.match(hw) or KBD_ONLY_RE.search(hw):
+            continue
+        if hw not in out:
+            out.append(hw)
+    return out
+
+
 def classify_pure_ady_dicts(data_dir: Path, dictionaries_json: Path) -> tuple[list[dict], list[dict]]:
     """Classifies local dictionaries by true metadata (sourceLanguage=='ady' & dialect=='western')."""
     entries = json.loads(dictionaries_json.read_text(encoding="utf-8-sig"))
     pure_ady = []
     excluded = []
+    seen_work_keys: set[str] = set()
     for d in entries:
         fn = str(d.get("file") or "").strip()
         if not fn:
@@ -145,9 +200,13 @@ def classify_pure_ady_dicts(data_dir: Path, dictionaries_json: Path) -> tuple[li
         if fn.lower() in EXCLUDED_KBD_FILES or src_lang == "kbd" or dialect in ("dogu", "kbd", "eastern"):
             excluded.append({"file": fn, "reason": f"KBD/Eastern source (src={src_lang}, dialect={dialect})"})
             continue
-        # Count as pure ADY headword dict only when sourceLanguage == 'ady' and target != 'tr' (bilingual Huvaj tracked separately)
-        if src_lang == "ady" and dialect == "western" and trg_lang != "tr":
-            pure_ady.append({"file": fn, "label": label, "sourceLang": src_lang, "targetLang": trg_lang, "path": fp})
+        if src_lang == "ady" and dialect == "western":
+            work_key = _canonical_work_key(fn, label)
+            if work_key in seen_work_keys:
+                excluded.append({"file": fn, "reason": f"Duplicate work direction already indexed ({work_key})"})
+                continue
+            seen_work_keys.add(work_key)
+            pure_ady.append({"file": fn, "label": label, "sourceLang": src_lang, "targetLang": trg_lang, "path": fp, "workKey": work_key})
         else:
             excluded.append({"file": fn, "reason": f"Non-pure-ADY headword role (src={src_lang}, trg={trg_lang}, dialect={dialect})"})
     return pure_ady, excluded
@@ -155,27 +214,47 @@ def classify_pure_ady_dicts(data_dir: Path, dictionaries_json: Path) -> tuple[li
 
 def index_pure_ady_headwords(pure_dicts: list[dict]) -> dict[str, list[dict]]:
     idx: dict[str, list[dict]] = defaultdict(list)
+    seen_works_per_hw: dict[str, set[str]] = defaultdict(set)
     for d in pure_dicts:
         parsed = json.loads(d["path"].read_text(encoding="utf-8-sig", errors="replace"))
-        seen_in_file = set()
+        seen_in_file: set[str] = set()
+        work_key = d.get("workKey") or _canonical_work_key(str(d.get("file") or ""), str(d.get("label") or ""))
+        is_huvaj = _is_huvaj_bilingual_dict(d)
         for e in extract_items(parsed):
             if not isinstance(e, dict):
                 continue
-            hw = norm(e.get("word") or e.get("kelime") or e.get("spelling") or e.get("headword") or "")
-            if not hw or " " in hw or not CYR_ONLY_RE.match(hw) or KBD_ONLY_RE.search(hw):
+            if is_huvaj:
+                headwords = _extract_huvaj_ady_headwords(e)
+            else:
+                meaning_sp = e["meaning"].get("spelling") if isinstance(e.get("meaning"), dict) else ""
+                raw_hw = e.get("word") or e.get("kelime") or e.get("spelling") or e.get("headword") or meaning_sp or ""
+                hw = norm(raw_hw)
+                headwords = [hw] if (hw and " " not in hw and CYR_ONLY_RE.match(hw) and not KBD_ONLY_RE.search(hw)) else []
+            if not headwords:
                 continue
-            if hw in seen_in_file:
-                continue
-            seen_in_file.add(hw)
-            gloss = clean_html(
-                e.get("anlam")
-                or e.get("translation")
-                or e.get("definition")
-                or e.get("meaning")
-                or e.get("full_definition_in_html")
-                or e.get("definitions")
-            )
-            idx[hw].append({"file": d["file"], "label": d["label"], "targetLang": d["targetLang"], "gloss": gloss[:140]})
+            if isinstance(e.get("meaning"), dict):
+                raw_gloss = (
+                    e["meaning"].get("full_definition_in_html")
+                    or e["meaning"].get("definition")
+                    or e["meaning"].get("text")
+                    or e.get("full_definition_in_html")
+                )
+            else:
+                raw_gloss = (
+                    e.get("anlam")
+                    or e.get("translation")
+                    or e.get("definition")
+                    or e.get("meaning")
+                    or e.get("full_definition_in_html")
+                    or e.get("definitions")
+                )
+            gloss = clean_html(raw_gloss)
+            for hw in headwords:
+                if hw in seen_in_file or work_key in seen_works_per_hw[hw]:
+                    continue
+                seen_in_file.add(hw)
+                seen_works_per_hw[hw].add(work_key)
+                idx[hw].append({"file": d["file"], "label": d["label"], "targetLang": d["targetLang"], "gloss": gloss[:140]})
     return idx
 
 
