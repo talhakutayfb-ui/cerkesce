@@ -173,9 +173,9 @@ describe('TASK-048 — Sense / Concept Reference Integrity', () => {
     expect(shhe.senses[3].conceptId).toBe('INTERROGATIVE_PARTICLE');
     expect(shhe.senses[3].conceptIds).toEqual(['INTERROGATIVE_PARTICLE']);
 
-    // All 90 legitimate polysemous lexemes preserved
+    // All 92 legitimate polysemous lexemes preserved (+L-ADY-UFEN, +L-BYBYN since 25518d2f)
     const polyCount = lexemes.filter((l: any) => Array.isArray(l.senses) && l.senses.length > 1).length;
-    expect(polyCount).toBe(90);
+    expect(polyCount).toBe(92);
 
     // Cross-dialect disjoint-POS divergence audit runs read-only without error
     const divList = auditCrossDialectSenseDivergence({ lexemes, concepts });

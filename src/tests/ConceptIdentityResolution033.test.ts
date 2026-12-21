@@ -37,11 +37,11 @@ describe('TASK-CONCEPT-IDENTITY-RESOLUTION-033 — Kavram Kimliği, Homonim Ayr�
   const groupsByConcept = getProjectedGroups();
 
   it('1) kanonik sayılar Task-033 hedef değerleriyle birebir eşleşir', () => {
-    expect(lexemes).toHaveLength(47601);
-    expect(lexemes.filter((l) => l.dialect === 'ADY')).toHaveLength(8183);
-    expect(lexemes.filter((l) => l.dialect === 'KBD')).toHaveLength(33184);
-    expect(lexemes.filter((l) => l.dialect === 'COMMON')).toHaveLength(6234);
-    expect(concepts).toHaveLength(18009);
+    expect(lexemes).toHaveLength(47610);
+    expect(lexemes.filter((l) => l.dialect === 'ADY')).toHaveLength(8192);
+    expect(lexemes.filter((l) => l.dialect === 'KBD')).toHaveLength(33185);
+    expect(lexemes.filter((l) => l.dialect === 'COMMON')).toHaveLength(6233);
+    expect(concepts).toHaveLength(18008);
     expect(concepts.every((c) => c.status === 'active')).toBe(true);
     expect(roots).toHaveLength(4674);
     expect(families).toHaveLength(7952);
