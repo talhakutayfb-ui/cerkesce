@@ -113,6 +113,7 @@ BULUNAN_YOL
 .vscode/
 arayuz/.vscode/
 android/.idea/
+/.idea/
 
 # Analiz çıktıları
 analiz-cikti.txt
