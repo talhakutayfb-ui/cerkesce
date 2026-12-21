@@ -2,8 +2,8 @@
  "schemaVersion": "2.0.0",
  "derivedFrom": "taxonomy_v2.json + concept-tr.json",
  "note": "Görünüm modeli — SSOT değildir; taxonomy_v2.json değişince yeniden üretin (scripts/build_taxonomy_v2_uimap.mjs)",
- "edgeCount": 1535,
- "conceptCount": 1531,
+ "edgeCount": 1534,
+ "conceptCount": 1530,
  "concepts": {
   "PINE": {
    "hypernyms": [
@@ -13420,7 +13420,7 @@
    ],
    "hyponyms": []
   },
-  "ADDITION_XY_LEPKT": {
+  "BRAN": {
    "hypernyms": [
     {
      "id": "GRAIN",
@@ -13437,10 +13437,6 @@
     }
    ],
    "hyponyms": [
-    {
-     "id": "ADDITION_XY_LEPKT",
-     "tr": "Adige darı çeşidi"
-    },
     {
      "id": "BRAN",
      "tr": "kepek"
@@ -13474,15 +13470,6 @@
      "tr": "buğday"
     }
    ]
-  },
-  "BRAN": {
-   "hypernyms": [
-    {
-     "id": "GRAIN",
-     "tr": "tahıl, hububat (başaklı tahıllar)"
-    }
-   ],
-   "hyponyms": []
   },
   "FEED_GRAIN": {
    "hypernyms": [
