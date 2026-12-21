@@ -59,6 +59,7 @@ let independentAdyUnlinked = 0;
 const lexemeIdsByRoot = new Map();
 const lexemeIdsByWf = new Map();
 const conceptsByRoot = new Map();
+const lemmaCountByRoot = new Map();
 const conceptsByWf = new Map();
 const rootIdsByWf = new Map();
 const dialectsByWf = new Map();
@@ -166,6 +167,9 @@ for (const x of lexemes) {
       if (!conceptsByRoot.has(rid)) conceptsByRoot.set(rid, new Set());
       conceptsByRoot.get(rid).add(x.conceptId.trim());
     }
+    if (x.isLemma === true) {
+      lemmaCountByRoot.set(rid, (lemmaCountByRoot.get(rid) || 0) + 1);
+    }
   }
 
   const isUnlinkedIndependentAdy =
@@ -221,6 +225,7 @@ let rootMemberDrift = 0;
 let rootWfMemberDrift = 0;
 let rootWfConceptDrift = 0;
 let rootWfTotalDrift = 0;
+let rootWfLemmaDrift = 0;
 for (const r of roots) {
   if (hasOwn(r, 'corpusFrequency')) forbiddenFreqFieldCount += 1;
   if (isPlainObject(r.productivity)) {
@@ -244,6 +249,13 @@ for (const r of roots) {
     ) {
       rootWfTotalDrift += 1;
     }
+    if (
+      isPlainObject(r.wordFamily.productivity) &&
+      'lemmaCount' in r.wordFamily.productivity &&
+      r.wordFamily.productivity.lemmaCount !== (lemmaCountByRoot.get(r.id) || 0)
+    ) {
+      rootWfLemmaDrift += 1;
+    }
   }
 }
 
@@ -262,6 +274,7 @@ const checks = [
   ['roots.wordFamily.lexemeIds sapmasi', rootWfMemberDrift, 0],
   ['roots.wordFamily.conceptIds sapmasi', rootWfConceptDrift, 0],
   ['roots.wordFamily.productivity.totalLexemes', rootWfTotalDrift, 0],
+  ['roots.wordFamily.productivity.lemmaCount', rootWfLemmaDrift, 0],
   [`Bos POS (baseline <= ${MAX_POS_EMPTY})`, posEmpty, MAX_POS_EMPTY],
   [`Bos wordFamilyId (baseline <= ${MAX_WF_EMPTY})`, wfEmpty, MAX_WF_EMPTY],
   [`Bos rootId ham (baseline <= ${MAX_ROOT_EMPTY})`, rootEmpty, MAX_ROOT_EMPTY],
