@@ -37,7 +37,7 @@ describe('TASK-LEX-BRATOV-BIRD-001 — адэжын Kök ve Aile Ayrıştırmas�
     expect(corncrake?.semanticDomain).toBe('zoology');
     expect(corncrake?.pos).toBe('noun');
     expect(corncrake?.dialect).toBe('COMMON');
-    expect(corncrake?.ipa).toBe("/ɐdɐ'ᶎǝnɐ/");
+    expect(corncrake?.ipa).toBe("/ɐdɐˈʒənɐ/");
 
     const partridge = byId.get('L-BRATOV-BIRD-001');
     expect(partridge).toBeDefined();
