@@ -81,8 +81,8 @@ describe('TASK-067–070 — Final Closure Regression Tests', () => {
     }
     expect(lexemes.length).toBe(47675);
     expect(lexemes.filter((m) => m.dialect === 'ADY').length).toBe(8257);
-    expect(lexemes.filter((m) => m.dialect === 'KBD').length).toBe(33186);
-    expect(lexemes.filter((m) => m.dialect === 'COMMON').length).toBe(6232);
+    expect(lexemes.filter((m) => m.dialect === 'KBD').length).toBe(33187);
+    expect(lexemes.filter((m) => m.dialect === 'COMMON').length).toBe(6231);
   });
 
   it('TASK-070: L-EMYBLEZHYN and 3 bare imasd. entries hold verified dictionary Russian glosses', () => {

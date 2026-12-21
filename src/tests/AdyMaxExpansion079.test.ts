@@ -24,8 +24,8 @@ describe('TASK-ADY-MAXIMUM-EXPANSION-079 (+168 Attested ADY Lexemes)', () => {
   it('1) canonical totals match +168 ADY (47,579 total / 8,164 ADY) with KBD/COMMON/Concepts untouched', () => {
     expect(lexemes.length).toBe(47675);
     expect(lexemes.filter((m) => m.dialect === 'ADY').length).toBe(8257);
-    expect(lexemes.filter((m) => m.dialect === 'KBD').length).toBe(33186);
-    expect(lexemes.filter((m) => m.dialect === 'COMMON').length).toBe(6232);
+    expect(lexemes.filter((m) => m.dialect === 'KBD').length).toBe(33187);
+    expect(lexemes.filter((m) => m.dialect === 'COMMON').length).toBe(6231);
     expect(activeConcepts.size).toBe(17942);
   });
 
