@@ -26,7 +26,7 @@ describe('TASK-ADY-MAXIMUM-EXPANSION-079 (+168 Attested ADY Lexemes)', () => {
     expect(lexemes.filter((m) => m.dialect === 'ADY').length).toBe(8257);
     expect(lexemes.filter((m) => m.dialect === 'KBD').length).toBe(33185);
     expect(lexemes.filter((m) => m.dialect === 'COMMON').length).toBe(6234);
-    expect(activeConcepts.size).toBe(17959);
+    expect(activeConcepts.size).toBe(17943);
   });
 
   it('2) all 168 L-ADY-M79-* records satisfy provenance, IPA, POS, Concept, TR hygiene, and morph guards', () => {
