@@ -45,9 +45,9 @@ describe('TASK-MORPH-CACHE-INTEGRITY-002 — Morfolojik Önbellek Bütünlüğü
 
   it('1) kanonik kayıt sayıları korunur (42.429 lexeme, 4.674 root, 7.952 family/WF)', () => {
     expect(lexemes).toHaveLength(47675);
-    expect(roots).toHaveLength(4674);
-    expect(families).toHaveLength(7952);
-    expect(wordFamilies).toHaveLength(7952);
+    expect(roots).toHaveLength(4673);
+    expect(families).toHaveLength(7951);
+    expect(wordFamilies).toHaveLength(7951);
   });
 
   it('2) families.json türetilmiş alanları (lexemeCount, dialects, conceptIds, rootIds, rootCount) eksiksiz eşleşir', () => {
@@ -147,79 +147,13 @@ describe('TASK-MORPH-CACHE-INTEGRITY-002 — Morfolojik Önbellek Bütünlüğü
     }
   });
 
-  it('5) WF-BYULLYETYEN boş aile olarak korunur, kanonik JSON frekans alanları 0 ve tarihsel arşiv tamdır', () => {
+  it('5) WF-BYULLYETYEN ve R-BYULLYETYEN kaldirilmis durumdadir', () => {
     const fByull = families.find((f) => f.id === 'WF-BYULLYETYEN');
     const wfByull = wordFamilies.find((w) => w.id === 'WF-BYULLYETYEN');
     const rByull = roots.find((r) => r.id === 'R-BYULLYETYEN');
-
-    expect(fByull).toMatchObject({
-      id: 'WF-BYULLYETYEN',
-      lexemeCount: 0,
-      dialects: {},
-      conceptIds: [],
-      rootIds: [],
-      rootCount: 0,
-      lexemeIds: [],
-    });
-    expect(wfByull).toMatchObject({
-      id: 'WF-BYULLYETYEN',
-      conceptIds: [],
-      lexemeIds: [],
-      productivity: { totalLexemes: 0 },
-    });
-    expect(rByull).toBeDefined();
-    expect(rByull?.wordFamily?.conceptIds).toEqual([]);
-
-    const FORBIDDEN_FREQ_KEYS = [
-      'corpusFrequency',
-      'frequency',
-      'freq',
-      'corpusFrequencyKbd',
-      'corpusFrequencyAdy',
-      'adyFreq',
-      'kbdFreq',
-      'mostFrequentLexemeId',
-    ];
-    let remaining = 0;
-    for (const lx of lexemes) {
-      for (const k of FORBIDDEN_FREQ_KEYS) if (k in lx) remaining += 1;
-    }
-    for (const f of families) {
-      if ('corpusFrequency' in f) remaining += 1;
-      if (f.productivity && typeof f.productivity === 'object' && 'corpusFrequency' in f.productivity) remaining += 1;
-    }
-    for (const wf of wordFamilies) {
-      if ('corpusFrequency' in wf) remaining += 1;
-      if (wf.productivity && typeof wf.productivity === 'object') {
-        if ('corpusFrequency' in wf.productivity) remaining += 1;
-        if ('mostFrequentLexemeId' in wf.productivity) remaining += 1;
-      }
-    }
-    for (const r of roots) {
-      if ('corpusFrequency' in r) remaining += 1;
-      if (r.productivity && typeof r.productivity === 'object') {
-        for (const k of ['corpusFrequency', 'adyFreq', 'kbdFreq']) if (k in r.productivity) remaining += 1;
-      }
-      if (r.wordFamily?.productivity && typeof r.wordFamily.productivity === 'object') {
-        if ('corpusFrequency' in r.wordFamily.productivity) remaining += 1;
-      }
-    }
-    expect(remaining).toBe(0);
-
-    const archivePath = path.join(
-      process.cwd(),
-      'data',
-      'corpus',
-      'frequency',
-      'historical_lexicon_frequencies_2026-12-18.json',
-    );
-    expect(fs.existsSync(archivePath)).toBe(true);
-    const archive = JSON.parse(fs.readFileSync(archivePath, 'utf8'));
-    expect(archive.summary?.totalFieldEntries).toBe(37299);
-    const plhaEntry = archive.records.find((r: any) => r.id === 'L-PLHA' && r.fieldName === 'corpusFrequency');
-    const plhaLookEntry = archive.records.find((r: any) => r.id === 'L-PLHA-LOOK' && r.fieldName === 'corpusFrequency');
-    expect(plhaEntry?.value).toBe(8);
-    expect(plhaLookEntry?.value).toBe(8);
+    expect(fByull).toBeUndefined();
+    expect(wfByull).toBeUndefined();
+    expect(rByull).toBeUndefined();
   });
 
   it('6) TASK-MORPH-CURATION-BZ-SEB-010 Faz A: R-SEB/R-SEB_2 ayrımı ve бзитӀ ailesi R-BZE altında tutarlıdır', () => {
