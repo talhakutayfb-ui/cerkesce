@@ -38,7 +38,7 @@ const EXPANSION_030_ITEMS: Array<[string, string, string, string, string]> = [
   ['L-ADY-GHEKHUZHYN', 'гъэхъужьын', 'verb', 'TREAT', 'L-GHEKHUZHYN'],
   ['L-ADY-TSUABZE', 'цуабзэ', 'noun', 'PLOUGHSHARE', 'L-KBD-00487'],
   ['L-ADY-TSYHESHEGUDZ', 'цыхьэшӀэгъудж', 'adj', 'UNRELIABLE', 'L-KBDNEW-40986'],
-  ['L-ADY-MAMRYS', 'мамрыс', 'noun', 'A_KIND_OF_BARLEY_MEAL', 'L-MERAMYSE'],
+  ['L-ADY-MAMRYS', 'мамрыс', 'noun', 'CORNMEAL_PORRIDGE', 'L-MERAMYSE'],
   ['L-ADY-GHEGUBZHYN', 'гъэгубжын', 'verb', 'ANGER', 'L-VERIFIED-00419'],
   ['L-ADY-GUSH1UAGHO', 'гушӀуагъо', 'noun', 'CELEBRATION', 'L-GUF1EGHUE'],
   ['L-ADY-GHYRYN', 'гъырын', 'noun', 'CRYBABY', 'L-GHYRINE'],
@@ -94,14 +94,14 @@ describe('TASK-ADY-EXPANSION-030 — 50 Kaynaklı Bağımsız ADY Lexeme Genişl
   const groupsByConcept = getProjectedGroups();
 
   it('1) kanonik sayılar hedef değerlerle birebir eşleşir', () => {
-    expect(lexemes).toHaveLength(47610);
-    expect(lexemes.filter((l) => l.dialect === 'ADY')).toHaveLength(8192);
+    expect(lexemes).toHaveLength(47677);
+    expect(lexemes.filter((l) => l.dialect === 'ADY')).toHaveLength(8258);
     expect(lexemes.filter((l) => l.dialect === 'KBD')).toHaveLength(33185);
-    expect(lexemes.filter((l) => l.dialect === 'COMMON')).toHaveLength(6233);
+    expect(lexemes.filter((l) => l.dialect === 'COMMON')).toHaveLength(6234);
     expect(roots).toHaveLength(4674);
     expect(families).toHaveLength(7952);
     expect(wordFamilies).toHaveLength(7952);
-    expect(activeConcepts).toHaveLength(18008);
+    expect(activeConcepts).toHaveLength(17966);
     expect(morphemes).toHaveLength(373);
   });
 

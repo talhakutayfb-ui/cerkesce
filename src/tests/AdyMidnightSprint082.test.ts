@@ -28,11 +28,11 @@ describe('TASK-ADY-MIDNIGHT-SPRINT-082 (+587 Multi-Source ADY Lexemes)', () => {
   ) as Array<Record<string, any>>;
 
   it('1) canonical totals match +587 ADY (47,579 total / 8,164 ADY) with KBD/COMMON/Concepts/Roots/WF untouched', () => {
-    expect(lexemes.length).toBe(47610);
-    expect(lexemes.filter((m) => m.dialect === 'ADY').length).toBe(8192);
+    expect(lexemes.length).toBe(47677);
+    expect(lexemes.filter((m) => m.dialect === 'ADY').length).toBe(8258);
     expect(lexemes.filter((m) => m.dialect === 'KBD').length).toBe(33185);
-    expect(lexemes.filter((m) => m.dialect === 'COMMON').length).toBe(6233);
-    expect(activeConcepts.size).toBe(18008);
+    expect(lexemes.filter((m) => m.dialect === 'COMMON').length).toBe(6234);
+    expect(activeConcepts.size).toBe(17966);
     expect(roots.length).toBe(4674);
     expect(wordFamilies.length).toBe(7952);
   });
