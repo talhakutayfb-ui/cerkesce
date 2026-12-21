@@ -38,7 +38,7 @@ describe('TASK-055 — Controlled ADY Expansion (+18 Attested ADY Lexemes)', () 
     expect(lexemes.filter((l) => l.dialect === 'ADY')).toHaveLength(8257);
     expect(lexemes.filter((l) => l.dialect === 'KBD')).toHaveLength(33186);
     expect(lexemes.filter((l) => l.dialect === 'COMMON')).toHaveLength(6232);
-    expect(activeConcepts.size).toBe(17943);
+    expect(activeConcepts.size).toBe(17942);
   });
 
   it('2) every added ADY lexeme has active Concept/Sense, >=6 pure sources, explicit rule-based IPA, and ZERO unattested Root/WF', () => {

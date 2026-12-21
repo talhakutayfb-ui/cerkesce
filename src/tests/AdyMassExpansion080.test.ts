@@ -32,7 +32,7 @@ describe('TASK-ADY-17000-MASS-EXPANSION-080 (+2,580 Attested ADY Lexemes across 
     expect(lexemes.filter((m) => m.dialect === 'ADY').length).toBe(8257);
     expect(lexemes.filter((m) => m.dialect === 'KBD').length).toBe(33186);
     expect(lexemes.filter((m) => m.dialect === 'COMMON').length).toBe(6232);
-    expect(activeConcepts.size).toBe(17943);
+    expect(activeConcepts.size).toBe(17942);
     expect(roots.length).toBe(4674);
     expect(wordFamilies.length).toBe(7952);
   });

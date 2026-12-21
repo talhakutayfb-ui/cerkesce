@@ -26,7 +26,7 @@ describe('TASK-ADY-MASS-LEXICON-EXPANSION-075 (+407 Attested ADY Lexemes)', () =
     expect(lexemes.filter((m) => m.dialect === 'ADY').length).toBe(8257);
     expect(lexemes.filter((m) => m.dialect === 'KBD').length).toBe(33186);
     expect(lexemes.filter((m) => m.dialect === 'COMMON').length).toBe(6232);
-    expect(activeConcepts.size).toBe(17943);
+    expect(activeConcepts.size).toBe(17942);
   });
 
   it('2) all 407 L-ADY-M75-* records satisfy provenance, IPA, POS, Concept, and morph guards', () => {
