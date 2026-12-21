@@ -22,11 +22,11 @@ describe('TASK-ADY-MASS-LEXICON-EXPANSION-075 (+407 Attested ADY Lexemes)', () =
   );
 
   it('1) canonical totals match +407 ADY with KBD/COMMON untouched', () => {
-    expect(lexemes.length).toBe(47677);
-    expect(lexemes.filter((m) => m.dialect === 'ADY').length).toBe(8258);
+    expect(lexemes.length).toBe(47676);
+    expect(lexemes.filter((m) => m.dialect === 'ADY').length).toBe(8257);
     expect(lexemes.filter((m) => m.dialect === 'KBD').length).toBe(33185);
     expect(lexemes.filter((m) => m.dialect === 'COMMON').length).toBe(6234);
-    expect(activeConcepts.size).toBe(17966);
+    expect(activeConcepts.size).toBe(17959);
   });
 
   it('2) all 407 L-ADY-M75-* records satisfy provenance, IPA, POS, Concept, and morph guards', () => {

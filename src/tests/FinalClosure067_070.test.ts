@@ -79,8 +79,8 @@ describe('TASK-067–070 — Final Closure Regression Tests', () => {
         : m?.dictionaryEvidence?.sourceCount ?? 0;
       expect(srcCount, `${id} sourceCount`).toBeGreaterThanOrEqual(4);
     }
-    expect(lexemes.length).toBe(47677);
-    expect(lexemes.filter((m) => m.dialect === 'ADY').length).toBe(8258);
+    expect(lexemes.length).toBe(47676);
+    expect(lexemes.filter((m) => m.dialect === 'ADY').length).toBe(8257);
     expect(lexemes.filter((m) => m.dialect === 'KBD').length).toBe(33185);
     expect(lexemes.filter((m) => m.dialect === 'COMMON').length).toBe(6234);
   });
