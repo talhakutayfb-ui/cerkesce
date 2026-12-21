@@ -2091,8 +2091,8 @@
      "tr": "sebze"
     },
     {
-     "id": "A_KIND_OF_BARLEY_MEAL",
-     "tr": "Mısır unundan yapılan yemek"
+     "id": "CORNMEAL_PORRIDGE",
+     "tr": "CORNMEAL_PORRIDGE"
     },
     {
      "id": "BARLEY_SOUP",
@@ -3125,8 +3125,8 @@
      "tr": "restoran, lokanta"
     },
     {
-     "id": "A_CAFE",
-     "tr": "kafe"
+     "id": "CAFE",
+     "tr": "CAFE"
     },
     {
      "id": "BRIDGE",
@@ -4419,8 +4419,8 @@
      "tr": "sandıkçı"
     },
     {
-     "id": "A_WICKER_BASKET_MAKER",
-     "tr": "sepetçi"
+     "id": "BASKET_MAKER",
+     "tr": "BASKET_MAKER"
     },
     {
      "id": "GRAIN_BUYER",
@@ -8303,7 +8303,7 @@
      "tr": "koltuk"
     },
     {
-     "id": "A_SHELF",
+     "id": "SHELF",
      "tr": "raf"
     },
     {
@@ -9807,7 +9807,7 @@
    ],
    "hyponyms": []
   },
-  "A_KIND_OF_BARLEY_MEAL": {
+  "CORNMEAL_PORRIDGE": {
    "hypernyms": [
     {
      "id": "FOOD",
@@ -12776,7 +12776,7 @@
    ],
    "hyponyms": []
   },
-  "A_SHELF": {
+  "SHELF": {
    "hypernyms": [
     {
      "id": "FURNITURE",
@@ -13520,7 +13520,7 @@
    ],
    "hyponyms": []
   },
-  "A_WICKER_BASKET_MAKER": {
+  "BASKET_MAKER": {
    "hypernyms": [
     {
      "id": "PROFESSION",
@@ -16736,7 +16736,7 @@
    ],
    "hyponyms": []
   },
-  "A_CAFE": {
+  "CAFE": {
    "hypernyms": [
     {
      "id": "BUILDING",
