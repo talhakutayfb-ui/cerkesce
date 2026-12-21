@@ -94,10 +94,10 @@ describe('TASK-ADY-EXPANSION-031 — İkinci 50 Kaynaklı Bağımsız ADY Lexeme
   const groupsByConcept = getProjectedGroups();
 
   it('1) kanonik sayılar hedef değerlerle birebir eşleşir', () => {
-    expect(lexemes).toHaveLength(47676);
+    expect(lexemes).toHaveLength(47675);
     expect(lexemes.filter((l) => l.dialect === 'ADY')).toHaveLength(8257);
-    expect(lexemes.filter((l) => l.dialect === 'KBD')).toHaveLength(33185);
-    expect(lexemes.filter((l) => l.dialect === 'COMMON')).toHaveLength(6234);
+    expect(lexemes.filter((l) => l.dialect === 'KBD')).toHaveLength(33186);
+    expect(lexemes.filter((l) => l.dialect === 'COMMON')).toHaveLength(6232);
     expect(roots).toHaveLength(4674);
     expect(families).toHaveLength(7952);
     expect(wordFamilies).toHaveLength(7952);

@@ -97,7 +97,7 @@
   {
     "id": "M-RY",
     "form": "ры",
-    "ipa": "/rǝ/",
+    "ipa": "/rə/",
     "gloss": "yonelme oneki (icine dogru)",
     "type": "grammatical",
     "dialect": "both",
@@ -225,7 +225,7 @@
   {
     "id": "M-GU",
     "form": "гу",
-    "ipa": "/gwə/",
+    "ipa": "/ɡwə/",
     "gloss": "kalp, ic",
     "type": "lexical",
     "dialect": "both",
@@ -315,7 +315,7 @@
   {
     "id": "M-UNE",
     "form": "унэ",
-    "ipa": "/wǝnɐ/",
+    "ipa": "/wənɐ/",
     "gloss": "ev",
     "type": "lexical",
     "dialect": "both",
@@ -843,7 +843,7 @@
   {
     "id": "M-C1YQ1U",
     "form": "-цӀыкӀу",
-    "ipa": "/t͡sʹǝqʷʼǝ/",
+    "ipa": "/t͡sʹəqʷʼə/",
     "gloss": "kucuk, genc, onemsiz",
     "type": "lexical",
     "dialect": "both",
@@ -896,7 +896,7 @@
   {
     "id": "M-K1YH",
     "form": "-кӀыхь",
-    "ipa": "/kʹǝħ/",
+    "ipa": "/kʹəħ/",
     "gloss": "uzun",
     "type": "lexical",
     "dialect": "both",
@@ -1105,7 +1105,7 @@
   {
     "id": "M-NYBZHY",
     "form": "ныбжь",
-    "ipa": "/nǝbʑ/",
+    "ipa": "/nəbʑ/",
     "gloss": "yas, omur (kok)",
     "type": "lexical",
     "dialect": "both",
@@ -1118,7 +1118,7 @@
   {
     "id": "M-K1UASH",
     "form": "къуэш",
-    "ipa": "/qʷʼǝʃ/",
+    "ipa": "/qʷʼəʃ/",
     "gloss": "erkek kardes (kok)",
     "type": "lexical",
     "dialect": "both",
@@ -1133,7 +1133,7 @@
   {
     "id": "M-SHYPHUE",
     "form": "шыпхъу",
-    "ipa": "/ʃǝpχʷǝ/",
+    "ipa": "/ʃəpχʷə/",
     "gloss": "kiz kardes (kok)",
     "type": "lexical",
     "dialect": "both",
@@ -1225,7 +1225,7 @@
       "L-KBD-01376",
       "L-GU"
     ],
-    "ipa": "/gwə/"
+    "ipa": "/ɡwə/"
   },
   {
     "id": "M-BLE",
@@ -1662,7 +1662,7 @@
   {
     "id": "M-ZHYY",
     "form": "жьы",
-    "ipa": "/ʑǝ/",
+    "ipa": "/ʑə/",
     "gloss": "eski, yaşlı",
     "type": "lexical",
     "dialect": "both",
@@ -1700,7 +1700,7 @@
   {
     "id": "M-PSY",
     "form": "псы",
-    "ipa": "/psǝ/",
+    "ipa": "/psə/",
     "gloss": "su",
     "type": "lexical",
     "dialect": "both",
@@ -1815,7 +1815,7 @@
   {
     "id": "M-SHY",
     "form": "шы",
-    "ipa": "/ʂǝ/",
+    "ipa": "/ʂə/",
     "gloss": "at",
     "type": "lexical",
     "exampleLexemeIds": [
@@ -1860,7 +1860,7 @@
   {
     "id": "M-BGHW",
     "form": "бгъу",
-    "ipa": "/bʁʷǝ/",
+    "ipa": "/bʁʷə/",
     "gloss": "dokuz",
     "type": "lexical",
     "exampleLexemeIds": [
@@ -1943,7 +1943,7 @@
   {
     "id": "M-TKHY",
     "form": "тхы",
-    "ipa": "/txǝ/",
+    "ipa": "/txə/",
     "gloss": "omurga",
     "type": "lexical",
     "exampleLexemeIds": [
@@ -1956,7 +1956,7 @@
   {
     "id": "M-BZY",
     "form": "бзы",
-    "ipa": "/bzǝ/",
+    "ipa": "/bzə/",
     "gloss": "Arı beyi, ana arı",
     "type": "lexical",
     "dialect": "kabardian",
@@ -1971,7 +1971,7 @@
   {
     "id": "M-MYL",
     "form": "мыл",
-    "ipa": "/mǝɮ/",
+    "ipa": "/məɮ/",
     "gloss": "BUZCU",
     "type": "lexical",
     "dialect": "kabardian",
@@ -2006,7 +2006,7 @@
   {
     "id": "M-PXU",
     "form": "пхъу",
-    "ipa": "/pχʷǝ/",
+    "ipa": "/pχʷə/",
     "gloss": "kiz ; kiz",
     "type": "lexical",
     "exampleLexemeIds": [
@@ -2101,7 +2101,7 @@
   {
     "id": "M-IN",
     "form": "ин",
-    "ipa": "/jǝn/",
+    "ipa": "/jən/",
     "gloss": "büyük; buyuk",
     "type": "lexical",
     "exampleLexemeIds": [
@@ -2136,7 +2136,7 @@
   {
     "id": "M-BGY",
     "form": "бгы",
-    "ipa": "/bɣǝ/",
+    "ipa": "/bɣə/",
     "gloss": "bel",
     "type": "lexical",
     "exampleLexemeIds": [
@@ -2149,7 +2149,7 @@
   {
     "id": "M-BZHE",
     "form": "бжэ",
-    "ipa": "/bᶎɐ/",
+    "ipa": "/bʒɐ/",
     "gloss": "kapı",
     "type": "lexical",
     "exampleLexemeIds": [
@@ -2163,7 +2163,7 @@
   {
     "id": "M-KHY",
     "form": "хы",
-    "ipa": "/xǝ/",
+    "ipa": "/xə/",
     "gloss": "deniz, okyanus",
     "type": "lexical",
     "dialect": "both",
@@ -2229,7 +2229,7 @@
   {
     "id": "M-SH1Y",
     "form": "щӀы",
-    "ipa": "/ɕʹǝ/",
+    "ipa": "/ɕʹə/",
     "gloss": "toprak, yer, dünya",
     "type": "lexical",
     "dialect": "both",
@@ -2267,7 +2267,7 @@
   {
     "id": "M-ZHAM",
     "form": "жэм",
-    "ipa": "/ᶎɐm/",
+    "ipa": "/ʒɐm/",
     "gloss": "inek",
     "type": "lexical",
     "exampleLexemeIds": [
@@ -2331,7 +2331,7 @@
   {
     "id": "M-DYG_1",
     "form": "дыгъэ",
-    "ipa": "/'dǝʁɐ/",
+    "ipa": "/'dəʁɐ/",
     "gloss": "gunes",
     "type": "lexical",
     "exampleLexemeIds": [
@@ -2362,7 +2362,7 @@
   {
     "id": "M-LY",
     "form": "лы",
-    "ipa": "/ɮǝ/",
+    "ipa": "/ɮə/",
     "gloss": "et",
     "type": "lexical",
     "exampleLexemeIds": [
@@ -2425,7 +2425,7 @@
   {
     "id": "M-PL",
     "form": "плъыжь",
-    "ipa": "/pɬǝʑ/",
+    "ipa": "/pɬəʑ/",
     "gloss": "kirmizi",
     "type": "lexical",
     "dialect": "both",
@@ -2443,7 +2443,7 @@
   {
     "id": "M-SHYGHU",
     "form": "шыгъу",
-    "ipa": "/ʂǝʁʷ/",
+    "ipa": "/ʂəʁʷ/",
     "gloss": "tuz",
     "type": "lexical",
     "exampleLexemeIds": [
@@ -2473,7 +2473,7 @@
   {
     "id": "M-KHUZH",
     "form": "хужь",
-    "ipa": "/xʷǝʑ/",
+    "ipa": "/xʷəʑ/",
     "gloss": "beyaz",
     "type": "lexical",
     "dialect": "both",
@@ -2493,7 +2493,7 @@
   {
     "id": "M-MYV",
     "form": "мывэ",
-    "ipa": "/'mǝvɐ/",
+    "ipa": "/'məvɐ/",
     "gloss": "tas",
     "type": "lexical",
     "exampleLexemeIds": [
@@ -2568,7 +2568,7 @@
   {
     "id": "M-NYBA",
     "form": "ныбэ",
-    "ipa": "/'nǝbɐ/",
+    "ipa": "/'nəbɐ/",
     "gloss": "karin",
     "type": "lexical",
     "exampleLexemeIds": [
@@ -2579,7 +2579,7 @@
   {
     "id": "M-DYSHA",
     "form": "дыщэ",
-    "ipa": "/'dǝɕɐ/",
+    "ipa": "/'dəɕɐ/",
     "gloss": "altin",
     "type": "lexical",
     "exampleLexemeIds": [
@@ -2604,7 +2604,7 @@
   {
     "id": "M-LIY",
     "form": "лӀы",
-    "ipa": "/ɬʹǝ/",
+    "ipa": "/ɬʹə/",
     "gloss": "erkek, adam, koca",
     "type": "lexical",
     "exampleLexemeIds": [
@@ -2637,7 +2637,7 @@
   {
     "id": "M-C1YKHU",
     "form": "цӀыху",
-    "ipa": "/tʹsǝxʷ/",
+    "ipa": "/tʹsəxʷ/",
     "gloss": "insan",
     "type": "lexical",
     "exampleLexemeIds": [
@@ -2677,7 +2677,7 @@
   {
     "id": "M-DYZHYYN",
     "form": "дыжьын",
-    "ipa": "/dǝ'ʑǝn/",
+    "ipa": "/də'ʑən/",
     "gloss": "gümüş",
     "type": "lexical",
     "exampleLexemeIds": [
@@ -2691,7 +2691,7 @@
   {
     "id": "M-DZHANE",
     "form": "джанэ",
-    "ipa": "/'dᶎɑ:nɐ/",
+    "ipa": "/'dʒɑ:nɐ/",
     "gloss": "Gömlek",
     "type": "lexical",
     "dialect": "kabardian",
@@ -2704,7 +2704,7 @@
   {
     "id": "M-VY",
     "form": "вы",
-    "ipa": "/vǝ/",
+    "ipa": "/və/",
     "gloss": "öküz",
     "type": "lexical",
     "dialect": "both",
@@ -2721,7 +2721,7 @@
   {
     "id": "M-GHUSH1",
     "form": "гъущӀ",
-    "ipa": "/ʁʷǝɕʹ/",
+    "ipa": "/ʁʷəɕʹ/",
     "gloss": "demir",
     "type": "lexical",
     "exampleLexemeIds": [
@@ -2733,7 +2733,7 @@
   {
     "id": "M-MYSHA",
     "form": "мыщэ",
-    "ipa": "/'mǝɕɐ/",
+    "ipa": "/'məɕɐ/",
     "gloss": "ayi",
     "type": "lexical",
     "exampleLexemeIds": [
@@ -2744,7 +2744,7 @@
   {
     "id": "M-BZHEN",
     "form": "бжэн",
-    "ipa": "/bᶎɐn/",
+    "ipa": "/bʒɐn/",
     "gloss": "keçi",
     "type": "lexical",
     "exampleLexemeIds": [
@@ -2756,7 +2756,7 @@
   {
     "id": "M-BAZHA",
     "form": "бажэ",
-    "ipa": "/'bɑ:ᶎɐ/",
+    "ipa": "/'bɑ:ʒɐ/",
     "gloss": "Tilki",
     "type": "lexical",
     "dialect": "kabardian",
@@ -2769,7 +2769,7 @@
   {
     "id": "M-PSY_1",
     "form": "псыхъуэ",
-    "ipa": "/'psǝχʷɐ/",
+    "ipa": "/'psəχʷɐ/",
     "gloss": "suyun oldugu yer",
     "type": "lexical",
     "dialect": "both",
@@ -2815,7 +2815,7 @@
   {
     "id": "M-DZHEDU",
     "form": "джэду",
-    "ipa": "/dᶎɐ'du:/",
+    "ipa": "/dʒɐ'du:/",
     "gloss": "kedi",
     "type": "lexical",
     "exampleLexemeIds": [
@@ -2854,7 +2854,7 @@
   {
     "id": "M-TKHEK1UME",
     "form": "тхьэкӀумэ",
-    "ipa": "/tħɐ'kʹʷǝmɐ/",
+    "ipa": "/tħɐ'kʹʷəmɐ/",
     "gloss": "kulak",
     "type": "lexical",
     "dialect": "both",
@@ -2882,7 +2882,7 @@
   {
     "id": "M-FIY",
     "form": "фӀы",
-    "ipa": "/fʹǝ/",
+    "ipa": "/fʹə/",
     "gloss": "iyi",
     "type": "lexical",
     "exampleLexemeIds": [
@@ -2930,7 +2930,7 @@
   {
     "id": "M-F1YC1E",
     "form": "фӀыцӀэ",
-    "ipa": "/'fʹǝtʹsɐ/",
+    "ipa": "/'fʹətʹsɐ/",
     "gloss": "siyah",
     "type": "lexical",
     "dialect": "both",
@@ -3264,7 +3264,7 @@
   {
     "id": "M-GUE",
     "form": "гуэ-",
-    "ipa": "/gʷa/",
+    "ipa": "/ɡʷa/",
     "gloss": "yanından ayrılma / bölme preverbü",
     "meaningTr": "yanından, ayrılma, bölme preverbü",
     "meaningEn": "beside / separation / division preverb",
@@ -4391,7 +4391,7 @@
   {
     "id": "M-GE",
     "form": "гэ",
-    "ipa": "/ga/",
+    "ipa": "/ɡa/",
     "gloss": "yükseklik, nitelik sıfat soneki",
     "type": "grammatical",
     "dialect": "kabardian",
@@ -4410,7 +4410,7 @@
   {
     "id": "M-GY",
     "form": "гы",
-    "ipa": "/gə/",
+    "ipa": "/ɡə/",
     "gloss": "ses, durum fiil soneki",
     "type": "grammatical",
     "dialect": "kabardian",
@@ -4431,7 +4431,7 @@
   {
     "id": "M-GEY",
     "form": "гей",
-    "ipa": "/gaj/",
+    "ipa": "/ɡaj/",
     "gloss": "alacalı, benekli",
     "type": "grammatical",
     "dialect": "kabardian",
@@ -4448,7 +4448,7 @@
   {
     "id": "M-GUAZHE",
     "form": "гуажьэ",
-    "ipa": "/gʷaːʑa/",
+    "ipa": "/ɡʷaːʑa/",
     "gloss": "eklem, diz öğesi (лъэгуажьэ 'diz')",
     "type": "grammatical",
     "dialect": "kabardian",
@@ -4466,7 +4466,7 @@
   {
     "id": "M-GUU",
     "form": "гуу",
-    "ipa": "/gʷəw/",
+    "ipa": "/ɡʷəw/",
     "gloss": "damızlık boğa",
     "type": "grammatical",
     "dialect": "kabardian",
@@ -6037,7 +6037,7 @@
   {
     "id": "M-GURY",
     "form": "гуры",
-    "ipa": "/gʷərə/",
+    "ipa": "/ɡʷərə/",
     "gloss": "içsel, gönülden kavrama ve anlayış öneki (зэгурыӀуэн 'anlaşmak')",
     "type": "grammatical",
     "dialect": "kabardian",

@@ -13,10 +13,11 @@
     "validate:data": "node scripts/validate-linguistic.mjs",
     "guard:impact": "tsx scripts/canonical-impact-guard.ts",
     "report:governance": "node scripts/report-governance.mjs",
-    "test:all": "npm run validate:data && npm test && npm run test:cert",
+    "test:all": "npm run validate:data && npm test && npm run test:cert && npm run test:perf",
     "ts-node": "ts-node",
     "lint": "eslint",
-    "check:unused": "node scripts/check-unused-modules.mjs"
+    "check:unused": "node scripts/check-unused-modules.mjs",
+    "test:perf": "vitest run --config vitest.perf.config.ts --maxWorkers=1"
   },
   "dependencies": {
     "@capacitor/android": "^8.5.0",

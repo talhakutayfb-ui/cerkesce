@@ -38,10 +38,41 @@ function readJsonClean<T = any>(filePath: string): T {
   return JSON.parse(raw) as T;
 }
 
+function sleepSync(ms: number): void {
+  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+}
+
 function writeCompactAtomic(filePath: string, data: unknown): void {
-  const tmpPath = `${filePath}.tmp`;
-  fs.writeFileSync(tmpPath, JSON.stringify(data), 'utf-8');
-  fs.renameSync(tmpPath, filePath);
+  const tmpPath = `${filePath}.${process.pid}.tmp`;
+  let renamed = false;
+  try {
+    fs.writeFileSync(tmpPath, JSON.stringify(data), 'utf-8');
+    let lastErr: unknown;
+    for (const waitMs of [0, 150, 350, 750, 1200]) {
+      if (waitMs > 0) sleepSync(waitMs);
+      try {
+        fs.renameSync(tmpPath, filePath);
+        renamed = true;
+        return;
+      } catch (err) {
+        const code = (err as NodeJS.ErrnoException)?.code;
+        if (code === 'EPERM' || code === 'EBUSY' || code === 'EACCES') {
+          lastErr = err;
+        } else {
+          throw err;
+        }
+      }
+    }
+    throw lastErr;
+  } finally {
+    if (!renamed && fs.existsSync(tmpPath)) {
+      try {
+        fs.unlinkSync(tmpPath);
+      } catch {
+        // ignore cleanup errors
+      }
+    }
+  }
 }
 
 function ensureBackupDir(): string {
@@ -93,6 +124,15 @@ function calcExpectedConcepts(members: any[]): string[] {
   for (const m of members) {
     const cid = typeof m?.conceptId === 'string' ? m.conceptId.trim() : '';
     if (cid) s.add(cid);
+  }
+  return Array.from(s).sort();
+}
+
+function calcExpectedLexemeIds(members: any[]): string[] {
+  const s = new Set<string>();
+  for (const m of members) {
+    const id = typeof m?.id === 'string' ? m.id.trim() : '';
+    if (id) s.add(id);
   }
   return Array.from(s).sort();
 }
@@ -150,6 +190,7 @@ const report: Record<string, any> = {
 
 if (STEP === 'families' || STEP === 'all') {
   let updatedRecords = 0;
+  let lexemeIdsFixed = 0;
   let lexemeCountFixed = 0;
   let dialectsFixed = 0;
   let conceptIdsFixed = 0;
@@ -158,6 +199,7 @@ if (STEP === 'families' || STEP === 'all') {
 
   for (const f of families) {
     const members = membersByWf.get(String(f.id)) ?? [];
+    const expLexemeIds = calcExpectedLexemeIds(members);
     const expLexemeCount = members.length;
     const expDialects = calcExpectedDialects(members);
     const expConcepts = calcExpectedConcepts(members);
@@ -165,6 +207,15 @@ if (STEP === 'families' || STEP === 'all') {
     const expRootCount = expRootIds.length;
 
     let changed = false;
+    if (
+      Array.isArray(f.lexemeIds)
+        ? !sameSortedUnique(f.lexemeIds, expLexemeIds)
+        : expLexemeIds.length > 0
+    ) {
+      f.lexemeIds = expLexemeIds;
+      lexemeIdsFixed++;
+      changed = true;
+    }
     if (f.lexemeCount !== expLexemeCount) {
       f.lexemeCount = expLexemeCount;
       lexemeCountFixed++;
@@ -200,6 +251,7 @@ if (STEP === 'families' || STEP === 'all') {
 
   report.families = {
     updatedRecords,
+    lexemeIdsFixed,
     lexemeCountFixed,
     dialectsFixed,
     conceptIdsFixed,
@@ -221,32 +273,57 @@ if (STEP === 'word_families' || STEP === 'all') {
 
 if (STEP === 'roots' || STEP === 'all') {
   let updatedRecords = 0;
+  let lexemeIdsFixed = 0;
+  let wfLexemeIdsFixed = 0;
   let conceptIdsFixed = 0;
   let conceptIdsAdded = 0;
   let totalLexemesFixed = 0;
 
   for (const r of roots) {
-    if (!isPlainObject(r.wordFamily)) continue;
     const primaryMembers = primaryByRoot.get(String(r.id)) ?? [];
-    const expConcepts = calcExpectedConcepts(primaryMembers);
+    const expLexemeIds = calcExpectedLexemeIds(primaryMembers);
 
     let changed = false;
-    if (!Array.isArray(r.wordFamily.conceptIds)) {
-      r.wordFamily.conceptIds = expConcepts;
-      conceptIdsAdded++;
-      conceptIdsFixed++;
-      changed = true;
-    } else if (!sameSortedUnique(r.wordFamily.conceptIds, expConcepts)) {
-      r.wordFamily.conceptIds = expConcepts;
-      conceptIdsFixed++;
+    if (
+      Array.isArray(r.lexemeIds)
+        ? !sameSortedUnique(r.lexemeIds, expLexemeIds)
+        : expLexemeIds.length > 0
+    ) {
+      r.lexemeIds = expLexemeIds;
+      lexemeIdsFixed++;
       changed = true;
     }
 
-    if (isPlainObject(r.wordFamily.productivity) && 'totalLexemes' in r.wordFamily.productivity) {
-      if (r.wordFamily.productivity.totalLexemes !== primaryMembers.length) {
-        r.wordFamily.productivity.totalLexemes = primaryMembers.length;
-        totalLexemesFixed++;
+    if (isPlainObject(r.wordFamily)) {
+      const expConcepts = calcExpectedConcepts(primaryMembers);
+
+      if (
+        Array.isArray(r.wordFamily.lexemeIds)
+          ? !sameSortedUnique(r.wordFamily.lexemeIds, expLexemeIds)
+          : expLexemeIds.length > 0
+      ) {
+        r.wordFamily.lexemeIds = expLexemeIds;
+        wfLexemeIdsFixed++;
         changed = true;
+      }
+
+      if (!Array.isArray(r.wordFamily.conceptIds)) {
+        r.wordFamily.conceptIds = expConcepts;
+        conceptIdsAdded++;
+        conceptIdsFixed++;
+        changed = true;
+      } else if (!sameSortedUnique(r.wordFamily.conceptIds, expConcepts)) {
+        r.wordFamily.conceptIds = expConcepts;
+        conceptIdsFixed++;
+        changed = true;
+      }
+
+      if (isPlainObject(r.wordFamily.productivity) && 'totalLexemes' in r.wordFamily.productivity) {
+        if (r.wordFamily.productivity.totalLexemes !== primaryMembers.length) {
+          r.wordFamily.productivity.totalLexemes = primaryMembers.length;
+          totalLexemesFixed++;
+          changed = true;
+        }
       }
     }
 
@@ -260,6 +337,8 @@ if (STEP === 'roots' || STEP === 'all') {
 
   report.roots = {
     updatedRecords,
+    lexemeIdsFixed,
+    wfLexemeIdsFixed,
     conceptIdsFixed,
     conceptIdsAdded,
     totalLexemesFixed,

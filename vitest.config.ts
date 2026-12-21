@@ -8,6 +8,7 @@ export default defineConfig({
     },
   },
   test: { globals: true,
+    testTimeout: 15000,
     include: ['src/tests/**/*.test.ts', 'src/repository/**/*.test.ts'],
     exclude: [
       'src/tests/smoke/**',
@@ -19,6 +20,9 @@ export default defineConfig({
       '**/node_modules/**',
       'src/tests/domain/DialectAnalytics.test.ts',
       'src/tests/domain/ConceptGraph.test.ts',
+      'src/tests/FinalSprintValidation044.test.ts',
+      'src/tests/PerformanceOptimization043C.test.ts',
+      'src/tests/SearchColdStartOptimization050.test.ts',
     ],
   },
 });
