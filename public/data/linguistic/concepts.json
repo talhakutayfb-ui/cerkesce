@@ -121039,6 +121039,8 @@
       "tr": "Eşlenmemiş eski referans (triage)",
       "en": "Unmapped legacy reference (triage)"
     },
-    "notes": "CLEAR edilen eski conceptId referanslari icin gecici kapama kavrami"
+    "notes": "CLEAR edilen eski conceptId referanslari icin gecici kapama kavrami",
+    "tr": "Eşlenmemiş eski referans (triage)",
+    "en": "Unmapped legacy reference (triage)"
   }
 ]
