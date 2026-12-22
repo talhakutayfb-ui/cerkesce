@@ -34,5 +34,10 @@
     "id": "HUNDRED",
     "tr": "yüz (100)",
     "reason": "TASK-053: L-SHHE.senses[2] (щэ / шъэ = 100 / сто) kaynaklı Sense kavramı (Apaşev 2008, Kardanov 1957, Amjad 1997, Huvaj 2007, Tharkaho 1991, ThreeVolumes 2011)"
+  },
+  {
+    "id": "GRAY",
+    "tr": "gri",
+    "reason": "GREY ile birlestirildi, mukerrer kavram"
   }
 ]
