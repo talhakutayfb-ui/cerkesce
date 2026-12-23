@@ -13,6 +13,11 @@ const nextConfig: NextConfig = {
 
   async headers() {
     return [
+            {
+        source: '/privacy-policy.html',
+        destination: '/gizlilik-politikasi',
+        permanent: false,
+      },
       {
         source: '/data/:path*',
         headers: [
