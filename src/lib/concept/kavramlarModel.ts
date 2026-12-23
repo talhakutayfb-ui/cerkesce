@@ -86,13 +86,15 @@ export function getVisibleOriginOptions(
 export function matchesOriginFilter(etymologyType: string | undefined, filter: OriginFilter): boolean {
   if (filter === 'ALL') return true;
   const norm = (etymologyType || '').trim().toLowerCase();
-  if (filter === 'native') return norm === 'native';
+  if (filter === 'native') return norm === 'native' || norm === 'inherited';
   if (filter === 'loan') return norm === 'loanword' || norm === 'borrowed';
   if (filter === 'loan_compound') return norm === 'loan_compound';
   if (filter === 'compound') return norm === 'compound';
-  if (filter === 'derived') return norm === 'derived';
+  if (filter === 'derived') return norm === 'derived' || norm === 'affix';
   return (
     norm !== 'native' &&
+    norm !== 'inherited' &&
+    norm !== 'affix' &&
     norm !== 'loanword' &&
     norm !== 'borrowed' &&
     norm !== 'loan_compound' &&
