@@ -1,31 +1,38 @@
 {
-  "generatedAt": "2026-12-17T18:07:02.508Z",
+  "generatedAt": "2026-12-23T18:40:40.862Z",
   "posDistribution": {
-    "noun": 18939,
-    "verb": 15913,
-    "adj": 3353,
-    "part": 90,
-    "num": 124,
-    "propn": 197,
-    "adv": 1787,
-    "interj": 245,
-    "conj": 32,
-    "pron": 81,
-    "prefix": 41,
+    "noun": 22648,
+    "verb": 18274,
+    "adj": 4083,
+    "part": 85,
+    "num": 135,
+    "propn": 194,
+    "adv": 1931,
+    "interj": 253,
+    "conj": 33,
+    "pron": 91,
+    "prefix": 42,
     "adp": 40,
-    "phrase": 880
+    "phrase": 881
   },
   "posEmpty": 0,
   "invalidPos": 0,
   "posMismatch": 0,
-  "formDuplicateGroups": 45,
-  "formDuplicateRecords": 96,
+  "formDuplicateGroups": 65,
+  "formDuplicateRecords": 139,
   "duplicateGroups": [
     {
       "form": "фэ",
       "ids": [
         "L-FE-2",
         "L-FE"
+      ]
+    },
+    {
+      "form": "хы",
+      "ids": [
+        "L-KHY",
+        "L-NUM-6"
       ]
     },
     {
@@ -55,6 +62,20 @@
       "ids": [
         "L-F1Y",
         "L-F1Y-2"
+      ]
+    },
+    {
+      "form": "ий",
+      "ids": [
+        "L-IY",
+        "L-NUM-8"
+      ]
+    },
+    {
+      "form": "дыжьын",
+      "ids": [
+        "L-DYZHYN",
+        "L-ADY-DYZHYN"
       ]
     },
     {
@@ -238,6 +259,13 @@
       ]
     },
     {
+      "form": "шей",
+      "ids": [
+        "L-SHEY",
+        "L-BITKI-00223"
+      ]
+    },
+    {
       "form": "тэрэз",
       "ids": [
         "L-TEREZ",
@@ -266,6 +294,43 @@
       ]
     },
     {
+      "form": "гъуэ",
+      "ids": [
+        "L-GHUE",
+        "L-KBD-GHUE-RED",
+        "L-KBD-GHUE-BLEATING",
+        "L-KBD-GHUE-PROSPERITY"
+      ]
+    },
+    {
+      "form": "уфэн",
+      "ids": [
+        "L-UFEN",
+        "L-ADY-UFEN"
+      ]
+    },
+    {
+      "form": "щай",
+      "ids": [
+        "L-SHCHAY",
+        "L-BITKI-00234"
+      ]
+    },
+    {
+      "form": "дэн",
+      "ids": [
+        "L-DEN-2",
+        "L-DEN-1"
+      ]
+    },
+    {
+      "form": "хэдэн",
+      "ids": [
+        "L-XEDEN",
+        "L-XEDEN-2"
+      ]
+    },
+    {
       "form": "плъа",
       "ids": [
         "L-PLHA",
@@ -287,6 +352,20 @@
       ]
     },
     {
+      "form": "лэжьыгъэцӀэ",
+      "ids": [
+        "L-LEZHYGHETS-E",
+        "L-KHEKHYGUE-38095"
+      ]
+    },
+    {
+      "form": "щӀыху",
+      "ids": [
+        "L-SHCH-YXU",
+        "L-KHEKHYGUE-37780"
+      ]
+    },
+    {
       "form": "ду",
       "ids": [
         "L-VERIFIED-00429",
@@ -298,48 +377,6 @@
       "ids": [
         "L-VERIFIED-01651",
         "L-ZHAGHYN-ADJ"
-      ]
-    },
-    {
-      "form": "щхыу",
-      "ids": [
-        "L-VERIFIED-02670",
-        "L-GISHEV-451"
-      ]
-    },
-    {
-      "form": "хьэӀу",
-      "ids": [
-        "L-PLANT-014",
-        "L-AUTO-00249"
-      ]
-    },
-    {
-      "form": "дудакъ",
-      "ids": [
-        "L-KBD-00966",
-        "L-BRATOV-025"
-      ]
-    },
-    {
-      "form": "зэтегъэхуэн",
-      "ids": [
-        "L-KBD-01998",
-        "L-WIKT-KBD-34621"
-      ]
-    },
-    {
-      "form": "къурпэн",
-      "ids": [
-        "L-KURPEN",
-        "L-KURPEN-ADY"
-      ]
-    },
-    {
-      "form": "атӀэ",
-      "ids": [
-        "L-ATE-COMMON",
-        "L-ATE-CONJ"
       ]
     }
   ]

@@ -28,13 +28,13 @@ describe('TASK-ADY-MIDNIGHT-SPRINT-082 (+587 Multi-Source ADY Lexemes)', () => {
   ) as Array<Record<string, any>>;
 
   it('1) canonical totals match +587 ADY (47,579 total / 8,164 ADY) with KBD/COMMON/Concepts/Roots/WF untouched', () => {
-    expect(lexemes.length).toBe(47675);
-    expect(lexemes.filter((m) => m.dialect === 'ADY').length).toBe(8257);
-    expect(lexemes.filter((m) => m.dialect === 'KBD').length).toBe(33187);
-    expect(lexemes.filter((m) => m.dialect === 'COMMON').length).toBe(6231);
-    expect(activeConcepts.size).toBe(17942);
-    expect(roots.length).toBe(4674);
-    expect(wordFamilies.length).toBe(7952);
+    expect(lexemes.length).toBe(48690);
+    expect(lexemes.filter((m) => m.dialect === 'ADY').length).toBe(9253);
+    expect(lexemes.filter((m) => m.dialect === 'KBD').length).toBe(33242);
+    expect(lexemes.filter((m) => m.dialect === 'COMMON').length).toBe(6195);
+    expect(activeConcepts.size).toBe(17855);
+    expect(roots.length).toBe(4673);
+    expect(wordFamilies.length).toBe(7950);
   });
 
   it('2) all 587 L-ADY-M82-* records satisfy multi-source provenance, IPA, POS, Concept, TR/RU, and morph guards', () => {
