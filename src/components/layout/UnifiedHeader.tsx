@@ -114,7 +114,7 @@ export default function UnifiedHeader() {
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <div className="min-w-0">
             <Link
-              href="/sozluk"
+              href="/"
               className="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-tight truncate transition-colors duration-300 hover:text-emerald-600 dark:hover:text-emerald-400"
               title="Çerkesce Sözlük"
             >
