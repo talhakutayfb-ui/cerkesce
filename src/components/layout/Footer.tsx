@@ -24,9 +24,9 @@ export const Footer: React.FC<FooterProps> = ({ onKaynaklarAc }) => {
   return (
     <footer className="bg-slate-900 text-slate-100 border-t border-slate-700">
       <div className="max-w-7xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8 max-md:text-center">
           <div>
-            <div className="flex items-center gap-2 mb-4">
+          <div className="flex items-center gap-2 mb-4 max-md:justify-center">
               <span className="text-blue-400">
                 <BookOpenIcon />
               </span>
