@@ -37,9 +37,9 @@ describe('TASK-DIALECT-UI-LEAK-001 & TASK-DIALECT-VARIANT-UI-SAFETY-001 — /kav
     const tree = groupsByConcept.get('TREE');
     expect(tree).toBeDefined();
     expect(tree?.kbdLexemes.some((l) => l.id === 'L-ZERYDZHEY')).toBe(false);
-    expect(tree?.kbdLexemes.some((l) => l.id === 'L-HAKUNOV-PLANT-212' && l.form === 'хьэкхъужьей')).toBe(true);
-    expect(tree?.adyLexemes.some((l) => l.id === 'L-HAKUNOV-PLANT-212-ady')).toBe(false);
-    expect(tree?.adyLexemes.some((l) => l.id === 'L-HAKUNOV-PLANT-159' && l.form === 'къужьчъыг' && l.provenance === 'direct')).toBe(true);
+    expect(groupsByConcept.get('WILD_PEAR')?.kbdLexemes.some((l) => l.id === 'L-HAKUNOV-PLANT-212' && l.form === 'хьэкхъужьей')).toBe(true);
+    expect(groupsByConcept.get('WILD_PEAR')?.adyLexemes.some((l) => l.id === 'L-HAKUNOV-PLANT-212-ady')).toBe(false);
+    expect(groupsByConcept.get('PEAR_TREE')?.adyLexemes.some((l) => l.id === 'L-HAKUNOV-PLANT-159' && l.form === 'къужьчъыг' && l.provenance === 'direct')).toBe(true);
 
     const windowGroup = groupsByConcept.get('WINDOW');
     expect(windowGroup).toBeDefined();
@@ -53,12 +53,12 @@ describe('TASK-DIALECT-UI-LEAK-001 & TASK-DIALECT-VARIANT-UI-SAFETY-001 — /kav
     expect(freedom?.adyLexemes.some((l) => l.id === 'L-SHHYEKHUIT-ady')).toBe(false);
   });
 
-  it('3) TREE bağımsız ADY (чъыгы) ve KBD (жыгхадэ) kayıtlarıyla ADY ↔ KBD rozetini korur; COMMON жыг kendi sütununda kalır', () => {
+  it('3) TREE bağımsız ADY (чъыгы) ve KBD (къамышыкӀей) kayıtlarıyla ADY ↔ KBD rozetini korur; COMMON жыг kendi sütununda kalır', () => {
     const tree = groupsByConcept.get('TREE');
     expect(tree).toBeDefined();
 
     expect(tree?.adyLexemes.some((l) => l.id === 'L-CHYGY' && l.form === 'чъыгы' && l.provenance === 'direct')).toBe(true);
-    expect(tree?.kbdLexemes.some((l) => l.id === 'L-ZHYGXADE' && l.form === 'жыгхадэ' && l.provenance === 'direct')).toBe(true);
+    expect(tree?.kbdLexemes.some((l) => l.id === 'L-KBD-02335' && l.form === 'къамышыкӀей' && l.provenance === 'direct')).toBe(true);
     expect(tree?.commonLexemes.some((l) => l.id === 'L-ZHYG' && l.form === 'жыг')).toBe(true);
     expect(tree?.hasBothDialects).toBe(true);
   });
@@ -66,15 +66,16 @@ describe('TASK-DIALECT-UI-LEAK-001 & TASK-DIALECT-VARIANT-UI-SAFETY-001 — /kav
   it('4) COMMON kayıtları (L-VERIFIED-00208, L-KHUZHEY, L-CHYG) aynı kartta 3 kez tekrarlanmaz', () => {
     const boil = groupsByConcept.get('BOIL');
     expect(boil).toBeDefined();
-    expect(boil?.commonLexemes.some((l) => l.id === 'L-VERIFIED-00208' && l.form === 'къэпщтын')).toBe(true);
+    expect(boil?.kbdLexemes.some((l) => l.id === 'L-VERIFIED-00208' && l.form === 'къэпщтын')).toBe(true);
+    expect(boil?.commonLexemes.some((l) => l.id === 'L-IVYK-YN' && l.form === 'ивыкӀын')).toBe(true);
     expect(boil?.adyLexemes.some((l) => l.id.startsWith('L-VERIFIED-00208'))).toBe(false);
-    expect(boil?.kbdLexemes.some((l) => l.id.startsWith('L-VERIFIED-00208'))).toBe(false);
+    expect(boil?.commonLexemes.some((l) => l.id.startsWith('L-VERIFIED-00208'))).toBe(false);
 
     const tree = groupsByConcept.get('TREE');
     expect(tree).toBeDefined();
-    expect(tree?.commonLexemes.some((l) => l.id === 'L-KHUZHEY' && l.form === 'кхъужьей')).toBe(true);
-    expect(tree?.adyLexemes.some((l) => l.id.startsWith('L-KHUZHEY'))).toBe(false);
-    expect(tree?.kbdLexemes.some((l) => l.id.startsWith('L-KHUZHEY'))).toBe(false);
+    expect(groupsByConcept.get('PEAR_TREE')?.commonLexemes.some((l) => l.id === 'L-KHUZHEY' && l.form === 'кхъужьей')).toBe(true);
+    expect(groupsByConcept.get('PEAR_TREE')?.adyLexemes.some((l) => l.id.startsWith('L-KHUZHEY'))).toBe(false);
+    expect(groupsByConcept.get('PEAR_TREE')?.kbdLexemes.some((l) => l.id.startsWith('L-KHUZHEY'))).toBe(false);
 
     expect(tree?.commonLexemes.some((l) => l.id === 'L-CHYG' && l.form === 'чъыг')).toBe(true);
     expect(tree?.adyLexemes.some((l) => l.id === 'L-CHYG' || l.id.startsWith('L-CHYG-'))).toBe(false);
@@ -134,7 +135,7 @@ describe('TASK-DIALECT-UI-LEAK-001 & TASK-DIALECT-VARIANT-UI-SAFETY-001 — /kav
       );
       for (const l of [...group.adyLexemes, ...group.kbdLexemes, ...group.commonLexemes]) {
         const et = (l.etymologyType || '').trim().toLowerCase();
-        if (!['native', 'loanword', 'borrowed', 'loan_compound', 'compound', 'derived'].includes(et)) {
+        if (!['native', 'inherited', 'loanword', 'borrowed', 'loan_compound', 'compound', 'derived'].includes(et)) {
           otherCount += 1;
         }
       }

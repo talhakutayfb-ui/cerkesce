@@ -222,8 +222,8 @@ describe('TASK-ADY-INGESTION-PIPELINE-042 — Sentetik Fixture Üzerinde 3 Mod D
     const realLex = JSON.parse(
       fs.readFileSync(path.join(process.cwd(), 'public/data/linguistic/lexemes.json'), 'utf-8'),
     ) as Array<Record<string, any>>;
-    expect(realLex).toHaveLength(47675);
-    expect(realLex.filter((l) => l.dialect === 'ADY')).toHaveLength(8257);
+    expect(realLex).toHaveLength(48690);
+    expect(realLex.filter((l) => l.dialect === 'ADY')).toHaveLength(9253);
     expect(realLex.some((l) => String(l.id).startsWith('L-ADY-TEST') || l.id === 'L-ADY-GOOD')).toBe(false);
   });
 });

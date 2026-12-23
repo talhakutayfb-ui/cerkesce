@@ -1,29 +1,69 @@
 {
-  "generatedAt": "2026-12-17T18:07:02.507Z",
-  "trCyrillic": 1,
+  "generatedAt": "2026-12-23T18:40:40.862Z",
+  "trCyrillic": 6,
   "trArabic": 0,
-  "enCyrillic": 0,
+  "enCyrillic": 1,
   "enArabic": 0,
   "ruLatinWords": 0,
-  "trEnglishFull": 0,
+  "trEnglishFull": 2,
   "trEnglishMixed": 0,
-  "trEqualsEn": 2,
-  "trEmpty": 2,
-  "enEmpty": 0,
-  "arEmpty": 0,
-  "ruEmpty": 0,
+  "trEqualsEn": 27,
+  "trEmpty": 0,
+  "enEmpty": 675,
+  "arEmpty": 6553,
+  "ruEmpty": 664,
   "samples": {
     "trCyrillic": [
+      {
+        "id": "L-KBD-04000",
+        "value": "ikindi sonrası, akşamüstü (пщыхьэщхьэ хуегъэзэкӀ хъун: akşama dönmek)"
+      },
+      {
+        "id": "L-KBD-04851",
+        "value": "kanlı bıçaklı / ölümcül düşman (хьэдрыхэегъу хуэхъун: ölümcül düşman olmak)"
+      },
+      {
+        "id": "L-AUTO-00368",
+        "value": "yardım, destek (Ӏэ-лъэ щӀэдзын: yardım etmek)"
+      },
+      {
+        "id": "L-AUTO-00374",
+        "value": "dört ayak üstünde (Ӏэмблъэмбу къэпщыхьын: emeklemek)"
+      },
+      {
+        "id": "L-AUTO-00546",
+        "value": "pataklama, hırpalama (дымсым щӀын: dayak atıp pataklamak)"
+      },
       {
         "id": "L-POEZD",
         "value": "tren (Rusça alıntı; yerli biçim: мафӀэгу / мэшӀоку)"
       }
     ],
     "trArabic": [],
-    "enCyrillic": [],
+    "enCyrillic": [
+      {
+        "id": "L-AUTO-00512",
+        "value": "causative for псэлъэн: make or let talk or speak (at a meeting); make or let call somewhere on the telephone"
+      }
+    ],
     "enArabic": [],
     "ruLatinWords": [],
-    "trEnglishFull": [],
+    "trEnglishFull": [
+      {
+        "id": "L-ADY-S81-0418",
+        "value": "puan, not",
+        "hits": [
+          "not"
+        ]
+      },
+      {
+        "id": "ADY-110-0507",
+        "value": "nota, not",
+        "hits": [
+          "not"
+        ]
+      }
+    ],
     "trEnglishMixed": [],
     "trEqualsEn": [
       {
@@ -33,6 +73,106 @@
       {
         "id": "L-KHEKHYGUE-37524",
         "value": "Anapa"
+      },
+      {
+        "id": "L-ADY-M75-181",
+        "value": "motif"
+      },
+      {
+        "id": "L-ADY-M75-195",
+        "value": "reform"
+      },
+      {
+        "id": "L-ADY-B76-018",
+        "value": "revolver"
+      },
+      {
+        "id": "L-ADY-M80-0263",
+        "value": "tobacco-grower"
+      },
+      {
+        "id": "L-ADY-M80-0527",
+        "value": "Abaza"
+      },
+      {
+        "id": "L-ADY-M80-0645",
+        "value": "norm"
+      },
+      {
+        "id": "L-ADY-M80-1553",
+        "value": "rap"
+      },
+      {
+        "id": "L-ADY-M80-1667",
+        "value": "tobacco-grower"
+      },
+      {
+        "id": "L-ADY-M80-1691",
+        "value": "tundra"
+      },
+      {
+        "id": "L-ADY-M80-1788",
+        "value": "accurately"
+      },
+      {
+        "id": "L-ADY-M80-1819",
+        "value": "pedal"
+      },
+      {
+        "id": "L-ADY-M80-1899",
+        "value": "chairman"
+      },
+      {
+        "id": "L-ADY-M80-1940",
+        "value": "accurately"
+      },
+      {
+        "id": "L-ADY-M80-1953",
+        "value": "gram"
+      },
+      {
+        "id": "L-ADY-M80-2129",
+        "value": "Armavir"
+      },
+      {
+        "id": "L-ADY-M80-2194",
+        "value": "gullet"
+      },
+      {
+        "id": "L-ADY-M80-2258",
+        "value": "fidget"
+      },
+      {
+        "id": "L-ADY-M80-2281",
+        "value": "gram"
+      },
+      {
+        "id": "L-ADY-S81-0161",
+        "value": "gullet"
+      },
+      {
+        "id": "L-ADY-S81-0270",
+        "value": "gangster"
+      },
+      {
+        "id": "L-ADY-S81-0367",
+        "value": "pedal"
+      },
+      {
+        "id": "L-ADY-S81-0702",
+        "value": "machine-gunner"
+      },
+      {
+        "id": "L-ADY-S81-0725",
+        "value": "primitive"
+      },
+      {
+        "id": "L-ADY-T87-025",
+        "value": "propaganda"
+      },
+      {
+        "id": "L-ADY-ABADZE",
+        "value": "Abaza"
       }
     ]
   }
