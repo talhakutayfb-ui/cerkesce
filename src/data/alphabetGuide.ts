@@ -753,7 +753,7 @@ export const EASTERN_ALPHABET: AlphabetLetter[] = [
     "examples": [
       {
         "id": "L-P-UNYGHE",
-        "form": "ПӀуныгъэ",
+        "form": "пӀуныгъэ",
         "meaning": "Eğitme, yetiştirme",
         "audioUrl": null
       },
@@ -1155,7 +1155,7 @@ export const EASTERN_ALPHABET: AlphabetLetter[] = [
       },
       {
         "id": "L-SHCH-YN",
-        "form": "ЩӀын",
+        "form": "щӀын",
         "meaning": "Yapmak, etmek",
         "audioUrl": null
       }
