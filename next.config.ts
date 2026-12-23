@@ -29,7 +29,7 @@ const nextConfig: NextConfig = {
   // (Bas Mimar onayi, 2026-11-24). Eski acik adresler yonlendirilir - bos sayfa/404 yok.
   async redirects() {
     return [
-      {
+           {
         source: '/privacy-policy.html',
         destination: '/gizlilik-politikasi',
         permanent: false,
