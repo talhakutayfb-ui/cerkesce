@@ -25,10 +25,8 @@ jobs:
           fetch-depth: 0
           filter: blob:none
 
-      - name: Sözlük ve dil araçlarını eşitle ve dağıtımı başlat
+      - name: Sözlük ve dil araçlarını eşitle
         shell: bash
-        env:
-          VERCEL_DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
         run: |
           set -euo pipefail
 
@@ -123,11 +121,6 @@ jobs:
             exit 0
           fi
 
-          if [ -z "$VERCEL_DEPLOY_HOOK" ]; then
-            echo "::error::VERCEL_DEPLOY_HOOK GitHub Secret ayarı eksik."
-            exit 1
-          fi
-
           printf '%s\n' "$kaynak" > "$kayit"
           git add -- "$kayit"
           git diff --cached --name-status
@@ -136,8 +129,3 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Sözlük ve dil araçlarını güncelle"
           git push origin HEAD:refs/heads/main
-
-          curl --silent --show-error --fail --retry 2 --max-time 20 \
-            --request POST --output /dev/null "$VERCEL_DEPLOY_HOOK"
-
-          echo "Vercel üretim dağıtımı istendi."
