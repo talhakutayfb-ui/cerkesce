@@ -11,7 +11,6 @@
  */
 
 import { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
@@ -113,21 +112,6 @@ export default function UnifiedHeader() {
       <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 sm:gap-4">
         {/* SOL: logo + başlık */}
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-          <div className="relative h-9 w-9 sm:h-11 sm:w-11 flex items-center justify-center rounded-lg sm:rounded-xl overflow-hidden shrink-0 border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 transition-colors duration-300">
-            <Image
-              src="/logo/logo.svg"
-              alt="Çerkesce Sözlük Logosu"
-              fill
-              className="object-contain p-1"
-              priority
-              onError={(e) => {
-                const img = e.target as HTMLImageElement;
-                img.style.display = 'none';
-                const parent = img.parentElement;
-                if (parent) parent.textContent = '📚';
-              }}
-            />
-          </div>
           <div className="min-w-0">
             <Link
               href="/sozluk"
