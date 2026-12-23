@@ -11,6 +11,8 @@
  */
 
 import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
+import aggBzeHeader from '../../../public/aggbze-header.png';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
@@ -92,6 +94,19 @@ export default function UnifiedHeader() {
     // İskelet yükleme durumu (eski Header'dan korundu)
     return (
       <header className="border-b border-slate-200 dark:border-slate-800 px-3 py-2.5 sm:px-8 sm:py-4 bg-white/90 dark:bg-[#090d16]/90 backdrop-blur-md relative z-10">
+              <div className="mx-auto mb-3 flex max-w-6xl justify-center border-b border-slate-200 px-4 py-3 dark:border-slate-800">
+        <a
+          href="https://aggbze.org/"
+          className="block w-full max-w-[520px] rounded focus-visible:outline focus-visible:outline-2"
+        >
+          <Image
+            src={aggBzeHeader}
+            alt="AGG BZE — Çerkesçeyi Canlandırma Çalışmaları / Circassian Language Revitalization"
+            sizes="(max-width: 560px) 100vw, 520px"
+            className="h-auto w-full"
+          />
+        </a>
+      </div>
         <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 sm:gap-4">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <div className="relative h-9 w-9 sm:h-11 sm:w-11 flex items-center justify-center rounded-lg sm:rounded-xl overflow-hidden shrink-0 border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">
