@@ -1,20 +1,35 @@
 {
-  "generatedAt": "2026-12-17T18:07:02.507Z",
+  "generatedAt": "2026-12-23T18:40:40.862Z",
   "emptyConceptIds": 0,
-  "legacyConceptIdRecords": 0,
-  "legacyConceptIdValues": 0,
+  "legacyConceptIdRecords": 3,
+  "legacyConceptIdValues": 3,
   "conceptIdMismatch": 0,
-  "conceptFieldMismatch": 54,
-  "wfDanglingConceptRefs": 1,
-  "wfDanglingConceptValues": 1,
+  "conceptFieldMismatch": 114,
+  "wfDanglingConceptRefs": 0,
+  "wfDanglingConceptValues": 0,
   "emptyConceptSamples": [],
-  "legacyRecordSamples": [],
-  "wfDanglingSamples": [
+  "legacyRecordSamples": [
     {
-      "wfId": "WF-BYULLYETYEN",
-      "dangling": [
-        "NEWSLETTER"
+      "id": "L-BGHWU",
+      "conceptId": "SURFACE",
+      "conceptIds": [
+        "SURFACE"
+      ]
+    },
+    {
+      "id": "L-NUM-6",
+      "conceptId": "SIX",
+      "conceptIds": [
+        "SIX"
+      ]
+    },
+    {
+      "id": "L-NUM-8",
+      "conceptId": "EIGHT",
+      "conceptIds": [
+        "EIGHT"
       ]
     }
-  ]
+  ],
+  "wfDanglingSamples": []
 }

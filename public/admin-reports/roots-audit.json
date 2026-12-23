@@ -1,24 +1,80 @@
 {
-  "generatedAt": "2026-12-17T18:07:02.507Z",
-  "rootIdMissing": 0,
-  "rootIdsMissing": 0,
+  "generatedAt": "2026-12-23T18:40:40.862Z",
+  "rootIdMissing": 6808,
+  "rootIdsMissing": 6808,
   "rootIdMissingWhenRootIdsPresent": 0,
   "rootIdMismatch": 0,
   "brokenRootRefs": 0,
-  "unusedRoots": 1,
+  "unusedRoots": 2,
   "orphanRoots": [
     {
-      "id": "R-BYULLYETYEN",
-      "form": "бюллетен",
-      "primaryMeaning": "BELLETEN"
+      "id": "R-PSHCHTE",
+      "form": "пщтэ",
+      "primaryMeaning": "?"
+    },
+    {
+      "id": "R-KOMANDIROVK",
+      "form": "командировк",
+      "primaryMeaning": "business trip"
     }
   ],
   "unusedWordFamilies": 1,
   "orphanWordFamilies": [
     {
-      "id": "WF-BYULLYETYEN",
-      "rootForm": "бюллетен"
+      "id": "WF-PSHCHTE",
+      "rootForm": "пщтэ"
     }
   ],
-  "rootIdMissingSamples": []
+  "rootIdMissingSamples": [
+    "L-URYS",
+    "L-NAHI",
+    "L-ESHCHH",
+    "L-ESHCHHU",
+    "L-URYSXEM",
+    "L-ESHCHHSHCH",
+    "L-ADYRE",
+    "L-ADYRER",
+    "L-URYSEY",
+    "L-XEBLYHAN",
+    "L-DERASHCH",
+    "L-DEREZHEGHUE",
+    "L-SYBYR",
+    "L-MYK-ODYZH",
+    "L-VERIFIED-00350",
+    "L-VERIFIED-01340",
+    "L-VERIFIED-01374",
+    "L-VERIFIED-02394",
+    "L-KBD-00006",
+    "L-KBD-00071",
+    "L-KBD-03542",
+    "L-KBD-04019",
+    "L-KBD-04148",
+    "L-KBD-04249",
+    "L-KBD-04253",
+    "L-KBD-04254",
+    "L-KBD-05010",
+    "L-ASHCHE",
+    "L-UHEUT",
+    "L-SHCHAPKHADZHAGHE",
+    "L-KEANTELEUZH",
+    "L-TEKUEE",
+    "L-BITKI-00054",
+    "L-GISHEV-216",
+    "L-GISHEV-310",
+    "L-GISHEV-352",
+    "L-GISHEV-359",
+    "L-ADY-COV-012",
+    "L-ADY-COV-026",
+    "L-KBD-COV-001",
+    "L-KBD-COV-009",
+    "L-ADY-COV-033",
+    "L-ADY-COV-042",
+    "L-ADY-COV-044",
+    "L-ADY-COV-045",
+    "L-ADY-COV-046",
+    "L-ADY-COV-050",
+    "L-ADY-COV-052",
+    "L-ADY-COV-053",
+    "L-ADY-COV-069"
+  ]
 }
