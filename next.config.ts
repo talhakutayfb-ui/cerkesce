@@ -13,11 +13,6 @@ const nextConfig: NextConfig = {
 
   async headers() {
     return [
-            {
-        source: '/privacy-policy.html',
-        destination: '/gizlilik-politikasi',
-        permanent: false,
-      },
       {
         source: '/data/:path*',
         headers: [
@@ -34,6 +29,11 @@ const nextConfig: NextConfig = {
   // (Bas Mimar onayi, 2026-11-24). Eski acik adresler yonlendirilir - bos sayfa/404 yok.
   async redirects() {
     return [
+      {
+        source: '/privacy-policy.html',
+        destination: '/gizlilik-politikasi',
+        permanent: false,
+      },
       { source: '/executive', destination: '/admin/yonetim/executive', permanent: true },
       { source: '/governance', destination: '/admin/yonetim/governance', permanent: true },
       { source: '/intelligence', destination: '/admin/yonetim/intelligence', permanent: true },
@@ -55,6 +55,7 @@ const nextConfig: NextConfig = {
     if (process.env.NODE_ENV !== 'production' || !apiUrl) {
       return [];
     }
+
     return [
       {
         source: '/api/:path*',
