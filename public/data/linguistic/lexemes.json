@@ -1633050,12 +1633050,12 @@
   {
     "id": "L-ZEDESHXE",
     "form": "зэдэшхэ",
-    "partOfSpeech": "noun",
+    "partOfSpeech": "verb",
     "translations": {
-      "ru": "совместная еда",
-      "tr": "ortak yemek, birlikte yenilen yemek",
-      "en": "shared meal, eating together",
-      "ar": "تناول الطعام معاً / وجبة مشتركة"
+      "ru": "вместе есть; совместно питаться",
+      "tr": "birlikte yemek",
+      "en": "eat together",
+      "ar": "يأكل معاً / يتناول الطعام معاً"
     },
     "ipa": "/zɐdɐʃxɐ/",
     "rootIds": [
@@ -1633078,27 +1633078,31 @@
       "adyghe": "зэдэшхэ",
       "kabardian": "зэдэшхэ"
     },
-    "concept": "EAT",
-    "conceptId": "EAT",
-    "pos": "noun",
+    "concept": "EAT_TOGETHER",
+    "conceptId": "EAT_TOGETHER",
+    "pos": "verb",
     "senses": [
       {
-        "tr": "ortak yemek, birlikte yenilen yemek",
-        "en": "shared meal, eating together",
-        "ru": "совместная еда",
-        "ar": "تناول الطعام معاً / وجبة مشتركة",
+        "tr": "birlikte yemek",
+        "en": "eat together",
+        "ru": "вместе есть; совместно питаться",
+        "ar": "يأكل معاً / يتناول الطعام معاً",
         "translations": {
-          "ar": "تناول الطعام معاً / وجبة مشتركة"
+          "ar": "يأكل معاً / يتناول الطعام معاً",
+          "tr": "birlikte yemek",
+          "en": "eat together",
+          "ru": "вместе есть; совместно питаться"
         },
-        "conceptId": "EAT"
+        "conceptId": "EAT_TOGETHER"
       }
     ],
-    "tr": "ortak aş, birlikte yenilen yemek",
-    "en": "shared meal, eating together",
-    "ru": "совместная еда",
-    "ar": "تناول الطعام معاً / وجبة مشتركة",
+    "tr": "birlikte yemek",
+    "en": "eat together",
+    "ru": "вместе есть; совместно питаться",
+    "ar": "يأكل معاً / يتناول الطعام معاً",
     "etymology": "Yerli kökenli (дэшхуэ / R-DESHXWE)",
-    "relatedConcepts": []
+    "relatedConcepts": [],
+    "lemma": "зэдэшхэн"
   },
   {
     "id": "L-ZEK-U",
