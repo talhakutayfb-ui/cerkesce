@@ -37,7 +37,7 @@ export const Footer: React.FC<FooterProps> = ({ onKaynaklarAc }) => {
             </p>
           </div>
 
-          <ul className="space-y-2 text-sm font-semibold tracking-wide text-white">
+          <ul className="space-y-4 text-sm font-normal tracking-wide text-white">
             <li>
               <button
                 type="button"
