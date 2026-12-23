@@ -126,7 +126,7 @@ export default function UnifiedHeader() {
 
       <div className="max-w-7xl mx-auto grid items-center gap-x-4 gap-y-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,66%)_minmax(0,1fr)]">
         {/* SOL: logo + başlık */}
-        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+                <div className="flex min-w-0 items-center justify-center gap-2 text-center sm:justify-start sm:gap-3 sm:text-left">
           <div className="min-w-0">
             <Link
               href="/"
@@ -135,7 +135,7 @@ export default function UnifiedHeader() {
             >
               Çerkesce Sözlük
             </Link>
-            <p className="hidden sm:block text-xs text-slate-600 dark:text-slate-300 transition-colors duration-300">
+            <p className="text-xs text-slate-600 dark:text-slate-300 transition-colors duration-300">
               Адыгэбзэ Псалъалъэ
             </p>
           </div>
