@@ -1,0 +1,161 @@
+name: Zeki Tuman sözlük güncellemeleri
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: zeki-sozluk-guncellemeleri
+  cancel-in-progress: false
+
+jobs:
+  esitle:
+    if: github.repository == 'talhakutayfb-ui/cerkesce' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+
+    steps:
+      - name: Önceki güncelleme incelemede mi kontrol et
+        id: kontrol
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          acik_pr=$(gh pr list --base main --state open --limit 100 \
+            --json headRefName \
+            --jq '[.[] | select(.headRefName | startswith("otomatik-zeki-veri-"))] | length')
+
+          if [ "$acik_pr" -gt 0 ]; then
+            echo "Önceki otomatik güncelleme hâlâ incelemede."
+          else
+            echo "devam=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Kendi depomu indir
+        if: steps.kontrol.outputs.devam == 'true'
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Sözlük, kavram, morfoloji ve Converter değişikliklerini al
+        if: steps.kontrol.outputs.devam == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          git fetch --no-tags https://github.com/ztumanog/cerkesce.git main
+          kaynak=$(git rev-parse FETCH_HEAD)
+          ortak=$(git merge-base HEAD "$kaynak")
+          kayit=".github/upstream-dictionary-ref"
+          baslangic="$ortak"
+
+          if [ -f "$kayit" ]; then
+            onceki=$(cat "$kayit")
+            if [[ ! "$onceki" =~ ^[0-9a-f]{40}$ ]] ||
+               ! git merge-base --is-ancestor "$onceki" "$kaynak"; then
+              echo "::error::Önceki kaynak sürümü doğrulanamadı."
+              exit 1
+            fi
+
+            if git merge-base --is-ancestor "$ortak" "$onceki"; then
+              baslangic="$onceki"
+            fi
+          fi
+
+          if [ "$baslangic" = "$kaynak" ]; then
+            echo "Yeni kaynak commit'i yok."
+            exit 0
+          fi
+
+          yama=$(mktemp)
+          trap 'rm -f "$yama"' EXIT
+
+          git diff --binary --no-renames "$baslangic" "$kaynak" -- \
+            app/page.tsx \
+            app/sozluk \
+            app/kavramlar \
+            app/explorer \
+            app/dialect-search \
+            app/api/search \
+            app/api/morphology \
+            app/api/discovery \
+            app/api/dialect-search \
+            app/api/converter \
+            app/api/concepts \
+            app/api/lexemes \
+            app/api/roots \
+            app/api/word-families \
+            src/components/dictionary \
+            src/components/morphology \
+            src/components/features/AkilliKlavye.tsx \
+            src/ui/components/discovery \
+            src/domain/linguistic \
+            src/domain/morphology \
+            src/domain/concept \
+            src/domain/discovery \
+            src/domain/utils \
+            src/lib/concept \
+            src/lib/discovery \
+            src/lib/linguistic \
+            src/lib/morphology \
+            src/lib/normalizers \
+            src/lib/search \
+            src/lib/gununKelimesi \
+            src/lib/paylasimGorseli.ts \
+            ':(glob)src/lib/dictionary*.ts' \
+            ':(glob)src/lib/lexeme*.ts' \
+            ':(glob)src/lib/dialect*.ts' \
+            ':(glob)src/lib/latin*.ts' \
+            src/lib/huvajLexicon.ts \
+            src/types/dictionary.ts \
+            src/utils/dailyWordEngine.ts \
+            src/hooks/useAramaGecmisi.ts \
+            src/hooks/useKaydedilenler.ts \
+            src/hooks/useKlavyeKisayollari.ts \
+            src/data \
+            public/data \
+            ':(exclude)app/sozluk/oneri' \
+            ':(exclude,glob)app/sozluk/**/layout.*' \
+            ':(exclude,glob)public/data/**/*proposals*.json' \
+            > "$yama"
+
+          if [ ! -s "$yama" ]; then
+            echo "Sözlük ve bağlantılı özelliklerin kapsamında yeni değişiklik yok."
+            exit 0
+          fi
+
+          if ! git apply --3way --index "$yama"; then
+            echo "::error::Dosya çakışması var. Hiçbir güncelleme gönderilmedi."
+            exit 1
+          fi
+
+          if git diff --cached --quiet; then
+            echo "Aktarılacak değişiklikler zaten depoda."
+            exit 0
+          fi
+
+          dal="otomatik-zeki-veri-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$dal"
+
+          printf '%s\n' "$kaynak" > "$kayit"
+          git add -- "$kayit"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sözlük ve dil araçlarını güncelle"
+          git push origin "$dal"
+
+          gh pr create \
+            --base main \
+            --head "$dal" \
+            --title "Zeki Tuman sözlük ve dil araçları güncellemesi" \
+            --body "Kaynak: ztumanog/cerkesce@$kaynak. Sözlük, kavramlar, morfoloji, Converter ve bağlantılı dosyalar kapsamındadır. Birleştirmeden önce değişen dosyaları ve önizlemeyi kontrol edin."
