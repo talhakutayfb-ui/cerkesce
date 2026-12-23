@@ -5,8 +5,7 @@
  * Eski Navbar (menü) + eski Header (erişilebilirlik kontrolleri) tek bileşende birleşti.
  * - Sol: logo + başlık
  * - Orta: menü (Sözlük ▾ · Morfoloji · Converter · Yönetim)
- * - Sağ: erişilebilirlik (yazı boyutu, satır aralığı, harf aralığı, kontrast,
- *        favoriler, tema düğmesi)
+ * - Menü altı: erişilebilirlik kontrolleri
  * Tema değiştirme yalnızca useTheme hook'u üzerinden (Parti 3-B).
  */
 
@@ -124,7 +123,8 @@ export default function UnifiedHeader() {
           />
         </a>
       </div>
-      <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 sm:gap-4 xl:grid xl:grid-cols-[auto_minmax(0,1fr)_auto]">
+
+      <div className="max-w-7xl mx-auto grid items-center gap-x-4 gap-y-2 lg:grid-cols-[auto_minmax(0,1fr)]">
         {/* SOL: logo + başlık */}
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <div className="min-w-0">
@@ -141,8 +141,8 @@ export default function UnifiedHeader() {
           </div>
         </div>
 
-        {/* ORTA: menü (eski Navbar'dan) */}
-        <nav className="flex flex-wrap items-center gap-0.5 sm:gap-2 text-sm font-medium order-3 sm:order-2 w-full sm:w-auto xl:w-full xl:flex-nowrap xl:justify-end xl:gap-1 xl:whitespace-nowrap">
+        {/* Menü */}
+        <nav className="flex flex-wrap items-center justify-end gap-0.5 sm:gap-2 text-sm font-medium">
           {[
             { label: 'Ana Sayfa (AGG BZE)', href: 'https://aggbze.org/' },
             { label: 'Hakkımızda', href: '/hakkimizda' },
@@ -239,8 +239,8 @@ export default function UnifiedHeader() {
           </Link>
         </nav>
 
-        {/* SAĞ: erişilebilirlik (eski Header'dan) */}
-        <div className="ml-auto flex flex-wrap items-center justify-end gap-0.5 sm:gap-1 max-w-full min-w-0 bg-slate-100 dark:bg-[#131b2e] p-1 rounded-lg sm:rounded-xl border border-slate-300 dark:border-slate-700 transition-colors duration-300 order-2 sm:order-3 xl:flex-nowrap xl:justify-self-end">
+        {/* Menü altı: erişilebilirlik */}
+        <div className="mr-2.5 flex flex-wrap items-center justify-end justify-self-end gap-0.5 sm:gap-1 max-w-full min-w-0 bg-slate-100 dark:bg-[#131b2e] p-1 rounded-lg sm:rounded-xl border border-slate-300 dark:border-slate-700 transition-colors duration-300 lg:col-start-2">
           <div className="flex items-center">
             {(['sm', 'md', 'lg', 'xl'] as const).map((size) => (
               <button
