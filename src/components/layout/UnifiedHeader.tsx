@@ -128,6 +128,19 @@ export default function UnifiedHeader() {
 
         {/* ORTA: menü (eski Navbar'dan) */}
         <nav className="flex flex-wrap items-center gap-0.5 sm:gap-2 text-sm font-medium order-3 sm:order-2 w-full sm:w-auto">
+          {[
+  { label: 'Ana Sayfa (AGG BZE)', href: 'https://aggbze.org/' },
+  { label: 'Hakkımızda', href: '/hakkimizda' },
+  { label: 'İletişim', href: '/iletisim' },
+].map(({ label, href }) => (
+  <a
+    key={href}
+    href={href}
+    className="inline-flex rounded-lg px-2.5 py-1.5 text-slate-700 transition-colors hover:bg-slate-100 hover:text-emerald-600 focus-visible:outline focus-visible:outline-2 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-emerald-400"
+  >
+    {label}
+  </a>
+))}
           <div onMouseEnter={handleEnter} onMouseLeave={handleLeave}>
             <DropdownMenu.Root modal={false} open={open} onOpenChange={setOpen}>
               <DropdownMenu.Trigger asChild>
