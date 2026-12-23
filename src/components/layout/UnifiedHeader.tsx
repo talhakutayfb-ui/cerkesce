@@ -124,7 +124,7 @@ export default function UnifiedHeader() {
         </a>
       </div>
 
-      <div className="max-w-7xl mx-auto grid items-center gap-x-4 gap-y-2 lg:grid-cols-[auto_minmax(0,1fr)]">
+      <div className="max-w-7xl mx-auto grid items-center gap-x-4 gap-y-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,66%)_minmax(0,1fr)]">
         {/* SOL: logo + başlık */}
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <div className="min-w-0">
@@ -142,7 +142,7 @@ export default function UnifiedHeader() {
         </div>
 
         {/* Menü */}
-        <nav className="flex flex-wrap items-center justify-end gap-0.5 sm:gap-2 text-sm font-medium">
+        <nav className="flex flex-wrap items-center justify-center gap-0.5 sm:gap-2 text-sm font-medium">
           {[
             { label: 'Ana Sayfa (AGG BZE)', href: 'https://aggbze.org/' },
             { label: 'Hakkımızda', href: '/hakkimizda' },
@@ -240,7 +240,7 @@ export default function UnifiedHeader() {
         </nav>
 
         {/* Menü altı: erişilebilirlik */}
-        <div className="mr-2.5 flex flex-wrap items-center justify-end justify-self-end gap-0.5 sm:gap-1 max-w-full min-w-0 bg-slate-100 dark:bg-[#131b2e] p-1 rounded-lg sm:rounded-xl border border-slate-300 dark:border-slate-700 transition-colors duration-300 lg:col-start-2">
+        <div className="col-span-full mr-2.5 flex flex-wrap items-center justify-end justify-self-end gap-0.5 sm:gap-1 max-w-full min-w-0 bg-slate-100 dark:bg-[#131b2e] p-1 rounded-lg sm:rounded-xl border border-slate-300 dark:border-slate-700 transition-colors duration-300">
           <div className="flex items-center">
             {(['sm', 'md', 'lg', 'xl'] as const).map((size) => (
               <button
