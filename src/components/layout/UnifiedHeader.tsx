@@ -240,7 +240,7 @@ export default function UnifiedHeader() {
         </nav>
 
         {/* Menü altı: erişilebilirlik */}
-        <div className="col-span-full mr-2.5 flex flex-wrap items-center justify-end justify-self-end gap-0.5 sm:gap-1 max-w-full min-w-0 bg-slate-100 dark:bg-[#131b2e] p-1 rounded-lg sm:rounded-xl border border-slate-300 dark:border-slate-700 transition-colors duration-300">
+                <div className="col-span-full flex flex-wrap items-center justify-center justify-self-center gap-0.5 sm:mr-2.5 sm:justify-end sm:justify-self-end sm:gap-1 max-w-full min-w-0 bg-slate-100 dark:bg-[#131b2e] p-1 rounded-lg sm:rounded-xl border border-slate-300 dark:border-slate-700 transition-colors duration-300">
           <div className="flex items-center">
             {(['sm', 'md', 'lg', 'xl'] as const).map((size) => (
               <button
