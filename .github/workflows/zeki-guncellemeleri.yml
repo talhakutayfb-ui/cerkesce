@@ -7,7 +7,6 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
 
 concurrency:
   group: zeki-sozluk-guncellemeleri
@@ -17,38 +16,19 @@ jobs:
   esitle:
     if: github.repository == 'talhakutayfb-ui/cerkesce' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    env:
-      GH_TOKEN: ${{ github.token }}
-      GH_REPO: ${{ github.repository }}
 
     steps:
-      - name: Önceki güncelleme incelemede mi kontrol et
-        id: kontrol
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          acik_pr=$(gh pr list --base main --state open --limit 100 \
-            --json headRefName \
-            --jq '[.[] | select(.headRefName | startswith("otomatik-zeki-veri-"))] | length')
-
-          if [ "$acik_pr" -gt 0 ]; then
-            echo "Önceki otomatik güncelleme hâlâ incelemede."
-          else
-            echo "devam=true" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Kendi depomu indir
-        if: steps.kontrol.outputs.devam == 'true'
         uses: actions/checkout@v6
         with:
           ref: main
           fetch-depth: 0
           filter: blob:none
 
-      - name: Sözlük, kavram, morfoloji ve Converter değişikliklerini al
-        if: steps.kontrol.outputs.devam == 'true'
+      - name: Sözlük ve dil araçlarını eşitle ve dağıtımı başlat
         shell: bash
+        env:
+          VERCEL_DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
         run: |
           set -euo pipefail
 
@@ -129,12 +109,12 @@ jobs:
             > "$yama"
 
           if [ ! -s "$yama" ]; then
-            echo "Sözlük ve bağlantılı özelliklerin kapsamında yeni değişiklik yok."
+            echo "Aktarım kapsamındaki dosyalarda değişiklik yok."
             exit 0
           fi
 
           if ! git apply --3way --index "$yama"; then
-            echo "::error::Dosya çakışması var. Hiçbir güncelleme gönderilmedi."
+            echo "::error::Dosya çakışması var. main dalı güncellenmedi."
             exit 1
           fi
 
@@ -143,19 +123,21 @@ jobs:
             exit 0
           fi
 
-          dal="otomatik-zeki-veri-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          git switch -c "$dal"
+          if [ -z "$VERCEL_DEPLOY_HOOK" ]; then
+            echo "::error::VERCEL_DEPLOY_HOOK GitHub Secret ayarı eksik."
+            exit 1
+          fi
 
           printf '%s\n' "$kaynak" > "$kayit"
           git add -- "$kayit"
+          git diff --cached --name-status
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Sözlük ve dil araçlarını güncelle"
-          git push origin "$dal"
+          git push origin HEAD:refs/heads/main
 
-          gh pr create \
-            --base main \
-            --head "$dal" \
-            --title "Zeki Tuman sözlük ve dil araçları güncellemesi" \
-            --body "Kaynak: ztumanog/cerkesce@$kaynak. Sözlük, kavramlar, morfoloji, Converter ve bağlantılı dosyalar kapsamındadır. Birleştirmeden önce değişen dosyaları ve önizlemeyi kontrol edin."
+          curl --silent --show-error --fail --retry 2 --max-time 20 \
+            --request POST --output /dev/null "$VERCEL_DEPLOY_HOOK"
+
+          echo "Vercel üretim dağıtımı istendi."
