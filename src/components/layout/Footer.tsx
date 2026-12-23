@@ -114,10 +114,10 @@ export const Footer: React.FC<FooterProps> = ({ onKaynaklarAc }) => {
             <ul className="space-y-3">
               <li>
                 <a
-                  href="mailto:acikmektep@gmail.com"
+                  href="mailto:info@aggbze.org"
                   className="text-sm text-slate-400 hover:text-blue-400 transition-colors"
                 >
-                  acikmektep@gmail.com
+                  info@aggbze.org
                 </a>
               </li>
               <li className="flex gap-3 pt-2">
