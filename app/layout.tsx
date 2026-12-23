@@ -24,8 +24,8 @@ export const metadata: Metadata = {
     title: 'Çerkesce',
   },
   icons: {
-    icon: '/icons/favicon.ico',
-    shortcut: '/icons/favicon.ico',
+    icon: '/icons/aggbze-favicon.png',
+    shortcut: '/icons/aggbze-favicon.png',
     apple: '/icons/icon-192.png',
   },
 };
