@@ -20,12 +20,6 @@ const BookOpenIcon = () => (
   </svg>
 );
 
-const HeartIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-red-500">
-    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-  </svg>
-);
-
 export const Footer: React.FC<FooterProps> = ({ onKaynaklarAc }) => {
   return (
     <footer className="bg-slate-900 text-slate-100 border-t border-slate-700">
@@ -94,12 +88,12 @@ export const Footer: React.FC<FooterProps> = ({ onKaynaklarAc }) => {
           </div>
 
           <div className="flex items-center gap-2 text-slate-400">
-            <span className="flex items-center gap-1">
-              Made with
-              <HeartIcon />
+            <span lang="en">
+              Made by <span translate="no">Adıge Gupsıse Gup (AGG)</span> under
+              the coordination of Zeki Tuman.
             </span>
-            <span>•</span>
-            <span>v1.0.0</span>
+            <span aria-hidden="true">•</span>
+            <span className="shrink-0">v1.0.0</span>
           </div>
         </div>
       </div>
