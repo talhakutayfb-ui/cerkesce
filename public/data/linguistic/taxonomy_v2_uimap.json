@@ -4097,7 +4097,7 @@
      "tr": "hiciv"
     },
     {
-     "id": "CIZIM",
+     "id": "PICTURE",
      "tr": "Resim yapmak"
     }
    ]
@@ -19918,7 +19918,7 @@
    ],
    "hyponyms": []
   },
-  "CIZIM": {
+  "PICTURE": {
    "hypernyms": [
     {
      "id": "ART",
