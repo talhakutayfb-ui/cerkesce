@@ -265,7 +265,7 @@ export default function Kaynaklar({
             style={{ color: vurguRengi }}
             className="mb-2 text-xs font-bold uppercase"
           >
-            Açık Mektep Açık Erişim Dil Kaynakları Projesi
+            AGG Bze Açık Erişim Dil Kaynakları Projesi
           </div>
 
           <h1
