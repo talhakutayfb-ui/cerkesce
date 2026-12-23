@@ -158,18 +158,31 @@ export default function UnifiedHeader() {
           ))}
           <div onMouseEnter={handleEnter} onMouseLeave={handleLeave}>
             <DropdownMenu.Root modal={false} open={open} onOpenChange={setOpen}>
-              <DropdownMenu.Trigger asChild>
-                <button
-                  type="button"
-                  aria-label="Sözlük menüsünü aç"
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 outline-none select-none transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-emerald-600 dark:hover:text-emerald-400 text-slate-700 dark:text-slate-200 ${
-                    isSozlukGroup ? 'bg-slate-100 dark:bg-slate-800 text-emerald-600 dark:text-emerald-400' : ''
-                  }`}
+                           <div
+                className={`inline-flex items-center rounded-lg text-slate-700 dark:text-slate-200 ${
+                  isSozlukGroup
+                    ? 'bg-slate-100 text-emerald-600 dark:bg-slate-800 dark:text-emerald-400'
+                    : ''
+                }`}
+              >
+                <Link
+                  href="/"
+                  onClick={() => setOpen(false)}
+                  className="rounded-l-lg py-1.5 pl-2.5 pr-1 transition-colors hover:bg-slate-100 hover:text-emerald-600 focus-visible:outline focus-visible:outline-2 dark:hover:bg-slate-800 dark:hover:text-emerald-400"
                 >
-                  <span>Sözlük</span>
-                  <span aria-hidden="true">▾</span>
-                </button>
-              </DropdownMenu.Trigger>
+                  Sözlük
+                </Link>
+
+                <DropdownMenu.Trigger asChild>
+                  <button
+                    type="button"
+                    aria-label="Sözlük alt menüsünü aç"
+                    className="rounded-r-lg px-2.5 py-1.5 transition-colors hover:bg-slate-100 hover:text-emerald-600 focus-visible:outline focus-visible:outline-2 dark:hover:bg-slate-800 dark:hover:text-emerald-400"
+                  >
+                    <span aria-hidden="true">▾</span>
+                  </button>
+                </DropdownMenu.Trigger>
+              </div>
               <DropdownMenu.Portal>
                 <DropdownMenu.Content
                   align="start"
@@ -180,7 +193,7 @@ export default function UnifiedHeader() {
                   className="z-50 min-w-52 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-1.5 text-sm text-slate-700 dark:text-slate-100 shadow-xl shadow-black/10 dark:shadow-black/40"
                 >
                   <DropdownMenu.Item asChild onSelect={() => setOpen(false)}>
-                    <Link href="/sozluk" className={itemCls}>
+                    <Link href="/" className={itemCls}>
                       Sözlük Arama
                     </Link>
                   </DropdownMenu.Item>
