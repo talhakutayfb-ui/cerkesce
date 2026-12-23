@@ -26,20 +26,6 @@ const HeartIcon = () => (
   </svg>
 );
 
-const ShieldIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-  </svg>
-);
-
-const DownloadIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-    <polyline points="7 10 12 15 17 10" />
-    <line x1="12" y1="15" x2="12" y2="3" />
-  </svg>
-);
-
 export const Footer: React.FC<FooterProps> = ({ onKaynaklarAc }) => {
   return (
     <footer className="bg-slate-900 text-slate-100 border-t border-slate-700">
@@ -57,41 +43,25 @@ export const Footer: React.FC<FooterProps> = ({ onKaynaklarAc }) => {
             </p>
           </div>
 
-          <div>
-            <h4 className="text-sm font-semibold text-white mb-4 uppercase tracking-wide">
-              Hakkında
-            </h4>
-            <ul className="space-y-2">
-              <li>
-                <button
-                  type="button"
-                  onClick={onKaynaklarAc}
-                  className="text-sm text-slate-400 hover:text-blue-400 transition-colors"
-                >
-                  Kaynaklar
-                </button>
-              </li>
-              <li>
-                <a
-                  href="/privacy-policy.html"
-                  className="text-sm text-slate-400 hover:text-blue-400 transition-colors inline-flex items-center gap-1"
-                >
-                  <ShieldIcon />
-                  Gizlilik Politikası
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/cerkesce-sozluk-v1.0.apk"
-                  download
-                  className="text-sm text-slate-400 hover:text-blue-400 transition-colors inline-flex items-center gap-1"
-                >
-                  <DownloadIcon />
-                  APK İndir (Android)
-                </a>
-              </li>
-            </ul>
-          </div>
+          <ul className="space-y-2 text-sm font-semibold tracking-wide text-white">
+            <li>
+              <button
+                type="button"
+                onClick={onKaynaklarAc}
+                className="hover:underline focus-visible:underline"
+              >
+                Kaynaklar
+              </button>
+            </li>
+            <li>
+              <a
+                href="/privacy-policy.html"
+                className="hover:underline focus-visible:underline"
+              >
+                Gizlilik Politikası
+              </a>
+            </li>
+          </ul>
 
           <div>
             <h4 className="text-sm font-semibold text-white mb-4 uppercase tracking-wide">
