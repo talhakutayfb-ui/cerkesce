@@ -90,11 +90,10 @@ export function matchesOriginFilter(etymologyType: string | undefined, filter: O
   if (filter === 'loan') return norm === 'loanword' || norm === 'borrowed';
   if (filter === 'loan_compound') return norm === 'loan_compound';
   if (filter === 'compound') return norm === 'compound';
-  if (filter === 'derived') return norm === 'derived' || norm === 'affix';
+  if (filter === 'derived') return norm === 'derived';
   return (
     norm !== 'native' &&
     norm !== 'inherited' &&
-    norm !== 'affix' &&
     norm !== 'loanword' &&
     norm !== 'borrowed' &&
     norm !== 'loan_compound' &&

@@ -135,7 +135,7 @@ describe('TASK-DIALECT-UI-LEAK-001 & TASK-DIALECT-VARIANT-UI-SAFETY-001 — /kav
       );
       for (const l of [...group.adyLexemes, ...group.kbdLexemes, ...group.commonLexemes]) {
         const et = (l.etymologyType || '').trim().toLowerCase();
-        if (!['native', 'inherited', 'affix', 'loanword', 'borrowed', 'loan_compound', 'compound', 'derived'].includes(et)) {
+        if (!['native', 'inherited', 'loanword', 'borrowed', 'loan_compound', 'compound', 'derived'].includes(et)) {
           otherCount += 1;
         }
       }
