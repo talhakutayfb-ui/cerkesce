@@ -1,4 +1,4 @@
-﻿/**
+/**
  * File: src/components/layout/Footer.tsx
  * Generated: 2026-09-24
  * Layer: UI
@@ -13,11 +13,9 @@ export interface FooterProps {
   onKaynaklarAc?: () => void;
 }
 
-// --- SVG Ikonlar ---
-
 const BookOpenIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3h-7z" />
     <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
   </svg>
 );
@@ -47,7 +45,6 @@ export const Footer: React.FC<FooterProps> = ({ onKaynaklarAc }) => {
     <footer className="bg-slate-900 text-slate-100 border-t border-slate-700">
       <div className="max-w-7xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-          {/* Sutun 1: Marka */}
           <div>
             <div className="flex items-center gap-2 mb-4">
               <span className="text-blue-400">
@@ -58,16 +55,8 @@ export const Footer: React.FC<FooterProps> = ({ onKaynaklarAc }) => {
             <p className="text-sm text-slate-400 mb-4">
               Açık kaynak, çok dilli bilgi motoru.
             </p>
-            <a
-              href="https://acikkitap.com.tr"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm text-slate-400 hover:text-blue-400 transition-colors"
-            >
-            </a>
           </div>
 
-          {/* Sutun 2: Hakkinda */}
           <div>
             <h4 className="text-sm font-semibold text-white mb-4 uppercase tracking-wide">
               Hakkında
@@ -101,61 +90,24 @@ export const Footer: React.FC<FooterProps> = ({ onKaynaklarAc }) => {
                   APK İndir (Android)
                 </a>
               </li>
-              
             </ul>
           </div>
 
-          {/* Sutun 3: Iletisim */}
           <div>
             <h4 className="text-sm font-semibold text-white mb-4 uppercase tracking-wide">
               İletişim
             </h4>
-            <ul className="space-y-3">
-              <li>
-                <a
-                  href="mailto:info@aggbze.org"
-                  className="text-sm text-slate-400 hover:text-blue-400 transition-colors"
-                >
-                  info@aggbze.org
-                </a>
-              </li>
-              <li className="flex gap-3 pt-2">
-                <a
-                  href="https://www.facebook.com/acikmektep"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Facebook"
-                  className="text-slate-400 hover:text-blue-400 transition-colors"
-                >
-                  <FacebookIcon />
-                </a>
-                <a
-                  href="https://www.instagram.com/acikmektep"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Instagram"
-                  className="text-slate-400 hover:text-blue-400 transition-colors"
-                >
-                  <InstagramIcon />
-                </a>
-                <a
-                  href="https://github.com/ztumanog/cerkesce"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub"
-                  className="text-slate-400 hover:text-blue-400 transition-colors"
-                >
-                  <GithubIcon />
-                </a>
-              </li>
-            </ul>
+            <a
+              href="mailto:info@aggbze.org"
+              className="text-sm text-slate-400 hover:text-blue-400 transition-colors"
+            >
+              info@aggbze.org
+            </a>
           </div>
         </div>
 
-        {/* Ayirici Cizgi */}
         <div className="border-t border-slate-700 my-4" />
 
-        {/* Alt Kisim */}
         <div className="flex flex-col md:flex-row justify-between items-center gap-2 text-xs">
           <div className="text-slate-400">
             <p>
