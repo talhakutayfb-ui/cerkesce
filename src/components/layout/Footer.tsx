@@ -64,7 +64,6 @@ export const Footer: React.FC<FooterProps> = ({ onKaynaklarAc }) => {
               rel="noopener noreferrer"
               className="text-sm text-slate-400 hover:text-blue-400 transition-colors"
             >
-              Açık Mektep
             </a>
           </div>
 
@@ -176,7 +175,6 @@ export const Footer: React.FC<FooterProps> = ({ onKaynaklarAc }) => {
             <span className="flex items-center gap-1">
               Made with
               <HeartIcon />
-              by Açık Mektep
             </span>
             <span>•</span>
             <span>v1.0.0</span>
