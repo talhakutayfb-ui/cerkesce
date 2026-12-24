@@ -3041,7 +3041,7 @@
     "taxonomyStatus": "LINKED"
    }
   ],
-  "A_CAFE": [
+  "CAFE": [
    {
     "level": "A2",
     "cefrId": "cafe",
@@ -3798,7 +3798,7 @@
     "taxonomyStatus": "LINKED"
    }
   ],
-  "CIZIM": [
+  "PICTURE": [
    {
     "level": "A2",
     "cefrId": "photo",
@@ -6478,7 +6478,7 @@
     "taxonomyExclusionReason": "conjunction_adposition_or_discourse_adverb"
    }
   ],
-  "UNLESS": [
+  "CONJ_UNLESS": [
    {
     "level": "B1",
     "cefrId": "unless",
