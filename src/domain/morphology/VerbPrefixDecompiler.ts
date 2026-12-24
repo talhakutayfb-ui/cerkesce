@@ -23,9 +23,14 @@ const ARKADIEV_ALLOMORPHS: Array<[RegExp, string]> = [
   [/^(?:в|ф)(?![аеиоуыэ])/, '2. Çoğul Şahıs (Size / Sizin — alomorf)'],
 ];
 
-const LOCATIVE_PREVERBS: Array<[string, string]> = [
-  ['зэпкъыры', 'Bileşik Yönelim / Ayrıştırma Öneki'],
+const COMPOUND_ZE_PREVERBS: Array<[string, string]> = [
   ['зэкӀуэцӀы', 'İç İçe / Birbirinin İçinden Öneki'],
+  ['зэпкъыры', 'Bileşik Yönelim / Ayrıştırma Öneki'],
+  ['зэбгыры', 'Dağılma / Her Yana Ayrılma Öneki'],
+  ['зэпыры', 'Karşıdan Karşıya / Aşma Bileşik Öneki'],
+];
+
+const LOCATIVE_PREVERBS: Array<[string, string]> = [
   ['кӀуэцӀы', 'İçinden / İçinde Öneki (-6)'],
   ['кӀэлъы', 'Arkasından / Peşinden Öneki'],
   ['кӀэры', 'Yanında / Ucunda Öneki'],
@@ -75,6 +80,10 @@ export class VerbPrefixDecompiler {
       take(2, 'person', '2. Çoğul Şahıs (Siz)');
     } else if (stem.startsWith('у') && stem.length > 2 && !stem.startsWith('ун') && !stem.startsWith('ур') && !stem.startsWith('уа') && !stem.startsWith('уэ')) {
       take(1, 'person', '2. Tekil Şahıs (Sen)');
+    } else if (stem.startsWith('ире') && stem.length - 3 >= 2) {
+      take(3, 'prefix', 'İstek / Emir Öneki (3. Tekil / Jussive — ире-)');
+    } else if (stem.startsWith('ири') && stem.length - 3 >= 2) {
+      take(1, 'directional', 'Yönelme / Yer Öneki (İçinden / Boyunca — и-)');
     } else if (stem.startsWith('и') && stem.length > 2 && !stem.startsWith('ин')) {
       take(1, 'person', '3. Tekil Şahıs (O / Onun)');
     } else if (
@@ -129,7 +138,7 @@ export class VerbPrefixDecompiler {
       ['ху', 'Yarar / Yönelme Öneki (İçin / Ona)'],
       ['фӀ', 'Malefaktif Uygulama Öneki (-8)'],
       ['фэ', 'Yarar / Yönelme Öneki (İçin / Ona)'],
-      ['ри', 'Dolaylı / Araç Öneki (Onunla / Ona)'],
+      ['ри', 'Dolaylı / Araç Öneki (Onunla / Boyunca)'],
     ];
     for (const [app, gloss] of applicatives) {
       if (stem.startsWith(app) && stem.length - app.length >= 2) {
@@ -140,18 +149,33 @@ export class VerbPrefixDecompiler {
       }
     }
 
-    // 3. Dönüşlülük (зы-) ve İşteşlik (зэ-) Önekleri
+    // 3. Dönüşlülük (зы-), ardından bileşik зэ* preverbleri (yalın зэ- öncesinde, en uzun önce) ve İşteşlik (зэ-)
+    let matchedReflexive = false;
     if (stem.startsWith('зы') && stem.length > 2) {
       take(2, 'reflexive', 'Dönüşlülük Öneki (Kendi)');
-    } else if (stem.startsWith('зэ') && stem.length > 2) {
+      matchedReflexive = true;
+    }
+
+    let matchedCompoundZe = false;
+    for (const [loc, gloss] of COMPOUND_ZE_PREVERBS) {
+      if (stem.startsWith(loc) && stem.length - loc.length >= 2) {
+        take(loc.length, 'locative', gloss);
+        matchedCompoundZe = true;
+        break;
+      }
+    }
+
+    if (!matchedReflexive && !matchedCompoundZe && stem.startsWith('зэ') && stem.length > 2) {
       take(2, 'reciprocal', 'İşteşlik Öneki (Birbiri)');
     }
 
     // 4. Slot -7/-6: Lokatif ve Yönelme Preverbleri (en uzun önce)
-    for (const [loc, gloss] of LOCATIVE_PREVERBS) {
-      if (stem.startsWith(loc) && stem.length - loc.length >= 2) {
-        take(loc.length, 'locative', gloss);
-        break;
+    if (!matchedCompoundZe) {
+      for (const [loc, gloss] of LOCATIVE_PREVERBS) {
+        if (stem.startsWith(loc) && stem.length - loc.length >= 2) {
+          take(loc.length, 'locative', gloss);
+          break;
+        }
       }
     }
 

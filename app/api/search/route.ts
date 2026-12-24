@@ -199,12 +199,56 @@ export async function GET(request: NextRequest) {
     const mode: 'tam' | 'baslayan' | 'iceren' =
       rawMode === 'tam' || rawMode === 'iceren' ? rawMode : 'baslayan';
     const limit = Math.max(1, Math.min(100, parseInt(searchParams.get('limit') || '40', 10)));
+    const suggestMode = searchParams.get('suggest') === '1';
 
     if (!rawQ) {
       return NextResponse.json({ success: true, results: [], conceptMatches: [], total: 0, ms: 0 });
     }
 
     const searchRes = searchMultilingualCrossDialect(rawQ, { mode, limit });
+
+    // CLIENT-LIGHTWEIGHT-INDEX-001: minimal autocomplete projection over the exact same engine output
+    if (suggestMode) {
+      const seenSuggest = new Set<string>();
+      const suggestResults: Record<string, unknown>[] = [];
+      for (const lex of searchRes.lexemeMatches) {
+        if (!lex || seenSuggest.has(lex.id) || suggestResults.length >= limit) continue;
+        seenSuggest.add(lex.id);
+        const translations = lex.translations || {};
+        const trText = formatField(translations.tr ?? lex.tr ?? lex.meaning);
+        const enText = formatField(translations.en ?? lex.en);
+        const ruText = formatField(translations.ru ?? lex.ru);
+        const matchMeta = searchRes.lexemeMatchMeta.get(lex.id);
+        const dialect = resolveDialect(lex, []);
+        const item: Record<string, unknown> = {
+          id: lex.id,
+          form: lex.form,
+          dialect,
+          ...(lex.conceptId ? { conceptId: lex.conceptId } : {}),
+          ...(trText ? { tr: trText } : {}),
+          ...(enText ? { en: enText } : {}),
+          ...(ruText ? { ru: ruText } : {}),
+          matchType: matchMeta?.matchType ?? 'concept_counterpart',
+          confidence: matchMeta?.confidence ?? 'low',
+        };
+        suggestResults.push(item);
+      }
+      const compactConcepts = searchRes.conceptMatches.slice(0, 5).map((c) => ({
+        conceptId: c.conceptId,
+        labelTr: c.labelTr,
+        labelEn: c.labelEn,
+        labelRu: c.labelRu,
+        uniqueLexemeCount: c.uniqueLexemeCount,
+      }));
+      return NextResponse.json({
+        success: true,
+        results: suggestResults,
+        conceptMatches: compactConcepts,
+        total: suggestResults.length,
+        ms: Date.now() - start,
+      });
+    }
+
     const rootFormMap = getCanonicalRootFormMap();
 
     const seen = new Set<string>();

@@ -7,6 +7,13 @@
  * Pre-indexes glosses (including numbered sense markers and parenthetical-stripped
  * base phrases), Cyrillic forms, active Concepts, and exact TR/EN/RU/AR tokens so
  * warm queries complete in milliseconds instead of ~650 ms full linear scans.
+ *
+ * SEARCH-PREFIX-INDEX-001: `baslayan` mode resolves prefix form matches through a
+ * sorted formNorm index with binary-search prefix ranges, and computes translation
+ * buckets lazily (verbatim legacy scan, only when earlier buckets have not filled
+ * the limit) instead of eagerly scanning all records on every query.
+ * `tam` and `iceren` paths are untouched; result sets, ordering, and dialect
+ * behavior are byte-identical to the legacy scan.
  */
 
 import { normalizeLatinToKiril } from '@/lib/latinNormalize';
@@ -138,6 +145,9 @@ interface CachedSearchIndex {
   exactConceptLabelMap: Map<string, string[]>;
   conceptMembersMap: Map<string, SearchRecord[]>;
   conceptsMap: Map<string, CanonicalConceptRecord>;
+  /** SEARCH-PREFIX-INDEX-001: sorted formNorm entries (code-unit order) for `baslayan` prefix ranges */
+  formPrefixKeys: string[];
+  formPrefixRecIdx: number[];
 }
 
 const NUMBERED_SENSE_SPLIT_RE = /(?:^|\s)\d+[.)]\s*/g;
@@ -153,6 +163,7 @@ let cachedIndex: CachedSearchIndex | null = null;
 let indexBuildCount = 0;
 let lastBuildMs = 0;
 let lastHeapDeltaMb = 0;
+let lastAuxBuildMs = 0;
 
 export function getSearchIndexStats(): {
   buildCount: number;
@@ -160,6 +171,8 @@ export function getSearchIndexStats(): {
   recordCount: number;
   lastBuildMs: number;
   lastHeapDeltaMb: number;
+  lastAuxBuildMs: number;
+  formPrefixEntries: number;
 } {
   return {
     buildCount: indexBuildCount,
@@ -167,6 +180,8 @@ export function getSearchIndexStats(): {
     recordCount: cachedIndex?.records.length ?? 0,
     lastBuildMs,
     lastHeapDeltaMb,
+    lastAuxBuildMs,
+    formPrefixEntries: cachedIndex?.formPrefixKeys.length ?? 0,
   };
 }
 
@@ -350,6 +365,32 @@ function registerExactForm(
   if (nid < pid) map.set(key, candidate);
 }
 
+// --- SEARCH-PREFIX-INDEX-001: prefix range helpers (code-unit order, consistent with default sort) ---
+
+function lowerBoundKey(keys: string[], target: string): number {
+  let lo = 0;
+  let hi = keys.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (keys[mid] < target) lo = mid + 1;
+    else hi = mid;
+  }
+  return lo;
+}
+
+/**
+ * Collect record indices of sorted form entries starting with `variant`, excluding the exact
+ * `variant` entry itself — reproducing the legacy scan's `form.startsWith(v) && form !== v`
+ * semantics per variant (q / qAlt / qNoPal). Prefix matches are contiguous from lowerBound.
+ */
+function collectFormPrefixMatches(keys: string[], recIdxs: number[], variant: string, out: Set<number>): void {
+  let i = lowerBoundKey(keys, variant);
+  while (i < keys.length && keys[i].startsWith(variant)) {
+    if (keys[i] !== variant) out.add(recIdxs[i]);
+    i++;
+  }
+}
+
 function ensureSearchIndex(): CachedSearchIndex {
   const version = getCanonicalCacheVersion();
   if (cachedIndex && version === cachedIndex.version) {
@@ -489,6 +530,24 @@ function ensureSearchIndex(): CachedSearchIndex {
     addConceptLabel(cid.toLowerCase(), cid);
   }
 
+  // --- SEARCH-PREFIX-INDEX-001: sorted formNorm index for the `baslayan` fast path ---
+  // Code-unit ordered entries for O(log n + k) prefix ranges; semantics identical to the
+  // legacy linear scan (per-variant exact-form exclusion, record order, first maxBucket).
+  const tAux0 = typeof performance !== 'undefined' ? performance.now() : Date.now();
+  const formEntries: Array<{ k: string; i: number }> = [];
+  for (let i = 0; i < records.length; i++) {
+    const fn = records[i].formNorm;
+    if (fn) formEntries.push({ k: fn, i });
+  }
+  formEntries.sort((a, b) => (a.k < b.k ? -1 : a.k > b.k ? 1 : a.i - b.i));
+  const formPrefixKeys = new Array<string>(formEntries.length);
+  const formPrefixRecIdx = new Array<number>(formEntries.length);
+  for (let e = 0; e < formEntries.length; e++) {
+    formPrefixKeys[e] = formEntries[e].k;
+    formPrefixRecIdx[e] = formEntries[e].i;
+  }
+  lastAuxBuildMs = Math.round(((typeof performance !== 'undefined' ? performance.now() : Date.now()) - tAux0) * 10) / 10;
+
   cachedIndex = {
     version,
     list,
@@ -499,6 +558,8 @@ function ensureSearchIndex(): CachedSearchIndex {
     exactConceptLabelMap,
     conceptMembersMap,
     conceptsMap,
+    formPrefixKeys,
+    formPrefixRecIdx,
   };
   const t1 = typeof performance !== 'undefined' ? performance.now() : Date.now();
   lastBuildMs = Math.round((t1 - t0) * 10) / 10;
@@ -992,10 +1053,25 @@ export function searchMultilingualCrossDialect(
 
   const circassianStarts: SearchRecord[] = [];
   const circassianContains: SearchRecord[] = [];
-  const translationStarts: SearchRecord[] = [];
-  const translationContains: SearchRecord[] = [];
+  let translationStarts: SearchRecord[] = [];
+  let translationContains: SearchRecord[] = [];
 
-  if (mode !== 'tam') {
+  if (mode === 'baslayan') {
+    // SEARCH-PREFIX-INDEX-001: prefix form matches via the sorted formNorm index +
+    // binary-search ranges. Identical semantics to the legacy full scan: per-variant
+    // exact-form exclusion (q / qAlt / qNoPal), record (scan) order, and only the
+    // first maxBucket matches.
+    const maxBucket = limit * 4;
+    const formHitIdx = new Set<number>();
+    collectFormPrefixMatches(idx.formPrefixKeys, idx.formPrefixRecIdx, q, formHitIdx);
+    if (qAlt) collectFormPrefixMatches(idx.formPrefixKeys, idx.formPrefixRecIdx, qAlt, formHitIdx);
+    if (qNoPal) collectFormPrefixMatches(idx.formPrefixKeys, idx.formPrefixRecIdx, qNoPal, formHitIdx);
+    if (formHitIdx.size > 0) {
+      const ordered = Array.from(formHitIdx).sort((a, b) => a - b);
+      const capped = ordered.length > maxBucket ? ordered.slice(0, maxBucket) : ordered;
+      for (let c = 0; c < capped.length; c++) circassianStarts.push(idx.records[capped[c]]);
+    }
+  } else if (mode === 'iceren') {
     const allowContains = mode === 'iceren' || rawLower.length >= 3;
     const allowCircContains = mode === 'iceren' && q.length >= 2;
     const maxBucket = limit * 4;
@@ -1063,6 +1139,43 @@ export function searchMultilingualCrossDialect(
   for (const rec of promotedExact) push(rec.lex, 'exact_translation');
   for (const rec of translationExact) push(rec.lex, 'exact_translation');
   for (const rec of circassianStarts) push(rec.lex, 'prefix_form');
+
+  // SEARCH-PREFIX-INDEX-001: for `baslayan`, translation buckets are computed lazily — only
+  // when earlier buckets (exact forms, exact/promoted translations, prefix forms) have not
+  // filled the limit. The scan itself is the verbatim legacy translation logic, so bucket
+  // contents and ordering are identical to the previous eager behavior.
+  if (mode === 'baslayan' && lexemeMatches.length < limit) {
+    const allowContains = rawLower.length >= 3;
+    for (const rec of idx.records) {
+      if (translationExactSet.has(rec)) continue;
+
+      if (rec.trJoined.includes(rawLower) || rec.otherJoined.includes(rawEnLower)) {
+        let isStart = false;
+        for (const t of rec.trTokens) {
+          if (t.startsWith(rawLower) || t.split(/\s+/).some((w) => w.startsWith(rawLower))) {
+            isStart = true;
+            break;
+          }
+        }
+        if (!isStart) {
+          for (const t of rec.otherTokens) {
+            if (t.startsWith(rawEnLower) || t.split(/\s+/).some((w) => w.startsWith(rawEnLower))) {
+              isStart = true;
+              break;
+            }
+          }
+        }
+        if (isStart) {
+          translationStarts.push(rec);
+        } else if (allowContains) {
+          translationContains.push(rec);
+        }
+      }
+    }
+
+    translationStarts.sort(rankSearchRecord);
+    translationContains.sort(rankSearchRecord);
+  }
   for (const rec of translationStarts) push(rec.lex, 'prefix_translation');
   for (const rec of circassianContains) push(rec.lex, 'contains_form');
   for (const rec of translationContains) push(rec.lex, 'contains_translation');

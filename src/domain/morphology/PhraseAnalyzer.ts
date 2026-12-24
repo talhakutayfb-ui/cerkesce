@@ -15,9 +15,12 @@ export class PhraseAnalyzer {
       ? analyzer
       : new MorphologyAnalyzer();
 
+    // M2-F4 (MORPHOLOGY-M2-FIX-001): SyntaxAnalyzer ayni sozluk destekli
+    // analyzer ornegini kullansin — argumansiz kurulumda kendi 5 kayitlik
+    // varsayilan sozluklu analyzer'ini yaratmasi rol kararlarini zayflatyordu.
     this.syntaxAnalyzer = (syntaxAnalyzer && typeof syntaxAnalyzer.analyzeSentence === 'function')
       ? syntaxAnalyzer
-      : new SyntaxAnalyzer();
+      : new SyntaxAnalyzer(this.analyzer);
   }
 
   analyzePhrase(phrase: string): SyntacticStructure {

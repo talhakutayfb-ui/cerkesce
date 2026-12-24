@@ -148,7 +148,25 @@ export class MorphologyAnalyzer {
     let rootId: string | null | undefined; let rootType: string | undefined;
     try {
       if (this.rootExtractor) {
-        const r = this.rootExtractor.extract(input);
+        // M2-F1 (MORPHOLOGY-M2-FIX-001): kanonik rootIds baglamini (sozluk
+        // girdisinden) ve morfolojik kok adayini birlikte gec — RootExtractor
+        // iki katmani ayri degerlendirip uyusmazlikta rootId uretmez.
+        // Stem/eski bicimli sozluk girdileri (statik sozluk) rootIds
+        // tasiymadiginda, analiz edilen kelimenin KENDI lexeme kaydindan
+        // (lexemeIndex) kanonik baglam tamamlanir.
+        let contextEntry: any = dictEntry;
+        if (!contextEntry?.rootIds?.length && !contextEntry?.lexemeId) {
+          const fullEntry = this.safeFindEntry(input);
+          if (fullEntry?.rootIds?.length || fullEntry?.lexemeId) contextEntry = fullEntry;
+        }
+        const r = this.rootExtractor.extract(
+          {
+            lexemeId: contextEntry?.lexemeId ?? 'UNKNOWN',
+            form: input,
+            rootIds: contextEntry?.rootIds?.length ? contextEntry.rootIds : undefined,
+          },
+          root,
+        );
         if (r && r.rootId) { rootId = r.rootId; rootType = r.rootType; }
       }
     } catch { /* extractor yoksa sessiz gec */ }
@@ -327,11 +345,16 @@ export class MorphologyAnalyzer {
     const prefixRes = this.verbPrefixDecompiler.parse(input);
     const verbSuffRes = this.verbSuffixDecompiler.parse(prefixRes.stem, (prefixRes.prefixes?.length ?? 0) > 0);
     const fullDictEntry = this.safeFindEntry(input);
-    const isKnownVerbInDict = fullDictEntry?.pos?.toLowerCase() === 'verb';
+    const fullPos = fullDictEntry?.pos?.toLowerCase() ?? '';
+    const isKnownVerbInDict = fullPos === 'verb';
+    const isKnownNonVerbInDict = Boolean(fullPos && fullPos !== 'verb' && fullPos !== 'unknown');
+    const hasVerbSuffix = Boolean(verbSuffRes.suffixes && verbSuffRes.suffixes.length > 0);
+    const hasVerbPrefix = Boolean(prefixRes.prefixes && prefixRes.prefixes.length > 0);
+    const hasExplicitVerbMoodPrefix = Boolean(prefixRes.prefixes?.some((p) => p.morpheme === 'ире'));
     const isVerbCandidate =
       isKnownVerbInDict ||
-      (verbSuffRes.suffixes && verbSuffRes.suffixes.length > 0) ||
-      (prefixRes.prefixes && prefixRes.prefixes.length > 0);
+      hasVerbSuffix ||
+      (hasVerbPrefix && (!isKnownNonVerbInDict || hasExplicitVerbMoodPrefix));
 
     if (isVerbCandidate) {
       const stemCandidate = verbSuffRes.stem;

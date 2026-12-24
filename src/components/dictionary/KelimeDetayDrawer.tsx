@@ -12,7 +12,12 @@ import {
 import type { DialectFilterValue } from '@/components/dictionary/DialectFilter';
 import type { LanguageFilterValue } from '@/components/dictionary/LanguageFilter';
 import { getEtymologyMeta } from '@/components/dictionary/EtymologyFilter';
-import type { DictionaryEntry, SourceContent, SourceSection } from '@/types/dictionary';
+import type {
+  DictionaryEntry,
+  SourceContent,
+  SourceSection,
+  WordFamilyInfo,
+} from '@/types/dictionary';
 import { normalizeDrawerContent } from '@/lib/normalizers/drawerContent';
 import PaylasimGorseliModal from '@/components/dictionary/PaylasimGorseliModal';
 import { isPlaceholderMeaning, normalizeToSourceContents } from '@/lib/normalizers/sourceContentNormalizer';
@@ -175,69 +180,36 @@ function extractExample(source: SourceContent): string | null {
   return (source.meanings ?? []).map(cleanHtml).find((m) => m.includes('◊') || m.includes('—')) ?? null;
 }
 
-interface FamilyLexemeMember {
-  id: string;
-  form: string;
-  literalMeaning?: string;
-  partOfSpeech?: string;
-  etymologyType?: string;
-}
+const familyCache = new Map<string, WordFamilyInfo | null>();
 
-interface WordFamilyInfo {
-  id: string;
-  rootForm?: string;
-  etymologyType?: string;
-  members: FamilyLexemeMember[];
-}
-
-type WordFamilyRecord = Record<string, WordFamilyInfo>;
-let cachedFamilyPromise: Promise<WordFamilyRecord> | null = null;
-
-function loadWordFamilyMap(): Promise<WordFamilyRecord> {
-  if (cachedFamilyPromise) return cachedFamilyPromise;
-  cachedFamilyPromise = Promise.all([
-    fetch('/data/linguistic/word_families.json').then((r) => r.json()).catch(() => []),
-    fetch('/data/linguistic/lexemes.json').then((r) => r.json()).catch(() => []),
-  ]).then(([familiesRaw, lexemesRaw]) => {
-    const families = Array.isArray(familiesRaw) ? familiesRaw : familiesRaw?.wordFamilies || [];
-    const lexemes = (Array.isArray(lexemesRaw) ? lexemesRaw : lexemesRaw?.lexemes || []).filter((l: any) => l?.status !== 'uncertain');
-
-    const byFamily: Record<string, FamilyLexemeMember[]> = {};
-    for (const lx of lexemes) {
-      const wfId = lx?.wordFamilyId;
-      if (!wfId || !lx?.form) continue;
-      if (!byFamily[wfId]) byFamily[wfId] = [];
-      byFamily[wfId].push({
-        id: lx.id,
-        form: lx.form,
-        literalMeaning: lx.literalMeaning || lx.dictionaryEvidence?.meanings?.tr || '',
-        partOfSpeech: lx.partOfSpeech,
-        etymologyType: lx.etymologyType,
-      });
-    }
-
-    const result: WordFamilyRecord = {};
-    for (const fam of families) {
-      if (!fam?.id) continue;
-      const members = (byFamily[fam.id] || []).sort((a, b) => {
-        const rf = (fam.rootForm || '').toLowerCase();
-        const aIsRoot = a.form.toLowerCase() === rf ? 1 : 0;
-        const bIsRoot = b.form.toLowerCase() === rf ? 1 : 0;
-        if (aIsRoot !== bIsRoot) return bIsRoot - aIsRoot;
-        if (a.form.length !== b.form.length) return a.form.length - b.form.length;
-        const cmp = a.form.localeCompare(b.form, 'ru');
-        return cmp !== 0 ? cmp : a.id.localeCompare(b.id);
-      });
-      result[fam.id] = {
-        id: fam.id,
-        rootForm: fam.rootForm || fam.root || members[0]?.form,
-        etymologyType: fam.etymologyType,
-        members,
-      };
-    }
-    return result;
-  });
-  return cachedFamilyPromise;
+async function loadWordFamilyById(
+  wfId: string,
+  signal?: AbortSignal
+): Promise<WordFamilyInfo | null> {
+  if (familyCache.has(wfId)) return familyCache.get(wfId) ?? null;
+  const res = await fetch(
+    `/api/sozluk/family/${encodeURIComponent(wfId)}?view=drawer`,
+    { signal }
+  );
+  if (res.status === 404) {
+    familyCache.set(wfId, null);
+    return null;
+  }
+  if (!res.ok) {
+    throw new Error(`Aile verisi yüklenemedi (HTTP ${res.status})`);
+  }
+  const data = await res.json();
+  if (!data || !Array.isArray(data.members)) {
+    throw new Error('Geçersiz aile verisi yanıtı');
+  }
+  const info: WordFamilyInfo = {
+    id: String(data.id || wfId),
+    rootForm: data.rootForm || undefined,
+    etymologyType: data.etymologyType || undefined,
+    members: data.members,
+  };
+  familyCache.set(wfId, info);
+  return info;
 }
 
 function SectionHead({ icon, children, extra }: { icon: React.ReactNode; children: React.ReactNode; extra?: React.ReactNode }) {
@@ -316,6 +288,7 @@ export default function KelimeDetayDrawer({
 }: KelimeDetayDrawerProps) {
   const [corpusData, setCorpusData] = useState<CorpusExplorerResult | null>(null);
   const [familyInfo, setFamilyInfo] = useState<WordFamilyInfo | null>(null);
+  const [familyError, setFamilyError] = useState<string | null>(null);
   const [hierarchy, setHierarchy] = useState<{
     hypernyms: { conceptId: string; label?: string; source?: string }[];
     hyponyms: { conceptId: string; label?: string; source?: string }[];
@@ -403,22 +376,36 @@ export default function KelimeDetayDrawer({
     });
   }, [seciliKelime]);
 
+  const isDrawerOpen = open ?? isOpen ?? false;
+
   useEffect(() => {
     setShowAllFamily(false);
+    setFamilyError(null);
     const wfId = seciliKelime?.wordFamilyId;
-    if (!wfId) { setFamilyInfo(null); return; }
+    if (!wfId) {
+      setFamilyInfo(null);
+      return;
+    }
+    if (!isDrawerOpen) return;
+    const controller = new AbortController();
     let cancelled = false;
-    loadWordFamilyMap()
-      .then((map) => {
-        if (!cancelled) setFamilyInfo(map[wfId] || null);
+    loadWordFamilyById(wfId, controller.signal)
+      .then((info) => {
+        if (!cancelled) {
+          setFamilyInfo(info);
+          setFamilyError(null);
+        }
       })
-      .catch(() => {
-        if (!cancelled) setFamilyInfo(null);
+      .catch((err) => {
+        if (cancelled || err?.name === 'AbortError') return;
+        setFamilyInfo(null);
+        setFamilyError('Sözcük ailesi üyeleri şu anda yüklenemedi.');
       });
-    return () => { cancelled = true; };
-  }, [seciliKelime?.wordFamilyId]);
-
-  const isDrawerOpen = open ?? isOpen ?? false;
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
+  }, [isDrawerOpen, seciliKelime?.wordFamilyId]);
 
   useEffect(() => {
     if (isDrawerOpen) {
@@ -1085,6 +1072,12 @@ const variantDisplay = resolveDialectVariantDisplay({
                       </Badge>
                     ) : null}
                   </Flex>
+
+                  {familyError && (
+                    <Callout.Root size="1" color="red" variant="soft" role="alert">
+                      <Callout.Text>{familyError}</Callout.Text>
+                    </Callout.Root>
+                  )}
 
                   {familyInfo && familyInfo.members.length > 0 && (() => {
                     const qf = familyFilter.trim().toLowerCase();

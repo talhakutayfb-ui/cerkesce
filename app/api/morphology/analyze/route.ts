@@ -36,7 +36,9 @@ export async function POST(req: NextRequest) {
     }
     const isMultiWord = word.includes(' ');
     const result: any = analyzer.analyze(word);
-    let extractedRoot = 'цӀыху';
+    // M2-F2 (MORPHOLOGY-M2-FIX-001): sahte 'цӀыху' kok fallback'i kaldirildi —
+    // bilinmeyen kok icin uydurma deger uretilmez.
+    let extractedRoot = '';
     if (result) {
       if (typeof result.root === 'string') extractedRoot = result.root;
       else if (result.root?.form) extractedRoot = result.root.form;
@@ -60,6 +62,10 @@ export async function POST(req: NextRequest) {
       prefixCount: result?.prefixCount ?? 0,
       suffixCount: result?.suffixCount ?? 0,
       lemmaPos: result?.source ? result.source.toUpperCase() : 'NOUN/LEMMA',
+      // M2-F3 (MORPHOLOGY-M2-FIX-001): sozluk POS'u (dictionaryPos) ile morfolojik
+      // analiz POS'unu (analysisPos) ayir — lemmaPos geriye uyumluluk icin korundu.
+      analysisPos: result?.source ?? null,
+      dictionaryPos: result?.dictionaryEntry?.pos ?? null,
       lemma: result?.lemma ?? null,
       rootId: result?.rootId ?? null,
       rootType: result?.rootType ?? null,

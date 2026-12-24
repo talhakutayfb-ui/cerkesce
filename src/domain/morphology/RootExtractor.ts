@@ -49,6 +49,21 @@ function stripFunctionalPrefix(form: string): { stem: string; prefix: string } |
   return null;
 }
 
+/**
+ * M2-F1: kanonik kok formu morfolojik kok adayini dogruluyor mu?
+ * Esitlik veya (en az 2 karakterli) onek iliskisi yeterli sayilir;
+ * tek karakterli kokler ('и', 'з' vb.) onek toleransina girmez.
+ */
+function corroborates(rootForm: string | null | undefined, morphRoot: string): boolean {
+  if (!rootForm) return false;
+  const a = String(rootForm).toLowerCase();
+  const b = morphRoot.toLowerCase();
+  if (!a || !b) return false;
+  if (a === b) return true;
+  if (a.length < 2 || b.length < 2) return false;
+  return a.startsWith(b) || b.startsWith(a);
+}
+
 export class RootExtractor {
   private roots: Map<string, Root>;
   private lexemes: Map<string, LexemeLike>;
@@ -60,11 +75,22 @@ export class RootExtractor {
     this.classifier = new RootClassifier();
   }
 
-  extract(input: RootExtractorInput | string): RootExtractorOutput {
+  /**
+   * M2-F1 (MORPHOLOGY-M2-FIX-001): kanonik rootIds baglantisini morfolojik kok
+   * adayindan AYRI degerlendirir. morphologicalRoot saglandiginda (analyzer
+   * baglami) kanonik kok formu morfolojik kokle dogrulanmazsa rootId uretilmez
+   * (null) — R-NUM / R-RY turu yanlis pozitiflerin kaynagi bu iki katmanin
+   * karismasiydi. Kanonik kayit yoksa guvenilir eslesme (kokler.json tam form
+   * eslesmesi) disindaki bulussal yollar da root saglanmisken kapalidir.
+   */
+  extract(input: RootExtractorInput | string, morphologicalRoot?: string): RootExtractorOutput {
     const inp: RootExtractorInput =
       typeof input === 'string'
         ? { lexemeId: 'UNKNOWN', form: input }
         : input;
+
+    const morphRoot = typeof morphologicalRoot === 'string' ? morphologicalRoot.trim() : '';
+    const hasMorphRoot = morphRoot.length > 0;
 
     const lexeme = this.lexemes.get(inp.lexemeId) || (typeof input === 'object' ? (input as any) : undefined);
     const inputRootIds = inp.rootIds?.length
@@ -76,6 +102,17 @@ export class RootExtractor {
     if (inputRootIds?.length) {
       const rootId = inputRootIds[0];
       const root = this.roots.get(rootId);
+      if (hasMorphRoot && !corroborates(root?.form, morphRoot)) {
+        return {
+          lexemeId: inp.lexemeId,
+          rootId: null,
+          rootForm: null,
+          rootType: 'NEUTRAL',
+          method: 'fallback',
+          confidence: 0,
+          evidence: `kanonik-morfoloji uyusmazligi: ${rootId}(${root?.form ?? '?'}) != morfolojik kok '${morphRoot}'`,
+        };
+      }
       return {
         lexemeId: inp.lexemeId,
         rootId,
@@ -112,6 +149,17 @@ export class RootExtractor {
         }
       }
 
+      if (hasMorphRoot && !corroborates(root?.form, morphRoot)) {
+        return {
+          lexemeId: inp.lexemeId,
+          rootId: null,
+          rootForm: null,
+          rootType: 'NEUTRAL',
+          method: 'fallback',
+          confidence: 0,
+          evidence: `kanonik-morfoloji uyusmazligi: ${rootId}(${root?.form ?? '?'}) != morfolojik kok '${morphRoot}'`,
+        };
+      }
       return {
         lexemeId: inp.lexemeId,
         rootId,
@@ -126,6 +174,17 @@ export class RootExtractor {
     for (const root of this.roots.values()) {
       if (!root.form) continue;
       if (root.form === inp.form) {
+        if (hasMorphRoot && !corroborates(root.form, morphRoot)) {
+          return {
+            lexemeId: inp.lexemeId,
+            rootId: null,
+            rootForm: null,
+            rootType: 'NEUTRAL',
+            method: 'fallback',
+            confidence: 0,
+            evidence: `kokler.json tam eslesme morfolojik kokle uyusmadi: ${root.id}(${root.form}) != '${morphRoot}'`,
+          };
+        }
         return {
           lexemeId: inp.lexemeId,
           rootId: root.id,
@@ -136,6 +195,20 @@ export class RootExtractor {
           evidence: `roots.json exact match: ${root.id}`,
         };
       }
+    }
+
+    // M2-F1: kanonik kayit yok + morfolojik kok baglami var -> bulussal
+    // (onek-soyma / en-uzun-onek) eslesmeler guvenilir degil, rootId uretilmez.
+    if (hasMorphRoot) {
+      return {
+        lexemeId: inp.lexemeId,
+        rootId: null,
+        rootForm: null,
+        rootType: 'NEUTRAL',
+        method: 'fallback',
+        confidence: 0,
+        evidence: `kanonik kayit yok, guvenilir eslesme yok (morfolojik kok '${morphRoot}')`,
+      };
     }
 
     const stripped = stripFunctionalPrefix(inp.form);

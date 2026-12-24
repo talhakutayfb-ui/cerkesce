@@ -272,3 +272,37 @@ export interface LemmaEntry {
 
 /** Level 2 concept-concept semantik iliski turleri (TASK-GOV-GRAPH-001). */
 export type ConceptRelationType = 'antonym' | 'related' | 'semantic_field';
+
+// ============================================================
+// CLIENT-LIGHTWEIGHT-INDEX-001: ONERI VE KELIME AILESI TIPLERI
+// ============================================================
+
+export interface SearchSuggestionItem {
+  id: string;
+  word: string;
+  dialect: string;
+  conceptId?: string;
+  meaningTr?: string;
+  meaningEn?: string;
+  meaningRu?: string;
+  matchType?: string;
+  confidence?: string;
+}
+
+export interface FamilyLexemeMember {
+  id: string;
+  form: string;
+  literalMeaning?: string;
+  partOfSpeech?: string;
+  etymologyType?: string;
+  dialect?: string | null;
+  conceptId?: string | null;
+  rootIds?: string[];
+}
+
+export interface WordFamilyInfo {
+  id: string;
+  rootForm?: string;
+  etymologyType?: string;
+  members: FamilyLexemeMember[];
+}

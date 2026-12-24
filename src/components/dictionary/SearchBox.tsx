@@ -13,8 +13,19 @@ import {
   Callout,
 } from '@radix-ui/themes';
 import { AkilliKlavye } from '@/components/features/AkilliKlavye';
-import { SmartSuggestionService } from '@/domain/discovery/services/SmartSuggestionService';
-import { SmartSuggestion } from '@/domain/discovery/dto/SmartSuggestionDTO';
+import type { SearchSuggestionItem } from '@/types/dictionary';
+
+const SUGGESTION_DEBOUNCE_MS = 200;
+const SUGGESTION_CACHE_LIMIT = 100;
+const suggestionCache = new Map<string, SearchSuggestionItem[]>();
+
+function cacheSuggestions(key: string, items: SearchSuggestionItem[]): void {
+  if (suggestionCache.size >= SUGGESTION_CACHE_LIMIT) {
+    const oldest = suggestionCache.keys().next().value;
+    if (oldest !== undefined) suggestionCache.delete(oldest);
+  }
+  suggestionCache.set(key, items);
+}
 
 export interface SearchBoxProps {
   onSearch?: (query: string, mode?: string) => void;
@@ -36,43 +47,76 @@ export function SearchBox({
   const [query, setQuery] = useState('');
   const [mode, setMode] = useState('baslayan');
   const [internalKlavyeAcik, setInternalKlavyeAcik] = useState(false);
-  const [suggestions, setSuggestions] = useState<SmartSuggestion[]>([]);
-  const [suggestionsLoaded, setSuggestionsLoaded] = useState(false);
+  const [suggestions, setSuggestions] = useState<SearchSuggestionItem[]>([]);
+  const [suggestionError, setSuggestionError] = useState<string | null>(null);
 
   const internalRef = useRef<HTMLInputElement>(null);
   const inputRef = externalRef ?? internalRef;
   const klavyeAcik = externalKlavyeAcik ?? internalKlavyeAcik;
   const setKlavyeAcik = externalSetKlavyeAcik ?? setInternalKlavyeAcik;
-  const serviceRef = useRef<SmartSuggestionService | null>(null);
 
   useEffect(() => {
-    if (!serviceRef.current) serviceRef.current = new SmartSuggestionService();
-    fetch('/data/linguistic/lexemes.json')
-      .then((r) => r.json())
-      .then((raw) => {
-        const lexemes = (Array.isArray(raw) ? raw : raw?.lexemes ?? []).filter((l: any) => l?.status !== 'uncertain');
-        serviceRef.current?.loadLexemes(lexemes);
-        setSuggestionsLoaded(true);
-      })
-      .catch((e) => console.warn('SmartSuggestionService: lexemes yuklenemedi', e));
-  }, []);
-
-  useEffect(() => {
-    if (!suggestionsLoaded || !serviceRef.current) {
-      setSuggestions([]);
-      return;
-    }
     const trimmed = query.trim();
     if (trimmed.length < 2) {
       setSuggestions([]);
+      setSuggestionError(null);
       return;
     }
-    setSuggestions(serviceRef.current.suggest(trimmed, 5).suggestions);
-  }, [query, suggestionsLoaded]);
+
+    const cacheKey = `${mode}|${trimmed}`;
+    const cached = suggestionCache.get(cacheKey);
+    if (cached) {
+      setSuggestions(cached);
+      setSuggestionError(null);
+      return;
+    }
+
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => {
+      const url = `/api/search?q=${encodeURIComponent(trimmed)}&mode=${encodeURIComponent(mode)}&limit=5&suggest=1`;
+      fetch(url, { signal: controller.signal })
+        .then(async (res) => {
+          if (!res.ok) {
+            throw new Error(`HTTP ${res.status}`);
+          }
+          const data = await res.json();
+          if (!data || data.success === false || !Array.isArray(data.results)) {
+            throw new Error('Geçersiz öneri yanıtı');
+          }
+          const items: SearchSuggestionItem[] = data.results.slice(0, 5).map((r: any) => ({
+            id: String(r.id || r.form || ''),
+            word: String(r.form || ''),
+            dialect: String(r.dialect || ''),
+            conceptId: r.conceptId ? String(r.conceptId) : undefined,
+            meaningTr: r.tr ? String(r.tr) : undefined,
+            meaningEn: r.en ? String(r.en) : undefined,
+            meaningRu: r.ru ? String(r.ru) : undefined,
+            matchType: r.matchType ? String(r.matchType) : undefined,
+            confidence: r.confidence ? String(r.confidence) : undefined,
+          })).filter((it: SearchSuggestionItem) => it.word.length > 0);
+          cacheSuggestions(cacheKey, items);
+          setSuggestions(items);
+          setSuggestionError(null);
+        })
+        .catch((err) => {
+          if (err?.name === 'AbortError') return;
+          setSuggestions([]);
+          setSuggestionError(
+            'Öneriler şu anda yüklenemedi. Enter veya Ara ile doğrudan arama yapabilirsiniz.'
+          );
+        });
+    }, SUGGESTION_DEBOUNCE_MS);
+
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [query, mode]);
 
   const handleClear = () => {
     setQuery('');
     setSuggestions([]);
+    setSuggestionError(null);
     onSearch?.('', mode);
   };
 
@@ -80,18 +124,23 @@ export function SearchBox({
     if (query.trim()) {
       onSearch?.(query, mode);
       setSuggestions([]);
+      setSuggestionError(null);
     }
   };
 
   const handleSuggestionClick = (word: string) => {
     setQuery(word);
     setSuggestions([]);
+    setSuggestionError(null);
     onSearch?.(word, mode);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter') handleSearch();
-    if (e.key === 'Escape') setSuggestions([]);
+    if (e.key === 'Escape') {
+      setSuggestions([]);
+      setSuggestionError(null);
+    }
   };
 
   return (
@@ -140,7 +189,7 @@ export function SearchBox({
             <Flex wrap="wrap" gap="2">
               {suggestions.map((s, index) => (
                 <Button
-                  key={`${s.word}-${index}`}
+                  key={s.id || `${s.word}-${index}`}
                   type="button"
                   size="1"
                   variant="soft"
@@ -150,11 +199,18 @@ export function SearchBox({
                   title={s.meaningTr || s.meaningEn || s.meaningRu || ''}
                 >
                   <strong>{s.word}</strong>
+                  {s.dialect && <Text size="1" color="amber">({s.dialect})</Text>}
                   {s.meaningTr && <Text size="1" color="gray">— {s.meaningTr}</Text>}
                 </Button>
               ))}
             </Flex>
           </Flex>
+        </Callout.Root>
+      )}
+
+      {suggestionError && (
+        <Callout.Root size="1" color="red" variant="soft" role="status" aria-live="polite">
+          <Callout.Text>{suggestionError}</Callout.Text>
         </Callout.Root>
       )}
 

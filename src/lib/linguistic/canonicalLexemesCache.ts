@@ -75,6 +75,36 @@ export interface CanonicalConceptRecord {
   [key: string]: unknown;
 }
 
+export interface CanonicalWordFamilyRecord {
+  id: string;
+  familyId?: string;
+  rootForm?: string;
+  root?: string;
+  headword?: string;
+  form?: string;
+  title?: string;
+  glossTr?: string;
+  meaning?: string;
+  translations?: { tr?: string; en?: string; ru?: string; ar?: string };
+  rootId?: string;
+  rootIds?: string[];
+  etymologyType?: string;
+  [key: string]: unknown;
+}
+
+export interface CanonicalRootRecord {
+  id: string;
+  rootId?: string;
+  form?: string;
+  rootForm?: string;
+  headword?: string;
+  root?: string;
+  meaning?: string;
+  gloss?: string;
+  translations?: { tr?: string; en?: string; ru?: string; ar?: string };
+  [key: string]: unknown;
+}
+
 const DEFAULT_LING_DIR = path.join(process.cwd(), 'public', 'data', 'linguistic');
 const SAMPLE_CHUNK_BYTES = 4096;
 
@@ -93,6 +123,15 @@ let cachedConceptsSig = '';
 
 let cachedRootForms: Map<string, string> | null = null;
 let cachedRootsSig = '';
+
+let cachedWordFamilies: Map<string, CanonicalWordFamilyRecord> | null = null;
+let cachedWordFamiliesSig = '';
+
+let cachedRootsMap: Map<string, CanonicalRootRecord> | null = null;
+let cachedRootsMapSig = '';
+
+let cachedConceptTr: Record<string, unknown> | null = null;
+let cachedConceptTrSig = '';
 
 let lexemeLoadCount = 0;
 let conceptsLoadCount = 0;
@@ -299,6 +338,11 @@ export function getCanonicalLexemesByConcept(conceptId: string): CanonicalLexeme
   return ensureByConceptMap().get(conceptId) ?? [];
 }
 
+export function getCanonicalLexemesByWordFamily(wordFamilyId: string): CanonicalLexemeRecord[] {
+  if (!wordFamilyId) return [];
+  return ensureMorphLookupMaps().byWordFamily.get(wordFamilyId) ?? [];
+}
+
 export function getCanonicalRelatedLexemes(
   lex: Pick<CanonicalLexemeRecord, 'id' | 'wordFamilyId' | 'rootIds'>,
   limit = 10,
@@ -388,6 +432,100 @@ export function getCanonicalRootFormMap(): Map<string, string> {
   return map;
 }
 
+export function getCanonicalWordFamiliesMap(): Map<string, CanonicalWordFamilyRecord> {
+  const wfPath = path.join(getCanonicalDataDir(), 'word_families.json');
+  const sig = getFileSignature(wfPath);
+  if (cachedWordFamilies && sig === cachedWordFamiliesSig && sig !== 'missing') {
+    return cachedWordFamilies;
+  }
+  const map = new Map<string, CanonicalWordFamilyRecord>();
+  if (sig !== 'missing') {
+    try {
+      const parsed = readJsonFile(wfPath);
+      const list = Array.isArray(parsed)
+        ? parsed
+        : Array.isArray((parsed as { wordFamilies?: unknown[] })?.wordFamilies)
+          ? (parsed as { wordFamilies: unknown[] }).wordFamilies
+          : Array.isArray((parsed as { families?: unknown[] })?.families)
+            ? (parsed as { families: unknown[] }).families
+            : [];
+      for (const raw of list) {
+        if (!raw || typeof raw !== 'object') continue;
+        const f = raw as Record<string, unknown>;
+        const id = typeof f.id === 'string' && f.id ? f.id : typeof f.familyId === 'string' ? f.familyId : '';
+        if (!id) continue;
+        const rec = { ...f, id } as CanonicalWordFamilyRecord;
+        map.set(id, rec);
+        if (typeof f.familyId === 'string' && f.familyId && f.familyId !== id && !map.has(f.familyId)) {
+          map.set(f.familyId, rec);
+        }
+      }
+    } catch {
+      // Keep empty map on corrupt/missing word_families.json
+    }
+  }
+  cachedWordFamilies = map;
+  cachedWordFamiliesSig = sig;
+  return map;
+}
+
+export function getCanonicalRootsMap(): Map<string, CanonicalRootRecord> {
+  const rootsPath = getRootsPath();
+  const sig = getFileSignature(rootsPath);
+  if (cachedRootsMap && sig === cachedRootsMapSig && sig !== 'missing') {
+    return cachedRootsMap;
+  }
+  const map = new Map<string, CanonicalRootRecord>();
+  if (sig !== 'missing') {
+    try {
+      const parsed = readJsonFile(rootsPath);
+      const arr = Array.isArray(parsed)
+        ? parsed
+        : Array.isArray((parsed as { roots?: unknown[] })?.roots)
+          ? (parsed as { roots: unknown[] }).roots
+          : [];
+      for (const r of arr) {
+        if (!r || typeof r !== 'object') continue;
+        const rec = r as Record<string, unknown>;
+        const rid = typeof rec.id === 'string' && rec.id ? rec.id : typeof rec.rootId === 'string' ? rec.rootId : '';
+        if (!rid) continue;
+        const entry = { ...rec, id: rid } as CanonicalRootRecord;
+        map.set(rid, entry);
+        if (typeof rec.rootId === 'string' && rec.rootId && rec.rootId !== rid && !map.has(rec.rootId)) {
+          map.set(rec.rootId, entry);
+        }
+      }
+    } catch {
+      // Keep empty map on corrupt/missing roots.json
+    }
+  }
+  cachedRootsMap = map;
+  cachedRootsMapSig = sig;
+  return map;
+}
+
+export function getCanonicalConceptTrMap(): Record<string, unknown> {
+  const conceptTrPath = path.join(getCanonicalDataDir(), 'concept-tr.json');
+  const sig = getFileSignature(conceptTrPath);
+  if (cachedConceptTr && sig === cachedConceptTrSig && sig !== 'missing') {
+    return cachedConceptTr;
+  }
+  let map: Record<string, unknown> = {};
+  if (sig !== 'missing') {
+    try {
+      const parsed = readJsonFile(conceptTrPath);
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+        map = parsed as Record<string, unknown>;
+      }
+    } catch {
+      // Keep empty map on corrupt/missing concept-tr.json
+    }
+  }
+  cachedConceptTr = map;
+  cachedConceptTrSig = sig;
+  return map;
+}
+
 export function clearCanonicalLexemesCache(): void {
   cacheEpoch += 1;
   cachedLexemes = null;
@@ -400,4 +538,10 @@ export function clearCanonicalLexemesCache(): void {
   cachedConceptsSig = '';
   cachedRootForms = null;
   cachedRootsSig = '';
+  cachedWordFamilies = null;
+  cachedWordFamiliesSig = '';
+  cachedRootsMap = null;
+  cachedRootsMapSig = '';
+  cachedConceptTr = null;
+  cachedConceptTrSig = '';
 }
