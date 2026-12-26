@@ -111,7 +111,7 @@ function normalizeCyrillicPalochka(input: string): string {
   if (!/[\u0400-\u04FF]/.test(nfc)) {
     return nfc;
   }
-  return nfc.replace(/[\u04CF\u0406]/g, PALOCHKA).replace(/I/g, PALOCHKA);
+  return nfc.replace(/[\u04CF\u0406\u0456]/g, PALOCHKA).replace(/I/g, PALOCHKA);
 }
 
 /**
@@ -123,7 +123,7 @@ function normalizeKey(input: string): string {
     return nfc.toLowerCase();
   }
   return nfc
-    .replace(/[iI\u0406\u04CF]/g, PALOCHKA)
+    .replace(/[iI\u0406\u0456\u04CF]/g, PALOCHKA)
     .toLowerCase()
     .replace(/\u04CF/g, PALOCHKA);
 }
@@ -263,8 +263,8 @@ const EXACT_NORM = buildNormalizedMap(EXACT);
 function matchPalochkaAndCase(original: string, target: string): string {
   if (!original || !target) return target;
   let out = original.includes("\u04CF")
-    ? target.replace(/\u04C0/g, "\u04CF")
-    : target.replace(/\u04CF/g, PALOCHKA);
+    ? target.replace(/[\u04C0\u0406\u0456]/g, "\u04CF")
+    : target.replace(/[\u04CF\u0406\u0456]/g, PALOCHKA);
   const first = original[0];
   if (first !== PALOCHKA && first === first.toUpperCase() && first !== first.toLowerCase()) {
     out = out[0].toUpperCase() + out.slice(1);
