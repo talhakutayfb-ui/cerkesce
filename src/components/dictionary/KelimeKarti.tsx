@@ -70,8 +70,32 @@ export interface KelimeItem {
   etymologyType?: string | null;
   conceptId?: string | null;
   ipa?: string | null;
+  ipaSource?: string | null;
   partOfSpeech?: string | null;
   dialectVariants?: { adyghe?: string; kabardian?: string } | null;
+  tr?: string;
+  en?: string;
+  ru?: string;
+  ar?: string;
+  translations?: {
+    tr?: string | string[];
+    en?: string | string[];
+    ru?: string | string[];
+    ar?: string | string[];
+  };
+  senses?: Array<{
+    tr?: string;
+    en?: string;
+    ru?: string;
+    ar?: string;
+    conceptId?: string;
+  }>;
+  sources?: string[];
+  resolvedSources?: unknown[];
+  dictionaryEvidence?: { sourceCount?: number; sources?: string[] } | null;
+  examples?: unknown[];
+  derivation?: Record<string, unknown> | null;
+  conceptLabelTr?: string | null;
 }
 
 export interface KelimeKartiProps {

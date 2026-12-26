@@ -15,6 +15,8 @@ export interface ResolvedLexemeSource {
   author?: string;
   year?: string;
   dialectLabel?: string;
+  sourceLanguage?: string;
+  targetLanguage?: string;
   file?: string;
   matched: boolean;
   sourceFamily: string;
@@ -49,6 +51,8 @@ interface RawDictEntry {
   author?: string;
   year?: string | number;
   dialect?: string;
+  sourceLanguage?: string;
+  targetLanguage?: string;
   shortLabel?: string;
   shortLabelKiril?: string;
 }
@@ -75,11 +79,14 @@ const KNOWN_SOURCE_ALIASES: Record<string, string> = {
   'adam (adyghe-english)': '4.Ady-En_Adam.json',
   'adam shagash (2020)': '4.Ady-En_Adam.json',
   'shagash (2020)': '4.Ady-En_Adam.json',
+  'shigaje adam (2020)': '4.Ady-En_Adam.json',
+  'amcad camuha (1997)': '17.Kbd-En_Amjad.json',
   'kardanov (1957)': '5.Ady-Rus_Qarden.json',
   'qarden (1957)': '5.Ady-Rus_Qarden.json',
   'çerkes (1994)': '6.Ady-Rus_Sherdjes.json',
   'sherdjes (1994)': '6.Ady-Rus_Sherdjes.json',
   'tharkaho (1991)': '7.Ady-Rus_Tharkaho.json',
+  'tharkaho yoxiyt (1991)': '7.Ady-Rus_Tharkaho.json',
   'тхьаркъуахъо (1991)': '7.Ady-Rus_Tharkaho.json',
   'huvaj (2007)': '8.Ady-Tur_Huvaj.json',
   'fahri huvaj (circassian to turkish 2007)': '8.Ady-Tur_Huvaj.json',
@@ -94,6 +101,7 @@ const KNOWN_SOURCE_ALIASES: Record<string, string> = {
   'hilmi (2013)': '31.Tu-Ady_Hilmi.json',
   'adığece-rusça sözlük (1960)': '33.Ady-Rus-1960.json',
   'şıgaje (1960)': '33.Ady-Rus-1960.json',
+  'bas editor (1960)': '33.Ady-Rus-1960.json',
   'sukunov (1998)': '34.Kbd-Ru&En&Tr_Sukunov.json',
   'apazhev-kokov lsd (2008)': '36.Kbd-Rus-Aciklamali-LSD.json',
   'almatus_keshokov': 'ALMATUS_KESHOKOV',
@@ -152,6 +160,7 @@ function formatDialectLabel(dialect?: string): string | undefined {
   if (!d) return undefined;
   if (d === 'western' || d === 'ady' || d === 'bati' || d === 'batı') return 'Batı (ADY)';
   if (d === 'dogu' || d === 'doğu' || d === 'kbd' || d === 'eastern') return 'Doğu (KBD)';
+  if (d === 'common' || d === 'ortak' || d === 'both') return 'Ortak (COMMON)';
   return undefined;
 }
 
@@ -205,6 +214,8 @@ export function resolveLexemeSources(sources?: string[] | null): ResolvedLexemeS
       const author = match.author ? String(match.author).trim() || undefined : undefined;
       const year = cleanYear(match.year);
       const dialectLabel = formatDialectLabel(match.dialect);
+      const sourceLanguage = match.sourceLanguage ? String(match.sourceLanguage).trim().toLowerCase() || undefined : undefined;
+      const targetLanguage = match.targetLanguage ? String(match.targetLanguage).trim().toLowerCase() || undefined : undefined;
       const title = match.title || rawLabel;
       const missingMetadataFields: string[] = [];
       if (!title) missingMetadataFields.push('title');
@@ -218,6 +229,8 @@ export function resolveLexemeSources(sources?: string[] | null): ResolvedLexemeS
         author,
         year,
         dialectLabel,
+        sourceLanguage,
+        targetLanguage,
         file: match.file,
         matched: true,
         sourceFamily: resolveSourceFamily(match.file || match.sourceId || dedupKey),

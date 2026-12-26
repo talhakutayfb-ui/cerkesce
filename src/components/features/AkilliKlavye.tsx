@@ -7,8 +7,14 @@ import {
   CERKES_SIK_KULLANILANLAR,
   KEYBOARD_LAYOUTS,
 } from "@/constants/alphabet";
+import {
+  applyNativeElementValue,
+  deleteTextAtRange,
+  insertTextAtRange,
+} from "@/lib/smartKeyboardUtils";
 
 export interface AkilliKlavyeProps {
+  id?: string;
   inputRef?: React.RefObject<HTMLInputElement | HTMLTextAreaElement | null>;
   sorgu?: string;
   setSorgu?: (yeniSorgu: string) => void;
@@ -21,9 +27,12 @@ export interface AkilliKlavyeProps {
   onSpace?: () => void;
   onClear?: () => void;
   onSubmit?: () => void;
+  submitLabel?: string;
+  showSubmit?: boolean;
 }
 
 export const AkilliKlavye: React.FC<AkilliKlavyeProps> = ({
+  id,
   inputRef,
   sorgu = "",
   setSorgu,
@@ -35,6 +44,8 @@ export const AkilliKlavye: React.FC<AkilliKlavyeProps> = ({
   onSpace,
   onClear,
   onSubmit,
+  submitLabel = "Ara",
+  showSubmit,
 }) => {
   const [internalLang, setInternalLang] = useState<KeyboardLang>("circassian");
 
@@ -69,30 +80,15 @@ export const AkilliKlavye: React.FC<AkilliKlavyeProps> = ({
     const mevcutDeger = inputElement.value || "";
     const start = inputElement.selectionStart ?? mevcutDeger.length;
     const end = inputElement.selectionEnd ?? mevcutDeger.length;
+    const { value: yeniMetin, cursor: yeniKonum } = insertTextAtRange(
+      mevcutDeger,
+      karakter,
+      start,
+      end,
+    );
 
-    const yeniMetin =
-      mevcutDeger.substring(0, start) + karakter + mevcutDeger.substring(end);
-
-    const nativeInputValueSetter = Object.getOwnPropertyDescriptor(
-      window.HTMLInputElement.prototype,
-      "value"
-    )?.set;
-
-    if (nativeInputValueSetter) {
-      nativeInputValueSetter.call(inputElement, yeniMetin);
-    } else {
-      inputElement.value = yeniMetin;
-    }
-
-    inputElement.dispatchEvent(new Event("input", { bubbles: true }));
-    inputElement.dispatchEvent(new Event("change", { bubbles: true }));
-
+    applyNativeElementValue(inputElement, yeniMetin, yeniKonum);
     if (typeof setSorgu === "function") setSorgu(yeniMetin);
-
-    inputElement.focus();
-    const yeniKonum = start + karakter.length;
-    inputElement.setSelectionRange(yeniKonum, yeniKonum);
-
     if (typeof onKeyPress === "function") onKeyPress(karakter);
   };
 
@@ -111,43 +107,19 @@ export const AkilliKlavye: React.FC<AkilliKlavyeProps> = ({
     const mevcutDeger = inputElement.value || "";
     const start = inputElement.selectionStart ?? mevcutDeger.length;
     const end = inputElement.selectionEnd ?? mevcutDeger.length;
+    const { value: yeniMetin, cursor: yeniKonum, changed } = deleteTextAtRange(
+      mevcutDeger,
+      start,
+      end,
+    );
 
-    let yeniMetin: string;
-    let yeniKonum: number;
-
-    if (start !== end) {
-      // Seçili metni sil
-      yeniMetin = mevcutDeger.substring(0, start) + mevcutDeger.substring(end);
-      yeniKonum = start;
-    } else if (start > 0) {
-      // Bir karakter geri sil
-      yeniMetin = mevcutDeger.substring(0, start - 1) + mevcutDeger.substring(start);
-      yeniKonum = start - 1;
-    } else {
-      // Başta, silinecek bir şey yok
+    if (!changed) {
       if (typeof onBackspace === "function") onBackspace();
       return;
     }
 
-    const nativeInputValueSetter = Object.getOwnPropertyDescriptor(
-      window.HTMLInputElement.prototype,
-      "value"
-    )?.set;
-
-    if (nativeInputValueSetter) {
-      nativeInputValueSetter.call(inputElement, yeniMetin);
-    } else {
-      inputElement.value = yeniMetin;
-    }
-
-    inputElement.dispatchEvent(new Event("input", { bubbles: true }));
-    inputElement.dispatchEvent(new Event("change", { bubbles: true }));
-
+    applyNativeElementValue(inputElement, yeniMetin, yeniKonum);
     if (typeof setSorgu === "function") setSorgu(yeniMetin);
-
-    inputElement.focus();
-    inputElement.setSelectionRange(yeniKonum, yeniKonum);
-
     if (typeof onBackspace === "function") onBackspace();
   };
 
@@ -162,20 +134,7 @@ export const AkilliKlavye: React.FC<AkilliKlavyeProps> = ({
     const inputElement = getInputElement();
 
     if (inputElement) {
-      const nativeInputValueSetter = Object.getOwnPropertyDescriptor(
-        window.HTMLInputElement.prototype,
-        "value"
-      )?.set;
-
-      if (nativeInputValueSetter) {
-        nativeInputValueSetter.call(inputElement, "");
-      } else {
-        inputElement.value = "";
-      }
-
-      inputElement.dispatchEvent(new Event("input", { bubbles: true }));
-      inputElement.dispatchEvent(new Event("change", { bubbles: true }));
-      inputElement.focus();
+      applyNativeElementValue(inputElement, "", 0);
     }
 
     if (typeof setSorgu === "function") setSorgu("");
@@ -196,19 +155,26 @@ export const AkilliKlavye: React.FC<AkilliKlavyeProps> = ({
 
   // ---- Ortak buton stili ----
   const actionBtnClass =
-    "rounded-md border border-stone-300 bg-white px-3 py-1 font-semibold text-stone-800 shadow-sm transition hover:border-emerald-500 hover:bg-emerald-50 focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200 dark:hover:border-emerald-500 dark:hover:bg-emerald-950/50";
+    "min-w-[2rem] rounded-md border border-slate-300 bg-white px-2.5 py-1.5 font-semibold text-slate-800 shadow-sm transition hover:border-emerald-500 hover:bg-emerald-50 focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-emerald-500 dark:hover:bg-emerald-950/50";
+
+  const keepFocus = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+  };
+
+  const shouldShowSubmit = showSubmit ?? typeof onSubmit === "function";
 
   return (
     <div
+      id={id}
       role="region"
       aria-label="Çok Dilli Akıllı Klavye"
-      className="flex flex-col gap-3 rounded-2xl border border-stone-200 bg-stone-50/90 p-3 shadow-sm dark:border-stone-800 dark:bg-stone-900/80 backdrop-blur-sm"
+      className="flex w-full max-w-full flex-col gap-2.5 overflow-x-hidden rounded-xl border border-slate-200 bg-slate-50/90 p-2.5 sm:p-3 shadow-sm dark:border-slate-800 dark:bg-slate-900/90 backdrop-blur-sm"
     >
       {/* 1. DİL SEÇİM BUTONLARI */}
       <div
         role="tablist"
         aria-label="Klavye ve Arama Dili Seçimi"
-        className="flex flex-wrap items-center gap-1.5 pb-2 border-b border-stone-200 dark:border-stone-800"
+        className="flex flex-wrap items-center gap-1.5 pb-2 border-b border-slate-200 dark:border-slate-800"
       >
         {LANG_OPTIONS.map((lang) => {
           const isActive = currentLang === lang.id;
@@ -218,11 +184,12 @@ export const AkilliKlavye: React.FC<AkilliKlavyeProps> = ({
               type="button"
               role="tab"
               aria-selected={isActive}
+              onMouseDown={keepFocus}
               onClick={() => handleLangSelect(lang.id)}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-medium text-xs transition-all ${
+              className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-medium text-xs transition-all ${
                 isActive
-                  ? "bg-amber-500 text-white shadow-md shadow-amber-500/20 scale-105 dark:bg-amber-600"
-                  : "bg-white text-stone-700 hover:bg-stone-100 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700 border border-stone-200 dark:border-stone-700"
+                  ? "bg-emerald-600 text-white shadow-sm dark:bg-emerald-500 dark:text-slate-950"
+                  : "bg-white text-slate-700 hover:bg-slate-100 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700"
               }`}
             >
               <span className="text-sm">{lang.flag}</span>
@@ -236,10 +203,10 @@ export const AkilliKlavye: React.FC<AkilliKlavyeProps> = ({
       {currentLang === "circassian" && (
         <div
           role="toolbar"
-          aria-label="Sık kullanılan Çerkesce özel karakterler"
-          className="flex flex-wrap items-center gap-1.5 pb-2 border-b border-stone-200/60 dark:border-stone-800/60"
+          aria-label="Çerkesce özel karakterler"
+          className="flex flex-wrap items-center gap-1.5 pb-2 border-b border-slate-200/70 dark:border-slate-800/70"
         >
-          <span className="mr-1 text-xs font-bold tracking-wider uppercase text-amber-600 dark:text-amber-400 select-none">
+          <span className="mr-1 text-xs font-bold tracking-wider uppercase text-amber-700 dark:text-amber-400 select-none">
             ⚡ Hızlı:
           </span>
           {CERKES_SIK_KULLANILANLAR.map((char) => (
@@ -247,9 +214,10 @@ export const AkilliKlavye: React.FC<AkilliKlavyeProps> = ({
               key={`fast_${char}`}
               type="button"
               aria-label={`Arama kutusuna ${char} ekle`}
+              onMouseDown={keepFocus}
               onClick={() => karakterEkle(char)}
               style={{ fontSize: hesaplananFontBoyutu }}
-              className="rounded-lg border border-amber-300 bg-amber-50/80 px-2.5 py-1 font-bold text-amber-900 shadow-sm transition hover:scale-105 hover:bg-amber-100 focus:outline-none focus:ring-2 focus:ring-amber-500 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200"
+              className="min-w-[2rem] rounded-lg border border-amber-300 bg-amber-50/80 px-2.5 py-1 font-bold text-amber-900 shadow-sm transition hover:bg-amber-100 focus:outline-none focus:ring-2 focus:ring-amber-500 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200"
             >
               {char}
             </button>
@@ -262,13 +230,14 @@ export const AkilliKlavye: React.FC<AkilliKlavyeProps> = ({
         role="group"
         aria-label={`${currentLang} Klavye Harfleri`}
         dir={currentLang === "ar" ? "rtl" : "ltr"}
-        className="flex flex-wrap items-center gap-1.5"
+        className="flex flex-wrap items-center gap-1 sm:gap-1.5"
       >
         {currentLayout.map((char: string) => (
           <button
             key={char}
             type="button"
             aria-label={`Arama kutusuna ${char} ekle`}
+            onMouseDown={keepFocus}
             onClick={() => karakterEkle(char)}
             style={{ fontSize: hesaplananFontBoyutu }}
             className={actionBtnClass}
@@ -282,11 +251,12 @@ export const AkilliKlavye: React.FC<AkilliKlavyeProps> = ({
       <div
         role="toolbar"
         aria-label="Klavye Aksiyonları"
-        className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-stone-200 dark:border-stone-800"
+        className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-200 dark:border-slate-800"
       >
         {/* Backspace */}
         <button
           type="button"
+          onMouseDown={keepFocus}
           onClick={karakterSil}
           aria-label="Son karakteri sil"
           className="flex items-center gap-1 rounded-md border border-rose-300 bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-700 shadow-sm transition hover:bg-rose-100 focus:outline-none focus:ring-2 focus:ring-rose-500 dark:border-rose-800/60 dark:bg-rose-950/40 dark:text-rose-300 dark:hover:bg-rose-950/70"
@@ -298,6 +268,7 @@ export const AkilliKlavye: React.FC<AkilliKlavyeProps> = ({
         {/* Space */}
         <button
           type="button"
+          onMouseDown={keepFocus}
           onClick={boslukEkle}
           aria-label="Boşluk ekle"
           className="flex items-center gap-1 rounded-md border border-slate-300 bg-slate-50 px-4 py-1.5 text-xs font-bold text-slate-700 shadow-sm transition hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
@@ -309,6 +280,7 @@ export const AkilliKlavye: React.FC<AkilliKlavyeProps> = ({
         {/* Clear */}
         <button
           type="button"
+          onMouseDown={keepFocus}
           onClick={temizle}
           aria-label="Tüm metni temizle"
           className="flex items-center gap-1 rounded-md border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-800 shadow-sm transition hover:bg-amber-100 focus:outline-none focus:ring-2 focus:ring-amber-500 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200"
@@ -317,16 +289,18 @@ export const AkilliKlavye: React.FC<AkilliKlavyeProps> = ({
           <span className="hidden sm:inline">Temizle</span>
         </button>
 
-        {/* Enter (Ara) */}
-        <button
-          type="button"
-          onClick={ara}
-          aria-label="Aramayı başlat"
-          className="ml-auto flex items-center gap-1 rounded-md border border-emerald-600 bg-emerald-600 px-4 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-        >
-          <span>🔍</span>
-          <span>Ara</span>
-        </button>
+        {/* Enter (Ara / Çözümle) */}
+        {shouldShowSubmit && (
+          <button
+            type="button"
+            onMouseDown={keepFocus}
+            onClick={ara}
+            aria-label={submitLabel}
+            className="ml-auto flex items-center gap-1 rounded-md border border-emerald-600 bg-emerald-600 px-4 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          >
+            <span>{submitLabel}</span>
+          </button>
+        )}
       </div>
     </div>
   );

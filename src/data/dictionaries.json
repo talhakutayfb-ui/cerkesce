@@ -254,17 +254,18 @@
   },
   {
     "file": "25.Rus-Ady_UASP.json",
-    "title": "Русско-адыгейский школьный словарь (Rusça-Adıgece Okul Sözlüğü)",
-    "displayName": "\"Rusça-Adıgece\", UASP, K., Akademik Komisyon",
-    "dialect": "western",
+    "title": "Русско-кабардино-черкесский школьный словарь (Rusça-Kabardeyce Okul Sözlüğü)",
+    "originalTitle": "Урыс-адыгэ школ псалъалъэ",
+    "displayName": "\"Rusça-Kabardeyce\", UASP, Akademik Komisyon",
+    "dialect": "DOGU",
     "author": "UASP",
     "sourceLanguage": "ru",
-    "targetLanguage": "ady",
-    "publisher": "Maykop Eğitim Yayınları",
+    "targetLanguage": "kbd",
     "year": "1991",
     "total_words": 9743,
     "shortLabel": "UASP (1991)",
-    "shortLabelKiril": "UASP (1991)"
+    "shortLabelKiril": "UASP (1991)",
+    "note": "Dosya adı tarihsel olarak '25.Rus-Ady_UASP.json' olsa da gömülü başlık (Урыс-адыгэ школ псалъалъэ, Ru->Kbd) ve içerik (%99,3 KBD) Kabardeycedir; yayınevi bağımsız kaynakla doğrulanmadığı için belirtilmemiştir."
   },
   {
     "file": "26.Tu-Kbd-Jonty.json",
@@ -282,31 +283,33 @@
   {
     "file": "27.Tur-Ady_Abaze.json",
     "title": "Türkçe-Adıgece (Kabardeyce) Sözlük",
-    "displayName": "\"Türkçe-Adıgece\", Abaze, İ., Ankara Basımı, 2005",
+    "displayName": "\"Türkçe-Kabardeyce\", Abaze, İ., Ankara Basımı, 2005",
     "dialect": "DOGU",
     "author": "İbrahim Alhas Abaze",
     "publisher": "Ankara",
     "year": "2005",
     "total_words": 12350,
     "sourceLanguage": "tr",
-    "targetLanguage": "ady",
+    "targetLanguage": "kbd",
     "confidence": "VERIFIED",
     "shortLabel": "Abaze (2005)",
-    "shortLabelKiril": "Abaze (2005)"
+    "shortLabelKiril": "Abaze (2005)",
+    "note": "Dosya adı tarihsel olarak '27.Tur-Ady_Abaze.json' olsa da gömülü başlık (Tr->Kbd) ve içerik (%99,6 KBD) Kabardeycedir."
   },
   {
     "file": "28.Tur-Ady_Huvaj.json",
     "title": "Türkçe-Çerkesçe Sözlük",
-    "displayName": "\"Türkçe-Adıgece\", Huvaj, F., Ankara Çerkes Derneği, 2007",
-    "dialect": "DOGU",
+    "displayName": "\"Türkçe-Çerkesçe (Batı & Doğu)\", Huvaj, F., Ankara Çerkes Derneği, 2007",
+    "dialect": "COMMON",
     "author": "Fahri Huvaj",
     "sourceLanguage": "tr",
-    "targetLanguage": "ady",
+    "targetLanguage": "ady/kbd",
     "publisher": "KAFDAV Yayınları",
     "year": "2007",
     "total_words": 5381,
     "shortLabel": "Huvaj (2007)",
-    "shortLabelKiril": "Huvaj (2007)"
+    "shortLabelKiril": "Huvaj (2007)",
+    "note": "İçerik Batı (ADY) ve Doğu (KBD) karşılıklarını birlikte ('ADY / <b>KBD</b>') verir (Tr->Ady/Kbd); ortak çift lehçeli sözlüktür."
   },
   {
     "file": "29.Tur-Ady_Teshu.json",
@@ -456,17 +459,18 @@
   {
     "file": "8.Ady-Tur_Huvaj.json",
     "title": "Adıgece-Türkçe Sözlük",
-    "displayName": "\"Adıgece-Türkçe\", Huvaj, F., Ankara Çerkes Derneği, 2007",
-    "dialect": "western",
+    "displayName": "\"Çerkesçe (Batı & Doğu)-Türkçe\", Huvaj, F., Ankara Çerkes Derneği, 2007",
+    "dialect": "COMMON",
     "author": "Fahri Huvaj",
     "year": "2007",
     "total_words": 17858,
-    "sourceLanguage": "ady",
+    "sourceLanguage": "ady/kbd",
     "targetLanguage": "tr",
     "confidence": "VERIFIED",
     "publisher": "Kafkas Vakfı / KAFDAV Yayınları",
     "shortLabel": "Huvaj (2007)",
-    "shortLabelKiril": "Huvaj (2007)"
+    "shortLabelKiril": "Huvaj (2007)",
+    "note": "İçerik Batı (ADY) ve Doğu (KBD) madde başlarını birlikte ('ADY / <b>KBD</b>') verir (Ady/Kbd->Tr); ortak çift lehçeli sözlüktür."
   },
   {
     "file": "9.En-Ady.json",

@@ -127,6 +127,8 @@ export interface GununKelimesi {
   kelime?: any;
   anlam?: any;
   lehce?: string;
+  lehceKodu?: 'ADY' | 'KBD' | 'COMMON' | null;
+  kaynak?: string;
   tarih?: string;
   date?: string;
   ornekler?: string[];   // ⭐ YENİ
@@ -305,4 +307,62 @@ export interface WordFamilyInfo {
   rootForm?: string;
   etymologyType?: string;
   members: FamilyLexemeMember[];
+}
+
+// ============================================================
+// AG-DICT-HOMEPAGE-DESIGN-081: ANA SAYFA TIPLERI
+// ============================================================
+
+export type PosFilterValue = 'ALL' | 'noun' | 'verb' | 'adjective' | 'adverb' | 'other';
+
+export interface HomepageLanguageCoverage {
+  code: 'TR' | 'EN' | 'RU' | 'AR';
+  label: string;
+  nativeLabel: string;
+  filled: number;
+  fillPct: number;
+  sampleQuery: string;
+  sampleLabel: string;
+}
+
+export interface HomepageDialectScope {
+  code: 'ADY' | 'KBD' | 'COMMON';
+  label: string;
+  shortLabel: string;
+  count: number;
+}
+
+export interface HomepageCorpusStats {
+  generatedAt: string | null;
+  lexemes: number | null;
+  roots: number | null;
+  wordFamilies: number | null;
+  activeConcepts: number | null;
+  languages: HomepageLanguageCoverage[];
+  dialects: HomepageDialectScope[];
+}
+
+export interface HomepageFeaturedLexeme {
+  id: string;
+  form: string;
+  dialect: 'ADY' | 'KBD' | 'COMMON';
+  partOfSpeech: string | null;
+  posCategory: Exclude<PosFilterValue, 'ALL'>;
+  tr: string;
+  en?: string;
+  ru?: string;
+  ar?: string;
+  ipa?: string | null;
+  latin?: string | null;
+  example?: { text: string; translation?: string | null } | null;
+  conceptId?: string | null;
+  rootIds?: string[];
+  wordFamilyId?: string | null;
+  etymologyType?: string | null;
+  dialectVariants?: { adyghe?: string; kabardian?: string } | null;
+}
+
+export interface HomepageInitialData {
+  stats: HomepageCorpusStats;
+  featured: HomepageFeaturedLexeme[];
 }

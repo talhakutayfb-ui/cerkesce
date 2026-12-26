@@ -35,6 +35,16 @@ import {
   VerbTemplateZone,
   combineMorphemesPhonologically,
 } from '../grammar';
+import {
+  type MorphemeContractIssue,
+  type MorphemeReferenceRegistry,
+  type V1ConsumerAuditResult,
+  auditV1ConsumerResolution,
+  createMorphemeReferenceRegistry,
+  projectConfirmedToV1Adapter,
+  resolveMorphemeReference,
+} from './MorphemeReferenceContract';
+import type { MorphemeV2Record } from './MorphemeV2';
 
 export interface InflectionHandlerInput {
   rootId: string;
@@ -49,6 +59,10 @@ export interface InflectionHandlerOutput {
   components: string[];
   rule: string;
   confidence: number;
+  /** V1/V2 uyumluluk: çözülemeyen veya reddedilen morfem kimlikleri (sessiz düşürme yok). */
+  unresolvedMorphemeIds?: string[];
+  /** V1/V2 referans sözleşmesi ihlalleri (referenceRegistry verildiğinde dolar). */
+  contractIssues?: MorphemeContractIssue[];
 }
 
 export interface Root {
@@ -63,19 +77,121 @@ export interface Morpheme {
   zone?: VerbTemplateZone;
 }
 
+function toLexemeDialectCode(dialect?: CircassianDialect): 'KBD' | 'ADY' | 'COMMON' {
+  if (dialect === 'kabardian') return 'KBD';
+  if (dialect === 'adyghe') return 'ADY';
+  return 'COMMON';
+}
+
+function isMorphemeDialectCompatible(
+  scope: string | undefined,
+  dialect?: CircassianDialect,
+): boolean {
+  if (!dialect || !scope || scope === 'both' || scope === 'unspecified') return true;
+  if (dialect === 'kabardian' && scope === 'adyghe') return false;
+  if (dialect === 'adyghe' && scope === 'kabardian') return false;
+  return true;
+}
+
 export class InflectionHandler {
   private verbConjugations: Record<string, any>;
   private roots: Map<string, Root>;
   private morphemes: Map<string, Morpheme>;
+  private referenceRegistry?: MorphemeReferenceRegistry;
 
   constructor(
     roots: Root[],
     morphemes: Morpheme[],
-    verbConjugations: Record<string, any> = verbConjugationsData as any
+    verbConjugations: Record<string, any> = verbConjugationsData as any,
+    referenceRegistry?: MorphemeReferenceRegistry
   ) {
     this.roots = new Map(roots.map((r) => [r.id, r]));
     this.morphemes = new Map(morphemes.map((m) => [m.id, m]));
     this.verbConjugations = verbConjugations;
+    this.referenceRegistry = referenceRegistry;
+  }
+
+  /**
+   * Salt-okunur bellek-içi V2 adaptörü: kanonik V1 `morphemes.json` dosyasını değiştirmez.
+   * M3 canlı entegrasyonu NO-GO olduğundan çalışma zamanı otomatik bağlaması YAPILMAZ.
+   */
+  static withV2ReadOnlyAdapter(
+    roots: Root[],
+    v2Records: readonly MorphemeV2Record[],
+    verbConjugations: Record<string, any> = verbConjugationsData as any,
+    v1Records?: readonly { id: string }[]
+  ): InflectionHandler {
+    const adapterMorphemes: Morpheme[] = projectConfirmedToV1Adapter(v2Records);
+    const registry = createMorphemeReferenceRegistry(v2Records, v1Records);
+    return new InflectionHandler(roots, adapterMorphemes, verbConjugations, registry);
+  }
+
+  /**
+   * İstenen morfem kimliklerini V1/V2 sözleşmesine göre sessiz düşürmeden denetler.
+   */
+  auditMorphemeIds(
+    morphemeIds: readonly string[],
+    dialect?: CircassianDialect
+  ): {
+    unresolvedInHandler: string[];
+    contractIssues: MorphemeContractIssue[];
+    v1Audit?: V1ConsumerAuditResult;
+  } {
+    const unresolvedInHandler: string[] = [];
+    const contractIssues: MorphemeContractIssue[] = [];
+    const dialectCode = toLexemeDialectCode(dialect);
+
+    for (const mid of morphemeIds) {
+      const inMap = this.morphemes.has(mid);
+      if (!inMap) unresolvedInHandler.push(mid);
+      if (!this.referenceRegistry) continue;
+
+      const resolved = resolveMorphemeReference(this.referenceRegistry, mid);
+      if (resolved.status === 'REJECTED_PROPOSED') {
+        contractIssues.push({
+          code: 'PROPOSED_MORPHEME_FORBIDDEN',
+          id: mid,
+          message: `PROPOSED morfem uygulanamaz: ${resolved.legacyId} → ${resolved.proposedId}`,
+        });
+      } else if (resolved.status === 'REJECTED_HOLD') {
+        contractIssues.push({
+          code: 'HOLD_MORPHEME_FORBIDDEN',
+          id: mid,
+          message: `HOLD morfem uygulanamaz (${resolved.legacyId}): ${resolved.holdReason}`,
+        });
+      } else if (resolved.status === 'UNKNOWN_ID') {
+        contractIssues.push({
+          code: 'UNKNOWN_MORPHEME_ID',
+          id: mid,
+          message: `V2 kanonik envanterinde bulunmayan morfem kimliği: ${mid}`,
+        });
+      } else {
+        if (!inMap && resolved.presence === 'V2_ONLY') {
+          contractIssues.push({
+            code: 'V1_CONSUMER_WOULD_DROP_V2_ID',
+            id: resolved.id,
+            message: `${resolved.id} V1 morphemes.json içinde yoktur; adaptörsüz tüketici sessizce düşürür.`,
+          });
+        }
+        if (dialect && !isMorphemeDialectCompatible(resolved.record.dialectScope, dialect)) {
+          contractIssues.push({
+            code: 'DIALECT_MISMATCH',
+            id: resolved.id,
+            message: `Lehçe uyumsuzluğu: ${resolved.id} (${resolved.record.dialectScope}) ↔ giriş (${dialectCode})`,
+          });
+        }
+      }
+    }
+
+    const v1Audit = this.referenceRegistry
+      ? auditV1ConsumerResolution(
+          this.referenceRegistry,
+          Array.from(this.referenceRegistry.v1IdSet, (id) => ({ id })),
+          morphemeIds
+        )
+      : undefined;
+
+    return { unresolvedInHandler, contractIssues, v1Audit };
   }
 
   inflect(input: InflectionHandlerInput): InflectionHandlerOutput {
@@ -88,9 +204,48 @@ export class InflectionHandler {
       return { form, components: [root.form, root.form], rule: input.rule, confidence: 1.0 };
     }
     const components: string[] = [root.form];
+    const unresolvedMorphemeIds: string[] = [];
+    const contractIssues: MorphemeContractIssue[] = [];
+    const dialectCode = toLexemeDialectCode(input.dialect);
     let form = root.form;
     let resolvedCount = 0;
+
     for (const mid of input.morphemeIds) {
+      if (this.referenceRegistry) {
+        const resolved = resolveMorphemeReference(this.referenceRegistry, mid);
+        if (resolved.status === 'REJECTED_PROPOSED') {
+          unresolvedMorphemeIds.push(mid);
+          contractIssues.push({
+            code: 'PROPOSED_MORPHEME_FORBIDDEN',
+            id: mid,
+            message: `PROPOSED morfem uygulanamaz: ${resolved.legacyId} → ${resolved.proposedId}`,
+          });
+          continue;
+        }
+        if (resolved.status === 'REJECTED_HOLD') {
+          unresolvedMorphemeIds.push(mid);
+          contractIssues.push({
+            code: 'HOLD_MORPHEME_FORBIDDEN',
+            id: mid,
+            message: `HOLD morfem uygulanamaz (${resolved.legacyId}): ${resolved.holdReason}`,
+          });
+          continue;
+        }
+        if (
+          resolved.status === 'RESOLVED' &&
+          input.dialect &&
+          !isMorphemeDialectCompatible(resolved.record.dialectScope, input.dialect)
+        ) {
+          unresolvedMorphemeIds.push(mid);
+          contractIssues.push({
+            code: 'DIALECT_MISMATCH',
+            id: resolved.id,
+            message: `Lehçe uyumsuzluğu: ${resolved.id} (${resolved.record.dialectScope}) ↔ giriş (${dialectCode})`,
+          });
+          continue;
+        }
+      }
+
       const m = this.morphemes.get(mid);
       if (m) {
         resolvedCount += 1;
@@ -100,10 +255,36 @@ export class InflectionHandler {
         } else {
           form = form + m.form;
         }
+      } else {
+        unresolvedMorphemeIds.push(mid);
+        if (this.referenceRegistry) {
+          const resolved = resolveMorphemeReference(this.referenceRegistry, mid);
+          if (resolved.status === 'RESOLVED' && resolved.presence === 'V2_ONLY') {
+            contractIssues.push({
+              code: 'V1_CONSUMER_WOULD_DROP_V2_ID',
+              id: resolved.id,
+              message: `${resolved.id} V1 morphemes.json içinde yoktur; adaptörsüz tüketici sessizce düşürür.`,
+            });
+          } else if (resolved.status === 'UNKNOWN_ID') {
+            contractIssues.push({
+              code: 'UNKNOWN_MORPHEME_ID',
+              id: mid,
+              message: `V2 kanonik envanterinde bulunmayan morfem kimliği: ${mid}`,
+            });
+          }
+        }
       }
     }
+
     const confidence = input.morphemeIds.length === 0 ? 1.0 : Number((resolvedCount / input.morphemeIds.length).toFixed(2));
-    return { form, components, rule: input.rule, confidence };
+    const result: InflectionHandlerOutput = { form, components, rule: input.rule, confidence };
+    if (unresolvedMorphemeIds.length > 0) {
+      result.unresolvedMorphemeIds = unresolvedMorphemeIds;
+    }
+    if (contractIssues.length > 0) {
+      result.contractIssues = contractIssues;
+    }
+    return result;
   }
 
   inflectAll(inputs: InflectionHandlerInput[]): InflectionHandlerOutput[] {

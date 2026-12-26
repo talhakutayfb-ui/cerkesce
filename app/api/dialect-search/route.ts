@@ -1,37 +1,20 @@
 import { NextRequest, NextResponse } from "next/server";
-import fs from "fs";
-import path from "path";
+import {
+  getCanonicalLexemes,
+  getCanonicalRootsMap,
+  getCanonicalWordFamiliesMap,
+} from "@/lib/linguistic/canonicalLexemesCache";
 
 type AnyRec = Record<string, any>;
 
-let lexemesCache: AnyRec[] | null = null;
-let rootsCache: AnyRec[] | null = null;
-let familiesCache: AnyRec[] | null = null;
-
-function loadJson(rel: string): AnyRec[] {
-  const p = path.join(process.cwd(), "public", "data", "linguistic", rel);
-  const raw = fs.readFileSync(p, "utf-8");
-  const data = JSON.parse(raw);
-  return Array.isArray(data) ? data : (data.lexemes || data.roots || data.families || []);
-}
-
 function getLexemes(): AnyRec[] {
-  if (!lexemesCache) lexemesCache = loadJson("lexemes.json");
-  return lexemesCache;
+  return getCanonicalLexemes();
 }
-function getRoots(): AnyRec[] {
-  if (!rootsCache) rootsCache = loadJson("roots.json");
-  return rootsCache;
+function getRootMap(): Map<string, AnyRec> {
+  return getCanonicalRootsMap();
 }
-function getFamilies(): AnyRec[] {
-  if (!familiesCache) {
-    try {
-      familiesCache = loadJson("word_families.json");
-    } catch {
-      familiesCache = loadJson("families.json");
-    }
-  }
-  return familiesCache;
+function getFamilyMap(): Map<string, AnyRec> {
+  return getCanonicalWordFamiliesMap();
 }
 
 function norm(s: string): string {
@@ -71,10 +54,8 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "q gerekli" }, { status: 400 });
   }
   const lexemes = getLexemes();
-  const roots = getRoots();
-  const families = getFamilies();
-  const rootById = new Map(roots.map((r: AnyRec) => [r.id, r]));
-  const famById = new Map(families.map((f: AnyRec) => [f.id, f]));
+  const rootById = getRootMap();
+  const famById = getFamilyMap();
   const hits = lexemes.filter((l) => matchesQuery(l, nq)).slice(0, 20);
   const results = hits.map((l: AnyRec) => {
     const dvs: any[] = asArray(l.dialectVariants);

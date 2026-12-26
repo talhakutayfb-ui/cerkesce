@@ -23,6 +23,7 @@ export function FilterDropdown({ activeCount = 0, ...panelProps }: FilterDropdow
           highContrast
           aria-expanded={acik}
           aria-label="Filtreleri aç veya kapat"
+          style={{ height: 'var(--ds-h-filter)', minHeight: 'var(--ds-h-filter)' }}
         >
           <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
           <span className="hidden sm:inline">Filtreler</span>

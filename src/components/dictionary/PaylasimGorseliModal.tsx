@@ -6,11 +6,14 @@ import {
   olusturPaylasimGorseli,
   indirBlob,
   cleanHtml,
+  resolveVerifiedShareUrl,
+  stripInvalidYearLabels,
   type PaylasimGorseliOptions,
 } from '@/lib/paylasimGorseli';
 import { Share } from '@capacitor/share';
 import { Capacitor } from '@capacitor/core';
 import { toast } from 'sonner';
+import { RadixDialog } from '@/components/ui/radix';
 
 interface PaylasimGorseliModalProps {
   isOpen: boolean;
@@ -24,20 +27,15 @@ export default function PaylasimGorseliModal({
   kelime,
 }: PaylasimGorseliModalProps) {
   const [boyut, setBoyut] = useState<'kare' | 'story'>('kare');
- const paylasimMetni = `📖 ${kelime.kelime}
-TR: ${kelime.anlam}${kelime.cerkesce ? `\nEN: ${kelime.cerkesce}` : ''}`;
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [shareLoading, setShareLoading] = useState(false);
   const [indirLoading, setIndirLoading] = useState(false);
 
-  // Önizleme oluştur
   useEffect(() => {
     if (!isOpen) return;
-
     let cancelled = false;
     setLoading(true);
-
     olusturPaylasimGorseli({ ...kelime, boyut })
       .then((blob) => {
         if (cancelled) return;
@@ -54,7 +52,6 @@ TR: ${kelime.anlam}${kelime.cerkesce ? `\nEN: ${kelime.cerkesce}` : ''}`;
         toast.error('Görsel oluşturulamadı');
         setLoading(false);
       });
-
     return () => {
       cancelled = true;
     };
@@ -67,18 +64,21 @@ TR: ${kelime.anlam}${kelime.cerkesce ? `\nEN: ${kelime.cerkesce}` : ''}`;
     }
   }, [isOpen, previewUrl]);
 
-  if (!isOpen) return null;
+  const shareUrl = resolveVerifiedShareUrl({ id: kelime.id, url: kelime.url });
+  const shareText = [
+    `${cleanHtml(kelime.kelime)}${kelime.lehce ? ` (${cleanHtml(kelime.lehce)})` : ''}`,
+    cleanHtml(kelime.anlam),
+    shareUrl || 'https://acikmektep.com',
+  ]
+    .filter(Boolean)
+    .join(' — ');
 
-  // ═══════════════════════════════════════════════════════════
-  // 1. PAYLAŞ (Capacitor Share - Android/iOS + Web Share API)
-  // ═══════════════════════════════════════════════════════════
   const handlePaylas = async () => {
     setShareLoading(true);
     try {
       const blob = await olusturPaylasimGorseli({ ...kelime, boyut });
-      const dosyaAdi = `gunun-kelimesi-${kelime.kelime}-${boyut}.png`;
+      const dosyaAdi = `cerkesce-sozluk-${cleanHtml(kelime.kelime).replace(/\s+/g, '-')}-${boyut}.png`;
 
-      // ═══ ANDROID / iOS: Capacitor Share ═══
       if (Capacitor.isNativePlatform()) {
         const base64 = await new Promise<string>((resolve, reject) => {
           const reader = new FileReader();
@@ -87,7 +87,6 @@ TR: ${kelime.anlam}${kelime.cerkesce ? `\nEN: ${kelime.cerkesce}` : ''}`;
           reader.readAsDataURL(blob);
         });
         const base64Data = base64.split(',')[1];
-
         const { Filesystem, Directory } = await import('@capacitor/filesystem');
         const sonuc = await Filesystem.writeFile({
           path: dosyaAdi,
@@ -95,38 +94,28 @@ TR: ${kelime.anlam}${kelime.cerkesce ? `\nEN: ${kelime.cerkesce}` : ''}`;
           directory: Directory.Cache,
           recursive: true,
         });
-
         await Share.share({
-          title: 'Günün Kelimesi',
-          text: `${kelime.kelime} — ${kelime.anlam}\n\n🔗 acikmektep.com`,
+          title: kelime.baslik || 'Çerkesçe Sözlük',
+          text: shareText,
           url: sonuc.uri,
           dialogTitle: 'Paylaş',
         });
-
         return;
       }
 
-      // ═══ WEB: Web Share API ═══
-      if (
-        typeof navigator === 'undefined' ||
-        !navigator.share ||
-        !navigator.canShare
-      ) {
+      if (typeof navigator === 'undefined' || !navigator.share || !navigator.canShare) {
         toast.error('Paylaşım desteklenmiyor');
         return;
       }
-
       const file = new File([blob], dosyaAdi, { type: 'image/png' });
-
       if (!navigator.canShare({ files: [file] })) {
         toast.error('Dosya paylaşımı desteklenmiyor');
         return;
       }
-
       await navigator.share({
         files: [file],
-        title: 'Günün Kelimesi',
-        text: `${kelime.kelime} — ${kelime.anlam}\n\n🔗 acikmektep.com`,
+        title: kelime.baslik || 'Çerkesçe Sözlük',
+        text: shareText,
       });
     } catch (err: any) {
       if (err?.name !== 'AbortError') {
@@ -138,21 +127,17 @@ TR: ${kelime.anlam}${kelime.cerkesce ? `\nEN: ${kelime.cerkesce}` : ''}`;
     }
   };
 
-  // ═══════════════════════════════════════════════════════════
-  // 2. İNDİR (Filesystem — Android/iOS + <a download> — Web)
-  // ═══════════════════════════════════════════════════════════
   const handleIndir = async () => {
     setIndirLoading(true);
     try {
       const blob = await olusturPaylasimGorseli({ ...kelime, boyut });
       const dosyaAdi = `gunun-kelimesi-${kelime.kelime}-${boyut}.png`;
       await indirBlob(blob, dosyaAdi);
-
-      if (Capacitor.isNativePlatform()) {
-        toast.success('Görsel indirildi: Documents/ klasörü');
-      } else {
-        toast.success('Görsel indirildi');
-      }
+      toast.success(
+        Capacitor.isNativePlatform()
+          ? 'Görsel indirildi: Documents/ klasörü'
+          : 'Görsel indirildi',
+      );
     } catch (err) {
       console.error('İndirme hatası:', err);
       toast.error('İndirme başarısız');
@@ -161,26 +146,30 @@ TR: ${kelime.anlam}${kelime.cerkesce ? `\nEN: ${kelime.cerkesce}` : ''}`;
     }
   };
 
-  // ═══════════════════════════════════════════════════════════
-  // 3. METNİ KOPYALA
-  // ═══════════════════════════════════════════════════════════
-   const handleMetniKopyala = async () => {
+  const handleMetniKopyala = async () => {
+    const ornekLines =
+      kelime.ornekCiftleri && kelime.ornekCiftleri.length > 0
+        ? kelime.ornekCiftleri.map(
+            (o) =>
+              `  • ${cleanHtml(o.metin)}${o.ceviri ? ` — ${cleanHtml(o.ceviri)}` : ''}${o.kaynak ? ` (${stripInvalidYearLabels(cleanHtml(o.kaynak))})` : ''}`,
+          )
+        : (kelime.ornekler || []).map((o) => `  • ${cleanHtml(o)}`);
+    const kaynakText = kelime.kaynak ? stripInvalidYearLabels(cleanHtml(kelime.kaynak)) : '';
     const metin = [
-      '🎓 Açık Mektep Çerkesce Sözlük',
+      'Çerkesçe Sözlük ve Dil Korpusu',
       '',
-      `📖 ${cleanHtml(kelime.kelime)}`,
-      `${/[а-яА-ЯёЁ]/.test(kelime.anlam) ? '🇨🇿' : '🇹🇷'} ${cleanHtml(kelime.anlam).slice(0, 80)}`,
-      kelime.ornekler && kelime.ornekler.length > 0
-        ? `\n💬 Örnekler:\n${kelime.ornekler.map((o) => `  • ${cleanHtml(o).slice(0, 80)}`).join('\n')}`
-        : '',
+      `${cleanHtml(kelime.kelime)}${kelime.lehce ? ` (${cleanHtml(kelime.lehce)})` : ''}`,
+      kelime.anlam ? `TR: ${cleanHtml(kelime.anlam)}` : '',
+      ornekLines.length > 0 ? `\nÖrnekler:\n${ornekLines.join('\n')}` : '',
+      kaynakText ? `Kaynak: ${kaynakText}` : '',
       '',
-      '🔗 acikmektep.com',
+      shareUrl || 'https://acikmektep.com',
     ]
-      .filter(Boolean)
-      .join('\n');
-
+      .join('\n')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
     try {
-      if (navigator.clipboard) {
+      if (typeof navigator !== 'undefined' && navigator.clipboard) {
         await navigator.clipboard.writeText(metin);
         toast.success('Metin kopyalandı');
       } else {
@@ -192,121 +181,136 @@ TR: ${kelime.anlam}${kelime.cerkesce ? `\nEN: ${kelime.cerkesce}` : ''}`;
   };
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="paylasim-modal-title"
-      className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
-      onClick={onClose}
+    <RadixDialog.Root
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) onClose();
+      }}
     >
-      <div
-        className="relative w-full max-w-md bg-slate-900 rounded-2xl shadow-2xl overflow-hidden"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* BAŞLIK */}
-        <div className="flex items-center justify-between p-4 border-b border-slate-700">
-          <h2 id="paylasim-modal-title" className="text-lg font-bold text-white">
-            📷 Paylaşım Görseli
-          </h2>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Kapat"
-            className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
-          >
-            <X size={20} />
-          </button>
-        </div>
+      <RadixDialog.Portal>
+        <RadixDialog.Overlay className="fixed inset-0 z-[10000] bg-slate-900/60 backdrop-blur-sm" />
+        <RadixDialog.Content
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="paylasim-modal-title"
+          aria-describedby="paylasim-modal-desc"
+          className="fixed left-1/2 top-1/2 z-[10001] w-[min(calc(100vw-1.5rem),28rem)] max-h-[92vh] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-3xl shadow-2xl bg-gradient-to-b from-sky-200 via-blue-100 to-indigo-100 border border-sky-300 focus:outline-none"
+        >
+          <div className="flex items-center justify-between px-5 py-4 sticky top-0 z-20 bg-sky-200/90 backdrop-blur">
+            <RadixDialog.Title id="paylasim-modal-title" className="text-lg font-extrabold text-slate-900">
+              Paylaşım Görseli
+            </RadixDialog.Title>
+            <RadixDialog.Description id="paylasim-modal-desc" className="sr-only">
+              Paylaşım görselini Kare veya Story formatında önizleyin, paylaşın veya indirin.
+            </RadixDialog.Description>
+            <RadixDialog.Close asChild>
+              <button
+                type="button"
+                aria-label="Kapat"
+                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full text-slate-800 hover:bg-white/70 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-700"
+              >
+                <X size={20} aria-hidden="true" />
+              </button>
+            </RadixDialog.Close>
+          </div>
 
-        {/* BOYUT SEÇİMİ */}
-        <div className="flex gap-2 p-4 border-b border-slate-700">
-          <button
-            type="button"
-            onClick={() => setBoyut('kare')}
-            className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-xs font-semibold transition-colors ${
-              boyut === 'kare'
-                ? 'bg-indigo-600 text-white'
-                : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-            }`}
-          >
-            <Square size={14} />
-            Kare
-          </button>
-          <button
-            type="button"
-            onClick={() => setBoyut('story')}
-            className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-xs font-semibold transition-colors ${
-              boyut === 'story'
-                ? 'bg-indigo-600 text-white'
-                : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-            }`}
-          >
-            <Smartphone size={14} />
-            Story
-          </button>
-        </div>
+          <div className="flex gap-2 px-4 pb-3" role="group" aria-label="Görsel formatı">
+            <button
+              type="button"
+              aria-pressed={boyut === 'kare'}
+              onClick={() => setBoyut('kare')}
+              className={`flex-1 min-h-[44px] py-2 flex items-center justify-center gap-2 rounded-2xl text-sm font-extrabold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 ${
+                boyut === 'kare'
+                  ? 'bg-blue-700 text-white shadow-md'
+                  : 'bg-white text-slate-900 border border-sky-300 hover:bg-sky-50'
+              }`}
+            >
+              <Square size={16} aria-hidden="true" />
+              Kare (1:1)
+            </button>
+            <button
+              type="button"
+              aria-pressed={boyut === 'story'}
+              onClick={() => setBoyut('story')}
+              className={`flex-1 min-h-[44px] py-2 flex items-center justify-center gap-2 rounded-2xl text-sm font-extrabold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 ${
+                boyut === 'story'
+                  ? 'bg-blue-700 text-white shadow-md'
+                  : 'bg-white text-slate-900 border border-sky-300 hover:bg-sky-50'
+              }`}
+            >
+              <Smartphone size={16} aria-hidden="true" />
+              Story (9:16)
+            </button>
+          </div>
 
-        {/* ÖNİZLEME */}
-        <div className="p-4 bg-slate-950">
-          <div className="relative w-full aspect-square rounded-xl overflow-hidden bg-slate-800 flex items-center justify-center">
-            {loading ? (
-              <div className="text-slate-400 text-sm">Oluşturuluyor...</div>
-            ) : previewUrl ? (
-              <img
-                src={previewUrl}
-                alt="Paylaşım görseli önizleme"
-                className="w-full h-full object-contain"
-              />
+          <div className="px-4 flex items-center justify-center">
+            <div
+              className={`relative rounded-3xl overflow-hidden shadow-md flex items-center justify-center bg-gradient-to-br from-sky-300 via-blue-200 to-indigo-200 ${
+                boyut === 'story'
+                  ? 'aspect-[9/16] max-h-[52vh] w-auto max-w-[260px]'
+                  : 'aspect-square w-full max-w-[360px] max-h-[46vh]'
+              }`}
+            >
+              {loading ? (
+                <div className="text-slate-900 text-sm font-extrabold">Oluşturuluyor...</div>
+              ) : previewUrl ? (
+                <img
+                  src={previewUrl}
+                  alt={`Paylaşım görseli önizleme (${boyut === 'story' ? 'Story' : 'Kare'})`}
+                  className="w-full h-full object-contain"
+                />
+              ) : (
+                <div className="text-slate-800 text-sm font-extrabold">Önizleme yok</div>
+              )}
+            </div>
+          </div>
+
+          <div className="p-4 space-y-2">
+            <button
+              type="button"
+              onClick={handlePaylas}
+              disabled={loading || shareLoading || !previewUrl}
+              className="w-full min-h-[44px] py-2.5 flex items-center justify-center gap-2 rounded-2xl bg-emerald-600 text-white text-base font-extrabold shadow-md hover:bg-emerald-700 disabled:opacity-50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+            >
+              <Share2 size={18} aria-hidden="true" />
+              {shareLoading ? 'Paylaşılıyor...' : 'Paylaş'}
+            </button>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={handleIndir}
+                disabled={loading || indirLoading || !previewUrl}
+                className="w-full min-h-[44px] py-2.5 flex items-center justify-center gap-2 rounded-2xl bg-blue-700 text-white text-base font-extrabold shadow-md hover:bg-blue-800 disabled:opacity-50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-700"
+              >
+                <Download size={18} aria-hidden="true" />
+                {indirLoading ? 'İndiriliyor...' : 'İndir'}
+              </button>
+              <button
+                type="button"
+                onClick={handleMetniKopyala}
+                disabled={loading}
+                className="w-full min-h-[44px] py-2.5 flex items-center justify-center gap-2 rounded-2xl bg-slate-900 text-white text-base font-extrabold shadow-md hover:bg-slate-800 disabled:opacity-50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
+              >
+                <Copy size={18} aria-hidden="true" />
+                Metni Kopyala
+              </button>
+            </div>
+          </div>
+
+          <div className="px-4 pb-5 text-center space-y-1">
+            <p className="text-xs font-bold text-slate-900">
+              <strong>Paylaş:</strong> WhatsApp, Telegram, Instagram · <strong>İndir:</strong> PNG olarak kaydeder
+            </p>
+            {shareUrl ? (
+              <p className="text-xs font-bold text-blue-900 truncate">QR hedefi: {shareUrl}</p>
             ) : (
-              <div className="text-slate-400 text-sm">Önizleme yok</div>
+              <p className="text-xs font-bold text-slate-800">
+                Bu kayıt için doğrulanmış detay bağlantısı bulunmadığından QR kod eklenmedi.
+              </p>
             )}
           </div>
-        </div>
-
-        {/* BUTONLAR */}
-        <div className="p-4 space-y-2 border-t border-slate-700">
-          <button
-            type="button"
-            onClick={handlePaylas}
-            disabled={loading || shareLoading || !previewUrl}
-            className="w-full flex items-center justify-center gap-2 py-3 rounded-lg bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-          >
-            <Share2 size={16} />
-            {shareLoading ? 'Paylaşılıyor...' : 'Paylaş'}
-          </button>
-
-          <button
-            type="button"
-            onClick={handleIndir}
-            disabled={loading || indirLoading || !previewUrl}
-            className="w-full flex items-center justify-center gap-2 py-3 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-          >
-            <Download size={16} />
-            {indirLoading ? 'İndiriliyor...' : 'İndir'}
-          </button>
-
-          <button
-            type="button"
-            onClick={handleMetniKopyala}
-            disabled={loading}
-            className="w-full flex items-center justify-center gap-2 py-3 rounded-lg bg-slate-800 text-slate-200 text-sm font-semibold hover:bg-slate-700 disabled:opacity-50 transition-colors"
-          >
-            <Copy size={16} />
-            Metni Kopyala
-          </button>
-        </div>
-
-        {/* BİLGİ */}
-        <div className="px-4 pb-4 text-center space-y-1">
-          <p className="text-[11px] text-slate-500">
-            📱 <strong>Paylaş:</strong> WhatsApp, Telegram, Instagram...
-          </p>
-          <p className="text-[11px] text-slate-500">
-            💾 <strong>İndir:</strong> Documents/ klasörüne kaydeder
-          </p>
-        </div>
-      </div>
-    </div>
+        </RadixDialog.Content>
+      </RadixDialog.Portal>
+    </RadixDialog.Root>
   );
 }
-

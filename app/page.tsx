@@ -1,11 +1,11 @@
-'use client';
-
 import SozlukEkrani from '@/components/dictionary/SozlukEkrani';
+import { getHomepageInitialData } from '@/lib/homepage/homepageData';
 
 export default function HomePage() {
+  const initialData = getHomepageInitialData();
   return (
     <main className="flex-1">
-      <SozlukEkrani />
+      <SozlukEkrani initialData={initialData} />
     </main>
   );
 }

@@ -19,33 +19,36 @@ export default function AramaGecmisi({
   if (gecmis.length === 0) return null;
 
   return (
-    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 shadow-sm">
-      <div className="flex items-center justify-between mb-2">
-        <div className="flex items-center gap-1.5 text-xs font-bold text-slate-500 dark:text-slate-400">
-          <Clock size={12} />
+    <section
+      aria-label="Son aramalar"
+      className="w-full min-w-0 overflow-hidden rounded-[var(--ds-radius-card)] border border-[var(--ds-border)] bg-[var(--ds-surface)] p-4 sm:p-[var(--ds-pad-card)] shadow-sm space-y-2.5"
+    >
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--ds-text-muted)]">
+          <Clock size={13} aria-hidden="true" />
           <span>Son Aramalar</span>
         </div>
         <button
           type="button"
           onClick={onTemizle}
           aria-label="Geçmişi temizle"
-          className="text-[10px] text-slate-400 hover:text-rose-500 transition-colors flex items-center gap-0.5"
+          className="inline-flex h-[var(--ds-h-badge)] items-center gap-1 rounded-md px-2 text-[11px] font-medium text-[var(--ds-text-muted)] hover:bg-[var(--ds-surface-muted)] hover:text-rose-600 transition-colors"
         >
-          <Trash2 size={10} />
-          Temizle
+          <Trash2 size={11} aria-hidden="true" />
+          <span>Temizle</span>
         </button>
       </div>
 
-      <div className="flex flex-wrap gap-1.5">
+      <div className="flex flex-wrap gap-2">
         {gecmis.map((sorgu, idx) => (
           <div
             key={`${sorgu}-${idx}`}
-            className="group flex items-center gap-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition-colors"
+            className="group inline-flex h-[var(--ds-h-filter)] max-w-full min-w-0 items-center rounded-lg border border-[var(--ds-border)] bg-[var(--ds-bg)] hover:border-[var(--ds-accent)] transition-colors"
           >
             <button
               type="button"
               onClick={() => onSec(sorgu)}
-              className="px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+              className="h-full min-w-0 truncate px-2.5 text-xs font-medium text-[var(--ds-text)] hover:text-[var(--ds-accent)] transition-colors"
             >
               {sorgu}
             </button>
@@ -56,13 +59,13 @@ export default function AramaGecmisi({
                 onSil(sorgu);
               }}
               aria-label={`${sorgu} aramasını sil`}
-              className="p-1 mr-0.5 rounded text-slate-400 hover:text-rose-500 opacity-0 group-hover:opacity-100 transition-all"
+              className="mr-1 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded text-[var(--ds-text-muted)] hover:text-rose-600 transition-colors"
             >
-              <X size={10} />
+              <X size={11} aria-hidden="true" />
             </button>
           </div>
         ))}
       </div>
-    </div>
+    </section>
   );
 }

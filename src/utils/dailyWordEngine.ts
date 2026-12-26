@@ -19,6 +19,41 @@ export interface RawDictionaryEntry {
 export type DailyWord = GununKelimesi;
 
 /**
+ * AG-DICT-DAILY-WORD-081D — Lehçe etiketini kanonik ADY / KBD / COMMON kodlarına eşler.
+ * Bilinmeyen veya boş değerler için sahte lehçe etiketi üretmez (`null` döner).
+ */
+export function normalizeDailyWordDialect(
+  rawDialect?: string | null
+): { code: 'ADY' | 'KBD' | 'COMMON'; label: string } | null {
+  if (!rawDialect || typeof rawDialect !== 'string') return null;
+  const key = rawDialect.trim().toLocaleLowerCase('tr-TR');
+  if (!key) return null;
+  if (key === 'ady' || key === 'adigece' || key === 'adıgece' || key === 'batı' || key === 'bati' || key === 'western') {
+    return { code: 'ADY', label: 'Batı (ADY)' };
+  }
+  if (key === 'kbd' || key === 'kabardeyce' || key === 'doğu' || key === 'dogu' || key === 'eastern') {
+    return { code: 'KBD', label: 'Doğu (KBD)' };
+  }
+  if (key === 'common' || key === 'ortak' || key === 'çerkesçe' || key === 'cerkesce') {
+    return { code: 'COMMON', label: 'Ortak (COMMON)' };
+  }
+  return null;
+}
+
+/**
+ * AG-DICT-DAILY-WORD-081D — Havuz kaynak kodunu okunabilir kaynağa dönüştürür.
+ */
+export function formatDailyWordSource(kaynak?: string | null): string | null {
+  if (!kaynak || typeof kaynak !== 'string') return null;
+  const trimmed = kaynak.trim();
+  if (!trimmed) return null;
+  const lower = trimmed.toLowerCase();
+  if (lower === 'ssot') return 'Kanonik Sözlük (SSOT)';
+  if (lower === 'abaze') return 'Abaze İbrahim Korpusu';
+  return trimmed;
+}
+
+/**
  * FNV-1a 32-bit Hash Algoritması
  */
 export function fnv1aHash(input: string): number {
@@ -102,12 +137,15 @@ export function selectDailyWord(
 
   // ⭐ Örnekleri topla (öncelik: ornekCiftleri > ornekler > ornekCumle > examples)
   const ornekler = ornekleriTopla(selected);
+  const normalizedDialect = normalizeDailyWordDialect(selected.dialect);
 
   return {
     id: selected.id,
     kelime: selected.lemma,
     anlam: selected.translation,
-    lehce: selected.dialect || 'Bilinmeyen',
+    lehce: normalizedDialect?.label ?? (selected.dialect?.trim() || undefined),
+    lehceKodu: normalizedDialect?.code ?? null,
+    kaynak: selected.kaynak,
     tarih: date,
     ornekler: ornekler.length > 0 ? ornekler : undefined,   // ⭐ EKLE
     ornekCiftleri: selected.ornekCiftleri,
@@ -154,12 +192,15 @@ export function selectMultipleDailyWords(
       kullanilanIdler.add(selected.id);
 
       const ornekler = ornekleriTopla(selected);
+      const normalizedDialect = normalizeDailyWordDialect(selected.dialect);
 
       secilenler.push({
         id: selected.id,
         kelime: selected.lemma,
         anlam: selected.translation,
-        lehce: selected.dialect || 'Bilinmeyen',
+        lehce: normalizedDialect?.label ?? (selected.dialect?.trim() || undefined),
+        lehceKodu: normalizedDialect?.code ?? null,
+        kaynak: selected.kaynak,
         tarih: date,
         ornekler: ornekler.length > 0 ? ornekler : undefined,
         ornekCiftleri: selected.ornekCiftleri,
@@ -174,6 +215,9 @@ export function selectMultipleDailyWords(
   return secilenler;
 }
 
-export function getTodayDateString(): string {
-  return new Date().toISOString().split('T')[0];
+export function getTodayDateString(now: Date = new Date()): string {
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
 }
