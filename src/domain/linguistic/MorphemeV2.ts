@@ -176,6 +176,7 @@ export type SourceVerificationStatus =
 export type MorphemeSourceId =
   | 'MATASOVIC_2010'      // Matasović 2010
   | 'KUIPERS_1960'        // Kuipers, Phoneme and Morpheme in Kabardian (1960)
+  | 'KUMAKHOV_1989'       // Kumakhov, Comparative-historical grammar (1989)
   | 'HUVAJ_2007'          // Huvaj 2007
   | 'AMALTUS_MORF'        // Amaltus MORFEM Sözlüğü
   | 'WIKTIONARY'          // Wiktionary

@@ -51,5 +51,25 @@ export {
   getMorphemeRecordKey,
 } from './MorphemeV2';
 
+// MorphemeReferenceContract — M3 V1/V2 referans sözleşmesi (AG-DICT-M3-CONSUMER-CONTRACT-030)
+export type {
+  MorphemeInventoryPresence,
+  MorphemeContractViolationCode,
+  MorphemeContractIssue,
+  MorphemeResolutionResult,
+  MorphemeReferenceRegistry,
+  DerivationMorphemeValidationOptions,
+  DerivationMorphemeValidationResult,
+  V1ConsumerAuditResult,
+  V1MorphemeAdapterRecord,
+} from './MorphemeReferenceContract';
+export {
+  createMorphemeReferenceRegistry,
+  resolveMorphemeReference,
+  validateDerivationMorphemeIds,
+  auditV1ConsumerResolution,
+  projectConfirmedToV1Adapter,
+} from './MorphemeReferenceContract';
+
 // Diyalekt donusturucu (veri uretimi icin)
 export { DialectConverter } from './DialectConverter';

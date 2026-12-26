@@ -1,0 +1,70 @@
+{
+  "sources": [
+    {
+      "sourceId": "KUMAKHOV_1989",
+      "author": "Mukhadin A. Kumakhov (М. А. Кумахов)",
+      "title": "Сравнительно-историческая грамматика адыгских (черкесских) языков",
+      "transliteratedTitle": "Sravnitel’no-istoričeskaja grammatika adygskix (čerkesskix) jazykov",
+      "year": 1989,
+      "publisher": "Moscow: Nauka",
+      "citation": "Kumakhov, Mukhadin A. 1989. Sravnitel’no-istoričeskaja grammatika adygskix (čerkesskix) jazykov. Moscow: Nauka.",
+      "work": "Kumakhov, Mukhadin A. 1989. Sravnitel’no-istoričeskaja grammatika adygskix (čerkesskix) jazykov. Moscow: Nauka.",
+      "bibliographicVerification": "verified_entry",
+      "evidenceType": "bibliographic",
+      "notes": "Tek bibliyografik eser kaydı. Gl1 kesitindeki ilgili basılı sayfalar bu eser altında ilişkilendirilmiştir.",
+      "pageEvidence": [
+        {
+          "recordId": "M-SHXUE",
+          "form": "-шхуэ",
+          "locator": "s. 73",
+          "relation": "supports",
+          "summary": "Büyütme soneki ve Adığece/Kabardeyce örnekler."
+        },
+        {
+          "recordId": "M-ZHYEY",
+          "form": "-жъыйэ / -жъый / -жьей",
+          "locator": "s. 73",
+          "relation": "supports",
+          "summary": "Küçültme işlevi, iki lehçedeki biçimler ve doğrudan örnekler."
+        },
+        {
+          "recordId": "R-DZHY",
+          "proposedId": "M-DZHY",
+          "form": "джы / мыджы",
+          "locator": "s. 67",
+          "relation": "supports",
+          "summary": "Adığece джы ve Kabardeyce мыджы biçimleri 'şimdi' anlamında karşılaştırılır."
+        },
+        {
+          "recordId": "R-ZI",
+          "proposedId": "M-ZI",
+          "form": "зи-",
+          "locator": "s. 40",
+          "relation": "supports",
+          "summary": "İyelik öneki; Adığece ve Kabardeyce kullanım ayrımı verilir."
+        },
+        {
+          "recordId": "M-ZY",
+          "form": "зы-",
+          "locator": "s. 40",
+          "relation": "contrast",
+          "summary": "Bu sayfadaki зы- iyelik işlevidedir; M-ZY dönüşlülük kaydı için kanıt değildir."
+        },
+        {
+          "recordId": "R-GE",
+          "form": "гъэ-",
+          "locator": "s. 73",
+          "relation": "supports",
+          "summary": "Ettirgen önek kullanımı belgelenir; M-GA ile eşdeğerlik kararını tek başına çözmez."
+        },
+        {
+          "recordId": "M-GHE",
+          "form": "гъэ-",
+          "locator": "s. 73",
+          "relation": "contrast",
+          "summary": "Sayfadaki biçim ettirgen önektir; M-GHE kaydının 'tut-/iste-' anlamını desteklemez."
+        }
+      ]
+    }
+  ]
+}

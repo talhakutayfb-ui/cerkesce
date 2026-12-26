@@ -89,6 +89,15 @@
       "L-GUGHE"
     ],
     "notes": "Bagli morfem. гугъэ = kalpte tutulan -> umut",
+    "sources": [
+      {
+        "sourceId": "KUMAKHOV_1989",
+        "locator": "s. 73",
+        "evidenceType": "bibliographic",
+        "verification": "verified_page",
+        "reviewNote": "Kaynakta гъэ- ettirgen önek olarak geçer; M-GHE kaydındaki 'tut-/iste-' glossunu desteklemez."
+      }
+    ],
     "legacy": {
       "id": "M-GHE",
       "form": "гъэ",
@@ -1934,6 +1943,22 @@
     ],
     "productivity": "high",
     "notes": "Cok uretken buyutme eki. Hemen her isme eklenebilir. Metaforik zincir: buyuk -> yasli -> eski -> ulu.",
+    "sources": [
+      {
+        "sourceId": "KUMAKHOV_1989",
+        "locator": "s. 73",
+        "evidenceType": "bibliographic",
+        "verification": "verified_page",
+        "reviewNote": "Büyütme soneki ve Adığece/Kabardeyce örnekler. Kaynak, kayıttaki tüm semantik kaymaları veya yüksek üretkenlik iddiasını doğrulamaz."
+      },
+      {
+        "sourceId": "HUVAJ_2007",
+        "locator": "8.Ady-Tur_Huvaj.json#-шхо, #-шхуэ",
+        "evidenceType": "bibliographic",
+        "verification": "claimed",
+        "reviewNote": "AG-DICT-ADY-MORPH-EVIDENCE-031: HUVAJ_FAM augmentative -шхо/-шхуэ (KUMAKHOV_1989 s. 73 preserved)."
+      }
+    ],
     "legacy": {
       "id": "M-SHXUE",
       "form": "-шхуэ",
@@ -1959,6 +1984,10 @@
         "onem"
       ],
       "antonymMorphemeId": "M-C1YQ1U"
+    },
+    "dialectEquivalents": {
+      "adyghe": "-шхо",
+      "kabardian": "-шхуэ"
     }
   },
   {
@@ -2926,8 +2955,8 @@
     "gloss": "birlikte",
     "role": "unclassified",
     "autonomy": "unknown",
-    "attachment": "unspecified",
-    "dialectScope": "kabardian",
+    "attachment": "prefix",
+    "dialectScope": "both",
     "exampleLexemeIds": [
       "L-DE"
     ],
@@ -2943,7 +2972,27 @@
         "L-DE"
       ],
       "ipa": "/da/"
-    }
+    },
+    "dialectEquivalents": {
+      "adyghe": "дэ-",
+      "kabardian": "дэ-"
+    },
+    "sources": [
+      {
+        "sourceId": "AIG_2006",
+        "locator": "0.Ady-Ady_AIG.json#дэ; 33.Ady-Rus-1960.json#дэ",
+        "evidenceType": "bibliographic",
+        "verification": "claimed",
+        "reviewNote": "AG-DICT-ADY-MORPH-EVIDENCE-031: AIG_FAM comitative preverb дэ-."
+      },
+      {
+        "sourceId": "THREEVOL_ADY",
+        "locator": "30.Ady-Rus_ThreeVolumes.json#дэ- (ДЭ-1)",
+        "evidenceType": "bibliographic",
+        "verification": "claimed",
+        "reviewNote": "AG-DICT-ADY-MORPH-EVIDENCE-031: THREEVOL_FAM comitative preverb дэ-."
+      }
+    ]
   },
   {
     "idStatus": "CONFIRMED",
@@ -3339,8 +3388,8 @@
     "form": "кӀэры-",
     "ipa": "/t͡ʃʼarə/",
     "gloss": "AD/ADESS",
-    "role": "unclassified",
-    "autonomy": "unknown",
+    "role": "compound_prefix",
+    "autonomy": "bound",
     "attachment": "prefix",
     "dialectScope": "unspecified",
     "functionCategory": "prefix",
@@ -3370,8 +3419,8 @@
     "form": "бгъэдэ-",
     "ipa": "/bʁada/",
     "gloss": "AD/PROX",
-    "role": "unclassified",
-    "autonomy": "unknown",
+    "role": "compound_prefix",
+    "autonomy": "bound",
     "attachment": "prefix",
     "dialectScope": "unspecified",
     "functionCategory": "prefix",
@@ -3434,8 +3483,8 @@
     "form": "жьэдэ-",
     "ipa": "/ʑada/",
     "gloss": "IN.MOUTH",
-    "role": "unclassified",
-    "autonomy": "unknown",
+    "role": "compound_prefix",
+    "autonomy": "bound",
     "attachment": "prefix",
     "dialectScope": "unspecified",
     "functionCategory": "prefix",
@@ -3530,7 +3579,7 @@
     "role": "unclassified",
     "autonomy": "unknown",
     "attachment": "prefix",
-    "dialectScope": "unspecified",
+    "dialectScope": "both",
     "functionCategory": "person",
     "exampleLexemeIds": [
       "L-IHEN",
@@ -3554,7 +3603,27 @@
         "L-ITXEN"
       ],
       "type": "grammatical"
-    }
+    },
+    "dialectEquivalents": {
+      "adyghe": "и-",
+      "kabardian": "и-"
+    },
+    "sources": [
+      {
+        "sourceId": "AIG_2006",
+        "locator": "0.Ady-Ady_AIG.json#и; 33.Ady-Rus-1960.json#и",
+        "evidenceType": "bibliographic",
+        "verification": "claimed",
+        "reviewNote": "AG-DICT-ADY-MORPH-EVIDENCE-031: AIG_FAM 3sg possessive/ergative prefix и-."
+      },
+      {
+        "sourceId": "THREEVOL_ADY",
+        "locator": "30.Ady-Rus_ThreeVolumes.json#и (И1)",
+        "evidenceType": "bibliographic",
+        "verification": "claimed",
+        "reviewNote": "AG-DICT-ADY-MORPH-EVIDENCE-031: THREEVOL_FAM 3sg possessive/ergative prefix и-."
+      }
+    ]
   },
   {
     "idStatus": "CONFIRMED",
@@ -6752,6 +6821,15 @@
       "L-GHE"
     ],
     "notes": "Fiil köküne eklenir, 'yaptırmak' anlamı verir.",
+    "sources": [
+      {
+        "sourceId": "KUMAKHOV_1989",
+        "locator": "s. 73",
+        "evidenceType": "bibliographic",
+        "verification": "verified_page",
+        "reviewNote": "гъэ- ettirgen biçimi sayfada belgelenir; bu kanıt M-GA ile özdeşlik/eşdeğerlik kararını tek başına çözmez."
+      }
+    ],
     "legacy": {
       "id": "R-GE",
       "form": "гъэ",
@@ -6792,6 +6870,15 @@
     "morphFunction": "temporal",
     "exampleLexemeIds": [
       "L-DZHY"
+    ],
+    "sources": [
+      {
+        "sourceId": "KUMAKHOV_1989",
+        "locator": "s. 67",
+        "evidenceType": "bibliographic",
+        "verification": "verified_page",
+        "reviewNote": "джы (ADY) ve мыджы (KBD) 'şimdi' karşılaştırılır; KBD biçimi sayfada мыджы olarak verilir."
+      }
     ],
     "legacy": {
       "id": "R-DZHY",
@@ -7242,6 +7329,15 @@
       "L-ZIK-ASER",
       "L-ZISEN"
     ],
+    "sources": [
+      {
+        "sourceId": "KUMAKHOV_1989",
+        "locator": "s. 40",
+        "evidenceType": "bibliographic",
+        "verification": "verified_page",
+        "reviewNote": "зи- iyelik öneki ADY/KBD ayrımıyla açıklanır; bu, önerilen R-ZI → M-ZI iyelik kimliğini destekler."
+      }
+    ],
     "legacy": {
       "id": "R-ZI",
       "form": "зи-",
@@ -7408,8 +7504,8 @@
     "form": "зэры-",
     "ipa": "/zarə/",
     "gloss": "karşılıklılık-vasıta birleşik öneki",
-    "role": "unclassified",
-    "autonomy": "unknown",
+    "role": "compound_prefix",
+    "autonomy": "bound",
     "attachment": "prefix",
     "dialectScope": "unspecified",
     "translations": {
@@ -7477,6 +7573,15 @@
       "L-ZYGHEBYLHYN"
     ],
     "notes": "Urusov (1980) Bölüm 4: dönüşlü fiil öneki (örn. зытхьэщӀын, зыгъэбылъын).",
+    "sources": [
+      {
+        "sourceId": "KUMAKHOV_1989",
+        "locator": "s. 40",
+        "evidenceType": "bibliographic",
+        "verification": "verified_page",
+        "reviewNote": "Bu sayfadaki зы- iyelik işlevindedir; M-ZY dönüşlülük kaydına kanıt olarak kullanılmamalı ve R-ZI ile birleştirilmemelidir."
+      }
+    ],
     "legacy": {
       "id": "M-ZY",
       "form": "зы-",
@@ -7507,7 +7612,7 @@
     "role": "unclassified",
     "autonomy": "unknown",
     "attachment": "prefix",
-    "dialectScope": "unspecified",
+    "dialectScope": "both",
     "translations": {
       "tr": "yanından, ayrılma, bölme preverbü",
       "en": "beside / separation / division preverb"
@@ -7545,7 +7650,23 @@
         "L-KBD-00628"
       ],
       "notes": "Urusov (1980) Bölüm 4: yerel/yönelme preverbü (örn. гуэшын, гуэхын)."
-    }
+    },
+    "sources": [
+      {
+        "sourceId": "AIG_2006",
+        "locator": "0.Ady-Ady_AIG.json#го-; 33.Ady-Rus-1960.json#го",
+        "evidenceType": "bibliographic",
+        "verification": "claimed",
+        "reviewNote": "AG-DICT-ADY-MORPH-EVIDENCE-031: AIG_FAM lateral preverb го-."
+      },
+      {
+        "sourceId": "THREEVOL_ADY",
+        "locator": "30.Ady-Rus_ThreeVolumes.json#го-",
+        "evidenceType": "bibliographic",
+        "verification": "claimed",
+        "reviewNote": "AG-DICT-ADY-MORPH-EVIDENCE-031: THREEVOL_FAM lateral preverb го-."
+      }
+    ]
   },
   {
     "idStatus": "CONFIRMED",
@@ -7553,8 +7674,8 @@
     "form": "зэбгыры-",
     "ipa": "/zabʁərə/",
     "gloss": "dağılma / her yana preverbü",
-    "role": "unclassified",
-    "autonomy": "unknown",
+    "role": "compound_prefix",
+    "autonomy": "bound",
     "attachment": "prefix",
     "dialectScope": "unspecified",
     "translations": {
@@ -7656,7 +7777,7 @@
     "role": "unclassified",
     "autonomy": "unknown",
     "attachment": "suffix",
-    "dialectScope": "unspecified",
+    "dialectScope": "both",
     "translations": {
       "tr": "küçültme soneki (-cik, küçük)",
       "en": "diminutive suffix"
@@ -7673,6 +7794,22 @@
       "L-KBD-04963"
     ],
     "notes": "Urusov (1980) Bölüm 4: standart küçültme soneki (örn. бгъэжьей, цӀыкӀужьей).",
+    "sources": [
+      {
+        "sourceId": "KUMAKHOV_1989",
+        "locator": "s. 73",
+        "evidenceType": "bibliographic",
+        "verification": "verified_page",
+        "reviewNote": "Küçültme işlevi, ADY -жъый / KBD -жьей biçimleri ve örnekleri."
+      },
+      {
+        "sourceId": "HUVAJ_2007",
+        "locator": "8.Ady-Tur_Huvaj.json#-жъые / -жьей",
+        "evidenceType": "bibliographic",
+        "verification": "claimed",
+        "reviewNote": "AG-DICT-ADY-MORPH-EVIDENCE-031: HUVAJ_FAM diminutive -жъые/-жьей (KUMAKHOV_1989 s. 73 preserved)."
+      }
+    ],
     "legacy": {
       "id": "M-ZHYEY",
       "form": "-жьей",
@@ -7749,8 +7886,8 @@
     "form": "зыдэ",
     "ipa": "/zəda/",
     "gloss": "birlikte, kendisiyle (ortaklık öneki)",
-    "role": "unclassified",
-    "autonomy": "unknown",
+    "role": "compound_prefix",
+    "autonomy": "bound",
     "attachment": "prefix",
     "dialectScope": "kabardian",
     "dialectEquivalents": {
@@ -7837,7 +7974,7 @@
     "form": "сэ",
     "ipa": "/sa/",
     "gloss": "bıçak",
-    "role": "unclassified",
+    "role": "lexical_word",
     "autonomy": "free",
     "attachment": "free",
     "dialectScope": "kabardian",
@@ -7875,7 +8012,8 @@
         "L-SE"
       ],
       "notes": "сэ \"нож\": щхьэкъуэсэ \"костяной нож\". Возможно, элемент хь наращение, а щэ означает \"ткать\", часть къуэ \"кость\" или здесь имеет место метатеза: щхьэкъуэсэ < къупщхьэсэ \"костяной нож\" сыпэн \"разрезать\" ( пэ \"перед. конец\"). (54)"
-    }
+    },
+    "wordClass": "noun"
   },
   {
     "idStatus": "CONFIRMED",
@@ -8381,8 +8519,8 @@
     "form": "кхъу",
     "ipa": "/qχʷ/",
     "gloss": "posa, tortu, geviş (kök)",
-    "role": "unclassified",
-    "autonomy": "unknown",
+    "role": "lexical_root",
+    "autonomy": "bound",
     "attachment": "prefix",
     "dialectScope": "kabardian",
     "dialectEquivalents": {
@@ -8471,7 +8609,7 @@
     "form": "мы",
     "ipa": "/mə/",
     "gloss": "yaban elması; meyve (kök)",
-    "role": "unclassified",
+    "role": "lexical_word",
     "autonomy": "free",
     "attachment": "free",
     "dialectScope": "kabardian",
@@ -8501,7 +8639,8 @@
         "L-PKHESHCHHEMYSHCHHE"
       ],
       "notes": "мы \"кислица, плод дикой яблони\", пхъэщхьэмыщхьэ \"фрукты\" (312)"
-    }
+    },
+    "wordClass": "noun"
   },
   {
     "idStatus": "CONFIRMED",
@@ -8509,8 +8648,8 @@
     "form": "ны",
     "ipa": "/nə/",
     "gloss": "kal-, takıl- (fiil kökü)",
-    "role": "unclassified",
-    "autonomy": "unknown",
+    "role": "lexical_root",
+    "autonomy": "bound",
     "attachment": "suffix",
     "dialectScope": "kabardian",
     "dialectEquivalents": {
@@ -8551,8 +8690,8 @@
     "form": "пы",
     "ipa": "/pə/",
     "gloss": "bağlı fiil kökü (зэгуэпын)",
-    "role": "unclassified",
-    "autonomy": "unknown",
+    "role": "lexical_root",
+    "autonomy": "bound",
     "attachment": "suffix",
     "dialectScope": "kabardian",
     "dialectEquivalents": {
@@ -8587,8 +8726,8 @@
     "form": "ты",
     "ipa": "/tə/",
     "gloss": "ver- (fiil kökü)",
-    "role": "unclassified",
-    "autonomy": "unknown",
+    "role": "lexical_root",
+    "autonomy": "bound",
     "attachment": "prefix",
     "dialectScope": "kabardian",
     "dialectEquivalents": {
@@ -9555,8 +9694,8 @@
     "form": "кӀэлъы",
     "ipa": "/t͡ʃʼaɬə/",
     "gloss": "ardından, peşinden (birleşik yön öneki)",
-    "role": "unclassified",
-    "autonomy": "unknown",
+    "role": "compound_prefix",
+    "autonomy": "bound",
     "attachment": "prefix",
     "dialectScope": "kabardian",
     "dialectEquivalents": {
@@ -9717,8 +9856,8 @@
     "form": "бу",
     "ipa": "/bəw/",
     "gloss": "böğür-, inle- (yansıma kök)",
-    "role": "unclassified",
-    "autonomy": "unknown",
+    "role": "lexical_root",
+    "autonomy": "bound",
     "attachment": "prefix",
     "dialectScope": "kabardian",
     "dialectEquivalents": {
@@ -9791,8 +9930,8 @@
     "form": "ву",
     "ipa": "/vəw/",
     "gloss": "uğulda-, vızılda- (yansıma kök)",
-    "role": "unclassified",
-    "autonomy": "unknown",
+    "role": "lexical_root",
+    "autonomy": "bound",
     "attachment": "prefix",
     "dialectScope": "kabardian",
     "dialectEquivalents": {
@@ -10069,8 +10208,8 @@
     "form": "гъуал",
     "ipa": "/ʁʷaːl/",
     "gloss": "umursamaz, kayıtsız (bağlı kök)",
-    "role": "unclassified",
-    "autonomy": "unknown",
+    "role": "lexical_root",
+    "autonomy": "bound",
     "attachment": "prefix",
     "dialectScope": "kabardian",
     "dialectEquivalents": {
@@ -10819,8 +10958,8 @@
     "form": "къей",
     "ipa": "/qaj/",
     "gloss": "geğir- (bağlı fiil kökü)",
-    "role": "unclassified",
-    "autonomy": "unknown",
+    "role": "lexical_root",
+    "autonomy": "bound",
     "attachment": "suffix",
     "dialectScope": "kabardian",
     "dialectEquivalents": {
@@ -10933,8 +11072,8 @@
     "form": "кхъэ",
     "ipa": "/qχa/",
     "gloss": "kepek, tahıl kabuğu (bağlı kök)",
-    "role": "unclassified",
-    "autonomy": "unknown",
+    "role": "lexical_root",
+    "autonomy": "bound",
     "attachment": "prefix",
     "dialectScope": "kabardian",
     "dialectEquivalents": {
@@ -11325,8 +11464,8 @@
     "form": "лӀэ",
     "ipa": "/ɬʼa/",
     "gloss": "soy, nesil, tür (bağlı kök)",
-    "role": "unclassified",
-    "autonomy": "unknown",
+    "role": "lexical_root",
+    "autonomy": "bound",
     "attachment": "prefix",
     "dialectScope": "kabardian",
     "dialectEquivalents": {
@@ -11751,8 +11890,8 @@
     "form": "пӀуэ",
     "ipa": "/pʼʷa/",
     "gloss": "hasır, örgü (Adıgece bağlı kök)",
-    "role": "unclassified",
-    "autonomy": "unknown",
+    "role": "lexical_root",
+    "autonomy": "bound",
     "attachment": "prefix",
     "dialectScope": "kabardian",
     "dialectEquivalents": {
@@ -12453,8 +12592,8 @@
     "form": "хьушышэ",
     "ipa": "/ħʷəʃəʃa/",
     "gloss": "kişne- (yansıma fiil kökü)",
-    "role": "unclassified",
-    "autonomy": "unknown",
+    "role": "lexical_root",
+    "autonomy": "bound",
     "attachment": "prefix",
     "dialectScope": "kabardian",
     "dialectEquivalents": {
@@ -12679,8 +12818,8 @@
     "form": "цуахъуэ",
     "ipa": "/t͡sʷaːχʷa/",
     "gloss": "kıpırdat-, yerinden oynat- (Adıgece bağlı kök)",
-    "role": "unclassified",
-    "autonomy": "unknown",
+    "role": "lexical_root",
+    "autonomy": "bound",
     "attachment": "suffix",
     "dialectScope": "kabardian",
     "dialectEquivalents": {
@@ -13081,8 +13220,8 @@
     "form": "тхьалэ",
     "ipa": "/tħaːla/",
     "gloss": "boğ-, nefessiz bırak- (fiil kökü; дэтхьэлыхьын 'boğmak')",
-    "role": "unclassified",
-    "autonomy": "unknown",
+    "role": "lexical_root",
+    "autonomy": "bound",
     "attachment": "prefix",
     "dialectScope": "kabardian",
     "dialectEquivalents": {
@@ -13127,9 +13266,9 @@
     "form": "къыдэ",
     "ipa": "/qəda/",
     "gloss": "birlikte, yanından konuşana doğru (къы- + дэ- birleşik yön öneki)",
-    "role": "unclassified",
-    "autonomy": "unknown",
-    "attachment": "suffix",
+    "role": "compound_prefix",
+    "autonomy": "bound",
+    "attachment": "prefix",
     "dialectScope": "kabardian",
     "dialectEquivalents": {
       "kabardian": "къыдэ",
@@ -13177,8 +13316,8 @@
     "form": "пхыры",
     "ipa": "/pxərə/",
     "gloss": "içinden, öteye geçerek (пхы- + -ры birleşik yön öneki)",
-    "role": "unclassified",
-    "autonomy": "unknown",
+    "role": "compound_prefix",
+    "autonomy": "bound",
     "attachment": "prefix",
     "dialectScope": "kabardian",
     "dialectEquivalents": {
@@ -13227,8 +13366,8 @@
     "form": "щӀэры",
     "ipa": "/ɕʼarə/",
     "gloss": "altından geçerek; yeniden, baştan (щӀэ- + -ры birleşik yön öneki)",
-    "role": "unclassified",
-    "autonomy": "unknown",
+    "role": "compound_prefix",
+    "autonomy": "bound",
     "attachment": "prefix",
     "dialectScope": "kabardian",
     "dialectEquivalents": {
@@ -13291,9 +13430,9 @@
     "form": "хэры",
     "ipa": "/xarə/",
     "gloss": "arasından, içinden geçerek (хэ- + -ры birleşik yön öneki)",
-    "role": "unclassified",
-    "autonomy": "unknown",
-    "attachment": "suffix",
+    "role": "compound_prefix",
+    "autonomy": "bound",
+    "attachment": "prefix",
     "dialectScope": "kabardian",
     "dialectEquivalents": {
       "kabardian": "хэры",
@@ -13335,9 +13474,9 @@
     "form": "Ӏуры",
     "ipa": "/ʔʷərə/",
     "gloss": "kenarından, yanından, ağzından geçerek (Ӏу- + -ры birleşik yön öneki)",
-    "role": "unclassified",
-    "autonomy": "unknown",
-    "attachment": "suffix",
+    "role": "compound_prefix",
+    "autonomy": "bound",
+    "attachment": "prefix",
     "dialectScope": "kabardian",
     "dialectEquivalents": {
       "kabardian": "Ӏуры",
@@ -13385,8 +13524,8 @@
     "form": "гуры",
     "ipa": "/ɡʷərə/",
     "gloss": "içsel, gönülden kavrama ve anlayış öneki (зэгурыӀуэн 'anlaşmak')",
-    "role": "unclassified",
-    "autonomy": "unknown",
+    "role": "compound_prefix",
+    "autonomy": "bound",
     "attachment": "prefix",
     "dialectScope": "kabardian",
     "dialectEquivalents": {
@@ -13437,8 +13576,8 @@
     "form": "пэры",
     "ipa": "/parə/",
     "gloss": "önünde, karşısında; önünden geçerek (пэ- + -ры birleşik yön öneki)",
-    "role": "unclassified",
-    "autonomy": "unknown",
+    "role": "compound_prefix",
+    "autonomy": "bound",
     "attachment": "prefix",
     "dialectScope": "kabardian",
     "dialectEquivalents": {
@@ -13717,8 +13856,8 @@
     "form": "бгъуры",
     "ipa": "/bʁʷərə/",
     "gloss": "yanında, yanından geçerek, yan tarafına doğru (бгъу- + -ры birleşik yön öneki)",
-    "role": "unclassified",
-    "autonomy": "unknown",
+    "role": "compound_prefix",
+    "autonomy": "bound",
     "attachment": "prefix",
     "dialectScope": "kabardian",
     "dialectEquivalents": {
@@ -13975,8 +14114,8 @@
     "form": "щхьэры",
     "ipa": "/ɕħarə/",
     "gloss": "başında, başının üzerinden; üstünden geçerek (щхьэ- + -ры birleşik yön öneki)",
-    "role": "unclassified",
-    "autonomy": "unknown",
+    "role": "compound_prefix",
+    "autonomy": "bound",
     "attachment": "prefix",
     "dialectScope": "kabardian",
     "dialectEquivalents": {
@@ -14121,8 +14260,8 @@
     "form": "пкъыры",
     "ipa": "/pqʼərə/",
     "gloss": "gövdesine, içine işleyerek; vücuttan çıkıp giderek (пкъы- + -ры birleşik yön öneki)",
-    "role": "unclassified",
-    "autonomy": "unknown",
+    "role": "compound_prefix",
+    "autonomy": "bound",
     "attachment": "prefix",
     "dialectScope": "kabardian",
     "dialectEquivalents": {
@@ -14189,8 +14328,8 @@
     "form": "кӀуэцӀыры",
     "ipa": "/kʷʼatsʼərə/",
     "gloss": "içinden, içinden geçerek (кӀуэцӀ- + -ры birleşik yön öneki; пхыры- ile eşanlamlı)",
-    "role": "unclassified",
-    "autonomy": "unknown",
+    "role": "compound_prefix",
+    "autonomy": "bound",
     "attachment": "prefix",
     "dialectScope": "kabardian",
     "dialectEquivalents": {
@@ -14243,8 +14382,8 @@
     "form": "зэхэ",
     "ipa": "/zaxa/",
     "gloss": "bir araya gelme, karışma, iç içe geçme ve topluca gerçekleşme (зэ- + хэ- birleşik yön öneki)",
-    "role": "unclassified",
-    "autonomy": "unknown",
+    "role": "compound_prefix",
+    "autonomy": "bound",
     "attachment": "prefix",
     "dialectScope": "kabardian",
     "dialectEquivalents": {
@@ -14312,8 +14451,8 @@
     "form": "зэпы",
     "ipa": "/zapə/",
     "gloss": "uç uca eklenme, karşı karşıya gelme veya ortadan ikiye ayrılma/kesilme (зэ- + пы-/пэ- birleşik yön öneki)",
-    "role": "unclassified",
-    "autonomy": "unknown",
+    "role": "compound_prefix",
+    "autonomy": "bound",
     "attachment": "prefix",
     "dialectScope": "kabardian",
     "dialectEquivalents": {
@@ -14392,8 +14531,8 @@
     "form": "къе",
     "ipa": "/qaj/",
     "gloss": "konuşana veya dolaylı nesneye doğru yönelme (къы- + е- birleşik yön öneki)",
-    "role": "unclassified",
-    "autonomy": "unknown",
+    "role": "compound_prefix",
+    "autonomy": "bound",
     "attachment": "prefix",
     "dialectScope": "kabardian",
     "dialectEquivalents": {
@@ -14508,6 +14647,534 @@
         "L-TEME"
       ],
       "notes": "GÖREV-015. Kaynak: Amaltus MORFEM Sözlüğü — 'Суффикс условно-сослагательного наклонения; -т(э) + -мэ'. ADY karşılığı kanıtsız, bilinçli boş."
+    }
+  },
+  {
+    "idStatus": "CONFIRMED",
+    "id": "M-GHEN-MOOD",
+    "form": "-гъэн",
+    "gloss": "varsayımsal / tahmin kipi eki (presumptive mood)",
+    "role": "inflectional",
+    "autonomy": "bound",
+    "attachment": "suffix",
+    "dialectScope": "kabardian",
+    "allomorphs": [
+      {
+        "surfaceForm": "-гъэнт",
+        "condition": "geçmiş varsayımsal çekim",
+        "conditionType": "morphophonological",
+        "certainty": "attested",
+        "sources": [
+          {
+            "sourceId": "WIKTIONARY",
+            "evidenceType": "corpus",
+            "verification": "claimed"
+          }
+        ]
+      },
+      {
+        "surfaceForm": "-гъэнкъэ",
+        "condition": "olumsuz/soru varsayımsal çekim",
+        "conditionType": "morphophonological",
+        "certainty": "attested",
+        "sources": [
+          {
+            "sourceId": "WIKTIONARY",
+            "evidenceType": "corpus",
+            "verification": "claimed"
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "AMALTUS_MORF",
+        "evidenceType": "bibliographic",
+        "verification": "claimed",
+        "reviewNote": "Формообразующие суффиксы, выражающие наклонения."
+      },
+      {
+        "sourceId": "WIKTIONARY",
+        "evidenceType": "corpus",
+        "verification": "claimed",
+        "reviewNote": "AG-DICT-MORPH-CORPUS-026: 14.040 fiil / 373.848 temiz çekim satırı."
+      }
+    ],
+    "notes": "AG-DICT-M3-UNBLOCK-028 ile eklendi (Tier 1 işlevsel birebir çok-kaynaklı aday).",
+    "legacy": {
+      "origin": "AG-DICT-M3-UNBLOCK-028",
+      "type": "grammatical"
+    }
+  },
+  {
+    "idStatus": "CONFIRMED",
+    "id": "M-RET-OPT",
+    "form": "-рэт",
+    "gloss": "istek / dilek kipi eki (optative / desiderative mood)",
+    "role": "inflectional",
+    "autonomy": "bound",
+    "attachment": "suffix",
+    "dialectScope": "kabardian",
+    "sources": [
+      {
+        "sourceId": "AMALTUS_MORF",
+        "evidenceType": "bibliographic",
+        "verification": "claimed",
+        "reviewNote": "Формообразующие суффиксы, выражающие наклонения."
+      },
+      {
+        "sourceId": "WIKTIONARY",
+        "evidenceType": "corpus",
+        "verification": "claimed",
+        "reviewNote": "AG-DICT-MORPH-CORPUS-026: 14.040 fiil / 186.925 temiz çekim satırı."
+      }
+    ],
+    "notes": "AG-DICT-M3-UNBLOCK-028 ile eklendi (Tier 1 işlevsel birebir çok-kaynaklı aday).",
+    "legacy": {
+      "origin": "AG-DICT-M3-UNBLOCK-028",
+      "type": "grammatical"
+    }
+  },
+  {
+    "idStatus": "CONFIRMED",
+    "id": "M-TEMI-CONC",
+    "form": "-тэми",
+    "gloss": "ödünleyici / karşıt-olgu eki (concessive / counterfactual)",
+    "role": "inflectional",
+    "autonomy": "bound",
+    "attachment": "suffix",
+    "dialectScope": "kabardian",
+    "allomorphs": [
+      {
+        "surfaceForm": "-тэмэ",
+        "condition": "şart / karşıt-olgu çekimi",
+        "conditionType": "morphophonological",
+        "certainty": "attested",
+        "sources": [
+          {
+            "sourceId": "WIKTIONARY",
+            "evidenceType": "corpus",
+            "verification": "claimed"
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "AMALTUS_MORF",
+        "evidenceType": "bibliographic",
+        "verification": "claimed",
+        "reviewNote": "Формообразующие суффиксы, выражающие наклонения."
+      },
+      {
+        "sourceId": "WIKTIONARY",
+        "evidenceType": "corpus",
+        "verification": "claimed",
+        "reviewNote": "AG-DICT-MORPH-CORPUS-026: 14.114 fiil / 944.813 temiz çekim satırı."
+      }
+    ],
+    "notes": "AG-DICT-M3-UNBLOCK-028 ile eklendi (Tier 1 işlevsel birebir çok-kaynaklı aday).",
+    "legacy": {
+      "origin": "AG-DICT-M3-UNBLOCK-028",
+      "type": "grammatical"
+    }
+  },
+  {
+    "idStatus": "CONFIRMED",
+    "id": "M-GHA-PAST",
+    "form": "-гъа",
+    "gloss": "geçmiş zaman / bitmişlik eki (past tense)",
+    "role": "inflectional",
+    "autonomy": "bound",
+    "attachment": "suffix",
+    "dialectScope": "kabardian",
+    "sources": [
+      {
+        "sourceId": "AMALTUS_MORF",
+        "evidenceType": "bibliographic",
+        "verification": "claimed",
+        "reviewNote": "Формообразующие суффиксы, выражающие время."
+      },
+      {
+        "sourceId": "WIKTIONARY",
+        "evidenceType": "corpus",
+        "verification": "claimed",
+        "reviewNote": "AG-DICT-MORPH-CORPUS-026: 14.077 fiil / 83.426 temiz çekim biçimi."
+      }
+    ],
+    "notes": "AG-DICT-M3-UNBLOCK-028 ile eklendi (Tier 1 işlevsel birebir çok-kaynaklı aday; LemmaBuilderV2/VerbDecompiler destekli).",
+    "legacy": {
+      "origin": "AG-DICT-M3-UNBLOCK-028",
+      "type": "grammatical"
+    }
+  },
+  {
+    "idStatus": "CONFIRMED",
+    "id": "M-YE-DAT",
+    "form": "е-",
+    "gloss": "yönelme / dolaylı nesne öneki (dative / directive)",
+    "role": "inflectional",
+    "autonomy": "bound",
+    "attachment": "prefix",
+    "dialectScope": "kabardian",
+    "allomorphs": [
+      {
+        "surfaceForm": "й-",
+        "condition": "ünlü öncesi / indirgenmiş biçim",
+        "conditionType": "phonological",
+        "certainty": "inferred"
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "WIKTIONARY",
+        "evidenceType": "corpus",
+        "verification": "claimed",
+        "reviewNote": "AG-DICT-MORPH-CORPUS-026: 710 fiil / 528.795 temiz çekim satırı. Amaltus maddesi sıfat kökü homonimidir."
+      }
+    ],
+    "notes": "AG-DICT-M3-UNBLOCK-028 ile eklendi (korpus + yerel parser doğrulamalı).",
+    "legacy": {
+      "origin": "AG-DICT-M3-UNBLOCK-028",
+      "type": "prefix"
+    }
+  },
+  {
+    "idStatus": "CONFIRMED",
+    "id": "M-MY-NEG",
+    "form": "мы-",
+    "gloss": "olumsuzluk öneki (emir / sıfat-fiil / zarf-fiil)",
+    "role": "inflectional",
+    "autonomy": "bound",
+    "attachment": "prefix",
+    "dialectScope": "both",
+    "sources": [
+      {
+        "sourceId": "WIKTIONARY",
+        "evidenceType": "corpus",
+        "verification": "claimed",
+        "reviewNote": "AG-DICT-MORPH-CORPUS-026: 14.113 fiil / 2.241.404 temiz çekim satırı. M-MY (yaban elması) homonimiyle ayrı tutulur."
+      },
+      {
+        "sourceId": "AIG_2006",
+        "locator": "0.Ady-Ady_AIG.json#мы-; 33.Ady-Rus-1960.json#мы",
+        "evidenceType": "bibliographic",
+        "verification": "claimed",
+        "reviewNote": "AG-DICT-ADY-MORPH-EVIDENCE-031: AIG_FAM negation prefix мы-."
+      },
+      {
+        "sourceId": "THREEVOL_ADY",
+        "locator": "30.Ady-Rus_ThreeVolumes.json#мы (МЫ1)",
+        "evidenceType": "bibliographic",
+        "verification": "claimed",
+        "reviewNote": "AG-DICT-ADY-MORPH-EVIDENCE-031: THREEVOL_FAM negation prefix мы-."
+      },
+      {
+        "sourceId": "HUVAJ_2007",
+        "locator": "8.Ady-Tur_Huvaj.json#мы-",
+        "evidenceType": "bibliographic",
+        "verification": "claimed",
+        "reviewNote": "AG-DICT-ADY-MORPH-EVIDENCE-031: HUVAJ_FAM olumsuzluk öneki мы-."
+      }
+    ],
+    "notes": "AG-DICT-M3-UNBLOCK-028 ile eklendi (korpus + VerbPrefixDecompiler destekli; M-MY isim kaydından ayrıdır).",
+    "legacy": {
+      "origin": "AG-DICT-M3-UNBLOCK-028",
+      "type": "prefix"
+    },
+    "dialectEquivalents": {
+      "adyghe": "мы-",
+      "kabardian": "мы-"
+    }
+  },
+  {
+    "idStatus": "CONFIRMED",
+    "id": "M-PY-PREV",
+    "form": "пы-",
+    "gloss": "ucunda / üzerinde / temas lokatif preverbü",
+    "role": "inflectional",
+    "autonomy": "bound",
+    "attachment": "prefix",
+    "dialectScope": "kabardian",
+    "allomorphs": [
+      {
+        "surfaceForm": "пэ-",
+        "condition": "bağlamsal ünlü varyantı",
+        "conditionType": "morphophonological",
+        "certainty": "inferred"
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "WIKTIONARY",
+        "evidenceType": "corpus",
+        "verification": "claimed",
+        "reviewNote": "AG-DICT-MORPH-CORPUS-026: 250 fiil / 197.343 temiz çekim satırı. M-PY (bağlı kök, suffix) kaydından ayrıdır."
+      }
+    ],
+    "notes": "AG-DICT-M3-UNBLOCK-028 ile eklendi (korpus + VerbPrefixDecompiler destekli; M-PY kaydından ayrıdır).",
+    "legacy": {
+      "origin": "AG-DICT-M3-UNBLOCK-028",
+      "type": "prefix"
+    }
+  },
+  {
+    "idStatus": "CONFIRMED",
+    "id": "M-SH1E-PREV",
+    "form": "щӀэ-",
+    "gloss": "altında / altında-içinde lokatif preverbü",
+    "role": "inflectional",
+    "autonomy": "bound",
+    "attachment": "prefix",
+    "dialectScope": "kabardian",
+    "allomorphs": [
+      {
+        "surfaceForm": "щӀы-",
+        "condition": "ünsüz öncesi alomorf",
+        "conditionType": "phonological",
+        "certainty": "attested",
+        "sources": [
+          {
+            "sourceId": "WIKTIONARY",
+            "evidenceType": "corpus",
+            "verification": "claimed"
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "WIKTIONARY",
+        "evidenceType": "corpus",
+        "verification": "claimed",
+        "reviewNote": "AG-DICT-MORPH-CORPUS-026: 442 fiil / 338.858 temiz çekim satırı. M-SH1E/M-SH1E2 soneklerinden ve M-SH1Y (toprak) kökünden ayrıdır."
+      }
+    ],
+    "notes": "AG-DICT-M3-UNBLOCK-028 ile eklendi (korpus + VerbPrefixDecompiler destekli).",
+    "legacy": {
+      "origin": "AG-DICT-M3-UNBLOCK-028",
+      "type": "prefix"
+    }
+  },
+  {
+    "idStatus": "CONFIRMED",
+    "id": "M-A-PERF",
+    "form": "-а",
+    "gloss": "perfekt / geçmiş zaman eki",
+    "role": "inflectional",
+    "autonomy": "bound",
+    "attachment": "suffix",
+    "dialectScope": "kabardian",
+    "allomorphs": [
+      {
+        "surfaceForm": "-ащ",
+        "condition": "olumlu bildirme ekiyle birlikte",
+        "conditionType": "morphophonological",
+        "certainty": "attested",
+        "sources": [
+          {
+            "sourceId": "WIKTIONARY",
+            "evidenceType": "corpus",
+            "verification": "claimed"
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "WIKTIONARY",
+        "evidenceType": "corpus",
+        "verification": "claimed",
+        "reviewNote": "AG-DICT-MORPH-CORPUS-026: 13.874 fiil / 1.096.249 temiz çekim satırı."
+      }
+    ],
+    "notes": "AG-DICT-M3-UNBLOCK-028 ile eklendi (korpus + VerbConjugator/LemmaBuilderV2 destekli).",
+    "legacy": {
+      "origin": "AG-DICT-M3-UNBLOCK-028",
+      "type": "grammatical"
+    }
+  },
+  {
+    "idStatus": "CONFIRMED",
+    "id": "M-KE-QNEG",
+    "form": "-къэ",
+    "gloss": "olumsuz soru eki (negative interrogative)",
+    "role": "inflectional",
+    "autonomy": "bound",
+    "attachment": "suffix",
+    "dialectScope": "kabardian",
+    "sources": [
+      {
+        "sourceId": "WIKTIONARY",
+        "evidenceType": "corpus",
+        "verification": "claimed",
+        "reviewNote": "AG-DICT-MORPH-CORPUS-026: 13.995 fiil / 1.306.469 temiz çekim satırı. M-KE yönelim önekinden ayrıdır."
+      }
+    ],
+    "notes": "AG-DICT-M3-UNBLOCK-028 ile eklendi (korpus doğrulamalı; M-KE önek kaydından ayrıdır).",
+    "legacy": {
+      "origin": "AG-DICT-M3-UNBLOCK-028",
+      "type": "grammatical"
+    }
+  },
+  {
+    "idStatus": "CONFIRMED",
+    "id": "M-T-IMPF",
+    "form": "-т",
+    "gloss": "imperfekt / geçmiş zaman eki",
+    "role": "inflectional",
+    "autonomy": "bound",
+    "attachment": "suffix",
+    "dialectScope": "kabardian",
+    "allomorphs": [
+      {
+        "surfaceForm": "-рт",
+        "condition": "şimdiki zaman -р ekiyle birlikte",
+        "conditionType": "morphophonological",
+        "certainty": "attested",
+        "sources": [
+          {
+            "sourceId": "WIKTIONARY",
+            "evidenceType": "corpus",
+            "verification": "claimed"
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "WIKTIONARY",
+        "evidenceType": "corpus",
+        "verification": "claimed",
+        "reviewNote": "AG-DICT-MORPH-CORPUS-026: 14.110 fiil / 376.086 temiz çekim satırı."
+      }
+    ],
+    "notes": "AG-DICT-M3-UNBLOCK-028 ile eklendi (korpus + VerbConjugator/LemmaBuilderV2 destekli).",
+    "legacy": {
+      "origin": "AG-DICT-M3-UNBLOCK-028",
+      "type": "grammatical"
+    }
+  },
+  {
+    "idStatus": "CONFIRMED",
+    "id": "M-SHWO-2PL-ADY",
+    "form": "шъо-",
+    "gloss": "2. çoğul şahıs fiil öneki (Adığece)",
+    "role": "inflectional",
+    "autonomy": "bound",
+    "attachment": "prefix",
+    "dialectScope": "adyghe",
+    "dialectEquivalents": {
+      "adyghe": "шъо-",
+      "kabardian": "фэ-"
+    },
+    "allomorphs": [
+      {
+        "surfaceForm": "шъу-",
+        "dialect": "adyghe",
+        "condition": "ünsüz öncesi / geçmiş zaman varyantı",
+        "conditionType": "phonological",
+        "certainty": "attested"
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "AIG_2006",
+        "locator": "0.Ady-Ady_AIG.json#шъо-, #шъу; 33.Ady-Rus-1960.json#шъо-",
+        "evidenceType": "bibliographic",
+        "verification": "claimed",
+        "reviewNote": "AIG_FAM (tek aile olarak sayıldı): глагольная приставка, означает 2 л. множ. числа (ШъошӀэ, Шъолъэгъу, ШъукӀуагъ)."
+      },
+      {
+        "sourceId": "THREEVOL_ADY",
+        "locator": "30.Ady-Rus_ThreeVolumes.json#шъо (ШЪО1)",
+        "evidenceType": "bibliographic",
+        "verification": "claimed",
+        "reviewNote": "THREEVOL_FAM (bağımsız 2. aile): Глагольная приставка 2-го лица множ. числа в значении вы (Шъо-кӀо, шъо-шӀэ, шъо-хьы)."
+      }
+    ],
+    "notes": "AG-DICT-ADY-MORPH-EVIDENCE-031 Batch 1 ile eklendi (2 bağımsız ADY sözlük ailesi doğrulamalı).",
+    "legacy": {
+      "origin": "AG-DICT-ADY-MORPH-EVIDENCE-031",
+      "type": "prefix"
+    }
+  },
+  {
+    "idStatus": "CONFIRMED",
+    "id": "M-MA-3SG-ADY",
+    "form": "ма-",
+    "gloss": "3. tekil şahıs dinamik şimdiki zaman fiil öneki (Adığece)",
+    "role": "inflectional",
+    "autonomy": "bound",
+    "attachment": "prefix",
+    "dialectScope": "adyghe",
+    "dialectEquivalents": {
+      "adyghe": "ма-"
+    },
+    "sources": [
+      {
+        "sourceId": "AIG_2006",
+        "locator": "0.Ady-Ady_AIG.json#ма-",
+        "evidenceType": "bibliographic",
+        "verification": "claimed",
+        "reviewNote": "AIG_FAM: личный аффикс 3-го лица одноличных глаголов в настоящем времени."
+      },
+      {
+        "sourceId": "THREEVOL_ADY",
+        "locator": "30.Ady-Rus_ThreeVolumes.json#ма (МА2)",
+        "evidenceType": "bibliographic",
+        "verification": "claimed",
+        "reviewNote": "THREEVOL_FAM (bağımsız 2. aile): Показатель динамичности глаголов 3-го лица. M-ME (мэ- olumsuzluk öneki) ile ayrı tutulur."
+      }
+    ],
+    "notes": "AG-DICT-ADY-MORPH-EVIDENCE-031 Batch 1 ile eklendi (2 bağımsız ADY sözlük ailesi doğrulamalı; M-ME ile ayrı morfem).",
+    "legacy": {
+      "origin": "AG-DICT-ADY-MORPH-EVIDENCE-031",
+      "type": "prefix"
+    }
+  },
+  {
+    "idStatus": "CONFIRMED",
+    "id": "M-FE-BEN-ADY",
+    "form": "фэ-",
+    "gloss": "yarar/versiyon (benefactive) fiil öneki (Adığece)",
+    "role": "inflectional",
+    "autonomy": "bound",
+    "attachment": "prefix",
+    "dialectScope": "adyghe",
+    "dialectEquivalents": {
+      "adyghe": "фэ-",
+      "kabardian": "хуэ-"
+    },
+    "allomorphs": [
+      {
+        "surfaceForm": "ф-",
+        "dialect": "adyghe",
+        "condition": "ünlü/kök öncesi indirgenmiş biçim",
+        "conditionType": "phonological",
+        "certainty": "attested"
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "AIG_2006",
+        "locator": "0.Ady-Ady_AIG.json#ф; 33.Ady-Rus-1960.json#ф-",
+        "evidenceType": "bibliographic",
+        "verification": "claimed",
+        "reviewNote": "AIG_FAM (tek aile olarak sayıldı): глагол приставк зыфашӀэрэр къегъэлъагъо; аффикс, выражающий версию."
+      },
+      {
+        "sourceId": "THREEVOL_ADY",
+        "locator": "30.Ady-Rus_ThreeVolumes.json#фэ (ФЭ1)",
+        "evidenceType": "bibliographic",
+        "verification": "claimed",
+        "reviewNote": "THREEVOL_FAM (bağımsız 2. aile): Глагольный префикс. Показывает, что действие совершается для (ради, в пользу) кого-л. M-FE (-фэ soneki) ile ayrı tutulur."
+      }
+    ],
+    "notes": "AG-DICT-ADY-MORPH-EVIDENCE-031 Batch 1 ile eklendi (2 bağımsız ADY sözlük ailesi doğrulamalı; M-FE sonekiyle homonim ayrımı korunur).",
+    "legacy": {
+      "origin": "AG-DICT-ADY-MORPH-EVIDENCE-031",
+      "type": "prefix"
     }
   }
 ]
