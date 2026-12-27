@@ -31,6 +31,11 @@ import {
   type CanonicalLexemeRecord,
   type CanonicalSenseRecord,
 } from '@/lib/linguistic/canonicalLexemesCache';
+import {
+  isStaleSingleSenseLegacyClone,
+  resolveCanonicalTranslation,
+  resolveSenseTranslationField,
+} from '@/lib/search/translationFieldResolver';
 
 export type SearchMatchType =
   | 'exact_form'
@@ -148,6 +153,63 @@ interface CachedSearchIndex {
   /** SEARCH-PREFIX-INDEX-001: sorted formNorm entries (code-unit order) for `baslayan` prefix ranges */
   formPrefixKeys: string[];
   formPrefixRecIdx: number[];
+  /** AG-DICT-FINAL-DELIVERY-088: lossless 256-bit (8 x Int32) bigram bloom filter over trJoined+otherJoined */
+  translationBloom: Int32Array;
+}
+
+const BLOOM_WORDS = 8;
+
+function addBigramsToBloom(bloom: Int32Array, base: number, s: string): void {
+  const len = s.length;
+  if (len < 2) return;
+  let c0 = s.charCodeAt(0);
+  for (let j = 1; j < len; j++) {
+    const c1 = s.charCodeAt(j);
+    if (c0 !== 10 && c1 !== 10) {
+      const h = ((c0 * 31 + c1) ^ (c0 >>> 3)) & 255;
+      bloom[base + (h >>> 5)] |= 1 << (h & 31);
+    }
+    c0 = c1;
+  }
+}
+
+export interface BigramBloomFilter {
+  wIdx: number[];
+  wBit: number[];
+}
+
+export function buildBigramQueryFilter(q: string): BigramBloomFilter | null {
+  if (q.length < 2) return null;
+  const words = new Int32Array(BLOOM_WORDS);
+  for (let j = 0; j < q.length - 1; j++) {
+    const c0 = q.charCodeAt(j);
+    const c1 = q.charCodeAt(j + 1);
+    if (c0 === 10 || c1 === 10) continue;
+    const h = ((c0 * 31 + c1) ^ (c0 >>> 3)) & 255;
+    words[h >>> 5] |= 1 << (h & 31);
+  }
+  const wIdx: number[] = [];
+  const wBit: number[] = [];
+  for (let w = 0; w < BLOOM_WORDS; w++) {
+    if (words[w] !== 0) {
+      wIdx.push(w);
+      wBit.push(words[w]);
+    }
+  }
+  return wIdx.length > 0 ? { wIdx, wBit } : null;
+}
+
+export function matchesBigramFilter(
+  bloom: Int32Array,
+  base: number,
+  filter: BigramBloomFilter | null,
+): boolean {
+  if (!filter) return true;
+  const { wIdx, wBit } = filter;
+  for (let j = 0; j < wIdx.length; j++) {
+    if ((bloom[base + wIdx[j]] & wBit[j]) !== wBit[j]) return false;
+  }
+  return true;
 }
 
 const NUMBERED_SENSE_SPLIT_RE = /(?:^|\s)\d+[.)]\s*/g;
@@ -276,14 +338,15 @@ function resolveCanonicalDialect(lex: CanonicalLexemeRecord): 'KBD' | 'ADY' | 'C
 export function extractStructuredSenses(lex: CanonicalLexemeRecord): StructuredSenseDTO[] {
   if (!Array.isArray(lex.senses) || lex.senses.length === 0) return [];
   const out: StructuredSenseDTO[] = [];
+  const senseCount = lex.senses.length;
   for (const raw of lex.senses) {
     if (!raw || typeof raw !== 'object') continue;
     const s = raw as CanonicalSenseRecord;
     const dto: StructuredSenseDTO = {};
-    const tr = formatField(s.tr ?? (s.lang === 'tr' ? s.gloss : undefined));
-    const en = formatField(s.en ?? (s.lang === 'en' ? s.gloss : undefined));
-    const ru = formatField(s.ru ?? (s.lang === 'ru' ? s.gloss : undefined));
-    const ar = formatField(s.ar ?? s.translations?.ar ?? (s.lang === 'ar' ? s.gloss : undefined));
+    const tr = isStaleSingleSenseLegacyClone(lex, s, 'tr', senseCount) ? '' : resolveSenseTranslationField(s, 'tr');
+    const en = isStaleSingleSenseLegacyClone(lex, s, 'en', senseCount) ? '' : resolveSenseTranslationField(s, 'en');
+    const ru = isStaleSingleSenseLegacyClone(lex, s, 'ru', senseCount) ? '' : resolveSenseTranslationField(s, 'ru');
+    const ar = isStaleSingleSenseLegacyClone(lex, s, 'ar', senseCount) ? '' : resolveSenseTranslationField(s, 'ar');
     const conceptId = typeof s.conceptId === 'string' && s.conceptId.trim() ? s.conceptId.trim() : undefined;
     if (tr) dto.tr = tr;
     if (en) dto.en = en;
@@ -419,6 +482,10 @@ function ensureSearchIndex(): CachedSearchIndex {
     }
   };
 
+  const translationBloom = new Int32Array(list.length * BLOOM_WORDS);
+  const trTokensSet = new Set<string>();
+  const otherTokensSet = new Set<string>();
+
   for (let i = 0; i < list.length; i++) {
     const lex = list[i];
     exactById.set(lex.id, lex);
@@ -438,40 +505,43 @@ function ensureSearchIndex(): CachedSearchIndex {
       }
     }
 
-    const trTokensSet = new Set<string>();
-    const otherTokensSet = new Set<string>();
+    trTokensSet.clear();
+    otherTokensSet.clear();
 
-    const trVal = lex.translations?.tr;
-    const enVal = lex.translations?.en;
-    const ruVal = lex.translations?.ru;
-    const arVal = lex.translations?.ar;
+    const trVal = resolveCanonicalTranslation(lex, 'tr');
+    const enVal = resolveCanonicalTranslation(lex, 'en');
+    const ruVal = resolveCanonicalTranslation(lex, 'ru');
+    const arVal = resolveCanonicalTranslation(lex, 'ar');
 
     collectGlossTokensInto(trVal, 'tr', trTokensSet);
-    if (lex.tr && lex.tr !== trVal) collectGlossTokensInto(lex.tr, 'tr', trTokensSet);
-    if (lex.meaning && lex.meaning !== trVal && lex.meaning !== lex.tr) collectGlossTokensInto(lex.meaning, 'tr', trTokensSet);
-
     collectGlossTokensInto(enVal, 'en', otherTokensSet);
-    if (lex.en && lex.en !== enVal) collectGlossTokensInto(lex.en, 'en', otherTokensSet);
     collectGlossTokensInto(ruVal, 'en', otherTokensSet);
-    if (lex.ru && lex.ru !== ruVal) collectGlossTokensInto(lex.ru, 'en', otherTokensSet);
     collectGlossTokensInto(arVal, 'en', otherTokensSet);
-    if (lex.ar && lex.ar !== arVal) collectGlossTokensInto(lex.ar, 'en', otherTokensSet);
     if (lex.literalMeaning) collectGlossTokensInto(lex.literalMeaning, 'en', otherTokensSet);
 
     if (Array.isArray(lex.senses)) {
-      for (let si = 0; si < lex.senses.length; si++) {
+      const senseCount = lex.senses.length;
+      for (let si = 0; si < senseCount; si++) {
         const s = lex.senses[si];
         if (!s || typeof s !== 'object') continue;
-        if (s.tr && s.tr !== trVal && s.tr !== lex.tr) collectGlossTokensInto(s.tr, 'tr', trTokensSet);
-        if (s.en && s.en !== enVal && s.en !== lex.en) collectGlossTokensInto(s.en, 'en', otherTokensSet);
-        if (s.ru && s.ru !== ruVal && s.ru !== lex.ru) collectGlossTokensInto(s.ru, 'en', otherTokensSet);
-        const sar = s.ar ?? s.translations?.ar;
-        if (sar && sar !== arVal && sar !== lex.ar) collectGlossTokensInto(sar, 'en', otherTokensSet);
+        const sTr = isStaleSingleSenseLegacyClone(lex, s, 'tr', senseCount) ? '' : resolveSenseTranslationField(s, 'tr');
+        const sEn = isStaleSingleSenseLegacyClone(lex, s, 'en', senseCount) ? '' : resolveSenseTranslationField(s, 'en');
+        const sRu = isStaleSingleSenseLegacyClone(lex, s, 'ru', senseCount) ? '' : resolveSenseTranslationField(s, 'ru');
+        const sAr = isStaleSingleSenseLegacyClone(lex, s, 'ar', senseCount) ? '' : resolveSenseTranslationField(s, 'ar');
+        if (sTr && sTr !== trVal) collectGlossTokensInto(sTr, 'tr', trTokensSet);
+        if (sEn && sEn !== enVal) collectGlossTokensInto(sEn, 'en', otherTokensSet);
+        if (sRu && sRu !== ruVal) collectGlossTokensInto(sRu, 'en', otherTokensSet);
+        if (sAr && sAr !== arVal) collectGlossTokensInto(sAr, 'en', otherTokensSet);
       }
     }
 
     const trTokens = Array.from(trTokensSet);
     const otherTokens = Array.from(otherTokensSet);
+    const trJoined = trTokens.join('\n');
+    const otherJoined = otherTokens.join('\n');
+    const bloomBase = records.length << 3;
+    addBigramsToBloom(translationBloom, bloomBase, trJoined);
+    addBigramsToBloom(translationBloom, bloomBase, otherJoined);
     const dialect = resolveCanonicalDialect(lex);
     const conceptId = typeof lex.conceptId === 'string' ? lex.conceptId.trim() : '';
 
@@ -482,8 +552,8 @@ function ensureSearchIndex(): CachedSearchIndex {
       formKey,
       trTokens,
       otherTokens,
-      trJoined: trTokens.join('\n'),
-      otherJoined: otherTokens.join('\n'),
+      trJoined,
+      otherJoined,
       isLemma: lex.isLemma === true,
       formLen: String(lex.form || '').length,
       dialect,
@@ -518,10 +588,12 @@ function ensureSearchIndex(): CachedSearchIndex {
     }
   };
 
+  const cTrSet = new Set<string>();
+  const cOtherSet = new Set<string>();
   for (const [cid, c] of conceptsMap.entries()) {
     if (c.status && c.status !== 'active') continue;
-    const cTrSet = new Set<string>();
-    const cOtherSet = new Set<string>();
+    cTrSet.clear();
+    cOtherSet.clear();
     collectGlossTokensInto(c.tr, 'tr', cTrSet);
     collectGlossTokensInto(c.en, 'en', cOtherSet);
     collectGlossTokensInto(c.ru, 'en', cOtherSet);
@@ -546,6 +618,7 @@ function ensureSearchIndex(): CachedSearchIndex {
     formPrefixKeys[e] = formEntries[e].k;
     formPrefixRecIdx[e] = formEntries[e].i;
   }
+
   lastAuxBuildMs = Math.round(((typeof performance !== 'undefined' ? performance.now() : Date.now()) - tAux0) * 10) / 10;
 
   cachedIndex = {
@@ -560,6 +633,7 @@ function ensureSearchIndex(): CachedSearchIndex {
     conceptsMap,
     formPrefixKeys,
     formPrefixRecIdx,
+    translationBloom,
   };
   const t1 = typeof performance !== 'undefined' ? performance.now() : Date.now();
   lastBuildMs = Math.round((t1 - t0) * 10) / 10;
@@ -657,8 +731,8 @@ export function computeSearchConfidence(
 }
 
 function isReciprocalOnlyOtherLeak(rec: SearchRecord): boolean {
-  const en = formatField(rec.lex.translations?.en ?? rec.lex.en);
-  const tr = formatField(rec.lex.translations?.tr ?? rec.lex.tr ?? rec.lex.meaning);
+  const en = resolveCanonicalTranslation(rec.lex, 'en');
+  const tr = resolveCanonicalTranslation(rec.lex, 'tr');
   if (!RECIPROCAL_EN_RE.test(en)) return false;
   const cleanedEn = en.replace(/\beach other\b/gi, ' ');
   return !STANDALONE_OTHER_RE.test(cleanedEn) && !STANDALONE_OTHER_RE.test(tr);
@@ -667,8 +741,8 @@ function isReciprocalOnlyOtherLeak(rec: SearchRecord): boolean {
 function rankConceptMemberForConcept(conceptId: string) {
   if (conceptId === 'PUT') {
     return (a: SearchRecord, b: SearchRecord): number => {
-      const aCaus = /^causative/i.test(formatField(a.lex.translations?.en ?? a.lex.en)) ? 1 : 0;
-      const bCaus = /^causative/i.test(formatField(b.lex.translations?.en ?? b.lex.en)) ? 1 : 0;
+      const aCaus = /^causative/i.test(resolveCanonicalTranslation(a.lex, 'en')) ? 1 : 0;
+      const bCaus = /^causative/i.test(resolveCanonicalTranslation(b.lex, 'en')) ? 1 : 0;
       if (aCaus !== bCaus) return aCaus - bCaus;
       const aLen = a.formLen;
       const bLen = b.formLen;
@@ -692,7 +766,7 @@ function toMemberDTO(
 ): CrossDialectMemberDTO {
   const lex = rec.lex;
   const provenance = options.provenance ?? 'direct';
-  const translations = lex.translations || {};
+  const arText = resolveCanonicalTranslation(lex, 'ar');
   const resolvedSources = resolveCanonicalLexemeSources(lex);
   const effectiveSourceCount = Math.max(rec.sourceCount, resolvedSources.length);
   return {
@@ -701,10 +775,10 @@ function toMemberDTO(
     dialect: options.overrideDialect ?? rec.dialect,
     ipa: typeof lex.ipa === 'string' && lex.ipa ? lex.ipa : null,
     pos: typeof (lex.pos || lex.partOfSpeech) === 'string' ? String(lex.pos || lex.partOfSpeech) : null,
-    tr: formatField(translations.tr ?? lex.tr ?? lex.meaning),
-    en: formatField(translations.en ?? lex.en),
-    ru: formatField(translations.ru ?? lex.ru),
-    ...(formatField(translations.ar ?? lex.ar) ? { ar: formatField(translations.ar ?? lex.ar) } : {}),
+    tr: resolveCanonicalTranslation(lex, 'tr'),
+    en: resolveCanonicalTranslation(lex, 'en'),
+    ru: resolveCanonicalTranslation(lex, 'ru'),
+    ...(arText ? { ar: arText } : {}),
     senses: extractStructuredSenses(lex),
     resolvedSources,
     provenance,
@@ -894,11 +968,11 @@ function buildConceptCrossDialectMatch(
 
   const labelEn =
     (typeof concept?.en === 'string' && concept.en.trim()) ||
-    members.find((m) => formatField(m.lex.translations?.en))?.lex.translations?.en?.toString() ||
+    members.map((m) => resolveCanonicalTranslation(m.lex, 'en')).find(Boolean) ||
     '';
   const labelRu =
     (typeof concept?.ru === 'string' && concept.ru.trim()) ||
-    members.find((m) => formatField(m.lex.translations?.ru))?.lex.translations?.ru?.toString() ||
+    members.map((m) => resolveCanonicalTranslation(m.lex, 'ru')).find(Boolean) ||
     '';
 
   const senseBuckets = buildSenseBuckets(kbd, ady, common);
@@ -1075,8 +1149,11 @@ export function searchMultilingualCrossDialect(
     const allowContains = mode === 'iceren' || rawLower.length >= 3;
     const allowCircContains = mode === 'iceren' && q.length >= 2;
     const maxBucket = limit * 4;
+    const trBloom = buildBigramQueryFilter(rawLower);
+    const enBloom = rawEnLower !== rawLower ? buildBigramQueryFilter(rawEnLower) : trBloom;
 
-    for (const rec of idx.records) {
+    for (let i = 0; i < idx.records.length; i++) {
+      const rec = idx.records[i];
       const form = rec.formNorm;
       if (form) {
         if (
@@ -1091,6 +1168,13 @@ export function searchMultilingualCrossDialect(
       }
 
       if (translationExactSet.has(rec)) continue;
+      const base = i << 3;
+      if (
+        !matchesBigramFilter(idx.translationBloom, base, trBloom) &&
+        (enBloom === trBloom || !matchesBigramFilter(idx.translationBloom, base, enBloom))
+      ) {
+        continue;
+      }
 
       if (rec.trJoined.includes(rawLower) || rec.otherJoined.includes(rawEnLower)) {
         let isStart = false;
@@ -1146,7 +1230,17 @@ export function searchMultilingualCrossDialect(
   // contents and ordering are identical to the previous eager behavior.
   if (mode === 'baslayan' && lexemeMatches.length < limit) {
     const allowContains = rawLower.length >= 3;
-    for (const rec of idx.records) {
+    const trBloom = buildBigramQueryFilter(rawLower);
+    const enBloom = rawEnLower !== rawLower ? buildBigramQueryFilter(rawEnLower) : trBloom;
+    for (let i = 0; i < idx.records.length; i++) {
+      const base = i << 3;
+      if (
+        !matchesBigramFilter(idx.translationBloom, base, trBloom) &&
+        (enBloom === trBloom || !matchesBigramFilter(idx.translationBloom, base, enBloom))
+      ) {
+        continue;
+      }
+      const rec = idx.records[i];
       if (translationExactSet.has(rec)) continue;
 
       if (rec.trJoined.includes(rawLower) || rec.otherJoined.includes(rawEnLower)) {

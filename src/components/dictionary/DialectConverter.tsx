@@ -17,6 +17,7 @@ import { ScriptConverterBar } from '@/components/dictionary/ScriptConverterBar';
 import { SozlukWorkspaceShell } from '@/components/dictionary/SozlukWorkspaceShell';
 import { RadixScrollArea, RadixTooltip } from '@/components/ui/radix';
 import type { OrthographyDialect } from '@/lib/scriptConverter';
+import { resolveCanonicalTranslation } from '@/lib/search/translationFieldResolver';
 
 interface LexemeMatchInfo {
   id: string;
@@ -161,7 +162,7 @@ export function DialectConverterComponent() {
                 found = {
                   id: String(first.id),
                   form: String(first.word || first.form || candidate),
-                  meaningTr: first.meaningTr || first.meaning || first.translations?.tr?.[0],
+                  meaningTr: resolveCanonicalTranslation(first, 'tr') || first.meaningTr || undefined,
                 };
                 break;
               }

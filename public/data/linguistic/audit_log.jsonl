@@ -78,3 +78,4 @@
 {"action": "faz2_adim78_grup11_12", "added_roots": 29, "total_roots": 4303, "linked_lexemes": 39, "loan_linked": 0, "added_families": 17, "removed_empty_wfs": 1, "total_families": 7577, "native_empty_root": 693}
 {"action": "faz2_adim79_grup11_12", "added_roots": 18, "total_roots": 4321, "linked_lexemes": 23, "loan_linked": 0, "added_families": 8, "removed_empty_wfs": 4, "total_families": 7581, "native_empty_root": 670}
 {"action": "faz2_adim80_grup12_14", "added_roots": 29, "total_roots": 4350, "linked_lexemes": 35, "loan_linked": 0, "added_families": 13, "removed_empty_wfs": 1, "total_families": 7594, "native_empty_root": 635}
+{"timestamp":"2026-12-26T09:20:18.215Z","action":"CURATION_LEXEME_UPDATE","lexemeId":"L-AUTO-00569","form":"едапщанэ","diff":[{"field":"meaning","oldValue":"kaçıncı?, sırası kaç?","newValue":"kaçıncı"},{"field":"translations.tr","oldValue":"kaçıncı?, sırası kaç?","newValue":"kaçıncı"}]}

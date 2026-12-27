@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useCallback, useMemo, useRef } from 'react';
+import { resolveCanonicalTranslation } from '@/lib/search/translationFieldResolver';
 import {
   Box,
   Flex,
@@ -160,35 +161,23 @@ export default function SozlukEkrani({ initialData }: SozlukEkraniProps = {}) {
                 });
               }
 
-              const rawTrList = Array.isArray(entry.translations?.tr)
-                ? entry.translations.tr
-                : typeof entry.tr === 'string'
-                  ? [entry.tr]
-                  : [];
-              rawTrList.forEach((t: any) => {
-                if (typeof t === 'string' && t.trim()) anlamlarSet.add(t.trim());
-              });
+              const resolvedTr = resolveCanonicalTranslation(entry, 'tr', { allowLegacyFallback: true });
+              const resolvedEn = resolveCanonicalTranslation(entry, 'en', { allowLegacyFallback: true });
+              const resolvedRu = resolveCanonicalTranslation(entry, 'ru', { allowLegacyFallback: true });
+              const resolvedAr = resolveCanonicalTranslation(entry, 'ar', { allowLegacyFallback: true });
+
+              if (resolvedTr) anlamlarSet.add(resolvedTr);
 
               const multiLangCandidates = [
-                entry.tr,
+                resolvedTr,
                 entry.anlam,
                 entry.translation,
                 entry.definition,
-                entry.meaning,
                 entry.tanim,
                 entry.literalMeaning,
-                entry.en,
-                Array.isArray(entry.translations?.en)
-                  ? entry.translations.en.join(', ')
-                  : entry.translations?.en,
-                entry.ru,
-                Array.isArray(entry.translations?.ru)
-                  ? entry.translations.ru.join(', ')
-                  : entry.translations?.ru,
-                entry.ar,
-                Array.isArray(entry.translations?.ar)
-                  ? entry.translations.ar.join(', ')
-                  : entry.translations?.ar,
+                resolvedEn,
+                resolvedRu,
+                resolvedAr,
               ];
               multiLangCandidates.forEach((cand) => {
                 if (typeof cand === 'string' && cand.trim()) {
@@ -197,15 +186,9 @@ export default function SozlukEkrani({ initialData }: SozlukEkraniProps = {}) {
               });
 
               const anlamlar = Array.from(anlamlarSet);
-              const verifiedTr = [
-                typeof entry.translations?.tr === 'string'
-                  ? entry.translations.tr
-                  : Array.isArray(entry.translations?.tr)
-                    ? entry.translations.tr.join(', ')
-                    : '',
-                typeof entry.tr === 'string' ? entry.tr : '',
-                typeof entry.literalMeaning === 'string' ? entry.literalMeaning : '',
-              ].find((v) => v.trim().length > 0)?.trim() || '';
+              const verifiedTr =
+                resolvedTr ||
+                (typeof entry.literalMeaning === 'string' ? entry.literalMeaning.trim() : '');
               const ilkAnlam = verifiedTr || anlamlar[0] || '';
 
               const kaynakDialect = entry.kaynaklar?.[0]?.sourceFile

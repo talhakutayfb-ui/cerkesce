@@ -28,16 +28,14 @@
           "summary": "Küçültme işlevi, iki lehçedeki biçimler ve doğrudan örnekler."
         },
         {
-          "recordId": "R-DZHY",
-          "proposedId": "M-DZHY",
+          "recordId": "M-DZHY",
           "form": "джы / мыджы",
           "locator": "s. 67",
           "relation": "supports",
           "summary": "Adığece джы ve Kabardeyce мыджы biçimleri 'şimdi' anlamında karşılaştırılır."
         },
         {
-          "recordId": "R-ZI",
-          "proposedId": "M-ZI",
+          "recordId": "M-ZI",
           "form": "зи-",
           "locator": "s. 40",
           "relation": "supports",
@@ -63,6 +61,1160 @@
           "locator": "s. 73",
           "relation": "contrast",
           "summary": "Sayfadaki biçim ettirgen önektir; M-GHE kaydının 'tut-/iste-' anlamını desteklemez."
+        },
+        {
+          "recordId": "M-AUE",
+          "form": "ауэ / ау",
+          "locator": "gl. 7, s. 4",
+          "relation": "supports",
+          "summary": "Ortak Çerkesçe (общеадыг.) karşıtlık bağlacı ауэ tanıklığı."
+        },
+        {
+          "recordId": "M-LHYKUE",
+          "form": "лъыкъуэ-",
+          "locator": "s. 226",
+          "relation": "supports",
+          "summary": "Ortak Çerkesçe bileşik preverb лъыкъуэ- (< лъэ + къуэ)."
+        },
+        {
+          "recordId": "M-GHEY",
+          "form": "-гъей",
+          "locator": "gl1 s. 71 (PDF s. 62)",
+          "relation": "supports",
+          "summary": "AG-DICT-AMALTUS-FINAL-107: черк. гуыбжъыгъей «очень сердитый, гневный» (избыточность/чрезмерность признака)."
+        }
+      ]
+    },
+    {
+      "sourceId": "ROGAVA_KERASHEVA_1966",
+      "author": "G. V. Rogava, Z. I. Kerasheva (Г. В. Рогава, З. И. Керашева)",
+      "title": "Грамматика адыгейского языка",
+      "transliteratedTitle": "Grammatika adygejskogo jazyka",
+      "year": 1966,
+      "publisher": "Krasnodar–Maykop: Краснодарское книжное издательство",
+      "citation": "Rogava, G. V., & Kerasheva, Z. I. 1966. Grammatika adygejskogo jazyka. Krasnodar–Maykop: Krasnodarskoe knizhnoe izdatel'stvo.",
+      "work": "Rogava, G. V., & Kerasheva, Z. I. 1966. Grammatika adygejskogo jazyka. Krasnodar–Maykop: Krasnodarskoe knizhnoe izdatel'stvo.",
+      "bibliographicVerification": "verified_entry",
+      "evidenceType": "bibliographic",
+      "notes": "AG-DICT-M3-EVIDENCE-DECISION-092 kapsamında doğrulanan Adığece akademik gramer kaynağı.",
+      "pageEvidence": [
+        {
+          "recordId": "M-DZHY",
+          "form": "джы",
+          "locator": "s. 181",
+          "relation": "supports",
+          "summary": "§ 220 zaman zarfı: джы 'şimdi'."
+        },
+        {
+          "recordId": "M-KHET",
+          "form": "хэт",
+          "locator": "s. 51",
+          "relation": "supports",
+          "summary": "İnsan sınıfı soru zamiri хэт 'kim?'."
+        },
+        {
+          "recordId": "M-ARY",
+          "form": "ары",
+          "locator": "s. 43",
+          "relation": "supports",
+          "summary": "Adığece kopula/onay parçacığı ары kullanım tanıklığı."
+        },
+        {
+          "recordId": "M-SER",
+          "form": "сэры",
+          "locator": "s. 49",
+          "relation": "supports",
+          "summary": "Bağlaç öncesi vurgulu 1. tekil zamir biçimi сэры-рэ."
+        },
+        {
+          "recordId": "M-UI",
+          "form": "уи-",
+          "locator": "s. 205",
+          "relation": "supports",
+          "summary": "Adığece 2. tekil iyelik öneki уи-унэ."
+        },
+        {
+          "recordId": "M-SYD",
+          "form": "сыд",
+          "locator": "s. 52",
+          "relation": "supports",
+          "summary": "Adığece soru zamiri сыд? 'что?' ve çekim açıklaması."
+        }
+      ]
+    },
+    {
+      "sourceId": "GKLJA_1957",
+      "author": "AN SSSR (Академия наук СССР)",
+      "title": "Грамматика кабардино-черкесского литературного языка",
+      "transliteratedTitle": "Grammatika kabardino-čerkesskogo literaturnogo jazyka",
+      "year": 1957,
+      "publisher": "Moscow: Издательство Академии наук СССР",
+      "citation": "AN SSSR. 1957. Grammatika kabardino-čerkesskogo literaturnogo jazyka. Moscow: Izdatel'stvo Akademii nauk SSSR.",
+      "work": "AN SSSR. 1957. Grammatika kabardino-čerkesskogo literaturnogo jazyka. Moscow: Izdatel'stvo Akademii nauk SSSR.",
+      "bibliographicVerification": "verified_entry",
+      "evidenceType": "bibliographic",
+      "notes": "AG-DICT-M3-EVIDENCE-DECISION-092 kapsamında doğrulanan Kabardey-Çerkesçe akademik gramer kaynağı (1957).",
+      "pageEvidence": [
+        {
+          "recordId": "M-KHET",
+          "form": "хэт",
+          "locator": "s. 86",
+          "relation": "supports",
+          "summary": "İnsan sınıfına ait soru zamiri хэт?."
+        },
+        {
+          "recordId": "M-SYD",
+          "form": "сыт",
+          "locator": "s. 86",
+          "relation": "supports",
+          "summary": "Kabardeyce nesne sınıfı soru zamiri сыт?."
+        },
+        {
+          "recordId": "M-ARA",
+          "form": "аращ",
+          "locator": "s. 100",
+          "relation": "supports",
+          "summary": "Kabardeyce bağlamsal аращ kullanım tanıklığı."
+        },
+        {
+          "recordId": "M-ZEPE",
+          "form": "зэпэ-",
+          "locator": "s. 74",
+          "relation": "supports",
+          "summary": "зэ- + пэ- bileşik sıfat/isim öneki (зэпэзэв)."
+        }
+      ]
+    },
+    {
+      "sourceId": "GKLJA_1970",
+      "author": "Collective / Nauka (Коллектив авторов)",
+      "title": "Грамматика кабардино-черкесского литературного языка. Часть I: Фонетика и морфология",
+      "transliteratedTitle": "Grammatika kabardino-čerkesskogo literaturnogo jazyka. Čast' I: Fonetika i morfologija",
+      "year": 1970,
+      "publisher": "Moscow: Наука",
+      "citation": "Grammatika kabardino-čerkesskogo literaturnogo jazyka. Čast' I: Fonetika i morfologija. 1970. Moscow: Nauka.",
+      "work": "Grammatika kabardino-čerkesskogo literaturnogo jazyka. Čast' I: Fonetika i morfologija. 1970. Moscow: Nauka.",
+      "bibliographicVerification": "verified_entry",
+      "evidenceType": "bibliographic",
+      "notes": "AG-DICT-M3-EVIDENCE-DECISION-092 kapsamında doğrulanan Kabardey-Çerkesçe akademik gramer kaynağı (1970).",
+      "pageEvidence": [
+        {
+          "recordId": "M-DZHY",
+          "form": "иджы",
+          "locator": "s. 195",
+          "relation": "supports",
+          "summary": "Kabardeyce zaman zarfı иджы 'şimdi'."
+        },
+        {
+          "recordId": "M-EZY",
+          "form": "езы",
+          "locator": "s. 113",
+          "relation": "supports",
+          "summary": "Belirleyici/dönüşlü zamir езы 'kendi' (е- 3. şahıs kökü)."
+        },
+        {
+          "recordId": "M-SI",
+          "form": "си-",
+          "locator": "s. 110",
+          "relation": "supports",
+          "summary": "1. tekil iyelik (posesif) öneki си-."
+        },
+        {
+          "recordId": "M-UI",
+          "form": "уи-",
+          "locator": "s. 110",
+          "relation": "supports",
+          "summary": "2. tekil iyelik (posesif) öneki уи-."
+        },
+        {
+          "recordId": "M-ARA",
+          "form": "аращ",
+          "locator": "s. 125",
+          "relation": "supports",
+          "summary": "Kabardeyce bağlamsal аращ kullanımının 1970 baskısı teyidi."
+        },
+        {
+          "recordId": "M-PKHY-SFX",
+          "form": "-пхъы",
+          "locator": "s. 183",
+          "relation": "supports",
+          "summary": "Tekil/seyrek fiil soneki -пхъы (гъэвэпхъын 'hafifçe haşlamak')."
+        },
+        {
+          "recordId": "M-SHCHXU-SFX",
+          "form": "-щхъу",
+          "locator": "s. 183",
+          "relation": "supports",
+          "summary": "Üretken olmayan fiil soneki -щхъу (başarısızlık/eksiklik)."
+        }
+      ]
+    },
+    {
+      "sourceId": "KCHYA_2VOL",
+      "author": "M. A. Kumakhov (ed.) (М. А. Кумахов, гл. ред.)",
+      "title": "Кабардино-черкесский язык. В двух томах",
+      "transliteratedTitle": "Kabardino-čerkesskij jazyk. V dvukh tomakh",
+      "year": 2013,
+      "publisher": "Nalchik: ИГИ Правительства КБР и КБНЦ РАН",
+      "citation": "Kumakhov, M. A. (ed.). 2013. Kabardino-čerkesskij jazyk. V dvukh tomakh. Nalchik: IGI Pravitel'stva KBR i KBNTs RAN.",
+      "work": "Kumakhov, M. A. (ed.). 2013. Kabardino-čerkesskij jazyk. V dvukh tomakh. Nalchik: IGI Pravitel'stva KBR i KBNTs RAN.",
+      "bibliographicVerification": "verified_entry",
+      "evidenceType": "bibliographic",
+      "notes": "AG-DICT-M3-EVIDENCE-DECISION-092 kapsamında doğrulanan iki ciltlik Kabardey-Çerkesçe referans eseri.",
+      "pageEvidence": [
+        {
+          "recordId": "M-DZHY",
+          "form": "иджы",
+          "locator": "s. 274",
+          "relation": "supports",
+          "summary": "Kabardeyce zaman zarfı иджы 'şimdi'."
+        },
+        {
+          "recordId": "M-EZY",
+          "form": "езы",
+          "locator": "s. 104",
+          "relation": "supports",
+          "summary": "Belirleyici zamir езы 'kendi' (е- 3. şahıs kökü + зы)."
+        },
+        {
+          "recordId": "M-ZYR",
+          "form": "зыри",
+          "locator": "s. 192, 199",
+          "relation": "supports",
+          "summary": "Olumsuz zamir зыри 'hiç kimse, hiçbir şey'."
+        },
+        {
+          "recordId": "M-AUE",
+          "form": "ауэ",
+          "locator": "s. 280",
+          "relation": "supports",
+          "summary": "İşlevsel karşıtlık bağlacı ауэ 'ama'."
+        },
+        {
+          "recordId": "M-ZI",
+          "form": "зи-",
+          "locator": "s. 92",
+          "relation": "supports",
+          "summary": "Göreli iyelik öneki зи-."
+        },
+        {
+          "recordId": "M-DI",
+          "form": "ди-",
+          "locator": "s. 92",
+          "relation": "supports",
+          "summary": "Kabardeyce 1. çoğul iyelik öneki ди-."
+        },
+        {
+          "recordId": "M-SYD",
+          "form": "сыт",
+          "locator": "s. 86",
+          "relation": "supports",
+          "summary": "§ 4.5 (basılı s. 86, PDF 104): nesne sınıfı soru zamiri сыт 'что'."
+        },
+        {
+          "recordId": "M-ARA",
+          "form": "аращ",
+          "locator": "s. 67, 119, 241",
+          "relation": "supports",
+          "summary": "Yüklem ögesi (s. 67), sonuç bildirimi (s. 119) ve zamir kökenli yüklem арщ//аращ (s. 241)."
+        },
+        {
+          "recordId": "M-1EPY",
+          "form": "Ӏэпы-",
+          "locator": "s. 200",
+          "relation": "supports",
+          "summary": "Bileşik preverb: Ӏэпы- (< Ӏэпэ 'parmak' < Ӏэ + пэ)."
+        },
+        {
+          "recordId": "M-1ESHCH1E",
+          "form": "ӀэщӀэ-",
+          "locator": "s. 114",
+          "relation": "supports",
+          "summary": "İstemdışılık / el ile ilgili bileşik preverb ӀэщӀэ-."
+        },
+        {
+          "recordId": "M-ZHHEKHE",
+          "form": "жьэхэ-",
+          "locator": "s. 206",
+          "relation": "supports",
+          "summary": "Preverb жьэхэ- (< жьэ 'ağız' + хэ-)."
+        },
+        {
+          "recordId": "M-ZE1Y",
+          "form": "зэӀы-",
+          "locator": "s. 207",
+          "relation": "supports",
+          "summary": "Bileşik önek зэӀы- (< зэ- + Ӏы/Ӏу-)."
+        },
+        {
+          "recordId": "M-ZEDE",
+          "form": "зэдэ-",
+          "locator": "s. 193",
+          "relation": "supports",
+          "summary": "Birliktelik kategorisi öneki зэдэ-//зэды- (зэдэ-кӀуэн)."
+        },
+        {
+          "recordId": "M-ZELHY",
+          "form": "зэлъы-",
+          "locator": "s. 189",
+          "relation": "supports",
+          "summary": "зэ- (4. sıra) + лъы- (3. sıra) birleşik önek зэлъы-."
+        },
+        {
+          "recordId": "M-ZEPKYRY",
+          "form": "зэпкъыры-",
+          "locator": "s. 207",
+          "relation": "supports",
+          "summary": "Bileşik önek зэпкъыры- (< зэ- + пкъыры-)."
+        },
+        {
+          "recordId": "M-ZEF1E",
+          "form": "зэфӀэ-",
+          "locator": "s. 208",
+          "relation": "supports",
+          "summary": "Bileşik önek зэфӀэ- (< зэ- + фӀэ-)."
+        },
+        {
+          "recordId": "M-ZEKHUE",
+          "form": "зэхуэ-",
+          "locator": "s. 186",
+          "relation": "supports",
+          "summary": "зэхуэ- прерывистая основа (-сы- kökü ile: зэхуэсын)."
+        },
+        {
+          "recordId": "M-ZESHCH1E",
+          "form": "зэщӀэ-",
+          "locator": "s. 207",
+          "relation": "supports",
+          "summary": "Bileşik önek зэщӀэ- (< зэ- + щӀэ-)."
+        },
+        {
+          "recordId": "M-LHESHCH1Y",
+          "form": "лъэщӀы-",
+          "locator": "s. 218",
+          "relation": "supports",
+          "summary": "Bileşik preverb лъэщӀы- (къы-те-лъэщӀы-хьы-н)."
+        },
+        {
+          "recordId": "M-PESHCH1E",
+          "form": "пэщӀэ-",
+          "locator": "s. 204",
+          "relation": "supports",
+          "summary": "Bileşik preverb пэщӀэ- (< пэ- + щӀэ-)."
+        },
+        {
+          "recordId": "M-KHYF1E",
+          "form": "хыфӀэ-",
+          "locator": "s. 187",
+          "relation": "supports",
+          "summary": "Birleşik morfem хыфӀэ- (хыфӀэ-дзэ-н 'fırlatmak')."
+        },
+        {
+          "recordId": "M-SHCHHEDE",
+          "form": "щхьэдэ-",
+          "locator": "s. 186",
+          "relation": "supports",
+          "summary": "Ayrık gövdeli bileşik preverb щхьэдэ...хы-."
+        },
+        {
+          "recordId": "M-SHCHHEPYRY",
+          "form": "щхьэпыры-",
+          "locator": "s. 206",
+          "relation": "supports",
+          "summary": "Bileşik preverb щхьэпыры- (< щхьэ + пы/пэ + -ры-)."
+        },
+        {
+          "recordId": "M-SHCHHESHCHY",
+          "form": "щхьэщы-",
+          "locator": "s. 200",
+          "relation": "supports",
+          "summary": "Bileşik preverb щхьэщы- (щхьэщы-хын 'üstünden almak')."
+        },
+        {
+          "recordId": "M-O-PRES",
+          "form": "о-",
+          "locator": "s. 115",
+          "relation": "supports",
+          "summary": "Dinamik fiillerde şimdiki zaman/dinamiklik öneki о-(уэ-)."
+        },
+        {
+          "recordId": "M-GHUAF1E",
+          "form": "-гъуафӀэ",
+          "locator": "s. 98",
+          "relation": "supports",
+          "summary": "Fiil tabanlarından üretken sıfat soneki -гъуафӀэ."
+        },
+        {
+          "recordId": "M-NED",
+          "form": "-нэд",
+          "locator": "s. 98",
+          "relation": "supports",
+          "summary": "§ 5.6.1.4 üretken olmayan sıfat soneki -нэд (жей-нэд)."
+        },
+        {
+          "recordId": "M-PKE",
+          "form": "-пкъэ",
+          "locator": "s. 83",
+          "relation": "supports",
+          "summary": "Hasat sonrası tarla anlamlı isim soneki -пкъэ (гуэдзы-пкъэ)."
+        },
+        {
+          "recordId": "M-RINE",
+          "form": "-ринэ",
+          "locator": "s. 98",
+          "relation": "supports",
+          "summary": "§ 5.6.1.3 sıfat soneki -рилэ/-ринэ (гъы-ринэ 'ağlak')."
+        },
+        {
+          "recordId": "M-NEKH",
+          "form": "нэхъ",
+          "locator": "s. 67",
+          "relation": "supports",
+          "summary": "Karşılaştırma parçacığı нэхъ ('daha')."
+        },
+        {
+          "recordId": "M-SYME",
+          "form": "сымэ",
+          "locator": "s. 274",
+          "relation": "supports",
+          "summary": "Temsili çoğul parçacığı сымэ ('ile birlikte / ve diğerleri')."
+        },
+        {
+          "recordId": "M-KUDEY",
+          "form": "къудей",
+          "locator": "s. 263",
+          "relation": "supports",
+          "summary": "Sınırlandırıcı parçacık къудей ('лишь / sadece')."
+        },
+        {
+          "recordId": "M-MYGHUE",
+          "form": "мыгъуэ",
+          "locator": "s. 274",
+          "relation": "supports",
+          "summary": "Modal-ekspresif parçacık мыгъуэ (üzüntü/acıma)."
+        },
+        {
+          "recordId": "M-GUSHCHE",
+          "form": "гущэ",
+          "locator": "s. 53",
+          "relation": "supports",
+          "summary": "Duygusal/cinsiyet-işaretli ifade ögesi (анэ-гущэ)."
+        },
+        {
+          "recordId": "M-A1E",
+          "form": "аӀэ",
+          "locator": "s. 182",
+          "relation": "supports",
+          "summary": "хьэуэ eşanlamlısı olumsuzlama parçacığı аӀэ."
+        },
+        {
+          "recordId": "M-APSHCHIY",
+          "form": "апщий",
+          "locator": "s. 534",
+          "relation": "supports",
+          "summary": "Ünlem/selamlama deyimlerinde pekiştirici апщий."
+        },
+        {
+          "recordId": "M-GUER",
+          "form": "гуэр",
+          "locator": "s. 65",
+          "relation": "supports",
+          "summary": "Belirsiz zamir гуэр ('какой-то')."
+        },
+        {
+          "recordId": "M-1EDZHE",
+          "form": "Ӏэджэ",
+          "locator": "s. 253",
+          "relation": "supports",
+          "summary": "Belirsiz zamir Ӏэджэ ('много')."
+        },
+        {
+          "recordId": "M-1AGH",
+          "form": "Ӏагъ",
+          "locator": "s. 281",
+          "relation": "supports",
+          "summary": "Erkek konuşmasında hayret/şaşkınlık ünlemi Ӏагъ."
+        },
+        {
+          "recordId": "M-1AGHU",
+          "form": "Ӏагъу",
+          "locator": "s. 281",
+          "relation": "supports",
+          "summary": "Erkek konuşmasında hayret/şaşkınlık ünlemi Ӏагъу."
+        },
+        {
+          "recordId": "M-1EU",
+          "form": "Ӏэу",
+          "locator": "s. 300",
+          "relation": "supports",
+          "summary": "Soru/hayret tümcelerinde Ӏэу ünlem/parçacığı."
+        },
+        {
+          "recordId": "M-ZEGUY",
+          "form": "зэгуэ-",
+          "locator": "s. 258 (PDF s. 276)",
+          "relation": "supports",
+          "summary": "AG-DICT-AMALTUS-FINAL-107: Edebî tanıklık иризэгуэпу."
+        },
+        {
+          "recordId": "M-RIZE",
+          "form": "-ризэ",
+          "locator": "s. 251 (PDF s. 269)",
+          "relation": "supports",
+          "summary": "AG-DICT-AMALTUS-FINAL-107: ризэм (значение неповторяемости), Ныжэбэризэм."
+        }
+      ]
+    },
+    {
+      "sourceId": "KUMAKHOV_1971",
+      "author": "Mukhadin A. Kumakhov (М. А. Кумахов)",
+      "title": "Словоизменение адыгских языков",
+      "transliteratedTitle": "Slovoizmenenie adygskikh jazykov",
+      "year": 1971,
+      "publisher": "Moscow: Наука",
+      "citation": "Kumakhov, Mukhadin A. 1971. Slovoizmenenie adygskikh jazykov. Moscow: Nauka.",
+      "work": "Kumakhov, Mukhadin A. 1971. Slovoizmenenie adygskikh jazykov. Moscow: Nauka.",
+      "bibliographicVerification": "verified_entry",
+      "evidenceType": "bibliographic",
+      "notes": "AG-DICT-M3-EVIDENCE-DECISION-092 kapsamında doğrulanan Adığe dilleri çekim morfolojisi kaynağı.",
+      "pageEvidence": [
+        {
+          "recordId": "M-SER",
+          "form": "сэры",
+          "locator": "s. 23, 48",
+          "relation": "supports",
+          "summary": "1. tekil yüklemli/vurgulu zamir сэры ve -ры formativi."
+        },
+        {
+          "recordId": "M-SI",
+          "form": "си-",
+          "locator": "s. 28",
+          "relation": "supports",
+          "summary": "1. tekil iyelik öneki си- artzamanlı köken açıklaması."
+        },
+        {
+          "recordId": "M-ZI",
+          "form": "зи-",
+          "locator": "s. 27",
+          "relation": "supports",
+          "summary": "зи- (ayrılabilir iyelik) vs зы- (ayrılamaz iyelik) ayrımı."
+        }
+      ]
+    },
+    {
+      "sourceId": "YAKOVLEV_1948",
+      "author": "N. F. Yakovlev (Н. Ф. Яковлев)",
+      "title": "Грамматика литературного кабардино-черкесского языка",
+      "transliteratedTitle": "Grammatika literaturnogo kabardino-čerkesskogo jazyka",
+      "year": 1948,
+      "publisher": "Moscow–Leningrad: Издательство Академии наук СССР",
+      "citation": "Yakovlev, N. F. 1948. Grammatika literaturnogo kabardino-čerkesskogo jazyka. Moscow–Leningrad: Izdatel'stvo Akademii nauk SSSR.",
+      "work": "Yakovlev, N. F. 1948. Grammatika literaturnogo kabardino-čerkesskogo jazyka. Moscow–Leningrad: Izdatel'stvo Akademii nauk SSSR.",
+      "bibliographicVerification": "verified_entry",
+      "evidenceType": "bibliographic",
+      "notes": "AG-DICT-M3-EVIDENCE-DECISION-092 kapsamında doğrulanan Kabardey-Çerkesçe gramer kaynağı (1948).",
+      "pageEvidence": [
+        {
+          "recordId": "M-AUE",
+          "form": "ауэ",
+          "locator": "s. 120",
+          "relation": "supports",
+          "summary": "Karşıtlık bağlacı ауэ 'ama'."
+        },
+        {
+          "recordId": "M-XXE",
+          "form": "-ххэ",
+          "locator": "s. 301",
+          "relation": "supports",
+          "summary": "AG-DICT-AMALTUS-FINAL-107: Karşılaştırmalı fiil soneki (-ххэ, -хэ «сначала, сперва; совсем») — sayı/zarf kullanımından ayrı."
+        }
+      ]
+    },
+    {
+      "sourceId": "URUSOV_1980",
+      "author": "Kh. Sh. Urusov (Х. Ш. Урусов)",
+      "title": "Морфемика адыгских языков",
+      "transliteratedTitle": "Morfemika adygskikh jazykov",
+      "year": 1980,
+      "publisher": "Nalchik: КБНИИ ИФЭ",
+      "citation": "Urusov, Kh. Sh. 1980. Morfemika adygskikh jazykov. Nalchik: KBNII IFE.",
+      "work": "Urusov, Kh. Sh. 1980. Morfemika adygskikh jazykov. Nalchik: KBNII IFE.",
+      "bibliographicVerification": "verified_entry",
+      "evidenceType": "bibliographic",
+      "notes": "AG-DICT-M3-EVIDENCE-DECISION-092 kapsamında doğrulanan Adığe dilleri morfemika kaynağı (1980).",
+      "pageEvidence": [
+        {
+          "recordId": "M-DI",
+          "form": "ди- / ти-",
+          "locator": "s. 145",
+          "relation": "supports",
+          "summary": "1. çoğul iyelik öneki denkliği: KBD ди-тхылъ / ADY ти-тхылъ."
+        },
+        {
+          "recordId": "M-GHEY",
+          "form": "-гъей",
+          "locator": "dizin s. 245",
+          "relation": "supports",
+          "summary": "AG-DICT-AMALTUS-FINAL-107: -гъей/-гъайэ dizin kaydı (PDF s. 194)."
+        },
+        {
+          "recordId": "M-XXE",
+          "form": "-ххэ",
+          "locator": "s. 270-271 (PDF s. 136)",
+          "relation": "supports",
+          "summary": "AG-DICT-AMALTUS-FINAL-107: -ххэ, -хх каб. усилительное значение; fiil kullanımı s. 256 (PDF s. 129) ile ayrılmış."
+        },
+        {
+          "recordId": "M-VEKH",
+          "form": "-вэх",
+          "locator": "dizin s. 267; gövde PDF s. 134-135",
+          "relation": "supports",
+          "summary": "AG-DICT-AMALTUS-FINAL-107: -вэх/-жъуэркъ dizin s.267; PDF s.134 OCR kısmi дыгъэ-вз ve PDF s.135 «жарища»."
+        },
+        {
+          "recordId": "M-ZEGUY",
+          "form": "зэгуэ-",
+          "locator": "s. 216-217 (PDF s. 109)",
+          "relation": "supports",
+          "summary": "AG-DICT-AMALTUS-FINAL-107: Tam gövde maddesi зэгуэ-, зэгуы-, зэгу-."
+        },
+        {
+          "recordId": "M-RIZE",
+          "form": "-ризэ",
+          "locator": "s. 308-309 (PDF s. 155)",
+          "relation": "supports",
+          "summary": "AG-DICT-AMALTUS-FINAL-107: -рей, -ризэ, -рилэ; дыгъуэтшыхь-ризэм."
+        }
+      ]
+    },
+    {
+      "sourceId": "GUNCHOKOVA_TERCHUKOVA_2010",
+      "author": "M. A. Gunchokova, L. P. Terchukova (М. А. Гунчокова, Л. П. Терчукова)",
+      "title": "Изучаем адыгейский язык",
+      "transliteratedTitle": "Izučaem adygejskij jazyk",
+      "year": 2010,
+      "publisher": "Maykop",
+      "citation": "Gunchokova, M. A., & Terchukova, L. P. 2010. Izučaem adygejskij jazyk. Maykop.",
+      "work": "Gunchokova, M. A., & Terchukova, L. P. 2010. Izučaem adygejskij jazyk. Maykop.",
+      "bibliographicVerification": "verified_entry",
+      "evidenceType": "bibliographic",
+      "notes": "AG-DICT-M3-EVIDENCE-DECISION-092 kapsamında doğrulanan Adığece öğretim kaynağı (2010).",
+      "pageEvidence": [
+        {
+          "recordId": "M-ARY",
+          "form": "ары",
+          "locator": "s. 31",
+          "relation": "supports",
+          "summary": "Adığece bağımsız onay parçacığı ары 'evet'."
+        },
+        {
+          "recordId": "M-SHCH-ERG-ADY",
+          "form": "-щ",
+          "locator": "s. 14, 15",
+          "relation": "supports",
+          "summary": "ADY işaret zamiri ergatif kullanımı ащ (ащ ы-нэ, ащ и-унэ)."
+        },
+        {
+          "recordId": "M-Y-POSS3-ADY",
+          "form": "ы-",
+          "locator": "s. 14",
+          "relation": "supports",
+          "summary": "ADY 3SG organik/ayrılamaz iyelik öneki ы- (пшъашъэм ы-нэхэр, сабыим ыӀэ)."
+        },
+        {
+          "recordId": "M-GHOT-OPT-ADY",
+          "form": "-гъот",
+          "locator": "s. 21",
+          "relation": "supports",
+          "summary": "ADY istek/dilek kipi soneki -гъот (ты-кӀуа-гъот, у-шха-гъот, шъу-джэгу-гъот)."
+        },
+        {
+          "recordId": "M-EP-NEG-ADY",
+          "form": "-эп / -п",
+          "locator": "s. 21, 22, 53, 72",
+          "relation": "supports",
+          "summary": "ADY bildirme kipi ve statik fiil olumsuzluk soneki -эп / -п (сы-кӀо-щт-эп, ис-эп, сыфае-п)."
+        },
+        {
+          "recordId": "M-GHUAY-ADY",
+          "form": "-гъуай",
+          "locator": "s. 22, 183",
+          "relation": "supports",
+          "summary": "ADY zorluk bildiren parçacık-sonek -гъуай (Мы хатэр тӀы-гъуай, щэчыгъуай)."
+        },
+        {
+          "recordId": "M-GHOSH1U-ADY",
+          "form": "-гъошӀу",
+          "locator": "s. 22",
+          "relation": "supports",
+          "summary": "ADY kolaylık bildiren parçacık-sonek -гъошӀу (еджэ-гъошӀу-х)."
+        },
+        {
+          "recordId": "M-SHWU-POT-ADY",
+          "form": "-шъу",
+          "locator": "s. 22",
+          "relation": "supports",
+          "summary": "ADY imkân/yeterlilik parçacık-soneki -шъу (одэ-шъу, дэкӀое-шъу)."
+        },
+        {
+          "recordId": "M-1O-DEG-ADY",
+          "form": "-Ӏо",
+          "locator": "s. 22, 23",
+          "relation": "supports",
+          "summary": "ADY ölçü/derece parçacık-soneki -Ӏо 'biraz fazla' (ины-Ӏо, чыжьа-Ӏо, стыры-Ӏо)."
+        },
+        {
+          "recordId": "M-YK1I-CONJ-ADY",
+          "form": "ыкӀи",
+          "locator": "s. 30, 34, 54, 58, 108, 109",
+          "relation": "supports",
+          "summary": "ADY bağımsız sıralama bağlacı ыкӀи 've' (самостоятельный союз)."
+        },
+        {
+          "recordId": "M-CH1E",
+          "form": "чӀэ-",
+          "locator": "s. 9, 23, 24",
+          "relation": "supports",
+          "summary": "ADY yer preverbi чӀэ- (чӀэт, чӀэс, чӀэлъ, чӀэхьэ); KBD щӀэ- ile ayrı."
+        },
+        {
+          "recordId": "M-ZEDE",
+          "form": "зэдэ-",
+          "locator": "s. 25, 40, 54, 55",
+          "relation": "supports",
+          "summary": "ADY birliktelik bileşik öneki зэ-дэ- (зэдэкӀох, зэдэтхэх, зэдэджэгух)."
+        },
+        {
+          "recordId": "M-RE",
+          "form": "-рэ",
+          "locator": "s. 30",
+          "relation": "supports",
+          "summary": "ADY sıralama bağlaç parçacığı -рэ (COORD)."
+        }
+      ]
+    },
+    {
+      "sourceId": "TOPCU_TDK",
+      "author": "Muhtar Topçu",
+      "title": "Çerkesçe Sözlük",
+      "transliteratedTitle": "Çerkesçe Sözlük",
+      "year": null,
+      "publisher": "TDK Yayınları",
+      "citation": "Topçu, Muhtar. Çerkesçe Sözlük. TDK Yayınları.",
+      "work": "Topçu, Muhtar. Çerkesçe Sözlük. TDK Yayınları.",
+      "bibliographicVerification": "verified_entry",
+      "evidenceType": "bibliographic",
+      "notes": "AG-DICT-M3-FINAL-DECISIONS-093 kapsamında kullanılan TDK Yayınları sözlük referansı (yıl alanı kaynak talimatında belirtilmediği için boş bırakıldı).",
+      "pageEvidence": [
+        {
+          "recordId": "M-SYD",
+          "form": "сыд / сыт",
+          "locator": "сыд / сыт",
+          "relation": "supports",
+          "summary": "ADY сыд /səd/, KBD сыт /sət/ soru zamiri; temel anlam 'ne?', KBD ikincil 'neden, niye?'."
+        },
+        {
+          "recordId": "M-ARA",
+          "form": "аращ",
+          "locator": "аращ",
+          "relation": "supports",
+          "summary": "KBD аращ /aːraːɕ/, tür 'ed.', anlamlar 'öyle, evet; bu nedenle, bu sebepten'."
+        }
+      ]
+    },
+    {
+      "sourceId": "WIKTIONARY_KBD",
+      "author": "Kabardeyce Wiktionary (katkıda bulunanlar)",
+      "title": "Kabardeyce Wiktionary",
+      "transliteratedTitle": "Kabardeyce Wiktionary",
+      "year": null,
+      "publisher": "Wiktionary (kbd)",
+      "citation": "Kabardeyce Wiktionary. аращ maddesi.",
+      "work": "Kabardeyce Wiktionary. аращ maddesi.",
+      "bibliographicVerification": "verified_entry",
+      "evidenceType": "bibliographic",
+      "notes": "AG-DICT-M3-FINAL-DECISIONS-093 kapsamında аращ zarf sınıflandırması ve а+р+а+щ kaynak atıflı hipotezi için kaydedildi.",
+      "pageEvidence": [
+        {
+          "recordId": "M-ARA",
+          "form": "аращ",
+          "locator": "аращ",
+          "relation": "supports",
+          "summary": "аращ maddesi: zarf sınıflandırması; а+р+а+щ çözümlemesi kesin ayrıştırma değil hipotez olarak kaydedilir."
+        }
+      ]
+    },
+    {
+      "sourceId": "AMALTUS_MORF",
+      "author": "Amaltus",
+      "title": "Морфемный словарь кабардино-черкесского языка",
+      "transliteratedTitle": "Morfemnyj slovar' kabardino-čerkesskogo jazyka",
+      "year": null,
+      "publisher": "Amaltus (web sözlük arşivi)",
+      "citation": "Amaltus. Morfemnyj slovar' kabardino-čerkesskogo jazyka (KBD temel kaynak).",
+      "work": "Amaltus. Morfemnyj slovar' kabardino-čerkesskogo jazyka.",
+      "bibliographicVerification": "verified_entry",
+      "evidenceType": "bibliographic",
+      "notes": "AG-DICT-AMALTUS-M3-IMPORT-099 kapsamında KBD temel kaynak olarak kaydedildi.",
+      "pageEvidence": [
+        {
+          "recordId": "M-1EPY",
+          "form": "Ӏэпы-",
+          "locator": "Iэпы",
+          "relation": "supports",
+          "summary": "Непродуктивные префиксальные морфы: Iэпы- (Iэпы-лъэтын)."
+        },
+        {
+          "recordId": "M-1ESHCH1E",
+          "form": "ӀэщӀэ-",
+          "locator": "IэщIэ",
+          "relation": "supports",
+          "summary": "Малопродуктивные префиксальные морфы: IэщIэ- (IэщIэ-кIуэдэн)."
+        },
+        {
+          "recordId": "M-ZHHEKHE",
+          "form": "жьэхэ-",
+          "locator": "жьэхэ",
+          "relation": "supports",
+          "summary": "Малопродуктивные префиксальные морфы: жьэхэ- (жьэхэ-плъэн)."
+        },
+        {
+          "recordId": "M-ZE1Y",
+          "form": "зэӀы-",
+          "locator": "зэIы",
+          "relation": "supports",
+          "summary": "Непродуктивные префиксальные морфы: зэIы-."
+        },
+        {
+          "recordId": "M-ZEDE",
+          "form": "зэдэ-",
+          "locator": "зэдэ",
+          "relation": "supports",
+          "summary": "Префиксы совместности: зэдэ- (зэдэ-кIуэн). Allomorph: зэды-."
+        },
+        {
+          "recordId": "M-ZELHY",
+          "form": "зэлъы-",
+          "locator": "зэлъы",
+          "relation": "supports",
+          "summary": "Малопродуктивные префиксальные морфы: зэлъы- (зэлъы-Iухын)."
+        },
+        {
+          "recordId": "M-ZEPKYRY",
+          "form": "зэпкъыры-",
+          "locator": "зэпкъыры",
+          "relation": "supports",
+          "summary": "Малопродуктивные префиксальные морфы: зэпкъыры-."
+        },
+        {
+          "recordId": "M-ZEPE",
+          "form": "зэпэ-",
+          "locator": "зэпэ",
+          "relation": "supports",
+          "summary": "Префиксальные морфы: зэпэ- (зэпэ-зэв, зэпэ-бж)."
+        },
+        {
+          "recordId": "M-ZEF1E",
+          "form": "зэфӀэ-",
+          "locator": "зэфIэ",
+          "relation": "supports",
+          "summary": "Непродуктивные префиксальные морфы: зэфIэ- (зэфIэ-лIэн)."
+        },
+        {
+          "recordId": "M-ZEKHUE",
+          "form": "зэхуэ-",
+          "locator": "зэхуэ",
+          "relation": "supports",
+          "summary": "Малопродуктивные префиксальные морфы: зэхуэ- (зэхуэ-сын)."
+        },
+        {
+          "recordId": "M-ZESHCH1E",
+          "form": "зэщӀэ-",
+          "locator": "зэщIэ",
+          "relation": "supports",
+          "summary": "Малопродуктивные префиксальные морфы: зэщIэ- (зэщIэ-гъэблэн)."
+        },
+        {
+          "recordId": "M-LHYKUE",
+          "form": "лъыкъуэ-",
+          "locator": "лъыкъуэ",
+          "relation": "supports",
+          "summary": "Непродуктивные префиксальные морфы: лъыкъуэ-."
+        },
+        {
+          "recordId": "M-LHESHCH1Y",
+          "form": "лъэщӀы-",
+          "locator": "лъэщIы",
+          "relation": "supports",
+          "summary": "Непродуктивные префиксальные морфы: лъэщIы- (лъэщIы-хьэн)."
+        },
+        {
+          "recordId": "M-PESHCH1E",
+          "form": "пэщӀэ-",
+          "locator": "пэщIэ",
+          "relation": "supports",
+          "summary": "Непродуктивные префиксальные морфы: пэщIэ- (пэщIэ-увэн)."
+        },
+        {
+          "recordId": "M-KHYF1E",
+          "form": "хыфӀэ-",
+          "locator": "хыфIэ",
+          "relation": "supports",
+          "summary": "Непродуктивные префиксальные морфы: хыфIэ- (хыфIэ-утIыпщхьэн)."
+        },
+        {
+          "recordId": "M-SHCHHEDE",
+          "form": "щхьэдэ-",
+          "locator": "щхьэдэ",
+          "relation": "supports",
+          "summary": "Малопродуктивные префиксальные морфы: щхьэдэ- (щхьэдэ-хын)."
+        },
+        {
+          "recordId": "M-SHCHHEPYRY",
+          "form": "щхьэпыры-",
+          "locator": "щхьэпыры",
+          "relation": "supports",
+          "summary": "Малопродуктивные префиксальные морфы: щхьэпыры- (щхьэпыры-кIын)."
+        },
+        {
+          "recordId": "M-SHCHHESHCHY",
+          "form": "щхьэщы-",
+          "locator": "щхьэщы",
+          "relation": "supports",
+          "summary": "Малопродуктивные префиксальные морфы: щхьэщы- (щхьэщы-тын)."
+        },
+        {
+          "recordId": "M-O-PRES",
+          "form": "о-",
+          "locator": "о",
+          "relation": "supports",
+          "summary": "Префиксы настоящего времени и динамичности: о- (с-о-тх)."
+        },
+        {
+          "recordId": "M-GHUAF1E",
+          "form": "-гъуафӀэ",
+          "locator": "гъуафIэ",
+          "relation": "supports",
+          "summary": "Суффиксальные морфы прилагательных: -гъуафIэ."
+        },
+        {
+          "recordId": "M-NED",
+          "form": "-нэд",
+          "locator": "нэд",
+          "relation": "supports",
+          "summary": "Непродуктивные суффиксальные морфы прилагательных: -нэд."
+        },
+        {
+          "recordId": "M-PKE",
+          "form": "-пкъэ",
+          "locator": "пкъэ",
+          "relation": "supports",
+          "summary": "Малопродуктивные суффиксальные морфы: -пкъэ (гуэдзы-пкъэ)."
+        },
+        {
+          "recordId": "M-PKHY-SFX",
+          "form": "-пхъы",
+          "locator": "пхъы",
+          "relation": "supports",
+          "summary": "Суффиксальные морфы, образующие глаголы: -пхъы."
+        },
+        {
+          "recordId": "M-RINE",
+          "form": "-ринэ",
+          "locator": "ринэ",
+          "relation": "supports",
+          "summary": "Непродуктивные суффиксальные морфы прилагательных: -ринэ (гъы-ринэ)."
+        },
+        {
+          "recordId": "M-SHCHXU-SFX",
+          "form": "-щхъу",
+          "locator": "щхъу",
+          "relation": "supports",
+          "summary": "Глагольные непродуктивные морфы/суффикс: -щхъу."
+        },
+        {
+          "recordId": "M-NEKH",
+          "form": "нэхъ",
+          "locator": "нэхъ",
+          "relation": "supports",
+          "summary": "Частицы: нэхъ 'более' (1287)."
+        },
+        {
+          "recordId": "M-SYME",
+          "form": "сымэ",
+          "locator": "сымэ",
+          "relation": "supports",
+          "summary": "Местоименные корневые морфемы / частица сымэ 'вместе'."
+        },
+        {
+          "recordId": "M-KUDEY",
+          "form": "къудей",
+          "locator": "къудей",
+          "relation": "supports",
+          "summary": "къудей 'без ничего, только' (694)."
+        },
+        {
+          "recordId": "M-MYGHUE",
+          "form": "мыгъуэ",
+          "locator": "мыгъуэ",
+          "relation": "supports",
+          "summary": "мыгъуэ 'несчастливый; частица сожаления' (699)."
+        },
+        {
+          "recordId": "M-GUSHCHE",
+          "form": "гущэ",
+          "locator": "гущэ",
+          "relation": "supports",
+          "summary": "Междометия: гущэ 'сожаление' (1292); ayrı isim anlamı 'beşik' (144)."
+        },
+        {
+          "recordId": "M-A1E",
+          "form": "аӀэ",
+          "locator": "аIэ",
+          "relation": "supports",
+          "summary": "Частицы: аIэ 'нет' (1281)."
+        },
+        {
+          "recordId": "M-APSHCHIY",
+          "form": "апщий",
+          "locator": "апщий",
+          "relation": "supports",
+          "summary": "Частицы: апщий 'усилительная частица' (1282)."
+        },
+        {
+          "recordId": "M-GUER",
+          "form": "гуэр",
+          "locator": "гуэр",
+          "relation": "supports",
+          "summary": "Местоименные корневые морфемы: -гуэр 'какой-то' (790)."
+        },
+        {
+          "recordId": "M-1EDZHE",
+          "form": "Ӏэджэ",
+          "locator": "Iэджэ",
+          "relation": "supports",
+          "summary": "Корневые морфемы имен числительных: Iэджэ 'многократно' (787)."
+        },
+        {
+          "recordId": "M-1AGH",
+          "form": "Ӏагъ",
+          "locator": "Iагъ",
+          "relation": "supports",
+          "summary": "Междометия: Iагъ (1297)."
+        },
+        {
+          "recordId": "M-1AGHU",
+          "form": "Ӏагъу",
+          "locator": "Iагъу",
+          "relation": "supports",
+          "summary": "Междометия: Iагъу (1297)."
+        },
+        {
+          "recordId": "M-1EU",
+          "form": "Ӏэу",
+          "locator": "Iэу",
+          "relation": "supports",
+          "summary": "Междометия: Iэу (1297)."
+        },
+        {
+          "recordId": "M-GHEY",
+          "form": "-гъей",
+          "locator": "гъей",
+          "relation": "supports",
+          "summary": "AG-DICT-AMALTUS-FINAL-107: Продуктивные и малопродуктивные суффиксальные морфы; губжьы-гъей."
+        },
+        {
+          "recordId": "M-XXE",
+          "form": "-ххэ",
+          "locator": "ххэ",
+          "relation": "supports",
+          "summary": "AG-DICT-AMALTUS-FINAL-107: Формообразующие усилительные суффиксы (разделительные числительные)."
+        },
+        {
+          "recordId": "M-VEKH",
+          "form": "-вэх",
+          "locator": "вэх",
+          "relation": "supports",
+          "summary": "AG-DICT-AMALTUS-FINAL-107: дыгъэ-вэх «знойный», хуэбэ-вэх «жарища»."
+        },
+        {
+          "recordId": "M-ZEGUY",
+          "form": "зэгуэ-",
+          "locator": "зэгуы",
+          "relation": "supports",
+          "summary": "AG-DICT-AMALTUS-FINAL-107: зэгуэ-пын «злиться, нервничать, раздражаться, возмущаться»."
+        },
+        {
+          "recordId": "M-RIZE",
+          "form": "-ризэ",
+          "locator": "ризэ",
+          "relation": "supports",
+          "summary": "AG-DICT-AMALTUS-FINAL-107: дыгъуасэ-ризэ «только вчера», нобэ-риза «только сегодня»."
+        }
+      ]
+    },
+    {
+      "sourceId": "KUMAKHOV_VAMLING_1995",
+      "author": "Mukhadin Kumakhov, Karina Vamling",
+      "title": "On root and subordinate clause structure in Kabardian",
+      "transliteratedTitle": "On root and subordinate clause structure in Kabardian",
+      "year": 1995,
+      "publisher": "Lund University, Department of Linguistics (Working Papers 44, pp. 91–110)",
+      "citation": "Kumakhov, Mukhadin, & Vamling, Karina. 1995. On root and subordinate clause structure in Kabardian. Lund University, Department of Linguistics, Working Papers 44, 91–110.",
+      "work": "Kumakhov, M., & Vamling, K. 1995. On root and subordinate clause structure in Kabardian. Working Papers 44, 91–110.",
+      "bibliographicVerification": "verified_entry",
+      "evidenceType": "bibliographic",
+      "notes": "AG-DICT-AMALTUS-M3-IMPORT-099 Akademik Kaynak Eki kapsamında doğrulandı; gloss'lu cümle örnekleri ve açık dilbilgisel açıklamalar için kullanıldı.",
+      "pageEvidence": [
+        {
+          "recordId": "M-O-PRES",
+          "form": "о- / уэ-",
+          "locator": "s. 92, 97, 99, 101, 103, 104, 106, 109",
+          "relation": "supports",
+          "summary": "Kabardeyce dinamiklik öneki о- (GLOSSED_EXAMPLE: j-o-Z#e -> й-о-джэ, w-o-k’˚a-pe -> у-о-кӀуа-пэ, s-o-s'’e -> с-о-щӀэ; s. 109 DYN = Dynamic)."
+        }
+      ]
+    },
+    {
+      "sourceId": "TAOV_1967",
+      "author": "Kh. T. Taov (Х. Т. Таов)",
+      "title": "Склонение в адыгских языках в сравнительном аспекте",
+      "transliteratedTitle": "Sklonenie v adygskikh jazykakh v sravnitel'nom aspekte",
+      "year": 1967,
+      "publisher": "Nalchik: Кабардино-Балкарское книжное издательство (КБНИИ)",
+      "citation": "Taov, Kh. T. 1967. Sklonenie v adygskikh jazykakh v sravnitel'nom aspekte. Nalchik: Kabardino-Balkarskoe knizhnoe izdatel'stvo.",
+      "work": "Taov, Kh. T. 1967. Sklonenie v adygskikh jazykakh v sravnitel'nom aspekte. Nalchik.",
+      "bibliographicVerification": "verified_entry",
+      "evidenceType": "bibliographic",
+      "notes": "AG-DICT-ADY-MORPHEME-100/101 kapsamında doğrulanan karşılaştırmalı Adığe dilleri çekim monografisi (1967).",
+      "pageEvidence": [
+        {
+          "recordId": "M-Y-ERG-ADY",
+          "form": "-ы",
+          "locator": "s. 21",
+          "relation": "supports",
+          "summary": "ADY ünsüz sonlu isimlerde (özellikle özel adlarda) belirliliksiz ergatif soneki -ы (Биболэты)."
+        },
+        {
+          "recordId": "M-SHCH-ERG-ADY",
+          "form": "-щ",
+          "locator": "s. 22, 23, 24, 25, 48",
+          "relation": "supports",
+          "summary": "ADY işaret zamirlerinde ergatif soneki -щ (а-щ, мы-щ, мо-щ); KBD -бы ile ayrı."
+        },
+        {
+          "recordId": "M-BY-ERG-KBD",
+          "form": "-бы",
+          "locator": "s. 22, 23, 24, 31, 32, 48",
+          "relation": "supports",
+          "summary": "KBD işaret zamirlerinde ergatif soneki -бы (а-бы, мы-бы, мо-бы; çoğul а-бы-хэ-м)."
+        },
+        {
+          "recordId": "M-RE",
+          "form": "-рэ",
+          "locator": "s. 26",
+          "relation": "supports",
+          "summary": "Karşılaştırmalı bağlayıcı/sıralama eki -рэ (COORD)."
         }
       ]
     }

@@ -1,4 +1,5 @@
 import type { ResolvedLexemeSource } from '@/lib/normalizers/lexemeProvenanceResolver';
+import { resolveCanonicalTranslation } from '@/lib/search/translationFieldResolver';
 
 export type AramaDialect = 'KBD' | 'ADY' | 'COMMON';
 export type AramaDialectFilter = 'all' | 'adyghe' | 'kabardian';
@@ -95,10 +96,11 @@ function normalizeResolvedSources(raw: unknown): ResolvedLexemeSource[] {
 
 export function normalizeAramaResult(raw: Record<string, unknown>): AramaLexemeResult {
   const id = asString(raw.id ?? raw.lexemeId ?? raw.form);
-  const trObj = (raw.translations as Record<string, unknown> | undefined) ?? {};
-  const tr = asString(raw.tr ?? raw.turkish ?? raw.meaning_tr ?? raw.meaning ?? trObj.tr);
-  const en = asString(raw.en ?? trObj.en);
-  const ru = asString(raw.ru ?? trObj.ru);
+  const tr =
+    resolveCanonicalTranslation(raw, 'tr') ||
+    asString(raw.turkish ?? raw.meaning_tr);
+  const en = resolveCanonicalTranslation(raw, 'en', { allowLegacyFallback: true });
+  const ru = resolveCanonicalTranslation(raw, 'ru', { allowLegacyFallback: true });
   const conceptId = asString(raw.conceptId).trim() || undefined;
   const ipaSource = asString(raw.ipaSource).trim() || undefined;
   const matchType = asString(raw.matchType).trim() || undefined;

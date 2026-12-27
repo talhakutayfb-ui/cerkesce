@@ -486,6 +486,24 @@
     "shortLabelKiril": "Dijital Korpus"
   },
   {
+    "file": "34.Kbd-Ru&En&Tr_Sukunov.json",
+    "title": "Kabardeyce-Rusça-İngilizce-Türkçe Resimli Sözlük",
+    "displayName": "\"Kabardeyce-Rusça-İngilizce-Türkçe Resimli Sözlük\", Sukunov, H. H. & Sukunova, I. H., Эль-Фа Nalçik, 1998",
+    "originalTitle": "Кабардино-черкесско-русско-англо-турецкий словарь в иллюстрациях",
+    "dialect": "DOGU",
+    "author": "H. H. Sukunov, I. H. Sukunova",
+    "editor": "A. N. Baskakov",
+    "publisher": "Эль-Фа, Nalçik",
+    "year": "1998",
+    "total_words": 2669,
+    "sourceLanguage": "kbd",
+    "targetLanguage": "tr",
+    "confidence": "VERIFIED",
+    "shortLabel": "Sukunov (1998)",
+    "shortLabelKiril": "Сукунов (1998)",
+    "note": "4 dilli, resimli, konsept bazlı, array format"
+  },
+  {
     "file": "36.Kbd-Rus-Aciklamali-LSD.json",
     "title": "Кабардинско-русский толковый словарь (Kabardeyce-Rusça Açıklamalı Sözlük — LSD)",
     "displayName": "\"Kabardeyce-Rusça (Açıklamalı LSD)\", Apazhev, M. L. & Kokov, Dzh. N., Nalçik Elbrus, 2008",

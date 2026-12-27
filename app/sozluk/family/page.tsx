@@ -1,6 +1,10 @@
 import fs from 'fs';
 import path from 'path';
 import Client from './client';
+import {
+  formatTranslationField,
+  resolveCanonicalTranslation,
+} from '@/lib/search/translationFieldResolver';
 
 function readLinguisticArray(fileName: string, arrayKey: string): any[] {
   const filePath = path.join(process.cwd(), 'public', 'data', 'linguistic', fileName);
@@ -24,7 +28,7 @@ export default function Page() {
   const families = rawFamilies.map((f: any) => ({
     id: f.id || f.familyId,
     headword: f.headword || f.form || f.title || '',
-    glossTr: f.glossTr || f.meaning || f.translations?.tr || '',
+    glossTr: formatTranslationField(f.translations?.tr) || formatTranslationField(f.glossTr) || formatTranslationField(f.meaning) || '',
     rootId: f.rootId || (Array.isArray(f.rootIds) ? f.rootIds[0] : null) || null,
   }));
 
@@ -36,7 +40,7 @@ export default function Page() {
       wordFamilyId: l.wordFamilyId,
       dialect: l.dialect || null,
       dialectVariants: l.dialectVariants || null,
-      tr: l.translations?.tr || l.translations?.en || '',
+      tr: resolveCanonicalTranslation(l, 'tr') || resolveCanonicalTranslation(l, 'en') || '',
     }));
 
   return <Client initialFamilies={families} initialLexemes={lexemes} />;
