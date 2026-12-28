@@ -12,10 +12,7 @@ import {
   Select,
   Callout,
 } from '@radix-ui/themes';
-import { SmartKeyboard } from '@/components/dictionary/SmartKeyboard';
-import { ScriptConverterBar } from '@/components/dictionary/ScriptConverterBar';
-import { RadixTooltip } from '@/components/ui/radix';
-import type { OrthographyDialect } from '@/lib/scriptConverter';
+import { AkilliKlavye } from '@/components/features/AkilliKlavye';
 import type { SearchSuggestionItem } from '@/types/dictionary';
 
 const SUGGESTION_DEBOUNCE_MS = 200;
@@ -37,7 +34,6 @@ export interface SearchBoxProps {
   inputRef?: React.RefObject<HTMLInputElement | null>;
   klavyeAcik?: boolean;
   setKlavyeAcik?: (v: boolean) => void;
-  externalQuery?: string;
 }
 
 export function SearchBox({
@@ -47,11 +43,9 @@ export function SearchBox({
   inputRef: externalRef,
   klavyeAcik: externalKlavyeAcik,
   setKlavyeAcik: externalSetKlavyeAcik,
-  externalQuery,
 }: SearchBoxProps) {
   const [query, setQuery] = useState('');
   const [mode, setMode] = useState('baslayan');
-  const [scriptDialect, setScriptDialect] = useState<OrthographyDialect>('KBD');
   const [internalKlavyeAcik, setInternalKlavyeAcik] = useState(false);
   const [suggestions, setSuggestions] = useState<SearchSuggestionItem[]>([]);
   const [suggestionError, setSuggestionError] = useState<string | null>(null);
@@ -60,14 +54,6 @@ export function SearchBox({
   const inputRef = externalRef ?? internalRef;
   const klavyeAcik = externalKlavyeAcik ?? internalKlavyeAcik;
   const setKlavyeAcik = externalSetKlavyeAcik ?? setInternalKlavyeAcik;
-
-  useEffect(() => {
-    if (typeof externalQuery === 'string' && externalQuery.trim()) {
-      setQuery(externalQuery);
-      setSuggestions([]);
-      setSuggestionError(null);
-    }
-  }, [externalQuery]);
 
   useEffect(() => {
     const trimmed = query.trim();
@@ -154,7 +140,6 @@ export function SearchBox({
     if (e.key === 'Escape') {
       setSuggestions([]);
       setSuggestionError(null);
-      if (klavyeAcik) setKlavyeAcik(false);
     }
   };
 
@@ -171,7 +156,6 @@ export function SearchBox({
             onKeyDown={handleKeyDown}
             placeholder={placeholder}
             aria-label="Sözlük arama kutusu"
-            style={{ height: 'var(--ds-h-search)', minHeight: 'var(--ds-h-search)' }}
           >
             <TextField.Slot side="left">
               <Search className="w-4 h-4" aria-hidden="true" />
@@ -190,50 +174,13 @@ export function SearchBox({
                 </IconButton>
               </TextField.Slot>
             )}
-            <TextField.Slot side="right">
-              <RadixTooltip content={klavyeAcik ? 'Akıllı klavyeyi kapat (Esc)' : 'Akıllı klavyeyi aç'}>
-                <IconButton
-                  type="button"
-                  size="1"
-                  variant={klavyeAcik ? 'solid' : 'soft'}
-                  color={klavyeAcik ? 'jade' : 'gray'}
-                  onClick={() => setKlavyeAcik(!klavyeAcik)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Escape' && klavyeAcik) {
-                      e.preventDefault();
-                      setKlavyeAcik(false);
-                    }
-                  }}
-                  aria-expanded={klavyeAcik}
-                  aria-controls="sozluk-smart-keyboard"
-                  aria-label={klavyeAcik ? 'Klavyeyi kapat' : 'Akıllı klavyeyi aç'}
-                >
-                  <Keyboard className="w-4 h-4" aria-hidden="true" />
-                </IconButton>
-              </RadixTooltip>
-            </TextField.Slot>
           </TextField.Root>
         </Box>
 
-        <Button
-          type="button"
-          size="3"
-          color="jade"
-          highContrast
-          onClick={handleSearch}
-          style={{ height: 'var(--ds-h-btn)', minHeight: 'var(--ds-h-btn)' }}
-        >
+        <Button type="button" size="3" color="indigo" highContrast onClick={handleSearch}>
           Ara
         </Button>
       </Flex>
-
-      <ScriptConverterBar
-        value={query}
-        onConvert={setQuery}
-        dialect={scriptDialect}
-        onDialectChange={setScriptDialect}
-        compact
-      />
 
       {suggestions.length > 0 && (
         <Callout.Root size="1" color="amber" variant="surface" role="region" aria-label="Arama önerileri">
@@ -250,7 +197,6 @@ export function SearchBox({
                   highContrast
                   onClick={() => handleSuggestionClick(s.word)}
                   title={s.meaningTr || s.meaningEn || s.meaningRu || ''}
-                  style={{ maxWidth: '100%', height: 'auto', minHeight: '24px', textAlign: 'left', whiteSpace: 'normal' }}
                 >
                   <strong>{s.word}</strong>
                   {s.dialect && <Text size="1" color="amber">({s.dialect})</Text>}
@@ -272,10 +218,7 @@ export function SearchBox({
         <Flex align="center" gap="2">
           <Text as="label" size="1" weight="medium" color="gray">Arama Modu:</Text>
           <Select.Root value={mode} onValueChange={setMode} size="2">
-            <Select.Trigger
-              aria-label="Arama eşleşme modu"
-              style={{ height: 'var(--ds-h-filter)', minHeight: 'var(--ds-h-filter)' }}
-            />
+            <Select.Trigger aria-label="Arama eşleşme modu" />
             <Select.Content>
               <Select.Item value="baslayan">Başlayan</Select.Item>
               <Select.Item value="iceren">İçeren</Select.Item>
@@ -290,19 +233,10 @@ export function SearchBox({
             type="button"
             size="2"
             variant={klavyeAcik ? 'solid' : 'soft'}
-            color={klavyeAcik ? 'jade' : 'gray'}
+            color={klavyeAcik ? 'indigo' : 'gray'}
             highContrast
             aria-pressed={klavyeAcik}
-            aria-expanded={klavyeAcik}
-            aria-controls="sozluk-smart-keyboard"
             onClick={() => setKlavyeAcik(!klavyeAcik)}
-            onKeyDown={(e) => {
-              if (e.key === 'Escape' && klavyeAcik) {
-                e.preventDefault();
-                setKlavyeAcik(false);
-              }
-            }}
-            style={{ height: 'var(--ds-h-filter)', minHeight: 'var(--ds-h-filter)' }}
           >
             <Keyboard className="w-4 h-4" aria-hidden="true" />
             {klavyeAcik ? 'Klavyeyi Kapat' : 'Çerkesce Klavye'}
@@ -310,17 +244,13 @@ export function SearchBox({
         </Flex>
       </Flex>
 
-      <SmartKeyboard
-        open={klavyeAcik}
-        panelId="sozluk-smart-keyboard"
-        inputRef={inputRef}
-        sorgu={query}
-        setSorgu={setQuery}
-        onClear={handleClear}
-        onSubmit={handleSearch}
-        submitLabel="Ara"
-        showSubmit
-      />
+      {klavyeAcik && (
+        <AkilliKlavye
+          onKeyPress={(char) => setQuery((q) => q + char)}
+          onBackspace={() => setQuery((q) => q.slice(0, -1))}
+          onClear={() => setQuery('')}
+        />
+      )}
     </Flex>
   );
 }
