@@ -31,13 +31,6 @@ export default function KlavyePage() {
       className="mx-auto flex w-full max-w-3xl flex-col gap-3 p-3 sm:p-5"
       aria-label="Çerkesçe klavye"
     >
-      <style>{`
-        body:has(#agg-klavye-widget) header,
-        body:has(#agg-klavye-widget) footer {
-          display: none;
-        }
-      `}</style>
-
       <label htmlFor="agg-klavye-metin" className="font-semibold">
         Çerkesçe metin
       </label>
