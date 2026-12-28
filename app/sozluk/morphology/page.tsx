@@ -102,8 +102,26 @@ export default function MorphologyPage() {
   const wordPos =
     result?.lemmaPos ||
     (innerResult?.source ? String(innerResult.source).toUpperCase() : 'NOUN/LEMMA');
-  const confidence = result?.confidence ?? innerResult?.confidence ?? 0.95;
+  const confidence = result?.confidence ?? innerResult?.confidence ?? 0;
+  const confidenceLevel: string = result?.confidenceLevel ?? innerResult?.confidenceLevel ?? 'UNVERIFIED';
+  const isVerified: boolean = Boolean(result?.isVerified ?? innerResult?.isVerified ?? false);
+  const detectedDialect: string = result?.detectedDialect ?? innerResult?.detectedDialect ?? 'UNDETERMINED';
+  const evidence: Array<{ category: string; morpheme?: string; summaryTr: string; sourceRef: string }> =
+    result?.evidence ?? innerResult?.evidence ?? [];
   const dictionaryEntry = result?.dictionaryEntry ?? innerResult?.dictionaryEntry;
+
+  const CONFIDENCE_LABELS: Record<string, string> = {
+    HIGH: 'Yüksek',
+    MEDIUM: 'Orta',
+    LOW: 'Düşük',
+    UNVERIFIED: 'Doğrulanmamış',
+  };
+  const DIALECT_LABELS: Record<string, string> = {
+    ADY: 'Adıgece (ADY)',
+    KBD: 'Kabardeyce (KBD)',
+    COMMON: 'Ortak (ADY/KBD)',
+    UNDETERMINED: 'Belirsiz',
+  };
 
   const formatMorpheme = (m: any, idx: number) => {
     if (m.type === 'root') return `[${m.morpheme}]`;
@@ -419,12 +437,37 @@ export default function MorphologyPage() {
                       </span>
                     </div>
                   )}
+
+                  {!isVerified && (
+                    <div className="text-xs text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/50 px-3 py-2 rounded-lg">
+                      Belirsiz veya kayıtsız biçim: Tahmini kök veya kanıtsız morfem üretilmedi.
+                    </div>
+                  )}
+
+                  {evidence.length > 0 && (
+                    <div className="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-1.5">
+                      <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        Kaynak Kanıtı ve Kural Dayanağı
+                      </div>
+                      <ul className="space-y-1 text-xs text-slate-600 dark:text-slate-300">
+                        {evidence.map((ev, i) => (
+                          <li key={i} className="flex flex-wrap items-baseline gap-x-2">
+                            <span>{ev.summaryTr}</span>
+                            <span className="text-[10px] text-slate-400 dark:text-slate-500">({ev.sourceRef})</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </div>
 
                 <div className="bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800/80 rounded-xl p-4 flex flex-col justify-between space-y-3">
                   <div>
                     <div className="text-xs text-slate-500 dark:text-slate-400 font-medium">Gerçek Kök Formu</div>
                     <div className="text-xl font-bold text-slate-900 dark:text-white mt-0.5">{displayRoot}</div>
+                    <div className="mt-2 inline-flex items-center rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-0.5 text-[10px] font-semibold text-slate-700 dark:text-slate-300">
+                      {DIALECT_LABELS[detectedDialect] || detectedDialect}
+                    </div>
                   </div>
                   <div className="flex justify-between items-end border-t border-slate-200 dark:border-slate-800 pt-3">
                     <div>
@@ -432,9 +475,17 @@ export default function MorphologyPage() {
                       <div className="text-sm font-bold text-slate-800 dark:text-slate-200">{wordPos}</div>
                     </div>
                     <div className="text-right">
-                      <div className="text-xs text-slate-500 dark:text-slate-400 font-medium">Güven Oranı</div>
-                      <div className="text-sm font-bold text-emerald-700 dark:text-emerald-400">
-                        %{Math.round(confidence * 100)}
+                      <div className="text-xs text-slate-500 dark:text-slate-400 font-medium">Güven Düzeyi</div>
+                      <div
+                        className={`text-sm font-bold ${
+                          confidenceLevel === 'HIGH'
+                            ? 'text-emerald-700 dark:text-emerald-400'
+                            : confidenceLevel === 'MEDIUM'
+                            ? 'text-amber-700 dark:text-amber-400'
+                            : 'text-slate-600 dark:text-slate-400'
+                        }`}
+                      >
+                        {CONFIDENCE_LABELS[confidenceLevel] || confidenceLevel} (%{Math.round(confidence * 100)})
                       </div>
                     </div>
                   </div>

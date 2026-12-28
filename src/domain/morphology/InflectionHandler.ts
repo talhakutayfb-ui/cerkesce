@@ -5,6 +5,8 @@
  * Hedef: 50+ test
  */
 
+import { splitsCircassianGrapheme } from './utils/phonology';
+
 export type InflectionType = 'case' | 'number' | 'possession' | 'tense';
 
 export interface Inflection {
@@ -34,8 +36,11 @@ export class InflectionHandler {
 
     for (const infl of this.inflections) {
       if (form.endsWith(infl.suffix)) {
+        const baseCandidate = form.slice(0, -infl.suffix.length);
+        // AG-DICT-129: Boş gövde veya dudaksıl/çok karakterli ünsüz bölünmesi engellenir
+        if (!baseCandidate || splitsCircassianGrapheme(form, baseCandidate.length)) continue;
         found.push(infl);
-        base = form.slice(0, -infl.suffix.length);
+        base = baseCandidate;
       }
     }
 

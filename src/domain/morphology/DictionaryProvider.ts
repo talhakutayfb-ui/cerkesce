@@ -228,7 +228,23 @@ export class DictionaryProvider {
         normalizePalochka(e.root || '').toLowerCase() === normalized ||
         normalizePalochka(e.lemma || '').toLowerCase() === normalized
     );
-    if (exactMatch) return exactMatch;
+    if (exactMatch) {
+      // AG-DICT-129: DEFAULT_CORE_ENTRIES kayitlari lexemeId/rootIds tasimadiginda
+      // kanonik lexemeIndex baglamini kaybetmemek icin eksik alanlari tamamla.
+      if (!exactMatch.lexemeId && !exactMatch.rootIds?.length) {
+        const indexed = this.lexemeIndex.get(normalized);
+        if (indexed) {
+          return {
+            ...exactMatch,
+            lexemeId: indexed.lexemeId,
+            wordFamilyId: indexed.wordFamilyId,
+            rootIds: indexed.rootIds,
+            dialect: exactMatch.dialect || indexed.dialect,
+          };
+        }
+      }
+      return exactMatch;
+    }
 
     const variationMatch = this.dictionary.find(
       (e) => e.variations && e.variations.some((v) => normalizePalochka(v).toLowerCase() === normalized)

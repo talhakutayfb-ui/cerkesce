@@ -355,6 +355,12 @@ export function convertAdyToKbdDetailed(word: string): DialectConversionResult {
   // 3. KALINTI VE GENEL KURALLAR
   c = c.replace(/шъ/g, "щ"); // шъу artık maskelendiği için buraya sadece yalın шъ takılır
   c = c.replace(/мд/g, "нд");
+  c = c.replace(/хъщ/g, "хъш");
+  c = c.replace(/пӀ$/g, "пӀэ");
+  c = c.replace(/^ты(?=гъ|жь|хь|м|пӀ)/, "ды");
+  c = c.replace(/цие$/, "цэ");
+  c = c.replace(/оцӀ/g, "уэцӀ");
+  if (normalizedInput.endsWith("жьын")) c = c.replace(/жьын$/, "жын");
   c = c.replace(/жъ/g, "жь");
 
   // 4. MASKELERİ ÇÖZ

@@ -16,6 +16,8 @@
  * aksi hâlde "-щIэ" gibi kurallar gercek veride hicbir zaman eslesmiyor.
  */
 
+import { splitsCircassianGrapheme } from './utils/phonology';
+
 export type RootType = 'FREE' | 'BOUND' | 'NEUTRAL' | 'STABLE';
 
 export interface RootClassification {
@@ -104,6 +106,11 @@ export class RootClassifier {
     for (const bound of KNOWN_BOUND_ROOTS) {
       const boundForm = bound.replace('-', '');
       if (normalized.endsWith(boundForm)) {
+        // AG-DICT-129: Bileşik/türev içinde çok karakterli grafem bölünmesi veya kararlı 'псы' kökü (-сы değil) engellenir
+        if (normalized !== boundForm) {
+          if (splitsCircassianGrapheme(normalized, normalized.length - boundForm.length)) continue;
+          if (boundForm === 'сы' && normalized.endsWith('псы')) continue;
+        }
         return {
           form: orijinal,
           type: 'BOUND',

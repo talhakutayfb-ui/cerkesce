@@ -1,5 +1,7 @@
 import { Root } from '../linguistic/Root';
 import { RootClassifier, RootType } from './RootClassifier';
+import { normalizePalochka } from './utils/textUtils';
+import { CIRCASSIAN_VOWELS_SET, splitsCircassianGrapheme } from './utils/phonology';
 
 export interface RootExtractorInput {
   lexemeId: string;
@@ -40,9 +42,12 @@ const INFLECTIONAL_PREFIXES = [
 ];
 
 function stripFunctionalPrefix(form: string): { stem: string; prefix: string } | null {
-  const lower = form.toLowerCase();
+  const lower = normalizePalochka(form.toLowerCase());
   for (const pfx of INFLECTIONAL_PREFIXES) {
     if (lower.startsWith(pfx) && lower.length - pfx.length >= 2) {
+      // AG-DICT-129: Çok karakterli grafem sınırını bölme ve Ӏуэ kökünü Ӏу- öneki sanma
+      if (splitsCircassianGrapheme(lower, pfx.length)) continue;
+      if (pfx === 'Ӏу' && CIRCASSIAN_VOWELS_SET.has(lower[pfx.length])) continue;
       return { stem: lower.slice(pfx.length), prefix: pfx };
     }
   }
@@ -56,12 +61,14 @@ function stripFunctionalPrefix(form: string): { stem: string; prefix: string } |
  */
 function corroborates(rootForm: string | null | undefined, morphRoot: string): boolean {
   if (!rootForm) return false;
-  const a = String(rootForm).toLowerCase();
-  const b = morphRoot.toLowerCase();
+  const a = normalizePalochka(String(rootForm).toLowerCase());
+  const b = normalizePalochka(morphRoot.toLowerCase());
   if (!a || !b) return false;
   if (a === b) return true;
   if (a.length < 2 || b.length < 2) return false;
-  return a.startsWith(b) || b.startsWith(a);
+  if (a.startsWith(b)) return !splitsCircassianGrapheme(a, b.length);
+  if (b.startsWith(a)) return !splitsCircassianGrapheme(b, a.length);
+  return false;
 }
 
 export class RootExtractor {
@@ -231,8 +238,9 @@ export class RootExtractor {
 
     const candidates: Array<{ root: Root; matchLen: number }> = [];
     for (const root of this.roots.values()) {
-      if (!root.form) continue;
-      if (inp.form.startsWith(root.form)) {
+      if (!root.form || root.form.length < 2) continue;
+      // AG-DICT-129: Çok karakterli grafem sınırını (ör. кӀ|у, гъ|у, кхъ|у) bölme
+      if (inp.form.startsWith(root.form) && !splitsCircassianGrapheme(inp.form, root.form.length)) {
         candidates.push({ root, matchLen: root.form.length });
       }
     }

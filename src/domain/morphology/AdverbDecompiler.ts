@@ -14,6 +14,9 @@
  * ADR-ROOT-001: Sadece veri uretir, Runtime'a baglanmaz.
  */
 
+import { normalizePalochka } from './utils/textUtils';
+import { splitsCircassianGrapheme } from './utils/phonology';
+
 // ============================================
 // TIP TANIMLARI
 // ============================================
@@ -62,7 +65,8 @@ export class AdverbDecompiler {
    * Bir zarfi cozumler.
    */
   decompile(form: string): AdverbResult {
-    const normalized = form.trim();
+    const trimmed = form.trim();
+    const normalized = normalizePalochka(trimmed);
 
     if (!normalized) {
       return {
@@ -80,9 +84,11 @@ export class AdverbDecompiler {
         const stem = normalized.slice(0, normalized.length - rule.suffix.length);
         // Kok bos kalmasin
         if (stem.length < 2) continue;
+        // AG-DICT-129: Dudaksıl/çok karakterli ünsüz sınırını (ör. кӀ|у, гъ|у, цӀых|у) bölme
+        if (splitsCircassianGrapheme(normalized, stem.length)) continue;
 
         return {
-          input: normalized,
+          input: trimmed,
           type: rule.type,
           stem,
           suffix: rule.suffix,
@@ -93,9 +99,9 @@ export class AdverbDecompiler {
 
     // Hicbir ek uymadi -> bare
     return {
-      input: normalized,
+      input: trimmed,
       type: 'bare',
-      stem: normalized,
+      stem: trimmed,
       suffix: '',
       confidence: 0.5,
     };
